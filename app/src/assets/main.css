@@ -1,0 +1,69 @@
+/*
+ * 全局基础样式与语义色变量。
+ * 颜色一律通过 --c-* 变量消费，组件内禁止写死色值；
+ * 浅色 / 深色两套主题都必须可用：.dark 类由 src/utils/theme.ts 维护，
+ * 跟随系统时监听 prefers-color-scheme 变化。
+ */
+:root {
+  color-scheme: light;
+  --c-bg: #f6f8f7;
+  --c-surface: #ffffff;
+  --c-surface-muted: #edf2ef;
+  --c-border: #dde5e1;
+  --c-text: #1a2924;
+  --c-text-muted: #5d6f67;
+  --c-primary: #0f9d6a;
+  --c-primary-hover: #0b855a;
+  --c-primary-soft: rgba(15, 157, 106, 0.12);
+  --c-danger: #d23b3b;
+  --c-danger-soft: rgba(210, 59, 59, 0.12);
+  --c-warn: #b7791f;
+}
+
+.dark {
+  color-scheme: dark;
+  --c-bg: #101614;
+  --c-surface: #18211d;
+  --c-surface-muted: #202b26;
+  --c-border: #2b3a33;
+  --c-text: #e4efe9;
+  --c-text-muted: #91a49a;
+  --c-primary: #34c98e;
+  --c-primary-hover: #4fd69f;
+  --c-primary-soft: rgba(52, 201, 142, 0.16);
+  --c-danger: #ef5f5f;
+  --c-danger-soft: rgba(239, 95, 95, 0.16);
+  --c-warn: #dca54a;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 无障碍：键盘焦点指示器在最终可聚焦元素上可见（general-agents 10.16）。 */
+:focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+}

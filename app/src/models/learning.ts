@@ -1,0 +1,61 @@
+// 学习状态模型（PRD 5.3）：这些数据才写 IndexedDB。
+// 词包内容（Entry/Group/Pack）是只读静态数据，不入库，见 models/word-pack.ts。
+
+export type CardState = 'new' | 'learning' | 'review' | 'suspended'
+
+export type Grade = 1 | 2 | 3
+
+export type SchedulerVersion = 'simple-srs-v1'
+
+/** 某个词条的 SRS 状态与到期时间，一期一条 Entry 对应一张 Card。 */
+export interface Card {
+  entryId: string
+  state: CardState
+  /** UTC 毫秒；new 状态下为 0。 */
+  dueAt: number
+  intervalDays: number
+  easeFactor: number
+  reps: number
+  lapses: number
+  lastGrade?: Grade
+  lastReviewedAt?: number
+  schedulerVersion: SchedulerVersion
+  updatedAt: number
+}
+
+/** 每次评分与调度结果的不可变记录，只追加写入，不提供更新与删除接口。 */
+export interface ReviewLog {
+  id: string
+  entryId: string
+  grade: Grade
+  reviewedAt: number
+  previousDueAt: number
+  nextDueAt: number
+  sessionId: string
+}
+
+/** 生词本条目；MVP 不实现写入入口，表结构随 schema v1 一并建立。 */
+export interface NotebookEntry {
+  id: string
+  originalText: string
+  /** 未匹配词条时允许为空。 */
+  entryId?: string
+  context?: string
+  source: 'manual' | 'reading' | 'dictation' | 'external'
+  createdAt: number
+}
+
+export type SessionMode = 'new' | 'review' | 'mixed' | 'light'
+
+/** 一次连续学习过程：队列快照 + 进度游标，用于轮次小结与中断恢复。 */
+export interface StudySession {
+  id: string
+  startedAt: number
+  endedAt?: number
+  mode: SessionMode
+  queueEntryIds: string[]
+  cursor: number
+  gradeCounts: { again: number; good: number; easy: number }
+  /** 非正常结束（被放弃、关闭页面后未恢复）；正常结束写入 endedAt。 */
+  interrupted: boolean
+}
