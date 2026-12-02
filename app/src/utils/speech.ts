@@ -1,5 +1,5 @@
-// 发音工具：依赖浏览器内置 speechSynthesis，MVP 仅用于单词朗读（PRD 6.1 的发音按钮）。
-// TTS 听写是 V1 功能，不在此实现；不支持的浏览器静默降级为无发音按钮行为（调用无副作用）。
+// 发音工具：依赖浏览器内置 speechSynthesis，用于单词朗读（PRD 6.1）与词汇听写（PRD 8.1）。
+// 不支持的浏览器静默降级为无发音行为（调用无副作用）；连续调用会取消上一次播放。
 const VOICE_LANG_PREFERENCE = ['en-GB', 'en-US']
 
 export function speakEnglish(text: string): void {

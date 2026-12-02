@@ -145,4 +145,50 @@ describe('数据库版本迁移（PRD 10.3）', () => {
     })
     expect(await database.imageFeedback.count()).toBe(1)
   })
+
+  it('v2 旧数据升级到 v3 后原样保留，dictationLogs 表可用', async () => {
+    await database.delete()
+    // 用仅注册 v2 schema 的实例模拟“第 2 周用户”的存量数据。
+    const legacy = new Dexie('picto')
+    legacy.version(1).stores({
+      cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+      reviewLogs: 'id, entryId, reviewedAt, sessionId',
+      notebook: 'id, entryId, createdAt',
+      sessions: 'id, startedAt, endedAt',
+      settings: 'key',
+    })
+    legacy.version(2).stores({
+      cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+      reviewLogs: 'id, entryId, reviewedAt, sessionId',
+      notebook: 'id, entryId, createdAt',
+      sessions: 'id, startedAt, endedAt',
+      settings: 'key',
+      imageFeedback: 'id, entryId, createdAt',
+    })
+    await legacy.open()
+    await legacy.table('cards').put(createNewCard('es-001', NOW))
+    await legacy.table('imageFeedback').put({
+      id: 'fb-1',
+      entryId: 'es-001',
+      imageFile: 'g01-1.webp',
+      rating: 'helpful',
+      createdAt: NOW,
+    })
+    legacy.close()
+
+    await database.open()
+    expect(await database.cards.get('es-001')).toBeDefined()
+    expect(await database.imageFeedback.get('fb-1')).toBeDefined()
+
+    await database.dictationLogs.add({
+      id: 'dict-1',
+      entryId: 'es-001',
+      mode: 'word',
+      policy: 'relaxed',
+      answer: 'ecosystem',
+      correct: true,
+      createdAt: NOW,
+    })
+    expect(await database.dictationLogs.count()).toBe(1)
+  })
 })

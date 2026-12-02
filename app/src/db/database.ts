@@ -3,7 +3,14 @@
 // 核心索引 [state+dueAt] 支撑到期队列查询；
 // 结构变更一律通过 version(n).stores() 的迁移脚本演进，禁止手工改库（general-agents 8.7）。
 import Dexie, { type EntityTable } from 'dexie'
-import type { Card, ImageFeedback, NotebookEntry, ReviewLog, StudySession } from '@/models/learning'
+import type {
+  Card,
+  DictationLog,
+  ImageFeedback,
+  NotebookEntry,
+  ReviewLog,
+  StudySession,
+} from '@/models/learning'
 
 export interface SettingRow {
   key: string
@@ -17,6 +24,7 @@ export type PictoDatabase = Dexie & {
   sessions: EntityTable<StudySession, 'id'>
   settings: EntityTable<SettingRow, 'key'>
   imageFeedback: EntityTable<ImageFeedback, 'id'>
+  dictationLogs: EntityTable<DictationLog, 'id'>
 }
 
 export const database = new Dexie('picto') as PictoDatabase
@@ -38,4 +46,15 @@ database.version(2).stores({
   sessions: 'id, startedAt, endedAt',
   settings: 'key',
   imageFeedback: 'id, entryId, createdAt',
+})
+
+// v3：新增 dictationLogs 表（第 3 周词汇听写，独立于 SRS 统计），仅加表不改动既有表结构。
+database.version(3).stores({
+  cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
+  dictationLogs: 'id, entryId, createdAt',
 })

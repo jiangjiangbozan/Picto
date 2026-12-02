@@ -31,10 +31,19 @@ async function seed(): Promise<void> {
     interrupted: false,
   })
   await database.settings.put({ key: 'dailyNewGoal', value: 15 })
+  await database.dictationLogs.add({
+    id: 'dict-1',
+    entryId: 'es-001',
+    mode: 'word',
+    policy: 'relaxed',
+    answer: 'ecosystem',
+    correct: true,
+    createdAt: NOW,
+  })
 }
 
 describe('备份导出', () => {
-  it('导出包含六张表、schema 版本与导出时间戳', async () => {
+  it('导出包含七张表、schema 版本与导出时间戳', async () => {
     await seed()
     const payload = await backupService.exportAll()
     expect(payload.format).toBe('picto-backup')
@@ -43,6 +52,7 @@ describe('备份导出', () => {
     expect(payload.data.cards).toHaveLength(2)
     expect(payload.data.sessions).toHaveLength(1)
     expect(payload.data.settings).toHaveLength(1)
+    expect(payload.data.dictationLogs).toHaveLength(1)
     expect(payload.data.reviewLogs).toHaveLength(0)
     expect(payload.data.notebook).toHaveLength(0)
     expect(payload.data.imageFeedback).toHaveLength(0)
@@ -81,6 +91,25 @@ describe('导入校验', () => {
   it('拒绝缺少数据表的文件', () => {
     const payload = { format: 'picto-backup', schemaVersion: 2, data: { cards: [] } }
     expect(() => backupService.validateBackup(payload)).toThrow('缺少数据表')
+  })
+
+  it('≤v2 的旧备份缺少 dictationLogs 仍可导入，按空表处理', async () => {
+    await seed()
+    const payload = await backupService.exportAll()
+    const legacyPayload = {
+      format: payload.format,
+      schemaVersion: 2,
+      exportedAt: payload.exportedAt,
+      packVersion: payload.packVersion,
+      data: { ...payload.data, dictationLogs: undefined },
+    }
+    const validated = backupService.validateBackup(legacyPayload)
+    expect(validated.data.dictationLogs).toEqual([])
+
+    const result = await backupService.restoreAll(validated)
+    expect(result.dictationLogs).toBe(0)
+    expect(await database.dictationLogs.count()).toBe(0)
+    expect(await database.cards.count()).toBe(2)
   })
 })
 

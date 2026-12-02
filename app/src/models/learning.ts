@@ -1,5 +1,6 @@
 // 学习状态模型（PRD 5.3）：这些数据才写 IndexedDB。
 // 词包内容（Entry/Group/Pack）是只读静态数据，不入库，见 models/word-pack.ts。
+import type { DictationMode, DictationPolicy } from '@/core/dictation'
 
 export type CardState = 'new' | 'learning' | 'review' | 'suspended'
 
@@ -69,5 +70,17 @@ export interface ImageFeedback {
   /** 反馈时词条引用的图片文件名，用于区分“换图后”的旧反馈。 */
   imageFile: string
   rating: ImageFeedbackRating
+  createdAt: number
+}
+
+/** 一次听写作答的不可变记录（PRD 8.1）：独立于 SRS 评分统计，只追加写入。 */
+export interface DictationLog {
+  id: string
+  entryId: string
+  mode: DictationMode
+  policy: DictationPolicy
+  /** 用户原始输入，保留证据便于复盘。 */
+  answer: string
+  correct: boolean
   createdAt: number
 }
