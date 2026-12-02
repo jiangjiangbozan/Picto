@@ -1,0 +1,21 @@
+# 依赖与产物
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+*.local
+
+# 环境变量与密钥（API Key 不进仓库，PRD 9.4）
+.env
+.env.*
+!.env.example
+
+# AI 生成任务进度（本地任务清单，PRD 7.3）
+scripts/ai-tasks/*.progress.json
+
+# 编辑器与系统
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
