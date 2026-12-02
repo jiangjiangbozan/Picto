@@ -37,3 +37,6 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# 开发者脚本原始素材（图片生成源 jpg，体积大，产物已转 WebP 进 public/assets/images/）
+scripts/.tmp/

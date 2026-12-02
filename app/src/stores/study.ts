@@ -3,9 +3,10 @@
 // 不直接修改 SRS 字段（PRD 6.6）。
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import type { Grade, SessionMode, StudySession } from '@/models/learning'
+import type { Grade, ImageFeedbackRating, SessionMode, StudySession } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
 import { getEntry } from '@/packs/environment-60'
+import { feedbackService } from '@/services/feedbackService'
 import { EmptyQueueError, studyService } from '@/services/studyService'
 
 export type StudyPhase = 'loading' | 'pending-resume' | 'active' | 'empty' | 'finished'
@@ -27,6 +28,8 @@ export const useStudyStore = defineStore('study', () => {
   const resumeCandidate = ref<StudySession | null>(null)
   const requestedMode = ref<SessionMode>('mixed')
   const summary = ref<FinishSummary | null>(null)
+  /** 当前卡片已提交的图片反馈（无图卡片恒为 null）。 */
+  const imageFeedback = ref<ImageFeedbackRating | null>(null)
 
   const currentEntry = computed<Entry | undefined>(() => queue.value[cursor.value])
   const progress = computed(() => ({ done: cursor.value, total: queue.value.length }))
@@ -97,6 +100,7 @@ export const useStudyStore = defineStore('study', () => {
         phase.value = 'finished'
       } else {
         cursor.value += 1
+        await syncFeedbackForCurrent()
       }
     } catch (error) {
       errorMessage.value = error instanceof Error ? error.message : String(error)
@@ -122,6 +126,30 @@ export const useStudyStore = defineStore('study', () => {
     cursor.value = Math.min(bundle.session.cursor, bundle.entries.length)
     flipped.value = false
     summary.value = null
+    syncFeedbackForCurrent()
+  }
+
+  /** 读取当前卡片已提交的图片反馈；无图卡片保持 null。 */
+  async function syncFeedbackForCurrent(): Promise<void> {
+    const entry = currentEntry.value
+    if (!entry?.imageFile) {
+      imageFeedback.value = null
+      return
+    }
+    const latest = await feedbackService.latestForEntry(entry.id, entry.imageFile)
+    imageFeedback.value = latest?.rating ?? null
+  }
+
+  /** 提交当前卡片的图片反馈（有帮助 / 不贴切），同一词条可重复提交、以最新为准。 */
+  async function submitImageFeedback(rating: ImageFeedbackRating): Promise<void> {
+    const entry = currentEntry.value
+    if (!entry?.imageFile || busy.value) return
+    try {
+      await feedbackService.submit(entry.id, entry.imageFile, rating)
+      imageFeedback.value = rating
+    } catch (error) {
+      errorMessage.value = error instanceof Error ? error.message : String(error)
+    }
   }
 
   return {
@@ -135,6 +163,7 @@ export const useStudyStore = defineStore('study', () => {
     resumeCandidate,
     requestedMode,
     summary,
+    imageFeedback,
     currentEntry,
     progress,
     isLastCard,
@@ -142,5 +171,6 @@ export const useStudyStore = defineStore('study', () => {
     chooseResume,
     flip,
     grade,
+    submitImageFeedback,
   }
 })

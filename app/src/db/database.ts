@@ -3,7 +3,7 @@
 // 核心索引 [state+dueAt] 支撑到期队列查询；
 // 结构变更一律通过 version(n).stores() 的迁移脚本演进，禁止手工改库（general-agents 8.7）。
 import Dexie, { type EntityTable } from 'dexie'
-import type { Card, NotebookEntry, ReviewLog, StudySession } from '@/models/learning'
+import type { Card, ImageFeedback, NotebookEntry, ReviewLog, StudySession } from '@/models/learning'
 
 export interface SettingRow {
   key: string
@@ -16,6 +16,7 @@ export type PictoDatabase = Dexie & {
   notebook: EntityTable<NotebookEntry, 'id'>
   sessions: EntityTable<StudySession, 'id'>
   settings: EntityTable<SettingRow, 'key'>
+  imageFeedback: EntityTable<ImageFeedback, 'id'>
 }
 
 export const database = new Dexie('picto') as PictoDatabase
@@ -26,4 +27,15 @@ database.version(1).stores({
   notebook: 'id, entryId, createdAt',
   sessions: 'id, startedAt, endedAt',
   settings: 'key',
+})
+
+// v2：新增 imageFeedback 表（第 2 周图片帮助度反馈），仅加表不改动既有表结构，
+// 老用户升级时 v1 数据原样保留（Dexie 按版本链执行迁移）。
+database.version(2).stores({
+  cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
 })

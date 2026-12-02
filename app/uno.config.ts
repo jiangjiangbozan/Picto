@@ -19,6 +19,7 @@ export default defineConfig({
       danger: 'var(--c-danger)',
       'danger-soft': 'var(--c-danger-soft)',
       warn: 'var(--c-warn)',
+      success: 'var(--c-success)',
     },
   },
 })

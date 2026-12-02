@@ -59,3 +59,15 @@ export interface StudySession {
   /** 非正常结束（被放弃、关闭页面后未恢复）；正常结束写入 endedAt。 */
   interrupted: boolean
 }
+
+export type ImageFeedbackRating = 'helpful' | 'mismatched'
+
+/** 学习者对场景图的帮助度反馈（PRD 3.2 图像帮助度指标），只追加写入。 */
+export interface ImageFeedback {
+  id: string
+  entryId: string
+  /** 反馈时词条引用的图片文件名，用于区分“换图后”的旧反馈。 */
+  imageFile: string
+  rating: ImageFeedbackRating
+  createdAt: number
+}

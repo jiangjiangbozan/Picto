@@ -4,8 +4,13 @@
 // 组件不直接操作数据库：数据来自服务层，进入学习页只带模式参数。
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import WeekLoad from '@/components/home/WeekLoad.vue'
+import StudyCalendar from '@/components/home/StudyCalendar.vue'
+import { projectNextWeekLoad, todayInBusinessZone, type LoadProjectionItem } from '@/core/dayStats'
+import type { CalendarCell } from '@/core/dayStats'
 import type { SessionMode } from '@/models/learning'
 import { getPack } from '@/packs/environment-60'
+import { dailyStatsService } from '@/services/dailyStatsService'
 import { bootstrapPack } from '@/services/packService'
 import { settingsService } from '@/services/settingsService'
 import { studyService } from '@/services/studyService'
@@ -17,6 +22,9 @@ const dueLearning = ref(0)
 const dueReview = ref(0)
 const newAvailable = ref(0)
 const dailyNewGoal = ref(10)
+const streak = ref(0)
+const calendarGrid = ref<(CalendarCell | null)[][]>([])
+const weekLoad = ref<LoadProjectionItem[]>([])
 const pack = getPack()
 
 const dueTotal = computed(() => dueLearning.value + dueReview.value)
@@ -36,15 +44,24 @@ function onStartStudy(mode: SessionMode): void {
 onMounted(async () => {
   await bootstrapPack()
   const now = Date.now()
-  const [due, newIds, goal] = await Promise.all([
+  const [due, newIds, goal, paused, upcomingCards, streakValue, grid] = await Promise.all([
     studyService.getDueCounts(now),
     studyService.getAvailableNewEntryIds(),
     settingsService.getDailyNewGoal(),
+    settingsService.getNewCardsPaused(),
+    studyService.getUpcomingDueCards(now),
+    dailyStatsService.getStreak(now),
+    dailyStatsService.getCalendarGrid(now),
   ])
   dueLearning.value = due.learning
   dueReview.value = due.review
   newAvailable.value = newIds.length
   dailyNewGoal.value = goal
+  streak.value = streakValue
+  calendarGrid.value = grid
+  // 7 日负载：新词部分沿用“今日完成目标新词且均评 Good”的假设（PRD 6.4“预计”）。
+  const projectedNewCount = paused ? 0 : Math.min(newIds.length, goal)
+  weekLoad.value = projectNextWeekLoad(todayInBusinessZone(now), now, upcomingCards, projectedNewCount)
   loaded.value = true
 })
 </script>
@@ -109,6 +126,9 @@ onMounted(async () => {
         </button>
       </div>
     </section>
+
+    <WeekLoad :items="weekLoad" />
+    <StudyCalendar :grid="calendarGrid" :streak="streak" />
 
     <p class="text-xs text-muted">
       数据保存在本机浏览器，不上传。词包内容为初版草稿，正在人工审核中。

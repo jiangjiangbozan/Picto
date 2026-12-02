@@ -1,45 +1,52 @@
-# Picto 前端架构说明（MVP 第 1 周）
+# Picto 前端架构说明（MVP 第 1–2 周）
 
 > 与 `AGENTS.md` 配套的区域架构文档。改核心逻辑前先读本文；行为变化时本文同步更新（general-agents 2.2 / 14.1）。
 
 ## 1. 目标与边界
 
-雅思词汇场景记忆与听读训练工具的 Web 前端（PRD v0.5）。第 1 周范围：官方脚手架初始化、60 词原创词包、首页、卡片正反面、Dexie 存储、SimpleSrsV1，交付标准「能浏览、学习、评分，刷新后进度保留」。图片与助记（第 2 周）、听写（V1）、阅读模考（V2）不在本阶段。
+雅思词汇场景记忆与听读训练工具的 Web 前端（PRD v0.5）。第 1 周：官方脚手架初始化、60 词原创词包、首页、卡片正反面、Dexie 存储、SimpleSrsV1；第 2 周：AI 场景图与助记、A/B 图像对照实验、图片帮助度反馈、打卡统计与 7 日负载、JSON 导出/导入与设置页。交付标准「能浏览、学习、评分，刷新后进度保留」。听写（V1）、阅读模考（V2）不在本阶段。
 
 ## 2. 技术栈与入口
 
 - Vue 3 + TypeScript + Vite（官方 create-vue 脚手架，含 Router / Pinia / Vitest / ESLint+oxlint）。
 - Dexie 存学习状态；UnoCSS 原子样式 + `main.css` 语义变量（浅色/深色两套主题都必须可用，`<html class="dark">` 由 `utils/theme.ts` 维护）。
-- 入口：`src/main.ts`（主题初始化 → 挂载）。路由：`/` 首页、`/study` 学习页（lazy 分包，query 参数 `mode=new|review|mixed|light`）。
+- 入口：`src/main.ts`（主题初始化 → 挂载）。路由：`/` 首页、`/study` 学习页（lazy 分包，query 参数 `mode=new|review|mixed|light`）、`/settings` 设置页（lazy 分包）。
 
 ## 3. 词包（`src/packs/`）
 
 - 静态 JSON 构建期打包、运行时直接 import（`resolveJsonModule` 已开），内存建索引，不写 IndexedDB（PRD 5.3）。
 - 边界校验：`validatePack()` 校验结构、必填字段、id 唯一、packId 一致、词群引用完整，通过后构造只读领域数据。
 - 数据红线：60 词全部 `source: ai`、`qualityStatus: unreviewed`；人工审核后才能翻 `accepted`，`rejected` 不入学习队列。
+- 助记与图片映射：`mnemonic` 字段经 `scripts/patch-pack.mjs`（幂等）从 `scripts/content/` 写入；图片映射权威在 `scripts/content/image-map.json`，产物为 `public/assets/images/*.webp`（清单见 `docs/image-manifest.md`）。
+- A/B 图像对照实验：`experiment.json` 定义 groupA（有图）/groupB（无图）各 30 词，`index.ts` 导出 `getExperimentGroup()`；7 日后向 B 组开放图片。分组固定，用户无法自行切换。
 - 升级规则：`services/packService.bootstrapPack()` 在首页挂载时比对 `settings.packVersion`，失效卡片标记 `suspended`，不静默丢复习历史。
 
 ## 4. 核心纯函数（`src/core/`）
 
 - `srs.ts`：SimpleSrsV1（PRD 6.2）唯一调度入口，纯函数 `schedule(card, grade, now)`。Again→learning+10min、Good/Easy 间隔规则、easeFactor 1.3–2.8、间隔上限 180 天、learning 重复 Again 一律 10 分钟。UI 与持久化层禁止直接改 SRS 字段。
-- `queue.ts`：队列构建 `buildQueue()`。learning 到期优先 → review 到期按 dueAt → 新词 ≤ dailyNewGoal；light 只取 5 张到期卡。
+- `queue.ts`：队列构建 `buildQueue()`。learning 到期优先 → review 到期按 dueAt → 新词 ≤ dailyNewGoal；light 只取 5 张到期卡；暂停新词时所有模式的新词池置空（PRD 6.3）。
+- `dayStats.ts`：打卡统计纯函数（PRD 4.7 / 6.4）。`classifyDay`（完整日=完成计划 ≥80%；轻量日=轻量模式 5 卡或 5 分钟；休息日优先）、`computeStreak`（休息日桥接、不补签）、`buildCalendarGrid`（12 周×7 天，列=周、行=周一至周日）、`projectNextWeekLoad`（确定到期按 dueAt 分桶 + 新词复习按 Good 假设标注「预计」）。
 
 ## 5. 数据层（`src/db/`）
 
-Dexie `picto` 库，schema v1：`cards`（主键 entryId，索引 `[state+dueAt]`）、`reviewLogs`（只追加）、`notebook`、`sessions`、`settings`。结构变更走 `version(n).stores()` 迁移，禁止手工改库。
+Dexie `picto` 库：`cards`（主键 entryId，索引 `[state+dueAt]`）、`reviewLogs`（只追加）、`notebook`、`sessions`、`settings`。schema v2 增 `imageFeedback`（主键 id，索引 entryId/createdAt），v1 表结构不变。结构变更走 `version(n).stores()` 迁移，禁止手工改库。
 
 ## 6. 服务层与状态（`src/services/`、`src/stores/`）
 
 - 分层：视图/组件 → service → Dexie。组件不直连数据库。
 - `studyService`：到期统计、新词池、会话创建/恢复/放弃/结束、评分事务（卡片更新 + ReviewLog + 会话游标在同一事务，游标校验即防重）。
-- `settingsService`：默认值（`dailyNewGoal=10`）集中声明。
+- `settingsService`：默认值（`dailyNewGoal=10`）集中声明；`restDays`（string[]）、`newCardsPaused`（bool）。
+- `feedbackService`：图片帮助度反馈（submit / latestForEntry / statsByImage）。
+- `dailyStatsService`：会话按归属日（已结束按 endedAt、未结束按 startedAt）汇总 queued/graded/light 数据，产出日分类、连续天数、日历网格。
+- `backupService`：导出全库为单个 JSON（含 format/schemaVersion/exportedAt/packVersion）；导入先边界校验（格式、版本、结构、重复 ID）再全量覆盖，覆盖前自动下载当前备份；清空为独立危险操作，UI 二次确认。
 - Pinia `stores/study.ts`：会话 UI 状态编排（阶段机 `loading → pending-resume → active → empty|finished`），业务规则全在 service。
 
 ## 7. 页面（`src/views/`、`src/components/`）
 
-- `HomeView`：单主按钮「开始今日学习」（mixed，2 次点击内到第一张卡）+ 到期/新词/预计用时展示 + 只复习/只学新词/5 分钟轻量入口。
+- `HomeView`：单主按钮「开始今日学习」（mixed，2 次点击内到第一张卡）+ 到期/新词/预计用时展示 + 三种模式入口；下方 `WeekLoad`（7 日负载，确定+预计）与 `StudyCalendar`（连续天数 + 12 周热力图）。
 - `StudyView`：阶段渲染 + 快捷键（Space 翻面、1/2/3 评分、R 重播；输入框聚焦时禁用）。退出不结束会话。
-- `StudyCard`：正面词形/音标/发音/翻面；背面释义/例句 + 未审核提示；图像、助记字段缺失时整块隐藏。图片反馈按钮仅在有图时出现。
+- `StudyCard`：正面词形/音标/发音/翻面；背面释义/例句 + 未审核提示；图像、助记字段缺失时整块隐藏。图片反馈按钮仅在有图时出现（有帮助/不贴切/已记录）。
+- `SettingsView`：每日新词目标、暂停新词、计划休息日管理、导出/导入/清空（导入覆盖前自动备份下载 + 二次确认；清空二次确认）。
 
 ## 8. 关键决策记录（决策即契约，改前看这里）
 
@@ -50,6 +57,13 @@ Dexie `picto` 库，schema v1：`cards`（主键 entryId，索引 `[state+dueAt]
 | D3 | 会话恢复：任何 `endedAt` 为空的会话都提示“继续/重新开始”；继续保留快照，重新开始把旧会话标 `interrupted` | PRD 5.3；正常退出（点退出/关页面）不写 endedAt，等待下次恢复 |
 | D4 | 词包升级移除词条时，恢复会话会把失效词条从快照剔除并对齐游标；卡片本身已由 `bootstrapPack` 标 `suspended` | PRD 5.3 要求不静默丢历史；快照剔除只影响当轮队列 |
 | D5 | 主题（light/dark/system）放 localStorage；其余设置放 IndexedDB `settings` | PRD 9.2：仅首屏同步偏好用 localStorage |
+| D6 | 图片反馈独立建表 `imageFeedback`（schema v2），只新增表、v1 表不动 | PRD 7.4；反馈需按 entryId/imageFile 聚合，独立表避免在 cards 上加可变长数组 |
+| D7 | A/B 图像实验：experiment.json 固定分 A/B 两组各 30 词，A 组有图 B 组无图，7 日后向 B 组开放；用户不能自行切换分组 | PRD 7.4 对照组要求；分组固定保证对照有效 |
+| D8 | 日分类四态：complete（完成计划 ≥80%）/ light（轻量模式 5 卡或 5 分钟）/ rest（计划休息日，优先判定）/ idle；不提供补签。轻量会话与常规计划分开聚合，不参与 80% 判定 | PRD 4.7；休息日不增加也不中断连续学习 |
+| D9 | 备份为单 JSON 全量导出（六表 + format/schemaVersion/exportedAt/packVersion）；导入校验后「全量覆盖」，覆盖前自动下载当前备份；清空为独立操作 | PRD 9.2；全量覆盖比逐条合并可预期，风险由自动备份兜底 |
+| D10 | 7 日负载：确定值只来自已有卡片 dueAt（learning/review 且 dueAt>now）；新词复习按“今日完成目标新词且均评 Good”投影到第 1/4 天，UI 标「预计」 | PRD 6.4；Good 假设写入文档，避免把估算当确定值 |
+| D11 | 会话归属日：已结束按 endedAt，未结束按 startedAt（业务时区） | 未结束会话没有 endedAt，用开始日最保守；跨午夜长会话按结束日归属 |
+| D12 | 暂停新词只清空队列构建时的新词池，到期复习不受影响；7 日负载的新词估算同步为 0 | PRD 6.3 只约束新词；到期卡被暂停会破坏 SRS |
 
 ## 9. 验证门禁
 

@@ -18,6 +18,7 @@
   --c-danger: #d23b3b;
   --c-danger-soft: rgba(210, 59, 59, 0.12);
   --c-warn: #b7791f;
+  --c-success: #0f9d6a;
 }
 
 .dark {
@@ -34,6 +35,7 @@
   --c-danger: #ef5f5f;
   --c-danger-soft: rgba(239, 95, 95, 0.16);
   --c-warn: #dca54a;
+  --c-success: #34c98e;
 }
 
 html,

@@ -53,15 +53,27 @@ export const studyService = {
       .map((entry) => entry.id)
   },
 
+  /** 未来会到期的卡（learning/review 且 dueAt > now），用于 7 日负载预览（PRD 6.4）。 */
+  async getUpcomingDueCards(now: number): Promise<Array<{ entryId: string; dueAt: number }>> {
+    const cards = await database.cards.where('state').anyOf('learning', 'review').toArray()
+    return cards
+      .filter((card) => card.dueAt > now)
+      .map((card) => ({ entryId: card.entryId, dueAt: card.dueAt }))
+  },
+
   /** 按模式构建队列并创建新会话；无卡可学抛 EmptyQueueError。 */
   async startSession(mode: SessionMode): Promise<SessionBundle> {
     const now = Date.now()
-    const [dueLearningEntryIds, dueReviewEntryIds, newEntryIds, dailyNewGoal] = await Promise.all([
-      queryDueEntryIds('learning', now),
-      queryDueEntryIds('review', now),
-      this.getAvailableNewEntryIds(),
-      settingsService.getDailyNewGoal(),
-    ])
+    const [dueLearningEntryIds, dueReviewEntryIds, availableNewEntryIds, dailyNewGoal, newCardsPaused] =
+      await Promise.all([
+        queryDueEntryIds('learning', now),
+        queryDueEntryIds('review', now),
+        this.getAvailableNewEntryIds(),
+        settingsService.getDailyNewGoal(),
+        settingsService.getNewCardsPaused(),
+      ])
+    // 暂停新词（PRD 6.3）：到期卡不受影响，只清空新词池。
+    const newEntryIds = newCardsPaused ? [] : availableNewEntryIds
     const plan = buildQueue({ dueLearningEntryIds, dueReviewEntryIds, newEntryIds, dailyNewGoal, mode })
     if (plan.entryIds.length === 0) throw new EmptyQueueError()
 

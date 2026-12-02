@@ -7,7 +7,13 @@ export const DEFAULT_DAILY_NEW_GOAL = 10
 const KEYS = {
   dailyNewGoal: 'dailyNewGoal',
   packVersion: 'packVersion',
+  restDays: 'restDays',
+  newCardsPaused: 'newCardsPaused',
 } as const
+
+function isString(value: unknown): value is string {
+  return typeof value === 'string'
+}
 
 export const settingsService = {
   async getDailyNewGoal(): Promise<number> {
@@ -27,5 +33,26 @@ export const settingsService = {
 
   async setPackVersion(version: number): Promise<void> {
     await database.settings.put({ key: KEYS.packVersion, value: version })
+  },
+
+  /** 计划休息日（'YYYY-MM-DD' 集合）；不补签、不因休息日中断连续学习统计。 */
+  async getRestDays(): Promise<Set<string>> {
+    const row = await database.settings.get(KEYS.restDays)
+    const values = Array.isArray(row?.value) ? row.value.filter(isString) : []
+    return new Set(values)
+  },
+
+  async setRestDays(dates: string[]): Promise<void> {
+    await database.settings.put({ key: KEYS.restDays, value: [...new Set(dates)].sort() })
+  },
+
+  /** 暂停新词：为真时所有模式都不塞新词（PRD 6.3“暂停新词”）。 */
+  async getNewCardsPaused(): Promise<boolean> {
+    const row = await database.settings.get(KEYS.newCardsPaused)
+    return row?.value === true
+  },
+
+  async setNewCardsPaused(paused: boolean): Promise<void> {
+    await database.settings.put({ key: KEYS.newCardsPaused, value: paused })
   },
 }

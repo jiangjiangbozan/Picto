@@ -2,6 +2,7 @@
 // 不写 IndexedDB；60–500 词量级的内存查询无性能问题。
 // 外部数据在边界处校验（general-agents 5.8），校验通过后才构造可信的只读领域数据。
 import raw from './pack.json'
+import rawExperiment from './experiment.json'
 import type { Entry, PackGroup, WordPack } from '@/models/word-pack'
 
 const VALID_SOURCES = ['curated', 'dictionary', 'ai', 'user'] as const
@@ -57,6 +58,34 @@ function assertNonEmptyString(value: unknown, label: string): asserts value is s
 
 const entryIndex = new Map<string, Entry>(pack.entries.map((entry) => [entry.id, entry]))
 const groupIndex = new Map<string, PackGroup>(pack.groups.map((group) => [group.id, group]))
+
+/** A/B 图像对照实验分组（PRD 1.3）：A 组有图、B 组暂不展示，7 日后向 B 组开放。 */
+export type ExperimentGroup = 'A' | 'B'
+
+const experiment = validateExperiment(rawExperiment, pack)
+
+function validateExperiment(data: unknown, target: WordPack): { groupA: string[]; groupB: string[] } {
+  if (typeof data !== 'object' || data === null) throw new Error('实验分组必须是对象')
+  const candidate = data as { groupA?: unknown; groupB?: unknown }
+  if (!Array.isArray(candidate.groupA) || !Array.isArray(candidate.groupB)) {
+    throw new Error('实验分组的 groupA/groupB 必须是数组')
+  }
+  const groupA = candidate.groupA as string[]
+  const groupB = candidate.groupB as string[]
+  const allIds = new Set(target.entries.map((entry) => entry.id))
+  const seen = new Set<string>()
+  for (const id of [...groupA, ...groupB]) {
+    if (!allIds.has(id)) throw new Error(`实验分组引用了不存在的词条：${id}`)
+    if (seen.has(id)) throw new Error(`词条被重复分组：${id}`)
+    seen.add(id)
+  }
+  if (seen.size !== allIds.size) throw new Error('实验分组没有覆盖全部词条')
+  return { groupA, groupB }
+}
+
+export function getExperimentGroup(entryId: string): ExperimentGroup {
+  return experiment.groupA.includes(entryId) ? 'A' : 'B'
+}
 
 /** 当前词包（校验通过后的只读数据）。 */
 export function getPack(): WordPack {

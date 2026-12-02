@@ -21,14 +21,22 @@ function onToggleTheme(): void {
         <span class="text-lg font-bold tracking-wide">Picto</span>
         <span class="text-sm text-muted">一词一景</span>
       </RouterLink>
-      <button
-        type="button"
-        class="rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-sm text-text transition-colors duration-200"
-        :aria-label="theme === 'dark' ? '切换到浅色模式' : '切换到深色模式'"
-        @click="onToggleTheme"
-      >
-        {{ theme === 'dark' ? '深色' : '浅色' }}
-      </button>
+      <div class="flex items-center gap-2">
+        <RouterLink
+          to="/settings"
+          class="rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-sm text-text no-underline transition-colors duration-200"
+        >
+          设置
+        </RouterLink>
+        <button
+          type="button"
+          class="rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-sm text-text transition-colors duration-200"
+          :aria-label="theme === 'dark' ? '切换到浅色模式' : '切换到深色模式'"
+          @click="onToggleTheme"
+        >
+          {{ theme === 'dark' ? '深色' : '浅色' }}
+        </button>
+      </div>
     </header>
 
     <main class="mx-auto w-full max-w-2xl flex-1 px-4 py-6">

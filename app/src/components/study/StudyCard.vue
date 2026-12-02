@@ -4,11 +4,11 @@
 // 避免“看见中文后觉得熟悉”被当成成功回忆。
 // 图像与助记为第 2 周内容，字段缺失时整块隐藏，不显示虚假占位；
 // 未通过人工审核的词条在背面给出提示（PRD 5.4）。
-import type { Grade } from '@/models/learning'
+import type { Grade, ImageFeedbackRating } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
 
-defineProps<{ entry: Entry; flipped: boolean }>()
-const emit = defineEmits<{ flip: []; grade: [grade: Grade]; replay: [] }>()
+defineProps<{ entry: Entry; flipped: boolean; feedback: ImageFeedbackRating | null }>()
+const emit = defineEmits<{ flip: []; grade: [grade: Grade]; replay: []; feedback: [rating: ImageFeedbackRating] }>()
 
 function onGrade(grade: Grade): void {
   emit('grade', grade)
@@ -58,7 +58,7 @@ function onGrade(grade: Grade): void {
         内容待人工审核
       </div>
 
-      <!-- 场景图与助记：第 2 周加入；字段缺失时整块隐藏（PRD 6.1）。 -->
+      <!-- 场景图与帮助度反馈（PRD 7.1）：只有 A 组词条有图；反馈后显示已记录状态。 -->
       <div v-if="entry.imageFile" class="rounded-lg border border-border overflow-hidden">
         <img
           :src="`/assets/images/${entry.imageFile}`"
@@ -66,13 +66,27 @@ function onGrade(grade: Grade): void {
           class="w-full h-48 object-cover"
           loading="lazy"
         />
-        <div class="flex gap-2 p-2">
-          <button type="button" class="rounded-md border border-border px-2 py-1 text-xs text-text">
-            图片有帮助
+        <div class="flex items-center gap-2 p-2 text-xs">
+          <span class="text-muted">这张图对你有帮助吗？</span>
+          <button
+            type="button"
+            class="rounded-md border px-2 py-1 transition-colors duration-200"
+            :class="feedback === 'helpful' ? 'border-primary bg-primary-soft text-primary' : 'border-border text-text hover:border-primary'"
+            :disabled="feedback === 'mismatched'"
+            @click="emit('feedback', 'helpful')"
+          >
+            有帮助
           </button>
-          <button type="button" class="rounded-md border border-border px-2 py-1 text-xs text-text">
+          <button
+            type="button"
+            class="rounded-md border px-2 py-1 transition-colors duration-200"
+            :class="feedback === 'mismatched' ? 'border-danger bg-danger-soft text-danger' : 'border-border text-text hover:border-danger'"
+            :disabled="feedback === 'helpful'"
+            @click="emit('feedback', 'mismatched')"
+          >
             不贴切
           </button>
+          <span v-if="feedback" class="text-muted">已记录</span>
         </div>
       </div>
 

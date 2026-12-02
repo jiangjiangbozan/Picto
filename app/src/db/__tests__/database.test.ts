@@ -3,6 +3,7 @@
 // 这不是 mock 边界冒充覆盖：Dexie 本身是真实依赖，仅替换底层 IndexedDB 运行时。
 import 'fake-indexeddb/auto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import Dexie from 'dexie'
 import { DAY_MS, createNewCard } from '@/core/srs'
 import { database } from '@/db/database'
 import { getPack } from '@/packs/environment-60'
@@ -104,5 +105,44 @@ describe('词包版本引导', () => {
     await bootstrapPack()
     const change = await bootstrapPack()
     expect(change).toBeNull()
+  })
+})
+
+describe('数据库版本迁移（PRD 10.3）', () => {
+  it('v1 旧数据升级到 v2 后原样保留，imageFeedback 表可用', async () => {
+    await database.delete()
+    // 用仅注册 v1 schema 的实例模拟“第 1 周老用户”的存量数据。
+    const legacy = new Dexie('picto')
+    legacy.version(1).stores({
+      cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+      reviewLogs: 'id, entryId, reviewedAt, sessionId',
+      notebook: 'id, entryId, createdAt',
+      sessions: 'id, startedAt, endedAt',
+      settings: 'key',
+    })
+    await legacy.open()
+    await legacy.table('cards').put({
+      ...createNewCard('es-001', NOW),
+      state: 'learning',
+      dueAt: NOW - 1000,
+    })
+    await legacy.table('settings').put({ key: 'dailyNewGoal', value: 8 })
+    legacy.close()
+
+    // 主实例同时注册 v1/v2，重开时按版本链迁移：旧表数据保留、新表生效。
+    await database.open()
+    const card = await database.cards.get('es-001')
+    expect(card?.state).toBe('learning')
+    expect(card?.dueAt).toBe(NOW - 1000)
+    expect((await database.settings.get('dailyNewGoal'))?.value).toBe(8)
+
+    await database.imageFeedback.add({
+      id: 'fb-1',
+      entryId: 'es-001',
+      imageFile: 'g01-1.webp',
+      rating: 'helpful',
+      createdAt: NOW,
+    })
+    expect(await database.imageFeedback.count()).toBe(1)
   })
 })

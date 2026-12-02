@@ -1,7 +1,7 @@
 // 词包完整性测试：校验 60 词、6 词群、引用与字段完整性。
 // 断言的是“管道通不通”与数据关系，不断言逐字段快照（general-agents 11.2）。
 import { describe, expect, it } from 'vitest'
-import { getEntriesByGroup, getPack } from '@/packs/environment-60'
+import { getEntriesByGroup, getExperimentGroup, getPack } from '@/packs/environment-60'
 
 describe('词包数据完整性', () => {
   const pack = getPack()
@@ -46,5 +46,17 @@ describe('词包数据完整性', () => {
     for (const entry of pack.entries) {
       expect(entry.qualityStatus).toBe('unreviewed')
     }
+  })
+
+  it('60 词都有助记，A/B 分组各 30 词且与图片字段一致', () => {
+    const groupA = pack.entries.filter((entry) => getExperimentGroup(entry.id) === 'A')
+    const groupB = pack.entries.filter((entry) => getExperimentGroup(entry.id) === 'B')
+    for (const entry of pack.entries) {
+      expect(entry.mnemonic?.trim().length).toBeGreaterThan(0)
+    }
+    expect(groupA).toHaveLength(30)
+    expect(groupB).toHaveLength(30)
+    expect(groupA.every((entry) => entry.imageFile)).toBe(true)
+    expect(groupB.every((entry) => entry.imageFile === undefined)).toBe(true)
   })
 })

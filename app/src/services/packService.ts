@@ -21,6 +21,18 @@ export async function bootstrapPack(): Promise<PackVersionChange | null> {
   }
   if (storedVersion === pack.version) return null
 
+  const suspendedEntryIds = await syncPackData()
+  await settingsService.setPackVersion(pack.version)
+  return {
+    fromVersion: storedVersion,
+    toVersion: pack.version,
+    suspendedEntryIds,
+  }
+}
+
+/** 校验所有卡片引用的词条是否仍存在，失效卡片标记 suspended，返回被标记的 ID 列表。 */
+export async function syncPackData(): Promise<string[]> {
+  const pack = getPack()
   const validEntryIds = new Set(pack.entries.map((entry) => entry.id))
   const cards = await database.cards.toArray()
   const orphaned = cards.filter((card) => card.state !== 'suspended' && !validEntryIds.has(card.entryId))
@@ -30,10 +42,5 @@ export async function bootstrapPack(): Promise<PackVersionChange | null> {
       orphaned.map((card) => ({ ...card, state: 'suspended' as const, updatedAt: now })),
     )
   }
-  await settingsService.setPackVersion(pack.version)
-  return {
-    fromVersion: storedVersion,
-    toVersion: pack.version,
-    suspendedEntryIds: orphaned.map((card) => card.entryId),
-  }
+  return orphaned.map((card) => card.entryId)
 }

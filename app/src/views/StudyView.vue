@@ -113,9 +113,11 @@ onBeforeUnmount(() => {
       v-if="store.currentEntry"
       :entry="store.currentEntry"
       :flipped="store.flipped"
+      :feedback="store.imageFeedback"
       @flip="store.flip()"
       @grade="store.grade($event)"
       @replay="onReplay"
+      @feedback="store.submitImageFeedback($event)"
     />
 
     <p v-if="store.errorMessage" class="text-sm text-danger">{{ store.errorMessage }}</p>

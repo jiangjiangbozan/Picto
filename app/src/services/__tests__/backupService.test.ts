@@ -1,0 +1,122 @@
+// 备份导出/校验/恢复/清空的往返测试（PRD 9.2）。
+// fake-indexeddb 提供真实 IndexedDB 运行时，Dexie 为真实依赖。
+import 'fake-indexeddb/auto'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { createNewCard } from '@/core/srs'
+import { database } from '@/db/database'
+import { backupService, CURRENT_SCHEMA_VERSION } from '@/services/backupService'
+
+const NOW = 1_700_000_000_000
+
+beforeEach(async () => {
+  await database.delete()
+  await database.open()
+})
+
+afterEach(async () => {
+  await database.delete()
+})
+
+async function seed(): Promise<void> {
+  await database.cards.put(createNewCard('es-001', NOW))
+  await database.cards.put({ ...createNewCard('es-002', NOW), state: 'review', dueAt: NOW + 1000 })
+  await database.sessions.add({
+    id: 'session-1',
+    startedAt: NOW,
+    endedAt: NOW + 60_000,
+    mode: 'review',
+    queueEntryIds: ['es-001'],
+    cursor: 1,
+    gradeCounts: { again: 0, good: 1, easy: 0 },
+    interrupted: false,
+  })
+  await database.settings.put({ key: 'dailyNewGoal', value: 15 })
+}
+
+describe('备份导出', () => {
+  it('导出包含六张表、schema 版本与导出时间戳', async () => {
+    await seed()
+    const payload = await backupService.exportAll()
+    expect(payload.format).toBe('picto-backup')
+    expect(payload.schemaVersion).toBe(CURRENT_SCHEMA_VERSION)
+    expect(payload.exportedAt).toBeGreaterThan(0)
+    expect(payload.data.cards).toHaveLength(2)
+    expect(payload.data.sessions).toHaveLength(1)
+    expect(payload.data.settings).toHaveLength(1)
+    expect(payload.data.reviewLogs).toHaveLength(0)
+    expect(payload.data.notebook).toHaveLength(0)
+    expect(payload.data.imageFeedback).toHaveLength(0)
+  })
+})
+
+describe('导入校验', () => {
+  it('拒绝 format 不符的文件', () => {
+    expect(() => backupService.validateBackup({ format: 'other' })).toThrow('不是 Picto 备份文件')
+  })
+
+  it('拒绝高于当前版本的备份', () => {
+    const payload = { format: 'picto-backup', schemaVersion: CURRENT_SCHEMA_VERSION + 1 }
+    expect(() => backupService.validateBackup(payload)).toThrow('更高版本')
+  })
+
+  it('拒绝重复 ID 的数据', () => {
+    const payload = {
+      format: 'picto-backup',
+      schemaVersion: 2,
+      data: {
+        cards: [
+          { ...createNewCard('es-001', NOW), entryId: 'dup' },
+          { ...createNewCard('es-002', NOW), entryId: 'dup' },
+        ],
+        reviewLogs: [],
+        notebook: [],
+        sessions: [],
+        settings: [],
+        imageFeedback: [],
+      },
+    }
+    expect(() => backupService.validateBackup(payload)).toThrow('重复 ID')
+  })
+
+  it('拒绝缺少数据表的文件', () => {
+    const payload = { format: 'picto-backup', schemaVersion: 2, data: { cards: [] } }
+    expect(() => backupService.validateBackup(payload)).toThrow('缺少数据表')
+  })
+})
+
+describe('恢复与清空', () => {
+  it('恢复为全量覆盖：导入后库内数据与备份一致', async () => {
+    await seed()
+    const payload = await backupService.exportAll()
+    await database.cards.put(createNewCard('es-003', NOW))
+
+    const result = await backupService.restoreAll(payload)
+    expect(result.cards).toBe(2)
+    const cards = await database.cards.toArray()
+    expect(cards.map((card) => card.entryId).sort()).toEqual(['es-001', 'es-002'])
+  })
+
+  it('恢复后按当前词包校验引用，失效卡片被挂起', async () => {
+    await seed()
+    const payload = await backupService.exportAll()
+    const orphan = { ...createNewCard('not-in-pack', NOW), state: 'learning' as const, dueAt: NOW }
+    payload.data.cards.push(orphan)
+
+    const result = await backupService.restoreAll(payload)
+    expect(result.suspendedEntryIds).toContain('not-in-pack')
+    const restored = await database.cards.get('not-in-pack')
+    expect(restored?.state).toBe('suspended')
+  })
+
+  it('清空后各表为空', async () => {
+    await seed()
+    await backupService.clearAll()
+    const counts = await Promise.all([
+      database.cards.count(),
+      database.sessions.count(),
+      database.settings.count(),
+      database.imageFeedback.count(),
+    ])
+    expect(counts).toEqual([0, 0, 0, 0])
+  })
+})

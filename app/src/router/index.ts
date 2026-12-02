@@ -15,6 +15,11 @@ const router = createRouter({
       // 学习页独立分包，进入时按需加载。
       component: () => import('@/views/StudyView.vue'),
     },
+    {
+      path: '/settings',
+      name: 'settings',
+      component: () => import('@/views/SettingsView.vue'),
+    },
   ],
 })
 
