@@ -35,6 +35,8 @@ export interface ReviewLog {
   sessionId: string
 }
 
+export type NotebookSource = 'manual' | 'reading' | 'dictation' | 'external'
+
 /** 生词本条目；MVP 不实现写入入口，表结构随 schema v1 一并建立。 */
 export interface NotebookEntry {
   id: string
@@ -42,7 +44,7 @@ export interface NotebookEntry {
   /** 未匹配词条时允许为空。 */
   entryId?: string
   context?: string
-  source: 'manual' | 'reading' | 'dictation' | 'external'
+  source: NotebookSource
   createdAt: number
 }
 

@@ -2,10 +2,11 @@
 // 学习页（PRD 4.3 / 5.3）：
 // 进入即创建或恢复会话；刷新 / 重新打开时若存在未结束会话，提示“继续上次学习 / 重新开始”。
 // 键盘快捷键：Space 翻面、1/2/3 评分（翻面后）、R 重播发音；输入框聚焦时不生效（PRD 6.1）。
-import { computed, onBeforeUnmount, onMounted } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import StudyCard from '@/components/study/StudyCard.vue'
 import type { SessionMode } from '@/models/learning'
+import { notebookService } from '@/services/notebookService'
 import { useStudyStore } from '@/stores/study'
 import { speakEnglish } from '@/utils/speech'
 
@@ -37,6 +38,26 @@ function onExit(): void {
 function onReplay(): void {
   const entry = store.currentEntry
   if (entry) speakEnglish(entry.lemma)
+}
+
+// 生词本：本轮会话内记录已入本的词条，避免重复点击（PRD 0.x P1 生词本入口）。
+const notebookEntryIds = ref(new Set<string>())
+const notebookBusy = ref(false)
+
+async function onAddToNotebook(): Promise<void> {
+  const entry = store.currentEntry
+  if (!entry || notebookBusy.value || notebookEntryIds.value.has(entry.id)) return
+  notebookBusy.value = true
+  try {
+    if (!(await notebookService.hasEntry(entry.id))) {
+      await notebookService.addFromEntry(entry, 'manual')
+    }
+    const next = new Set(notebookEntryIds.value)
+    next.add(entry.id)
+    notebookEntryIds.value = next
+  } finally {
+    notebookBusy.value = false
+  }
 }
 
 function onKeydown(event: KeyboardEvent): void {
@@ -114,10 +135,12 @@ onBeforeUnmount(() => {
       :entry="store.currentEntry"
       :flipped="store.flipped"
       :feedback="store.imageFeedback"
+      :in-notebook="notebookEntryIds.has(store.currentEntry.id)"
       @flip="store.flip()"
       @grade="store.grade($event)"
       @replay="onReplay"
       @feedback="store.submitImageFeedback($event)"
+      @add-to-notebook="onAddToNotebook"
     />
 
     <p v-if="store.errorMessage" class="text-sm text-danger">{{ store.errorMessage }}</p>

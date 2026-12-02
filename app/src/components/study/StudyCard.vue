@@ -7,8 +7,14 @@
 import type { Grade, ImageFeedbackRating } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
 
-defineProps<{ entry: Entry; flipped: boolean; feedback: ImageFeedbackRating | null }>()
-const emit = defineEmits<{ flip: []; grade: [grade: Grade]; replay: []; feedback: [rating: ImageFeedbackRating] }>()
+defineProps<{ entry: Entry; flipped: boolean; feedback: ImageFeedbackRating | null; inNotebook: boolean }>()
+const emit = defineEmits<{
+  flip: []
+  grade: [grade: Grade]
+  replay: []
+  feedback: [rating: ImageFeedbackRating]
+  addToNotebook: []
+}>()
 
 function onGrade(grade: Grade): void {
   emit('grade', grade)
@@ -98,6 +104,15 @@ function onGrade(grade: Grade): void {
         <p class="italic text-text">{{ entry.example }}</p>
         <p v-if="entry.exampleZh" class="text-sm text-muted">{{ entry.exampleZh }}</p>
       </div>
+
+      <button
+        type="button"
+        class="self-start rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-xs text-text transition-colors duration-200 hover:border-primary disabled:cursor-not-allowed disabled:opacity-60"
+        :disabled="inNotebook"
+        @click="emit('addToNotebook')"
+      >
+        {{ inNotebook ? '已在生词本' : '加入生词本' }}
+      </button>
 
       <div class="mt-auto flex gap-2 pt-4">
         <button

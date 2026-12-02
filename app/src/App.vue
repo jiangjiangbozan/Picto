@@ -23,6 +23,12 @@ function onToggleTheme(): void {
       </RouterLink>
       <div class="flex items-center gap-2">
         <RouterLink
+          to="/notebook"
+          class="rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-sm text-text no-underline transition-colors duration-200"
+        >
+          生词本
+        </RouterLink>
+        <RouterLink
           to="/settings"
           class="rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-sm text-text no-underline transition-colors duration-200"
         >

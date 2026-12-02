@@ -31,7 +31,7 @@
 | 区域 | 职责 | 先读 |
 | --- | --- | --- |
 | `src/packs/` | 静态词包 JSON + 实验分组 + 边界校验 + 内存索引 | `docs/architecture.md` §3 |
-| `src/core/` | 纯函数：SRS 调度、队列构建、打卡统计、听写判分 | `docs/architecture.md` §4 |
+| `src/core/` | 纯函数：SRS 调度、队列构建、打卡统计、听写判分、生词本匹配 | `docs/architecture.md` §4 |
 | `src/db/` | Dexie schema 与表定义 | `docs/architecture.md` §5 |
 | `src/services/` | 业务规则与持久化（视图不直连 Dexie） | `docs/architecture.md` §6 |
 | `src/stores/` | Pinia：学习会话 UI 状态编排 | `docs/architecture.md` §6 |

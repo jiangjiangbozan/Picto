@@ -25,6 +25,11 @@ const router = createRouter({
       name: 'dictation',
       component: () => import('@/views/DictationView.vue'),
     },
+    {
+      path: '/notebook',
+      name: 'notebook',
+      component: () => import('@/views/NotebookView.vue'),
+    },
   ],
 })
 

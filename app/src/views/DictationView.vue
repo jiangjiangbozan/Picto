@@ -17,6 +17,7 @@ import {
 import type { Entry } from '@/models/word-pack'
 import { getPack } from '@/packs/environment-60'
 import { dictationService, type DictationStats } from '@/services/dictationService'
+import { notebookService } from '@/services/notebookService'
 import { speakEnglish } from '@/utils/speech'
 
 type Phase = 'config' | 'playing' | 'finished'
@@ -53,6 +54,16 @@ const playbackTexts = computed(() =>
 const roundCorrect = computed(() => roundResult.value.filter((item) => item.correct).length)
 const roundTotal = computed(() => roundResult.value.length)
 const wrongItems = computed(() => roundResult.value.filter((item) => !item.correct))
+// 本轮已加入生词本的错词（防重复点击；幂等由 notebookService 兜底）。
+const notebookAdded = ref(new Set<string>())
+
+async function addWrongToNotebook(entry: Entry): Promise<void> {
+  if (notebookAdded.value.has(entry.id)) return
+  await notebookService.addFromEntry(entry, 'dictation')
+  const next = new Set(notebookAdded.value)
+  next.add(entry.id)
+  notebookAdded.value = next
+}
 
 function startRound(): void {
   roundEntries.value = sampleEntries(pack.entries, count.value)
@@ -251,10 +262,18 @@ onMounted(async () => {
         <li
           v-for="item in wrongItems"
           :key="item.entry.id"
-          class="flex flex-wrap items-baseline gap-2 rounded-lg bg-surface-muted px-3 py-2 text-sm"
+          class="flex flex-wrap items-center gap-2 rounded-lg bg-surface-muted px-3 py-2 text-sm"
         >
           <span class="font-semibold text-text">{{ item.entry.lemma }}</span>
           <span class="text-muted">{{ item.entry.meaningZh }}</span>
+          <button
+            type="button"
+            class="rounded-md border border-border px-2 py-0.5 text-xs text-text transition-colors duration-200 hover:border-primary disabled:cursor-not-allowed disabled:opacity-60"
+            :disabled="notebookAdded.has(item.entry.id)"
+            @click="addWrongToNotebook(item.entry)"
+          >
+            {{ notebookAdded.has(item.entry.id) ? '已入生词本' : '加入生词本' }}
+          </button>
         </li>
       </ul>
       <p v-else class="mb-4 text-sm text-success">全部拼写正确，继续保持！</p>

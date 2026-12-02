@@ -1,16 +1,16 @@
-# Picto 前端架构说明（MVP 第 1–3 周）
+# Picto 前端架构说明（MVP 第 1–4 周）
 
 > 与 `AGENTS.md` 配套的区域架构文档。改核心逻辑前先读本文；行为变化时本文同步更新（general-agents 2.2 / 14.1）。
 
 ## 1. 目标与边界
 
-雅思词汇场景记忆与听读训练工具的 Web 前端（PRD v0.5）。第 1 周：官方脚手架初始化、60 词原创词包、首页、卡片正反面、Dexie 存储、SimpleSrsV1；第 2 周：AI 场景图与助记、A/B 图像对照实验、图片帮助度反馈、打卡统计与 7 日负载、JSON 导出/导入与设置页；第 3 周：词汇 TTS 听写 V1（三种模式、严格/普通策略、独立统计）。交付标准「能浏览、学习、评分，刷新后进度保留」。完整 IELTS 听力模拟、阅读模考（V2）不在本阶段。
+雅思词汇场景记忆与听读训练工具的 Web 前端（PRD v0.5）。第 1 周：官方脚手架初始化、60 词原创词包、首页、卡片正反面、Dexie 存储、SimpleSrsV1；第 2 周：AI 场景图与助记、A/B 图像对照实验、图片帮助度反馈、打卡统计与 7 日负载、JSON 导出/导入与设置页；第 3 周：词汇 TTS 听写 V1（三种模式、严格/普通策略、独立统计）；第 4 周：生词本（手动添加、来源与上下文、词条关联、加入复习计划）。交付标准「能浏览、学习、评分，刷新后进度保留」。完整 IELTS 听力模拟、阅读模考（V2）不在本阶段。
 
 ## 2. 技术栈与入口
 
 - Vue 3 + TypeScript + Vite（官方 create-vue 脚手架，含 Router / Pinia / Vitest / ESLint+oxlint）。
 - Dexie 存学习状态；UnoCSS 原子样式 + `main.css` 语义变量（浅色/深色两套主题都必须可用，`<html class="dark">` 由 `utils/theme.ts` 维护）。
-- 入口：`src/main.ts`（主题初始化 → 挂载）。路由：`/` 首页、`/study` 学习页（lazy 分包，query 参数 `mode=new|review|mixed|light`）、`/settings` 设置页、`/dictation` 词汇听写（均 lazy 分包）。
+- 入口：`src/main.ts`（主题初始化 → 挂载）。路由：`/` 首页、`/study` 学习页（lazy 分包，query 参数 `mode=new|review|mixed|light`）、`/settings` 设置页、`/dictation` 词汇听写、`/notebook` 生词本（均 lazy 分包）。
 
 ## 3. 词包（`src/packs/`）
 
@@ -27,6 +27,7 @@
 - `queue.ts`：队列构建 `buildQueue()`。learning 到期优先 → review 到期按 dueAt → 新词 ≤ dailyNewGoal；light 只取 5 张到期卡；暂停新词时所有模式的新词池置空（PRD 6.3）。
 - `dayStats.ts`：打卡统计纯函数（PRD 4.7 / 6.4）。`classifyDay`（完整日=完成计划 ≥80%；轻量日=轻量模式 5 卡或 5 分钟；休息日优先）、`computeStreak`（休息日桥接、不补签）、`buildCalendarGrid`（12 周×7 天，列=周、行=周一至周日）、`projectNextWeekLoad`（确定到期按 dueAt 分桶 + 新词复习按 Good 假设标注「预计」）。
 - `dictation.ts`：听写纯函数（PRD 8.1）。`buildPlaybackTexts`（word/context/word-context-word 三种播放文案）、`normalizeAnswer`（首尾空格 + 多余空格折叠 + 按模式大小写）、`isAnswerCorrect`（只接受 lemma + variants 精确匹配，不做词形还原）、`sampleEntries`（Fisher-Yates 抽词）。
+- `notebook.ts`：生词本纯函数（PRD 8.4）。`normalizeLemmaText`（与听写同口径的文本标准化）、`matchEntryByLemma`（精确匹配 lemma+variants，不做 s/es/ed/ing 词形还原，短语不匹配）。
 
 ## 5. 数据层（`src/db/`）
 
@@ -40,6 +41,7 @@ Dexie `picto` 库：`cards`（主键 entryId，索引 `[state+dueAt]`）、`revi
 - `feedbackService`：图片帮助度反馈（submit / latestForEntry / statsByImage）。
 - `dailyStatsService`：会话按归属日（已结束按 endedAt、未结束按 startedAt）汇总 queued/graded/light 数据，产出日分类、连续天数、日历网格。
 - `dictationService`：听写作答记录追加与统计（总体正确率、按词条正确率）；独立于 SRS，不写卡片。
+- `notebookService`：生词本增删、自动/手动关联词条（精确匹配）、加入复习计划（建 new 卡片，复用 `core/srs.createNewCard`，幂等）。
 - `backupService`：导出全库为单个 JSON（含 format/schemaVersion/exportedAt/packVersion）；导入先边界校验（格式、版本、结构、重复 ID）再全量覆盖，覆盖前自动下载当前备份；清空为独立危险操作，UI 二次确认。schemaVersion=3 起含 dictationLogs，≤2 的旧备份按空表导入。
 - Pinia `stores/study.ts`：会话 UI 状态编排（阶段机 `loading → pending-resume → active → empty|finished`），业务规则全在 service。
 
@@ -49,7 +51,9 @@ Dexie `picto` 库：`cards`（主键 entryId，索引 `[state+dueAt]`）、`revi
 - `StudyView`：阶段渲染 + 快捷键（Space 翻面、1/2/3 评分、R 重播；输入框聚焦时禁用）。退出不结束会话。
 - `StudyCard`：正面词形/音标/发音/翻面；背面释义/例句 + 未审核提示；图像、助记字段缺失时整块隐藏。图片反馈按钮仅在有图时出现（有帮助/不贴切/已记录）。
 - `SettingsView`：每日新词目标、暂停新词、计划休息日管理、导出/导入/清空（导入覆盖前自动备份下载 + 二次确认；清空二次确认）。
-- `DictationView`：听写配置（模式/严格开关/题量）→ 逐题 TTS 播放与拼写判分（严格模式每段仅一次，普通模式可重播）→ 结果页（本轮统计 + 累计统计 + 错词表）。答案判分大小写不敏感；Enter 提交/下一题。
+- `DictationView`：听写配置（模式/严格开关/题量）→ 逐题 TTS 播放与拼写判分（严格模式每段仅一次，普通模式可重播）→ 结果页（本轮统计 + 累计统计 + 错词表，错词可一键入生词本）。答案判分大小写不敏感；Enter 提交/下一题。
+- `NotebookView`：添加表单（原文/上下文/来源）、列表（来源徽标/时间/上下文）、手动关联词条（datalist 词形联想）、解除关联、删除（二次确认）、加入复习计划（有卡片则显示已在计划中）。
+- `StudyCard`：背面含「加入生词本」按钮（已在生词本时禁用），会话内记录已入本词条防重复点击。
 
 ## 8. 关键决策记录（决策即契约，改前看这里）
 
@@ -71,6 +75,10 @@ Dexie `picto` 库：`cards`（主键 entryId，索引 `[state+dueAt]`）、`revi
 | D14 | 答案归一化只处理首尾空格、多余空格折叠、大小写；判分只接受 `lemma + variants` 精确匹配，单复数/时态/数字/连字符不做宽松转换 | PRD 8.1；词条未列变体的一律不宽放，避免把拼写错误判对 |
 | D15 | 严格模式=每段音频仅一次；`word-context-word` 的三连播算一段（一次点击、连续播完） | PRD 8.1 只约束“每段一次”；三连播是单一指令的完整播放单元 |
 | D16 | 备份 schemaVersion 升至 3 并含 dictationLogs；≤2 的旧备份缺少该表，校验通过并按空表导入 | PRD 9.2 导出须含学习状态；旧备份是可恢复的历史产物，不拒绝 |
+| D17 | 生词本入本匹配=标准化原文精确匹配 lemma+variants，不做词形还原；短语保留原文、匹配失败 entryId 留空由用户手动关联 | PRD 8.4；不删除 s/es/ed/ing 冒充词形还原 |
+| D18 | 生词本幂等防重：有关联按 entryId，无关联按标准化原文；重复添加返回既有条目不新建 | 同一词重复入本无信息增量；防止听写错词反复入本刷条目 |
+| D19 | 「加入复习计划」=为关联词条建 new 卡片（复用 createNewCard）；已有卡片幂等返回，不覆盖学习状态、不碰 suspended | PRD 0.x 生词本 P1；卡片是 SRS 权威状态，生词本入口只负责“建档” |
+| D20 | 学习卡片背面与听写错词均可入本（source=manual / dictation，原文取 lemma）；删除生词本条目需二次确认，解除关联不需 | general-agents 10.9 确认删除；解除关联可逆且低风险 |
 
 ## 9. 验证门禁
 
