@@ -8,7 +8,15 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { Entry } from '@/models/word-pack'
-import { computeTypingStats, isCharMatch, isWordCorrect } from '@/core/typing'
+import {
+  computeRollingWpm,
+  computeTypingStats,
+  errorSuggestion,
+  isCharMatch,
+  isWordCorrect,
+  round1,
+  topErrorChars,
+} from '@/core/typing'
 import { getPack } from '@/packs/environment-60'
 import { settingsService } from '@/services/settingsService'
 import { typingService } from '@/services/typingService'
@@ -37,12 +45,29 @@ const lastAccuracy = ref(0)
 const goal = ref(0)
 const errorMessage = ref('')
 const hiddenInput = ref<HTMLInputElement | null>(null)
+/** 每次敲击的时间戳（含错误字符），用于滚动窗口实时速度。 */
+const keystrokeTimes = ref<number[]>([])
+/** 本轮打错字符分布（字符 → 次数），用于常错字符统计。 */
+const errorCounts = ref<Record<string, number>>({})
 let ticker: ReturnType<typeof setInterval> | undefined
+/** 上一次输入框内容，用于计算本次敲击的增量（支持删除重打）。 */
 let lastInputValue = ''
 
 const current = computed<Entry | undefined>(() => round.value[currentIndex.value])
 const progress = computed(() => `${currentIndex.value + 1} / ${round.value.length}`)
-const liveStats = computed(() => computeTypingStats(correctChars.value, totalChars.value, elapsedMs()))
+
+/** 实时指标：速度用滚动窗口估算（5 秒窗口），准确率为累计口径。 */
+const liveStats = computed(() => {
+  const base = computeTypingStats(correctChars.value, totalChars.value, elapsedMs())
+  return { ...base, wpm: computeRollingWpm(keystrokeTimes.value, now.value) }
+})
+
+/** 本轮常错字符 Top3 与建议（结束时展示）。 */
+const sessionTopErrors = computed(() => topErrorChars(errorCounts.value, 3))
+const sessionSuggestion = computed(() => {
+  const worst = sessionTopErrors.value[0]
+  return worst ? errorSuggestion(worst.char) : ''
+})
 
 /** 逐字符渲染当前单词：已打位置显示打出的字符（大小写不敏感判色），其余显示原文。 */
 const renderChars = computed<RenderChar[]>(() => {
@@ -99,8 +124,11 @@ function onInput(): void {
   // 超出单词长度的输入截断，多出的字符按错误计。
   if (input.value.length > target.length) {
     const overflow = input.value.length - target.length
-    errors.value += overflow
-    totalChars.value += overflow
+    for (let count = 0; count < overflow; count += 1) {
+      errors.value += 1
+      totalChars.value += 1
+      keystrokeTimes.value.push(Date.now())
+    }
     input.value = input.value.slice(0, target.length)
     lastInputValue = input.value
   }
@@ -111,8 +139,13 @@ function onInput(): void {
     for (let index = lastInputValue.length; index < input.value.length; index += 1) {
       const typedChar = input.value[index] ?? ''
       const targetChar = target[index] ?? ''
-      if (isCharMatch(typedChar, targetChar, true)) correctChars.value += 1
-      else errors.value += 1
+      keystrokeTimes.value.push(Date.now())
+      if (isCharMatch(typedChar, targetChar, true)) {
+        correctChars.value += 1
+      } else {
+        errors.value += 1
+        errorCounts.value[typedChar] = (errorCounts.value[typedChar] ?? 0) + 1
+      }
     }
   }
   lastInputValue = input.value
@@ -164,6 +197,7 @@ async function finishRound(): Promise<void> {
       durationMs: elapsedMs(),
       totalChars: totalChars.value,
       errors: errors.value,
+      errorCounts: errorCounts.value,
     })
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : String(error)
@@ -185,6 +219,8 @@ function restart(): void {
   lastAccuracy.value = 0
   errorMessage.value = ''
   lastInputValue = ''
+  keystrokeTimes.value = []
+  errorCounts.value = {}
   stopTicker()
   focusInput()
 }
@@ -212,9 +248,16 @@ onBeforeUnmount(stopTicker)
           准确率 <strong class="text-2xl">{{ Math.round(lastAccuracy * 100) }}%</strong>
         </p>
         <p class="mb-1 text-muted">错误 {{ errors }} 次（含跳过的词 {{ wrongWordCount }} 个）</p>
+        <p v-if="sessionTopErrors.length > 0" class="mb-1 text-muted">
+          常错字符：
+          <span v-for="(item, index) in sessionTopErrors" :key="item.char" class="text-text">
+            {{ item.char === ' ' ? '空格' : item.char }} ×{{ item.count }}<span v-if="index < sessionTopErrors.length - 1">、</span>
+          </span>
+        </p>
+        <p v-if="sessionSuggestion" class="mb-2 text-warn">{{ sessionSuggestion }}</p>
         <p class="mb-4">
           <span v-if="lastWpm >= goal" class="text-success">已达目标 {{ goal }} WPM</span>
-          <span v-else class="text-muted">目标 {{ goal }} WPM，还差 {{ Math.max(0, goal - lastWpm) }}</span>
+          <span v-else class="text-muted">目标 {{ goal }} WPM，还差 {{ round1(Math.max(0, goal - lastWpm)) }}</span>
         </p>
         <div class="flex justify-center gap-2">
           <button
@@ -246,12 +289,13 @@ onBeforeUnmount(stopTicker)
         class="typing-surface relative cursor-text rounded-2xl border border-border bg-surface p-8"
         @click="focusInput"
       >
-        <!-- 隐藏输入框只用于捕获按键，放在区块最顶部，避免聚焦滚动。 -->
+        <!-- 隐藏输入框只用于捕获按键；fixed 定位在视口中央，聚焦时浏览器无需滚动即可显示，
+             页面位置不会因输入框位置而跳动。 -->
         <input
           ref="hiddenInput"
           v-model="input"
           type="text"
-          class="absolute left-0 top-0 h-px w-px opacity-0"
+          class="fixed left-1/2 top-1/2 h-px w-px opacity-0"
           autocomplete="off"
           autocapitalize="off"
           autocorrect="off"

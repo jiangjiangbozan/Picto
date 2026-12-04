@@ -122,5 +122,7 @@ export interface TypingLog {
   durationMs: number
   totalChars: number
   errors: number
+  /** 本轮打错字符分布（字符 → 次数），用于常错字符统计与建议；旧记录可能没有。 */
+  errorCounts?: Record<string, number>
   createdAt: number
 }

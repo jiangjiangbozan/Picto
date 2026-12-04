@@ -42,6 +42,17 @@ describe('typingService', () => {
     expect(totals.avgAccuracy).toBe(0.9)
   })
 
+  it('getTotals 聚合全历史常错字符并排序', async () => {
+    await typingService.submitLog({ ...base, mode: 'word', sourceId: '10', errorCounts: { e: 2, ' ': 1 } })
+    await typingService.submitLog({ ...base, mode: 'word', sourceId: '11', errorCounts: { ' ': 3, a: 2 } })
+    const totals = await typingService.getTotals()
+    expect(totals.topErrors).toEqual([
+      { char: ' ', count: 4 },
+      { char: 'a', count: 2 },
+      { char: 'e', count: 2 },
+    ])
+  })
+
   it('getTotals(mode) 只统计该模式', async () => {
     await typingService.submitLog({ ...base, mode: 'word', sourceId: '10', wpm: 20, accuracy: 0.8 })
     await typingService.submitLog({ ...base, mode: 'article', sourceId: 'a-01', wpm: 60, accuracy: 0.9 })

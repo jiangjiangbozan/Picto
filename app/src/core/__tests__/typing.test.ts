@@ -1,6 +1,17 @@
-// 打字练习核心纯函数测试：前缀匹配、大小写不敏感判定、速度/准确率口径与平均值。
+// 打字练习核心纯函数测试：前缀匹配、大小写不敏感判定、速度/准确率口径、
+// 滚动窗口实时速度、常错字符统计与建议、平均值。
 import { describe, expect, it } from 'vitest'
-import { computeAverage, computeTypingStats, countMatchedPrefix, isCharMatch, isWordCorrect } from '@/core/typing'
+import {
+  computeAverage,
+  computeRollingWpm,
+  computeTypingStats,
+  countMatchedPrefix,
+  errorSuggestion,
+  isCharMatch,
+  isWordCorrect,
+  round1,
+  topErrorChars,
+} from '@/core/typing'
 
 describe('countMatchedPrefix', () => {
   it('统计与目标串一致的连续前缀长度', () => {
@@ -48,11 +59,18 @@ describe('isCharMatch', () => {
 })
 
 describe('computeTypingStats', () => {
-  it('WPM = 正确字符 ÷ 5 ÷ 分钟，准确率 = 正确 ÷ 已敲', () => {
+  it('gross WPM = 全部敲击字符 ÷ 5 ÷ 分钟，准确率 = 正确 ÷ 已敲', () => {
     // 30 秒敲对 50 个字符 → 50/5/0.5 = 20 WPM
     const stats = computeTypingStats(50, 50, 30_000)
     expect(stats.wpm).toBe(20)
     expect(stats.accuracy).toBe(1)
+  })
+
+  it('错误字符也计入速度分母（gross），准确率下降', () => {
+    // 1 分钟敲 50 字符其中 40 个正确 → WPM 10、准确率 0.8
+    const stats = computeTypingStats(40, 50, 60_000)
+    expect(stats.wpm).toBe(10)
+    expect(stats.accuracy).toBe(0.8)
   })
 
   it('未开始（0 分钟）时 WPM 为 0，准确率仍按字符数计算', () => {
@@ -60,10 +78,61 @@ describe('computeTypingStats', () => {
     expect(stats.wpm).toBe(0)
     expect(stats.accuracy).toBe(0)
   })
+})
 
-  it('输错字符计入分母，准确率下降', () => {
-    const stats = computeTypingStats(40, 50, 60_000)
-    expect(stats.accuracy).toBe(0.8)
+describe('computeRollingWpm', () => {
+  it('无敲击返回 0', () => {
+    expect(computeRollingWpm([], 10_000)).toBe(0)
+  })
+
+  it('开始不足一个窗口：按实际已过时长（最少 1 秒）估算，抑制首秒尖峰', () => {
+    // 4 秒敲 5 个字符（窗口 5s 未满）→ 5/5/(4/60) = 15 WPM
+    const times = [0, 1000, 2000, 3000, 4000]
+    expect(computeRollingWpm(times, 4000, 5000)).toBe(15)
+  })
+
+  it('首秒以内用 1 秒兜底，不会除零或爆表', () => {
+    // 0.5 秒敲 2 个字符 → 2/5/(1/60) = 24 WPM（而非按 0.5 秒算出 48）
+    expect(computeRollingWpm([0, 500], 500, 5000)).toBe(24)
+  })
+
+  it('只统计窗口内的字符；停顿超过窗口后回落到 0', () => {
+    // 0..10 秒每秒一字符；now=10s，窗口 5s → 统计 t>=5s 的 6 个字符 → 6/5/(5/60)=14.4
+    const times = Array.from({ length: 11 }, (_, i) => i * 1000)
+    expect(computeRollingWpm(times, 10_000, 5000)).toBe(14.4)
+    // 停顿到 30 秒：窗口内没有字符 → 0
+    expect(computeRollingWpm(times, 30_000, 5000)).toBe(0)
+  })
+})
+
+describe('topErrorChars', () => {
+  it('按次数降序取前 N，同次数按字符排序', () => {
+    const counts = { e: 3, ' ': 5, a: 3 }
+    expect(topErrorChars(counts, 2)).toEqual([
+      { char: ' ', count: 5 },
+      { char: 'a', count: 3 },
+    ])
+  })
+
+  it('undefined 与空计数返回空列表', () => {
+    expect(topErrorChars(undefined)).toEqual([])
+    expect(topErrorChars({}, 3)).toEqual([])
+  })
+})
+
+describe('errorSuggestion', () => {
+  it('按字符类型给建议：空格/标点/大写/字母', () => {
+    expect(errorSuggestion(' ')).toContain('空格')
+    expect(errorSuggestion('.')).toContain('标点')
+    expect(errorSuggestion('E')).toContain('大写')
+    expect(errorSuggestion('e')).toContain('字母')
+  })
+})
+
+describe('round1', () => {
+  it('消除浮点尾数', () => {
+    expect(round1(30 - 24.7)).toBe(5.3)
+    expect(round1(0.1 + 0.2)).toBe(0.3)
   })
 })
 

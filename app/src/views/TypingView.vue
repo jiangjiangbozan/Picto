@@ -6,6 +6,7 @@
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { TypingLog, TypingMode } from '@/models/learning'
+import { errorSuggestion } from '@/core/typing'
 import { settingsService } from '@/services/settingsService'
 import { typingService, type TypingTotals } from '@/services/typingService'
 import { formatClock, formatMonthDay } from '@/utils/datetime'
@@ -116,6 +117,14 @@ function accuracyText(accuracy: number): string {
           <p class="text-muted">平均准确率</p>
         </div>
       </div>
+
+      <p v-if="totals.topErrors.length > 0" class="mb-1 text-muted">
+        常错字符：
+        <span v-for="(item, index) in totals.topErrors" :key="item.char" class="text-text">
+          {{ item.char === ' ' ? '空格' : item.char }} ×{{ item.count }}<span v-if="index < totals.topErrors.length - 1">、</span>
+        </span>
+      </p>
+      <p v-if="totals.topErrors.length > 0" class="mb-2 text-warn">{{ errorSuggestion(totals.topErrors[0]!.char) }}</p>
 
       <h3 v-if="recentLogs.length > 0" class="mt-5 mb-2 text-sm font-semibold">最近练习</h3>
       <ul class="divide-y divide-border">
