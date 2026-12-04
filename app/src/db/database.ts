@@ -8,6 +8,7 @@ import type {
   DictationLog,
   ImageFeedback,
   NotebookEntry,
+  RecallLog,
   ReviewLog,
   StudySession,
 } from '@/models/learning'
@@ -25,6 +26,7 @@ export type PictoDatabase = Dexie & {
   settings: EntityTable<SettingRow, 'key'>
   imageFeedback: EntityTable<ImageFeedback, 'id'>
   dictationLogs: EntityTable<DictationLog, 'id'>
+  recallLogs: EntityTable<RecallLog, 'id'>
 }
 
 export const database = new Dexie('picto') as PictoDatabase
@@ -57,4 +59,16 @@ database.version(3).stores({
   settings: 'key',
   imageFeedback: 'id, entryId, createdAt',
   dictationLogs: 'id, entryId, createdAt',
+})
+
+// v4：新增 recallLogs 表（24 小时 / 7 日回忆检查）；[entryId+stage] 唯一索引保证每词每阶段只记一次。
+database.version(4).stores({
+  cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
+  dictationLogs: 'id, entryId, createdAt',
+  recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
 })

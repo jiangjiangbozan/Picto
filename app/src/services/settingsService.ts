@@ -9,6 +9,7 @@ const KEYS = {
   packVersion: 'packVersion',
   restDays: 'restDays',
   newCardsPaused: 'newCardsPaused',
+  imagesEnabled: 'imagesEnabled',
 } as const
 
 function isString(value: unknown): value is string {
@@ -54,5 +55,15 @@ export const settingsService = {
 
   async setNewCardsPaused(paused: boolean): Promise<void> {
     await database.settings.put({ key: KEYS.newCardsPaused, value: paused })
+  },
+
+  /** 关闭场景图片（PRD 4.6 省流量）；默认开启。 */
+  async getImagesEnabled(): Promise<boolean> {
+    const row = await database.settings.get(KEYS.imagesEnabled)
+    return row?.value !== false
+  },
+
+  async setImagesEnabled(enabled: boolean): Promise<void> {
+    await database.settings.put({ key: KEYS.imagesEnabled, value: enabled })
   },
 }

@@ -7,6 +7,7 @@ import { useRoute, useRouter } from 'vue-router'
 import StudyCard from '@/components/study/StudyCard.vue'
 import type { SessionMode } from '@/models/learning'
 import { notebookService } from '@/services/notebookService'
+import { settingsService } from '@/services/settingsService'
 import { useStudyStore } from '@/stores/study'
 import { speakEnglish } from '@/utils/speech'
 
@@ -79,8 +80,12 @@ function onKeydown(event: KeyboardEvent): void {
   }
 }
 
-onMounted(() => {
+// 图片开关（PRD 4.6：用户可关闭图片节省流量），学习页挂载时读取一次。
+const showImage = ref(true)
+
+onMounted(async () => {
   window.addEventListener('keydown', onKeydown)
+  showImage.value = await settingsService.getImagesEnabled()
   store.init(requestedMode())
 })
 
@@ -133,14 +138,21 @@ onBeforeUnmount(() => {
     <StudyCard
       v-if="store.currentEntry"
       :entry="store.currentEntry"
-      :flipped="store.flipped"
+      :flipped="store.isReviewing || store.flipped"
       :feedback="store.imageFeedback"
       :in-notebook="notebookEntryIds.has(store.currentEntry.id)"
+      :show-image="showImage"
+      :reviewing="store.isReviewing"
+      :can-go-back="store.canGoPrevious"
+      :can-postpone="store.canPostpone"
       @flip="store.flip()"
       @grade="store.grade($event)"
       @replay="onReplay"
       @feedback="store.submitImageFeedback($event)"
       @add-to-notebook="onAddToNotebook"
+      @previous="store.goPrevious()"
+      @postpone="store.postpone()"
+      @back-to-current="store.backToCurrent()"
     />
 
     <p v-if="store.errorMessage" class="text-sm text-danger">{{ store.errorMessage }}</p>

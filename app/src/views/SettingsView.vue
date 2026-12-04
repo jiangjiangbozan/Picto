@@ -12,6 +12,7 @@ const pack = getPack()
 
 const dailyNewGoal = ref(10)
 const newCardsPaused = ref(false)
+const imagesEnabled = ref(true)
 const restDays = ref<string[]>([])
 const restDayInput = ref('')
 const saving = ref(false)
@@ -24,6 +25,7 @@ const clearDone = ref(false)
 onMounted(async () => {
   dailyNewGoal.value = await settingsService.getDailyNewGoal()
   newCardsPaused.value = await settingsService.getNewCardsPaused()
+  imagesEnabled.value = await settingsService.getImagesEnabled()
   restDays.value = [...(await settingsService.getRestDays())]
 })
 
@@ -35,6 +37,7 @@ async function savePlan(): Promise<void> {
     dailyNewGoal.value = goal
     await settingsService.setDailyNewGoal(goal)
     await settingsService.setNewCardsPaused(newCardsPaused.value)
+    await settingsService.setImagesEnabled(imagesEnabled.value)
     saveMessage.value = '已保存'
   } finally {
     saving.value = false
@@ -115,6 +118,10 @@ async function clearData(): Promise<void> {
       <label class="mb-3 flex items-center gap-2 text-sm text-text">
         <input v-model="newCardsPaused" type="checkbox" class="h-4 w-4" />
         暂停新词（只复习到期卡片）
+      </label>
+      <label class="mb-3 flex items-center gap-2 text-sm text-text">
+        <input v-model="imagesEnabled" type="checkbox" class="h-4 w-4" />
+        显示场景图片（关闭可节省流量，不影响学习）
       </label>
       <button
         type="button"

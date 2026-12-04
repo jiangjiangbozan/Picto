@@ -92,6 +92,19 @@ describe('评分事务', () => {
     const logs = await database.reviewLogs.where('sessionId').equals('session-1').toArray()
     expect(logs).toHaveLength(1)
   })
+
+  it('稍后：游标位置的卡片移到队尾并持久化，单卡会话无操作', async () => {
+    await seedSession()
+    await studyService.postpone('session-1', 'es-010')
+    const session = await database.sessions.get('session-1')
+    expect(session?.queueEntryIds).toEqual(['es-011', 'es-010'])
+    expect(session?.cursor).toBe(0)
+
+    // 单卡会话：无意义，队列不变。
+    await database.sessions.update('session-1', { queueEntryIds: ['es-010'] })
+    await studyService.postpone('session-1', 'es-010')
+    expect((await database.sessions.get('session-1'))?.queueEntryIds).toEqual(['es-010'])
+  })
 })
 
 describe('词包版本引导', () => {
@@ -190,5 +203,73 @@ describe('数据库版本迁移（PRD 10.3）', () => {
       createdAt: NOW,
     })
     expect(await database.dictationLogs.count()).toBe(1)
+  })
+
+  it('v3 旧数据升级到 v4 后原样保留，recallLogs 表可用且 [entryId+stage] 唯一', async () => {
+    await database.delete()
+    // 用仅注册到 v3 schema 的实例模拟“第 3/4 周用户”的存量数据。
+    const legacy = new Dexie('picto')
+    legacy.version(1).stores({
+      cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+      reviewLogs: 'id, entryId, reviewedAt, sessionId',
+      notebook: 'id, entryId, createdAt',
+      sessions: 'id, startedAt, endedAt',
+      settings: 'key',
+    })
+    legacy.version(2).stores({
+      cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+      reviewLogs: 'id, entryId, reviewedAt, sessionId',
+      notebook: 'id, entryId, createdAt',
+      sessions: 'id, startedAt, endedAt',
+      settings: 'key',
+      imageFeedback: 'id, entryId, createdAt',
+    })
+    legacy.version(3).stores({
+      cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+      reviewLogs: 'id, entryId, reviewedAt, sessionId',
+      notebook: 'id, entryId, createdAt',
+      sessions: 'id, startedAt, endedAt',
+      settings: 'key',
+      imageFeedback: 'id, entryId, createdAt',
+      dictationLogs: 'id, entryId, createdAt',
+    })
+    await legacy.open()
+    await legacy.table('cards').put(createNewCard('es-001', NOW))
+    await legacy.table('dictationLogs').put({
+      id: 'dict-1',
+      entryId: 'es-001',
+      mode: 'word',
+      policy: 'relaxed',
+      answer: 'ecosystem',
+      correct: true,
+      createdAt: NOW,
+    })
+    legacy.close()
+
+    await database.open()
+    expect(await database.cards.get('es-001')).toBeDefined()
+    expect(await database.dictationLogs.get('dict-1')).toBeDefined()
+
+    await database.recallLogs.add({
+      id: 'recall-1',
+      entryId: 'es-001',
+      stage: '24h',
+      recalled: true,
+      firstReviewedAt: NOW,
+      checkedAt: NOW,
+    })
+    expect(await database.recallLogs.count()).toBe(1)
+    // [entryId+stage] 唯一：同词同阶段第二条被拒。
+    await expect(
+      database.recallLogs.add({
+        id: 'recall-2',
+        entryId: 'es-001',
+        stage: '24h',
+        recalled: false,
+        firstReviewedAt: NOW,
+        checkedAt: NOW,
+      }),
+    ).rejects.toThrow('recallLogs')
+    expect(await database.recallLogs.count()).toBe(1)
   })
 })

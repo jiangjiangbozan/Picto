@@ -12,6 +12,7 @@ import type { SessionMode } from '@/models/learning'
 import { getPack } from '@/packs/environment-60'
 import { dailyStatsService } from '@/services/dailyStatsService'
 import { bootstrapPack } from '@/services/packService'
+import { recallService } from '@/services/recallService'
 import { settingsService } from '@/services/settingsService'
 import { studyService } from '@/services/studyService'
 
@@ -23,6 +24,7 @@ const dueReview = ref(0)
 const newAvailable = ref(0)
 const dailyNewGoal = ref(10)
 const streak = ref(0)
+const dueRecalls = ref(0)
 const calendarGrid = ref<(CalendarCell | null)[][]>([])
 const weekLoad = ref<LoadProjectionItem[]>([])
 const pack = getPack()
@@ -44,7 +46,7 @@ function onStartStudy(mode: SessionMode): void {
 onMounted(async () => {
   await bootstrapPack()
   const now = Date.now()
-  const [due, newIds, goal, paused, upcomingCards, streakValue, grid] = await Promise.all([
+  const [due, newIds, goal, paused, upcomingCards, streakValue, grid, dueChecks] = await Promise.all([
     studyService.getDueCounts(now),
     studyService.getAvailableNewEntryIds(),
     settingsService.getDailyNewGoal(),
@@ -52,12 +54,14 @@ onMounted(async () => {
     studyService.getUpcomingDueCards(now),
     dailyStatsService.getStreak(now),
     dailyStatsService.getCalendarGrid(now),
+    recallService.getDueChecks(now),
   ])
   dueLearning.value = due.learning
   dueReview.value = due.review
   newAvailable.value = newIds.length
   dailyNewGoal.value = goal
   streak.value = streakValue
+  dueRecalls.value = dueChecks.length
   calendarGrid.value = grid
   // 7 日负载：新词部分沿用“今日完成目标新词且均评 Good”的假设（PRD 6.4“预计”）。
   const projectedNewCount = paused ? 0 : Math.min(newIds.length, goal)
@@ -130,6 +134,21 @@ onMounted(async () => {
           @click="router.push('/dictation')"
         >
           词汇听写
+        </button>
+        <button
+          type="button"
+          class="rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-sm text-text transition-colors duration-200 hover:border-primary"
+          @click="router.push('/recall')"
+        >
+          回忆检查
+          <span v-if="dueRecalls > 0" class="ml-1 rounded-full bg-warn/20 px-1.5 text-xs text-warn">{{ dueRecalls }}</span>
+        </button>
+        <button
+          type="button"
+          class="rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-sm text-text transition-colors duration-200 hover:border-primary"
+          @click="router.push('/words')"
+        >
+          词包浏览
         </button>
       </div>
     </section>

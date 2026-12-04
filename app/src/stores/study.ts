@@ -30,10 +30,16 @@ export const useStudyStore = defineStore('study', () => {
   const summary = ref<FinishSummary | null>(null)
   /** 当前卡片已提交的图片反馈（无图卡片恒为 null）。 */
   const imageFeedback = ref<ImageFeedbackRating | null>(null)
+  /** 回顾上一张：只读展示答案、不重复评分；点击“回到当前题”退出。 */
+  const isReviewing = ref(false)
 
-  const currentEntry = computed<Entry | undefined>(() => queue.value[cursor.value])
+  const currentEntry = computed<Entry | undefined>(() =>
+    isReviewing.value ? queue.value[cursor.value - 1] : queue.value[cursor.value],
+  )
   const progress = computed(() => ({ done: cursor.value, total: queue.value.length }))
   const isLastCard = computed(() => queue.value.length > 0 && cursor.value >= queue.value.length - 1)
+  const canGoPrevious = computed(() => !isReviewing.value && cursor.value > 0 && !busy.value)
+  const canPostpone = computed(() => !isReviewing.value && queue.value.length > 1 && !busy.value)
 
   /** 进入 /study 时调用：存在未结束会话则提示恢复，否则按请求模式开新会话。 */
   async function init(mode: SessionMode): Promise<void> {
@@ -82,13 +88,44 @@ export const useStudyStore = defineStore('study', () => {
   }
 
   function flip(): void {
+    if (isReviewing.value) return
     flipped.value = !flipped.value
+  }
+
+  /** 回顾上一张：切到游标前一张并揭示答案，只读、不可评分。 */
+  function goPrevious(): void {
+    if (!canGoPrevious.value) return
+    isReviewing.value = true
+  }
+
+  /** 回到当前题：退出回顾，翻回正面。 */
+  function backToCurrent(): void {
+    isReviewing.value = false
+    flipped.value = false
+  }
+
+  /** 稍后：当前卡移到队尾（快照同步持久化），游标不变，正面重来。 */
+  async function postpone(): Promise<void> {
+    const current = currentEntry.value
+    const currentSession = session.value
+    if (!canPostpone.value || !current || !currentSession) return
+    busy.value = true
+    errorMessage.value = null
+    try {
+      await studyService.postpone(currentSession.id, current.id)
+      queue.value = [...queue.value.slice(0, cursor.value), ...queue.value.slice(cursor.value + 1), current]
+      flipped.value = false
+    } catch (error) {
+      errorMessage.value = error instanceof Error ? error.message : String(error)
+    } finally {
+      busy.value = false
+    }
   }
 
   async function grade(grade: Grade): Promise<void> {
     const current = currentEntry.value
     const currentSession = session.value
-    if (busy.value || !current || !currentSession || !flipped.value) return
+    if (busy.value || isReviewing.value || !current || !currentSession || !flipped.value) return
     busy.value = true
     errorMessage.value = null
     try {
@@ -125,6 +162,7 @@ export const useStudyStore = defineStore('study', () => {
     queue.value = bundle.entries
     cursor.value = Math.min(bundle.session.cursor, bundle.entries.length)
     flipped.value = false
+    isReviewing.value = false
     summary.value = null
     syncFeedbackForCurrent()
   }
@@ -167,9 +205,15 @@ export const useStudyStore = defineStore('study', () => {
     currentEntry,
     progress,
     isLastCard,
+    isReviewing,
+    canGoPrevious,
+    canPostpone,
     init,
     chooseResume,
     flip,
+    goPrevious,
+    backToCurrent,
+    postpone,
     grade,
     submitImageFeedback,
   }

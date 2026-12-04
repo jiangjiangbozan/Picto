@@ -4,7 +4,7 @@
 import { buildQueue } from '@/core/queue'
 import { createNewCard, schedule } from '@/core/srs'
 import { database } from '@/db/database'
-import type { Grade, ReviewLog, SessionMode, StudySession } from '@/models/learning'
+import type { Card, Grade, ReviewLog, SessionMode, StudySession } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
 import { getEntry, getPack } from '@/packs/environment-60'
 import { settingsService } from '@/services/settingsService'
@@ -59,6 +59,22 @@ export const studyService = {
     return cards
       .filter((card) => card.dueAt > now)
       .map((card) => ({ entryId: card.entryId, dueAt: card.dueAt }))
+  },
+
+  /** 单个词条的卡片状态（词包浏览 / 详情页展示用）。 */
+  async getCard(entryId: string): Promise<Card | undefined> {
+    return database.cards.get(entryId)
+  },
+
+  /** 批量词条的卡片状态，键为 entryId（词包浏览页一次性取齐）。 */
+  async getCardsByEntryIds(entryIds: string[]): Promise<Map<string, Card>> {
+    const cards = await database.cards.bulkGet(entryIds)
+    const result = new Map<string, Card>()
+    entryIds.forEach((entryId, index) => {
+      const card = cards[index]
+      if (card) result.set(entryId, card)
+    })
+    return result
   },
 
   /** 按模式构建队列并创建新会话；无卡可学抛 EmptyQueueError。 */
@@ -126,6 +142,25 @@ export const studyService = {
 
   async getSessionReviewLogs(sessionId: string): Promise<ReviewLog[]> {
     return database.reviewLogs.where('sessionId').equals(sessionId).toArray()
+  },
+
+  /**
+   * “稍后”：把会话游标位置的卡片移到队列末尾（PRD 4.3 线框）。
+   * 队列快照随会话持久化，中断恢复后顺序仍然有效；单卡会话无意义，直接返回。
+   */
+  async postpone(sessionId: string, entryId: string): Promise<void> {
+    const session = await database.sessions.get(sessionId)
+    if (!session) throw new Error(`会话不存在：${sessionId}`)
+    if (session.endedAt !== undefined) throw new Error('会话已结束，不能调整队列')
+    if (session.queueEntryIds[session.cursor] !== entryId) {
+      throw new Error('卡片不在会话游标位置，拒绝调整')
+    }
+    if (session.queueEntryIds.length <= 1) return
+
+    const reordered = [...session.queueEntryIds]
+    reordered.splice(session.cursor, 1)
+    reordered.push(entryId)
+    await database.sessions.update(sessionId, { queueEntryIds: reordered })
   },
 
   /**

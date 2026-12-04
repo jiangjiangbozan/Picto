@@ -1,6 +1,7 @@
 // 学习状态模型（PRD 5.3）：这些数据才写 IndexedDB。
 // 词包内容（Entry/Group/Pack）是只读静态数据，不入库，见 models/word-pack.ts。
 import type { DictationMode, DictationPolicy } from '@/core/dictation'
+import type { RecallStage } from '@/core/recall'
 
 export type CardState = 'new' | 'learning' | 'review' | 'suspended'
 
@@ -85,4 +86,15 @@ export interface DictationLog {
   answer: string
   correct: boolean
   createdAt: number
+}
+
+/** 回忆检查记录（PRD 10.2）：24 小时 / 7 日回忆结果，独立统计、只追加。 */
+export interface RecallLog {
+  id: string
+  entryId: string
+  stage: RecallStage
+  recalled: boolean
+  /** 该词条的首次评分时间快照（学习时刻），用于实验口径对齐。 */
+  firstReviewedAt: number
+  checkedAt: number
 }

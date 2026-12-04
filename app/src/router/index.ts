@@ -30,6 +30,21 @@ const router = createRouter({
       name: 'notebook',
       component: () => import('@/views/NotebookView.vue'),
     },
+    {
+      path: '/words',
+      name: 'words',
+      component: () => import('@/views/WordsView.vue'),
+    },
+    {
+      path: '/word/:id',
+      name: 'word-detail',
+      component: () => import('@/views/WordDetailView.vue'),
+    },
+    {
+      path: '/recall',
+      name: 'recall',
+      component: () => import('@/views/RecallView.vue'),
+    },
   ],
 })
 

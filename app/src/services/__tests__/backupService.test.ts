@@ -40,10 +40,18 @@ async function seed(): Promise<void> {
     correct: true,
     createdAt: NOW,
   })
+  await database.recallLogs.add({
+    id: 'recall-1',
+    entryId: 'es-001',
+    stage: '24h',
+    recalled: true,
+    firstReviewedAt: NOW - 24 * 3_600_000,
+    checkedAt: NOW,
+  })
 }
 
 describe('备份导出', () => {
-  it('导出包含七张表、schema 版本与导出时间戳', async () => {
+  it('导出包含八张表、schema 版本与导出时间戳', async () => {
     await seed()
     const payload = await backupService.exportAll()
     expect(payload.format).toBe('picto-backup')
@@ -53,6 +61,7 @@ describe('备份导出', () => {
     expect(payload.data.sessions).toHaveLength(1)
     expect(payload.data.settings).toHaveLength(1)
     expect(payload.data.dictationLogs).toHaveLength(1)
+    expect(payload.data.recallLogs).toHaveLength(1)
     expect(payload.data.reviewLogs).toHaveLength(0)
     expect(payload.data.notebook).toHaveLength(0)
     expect(payload.data.imageFeedback).toHaveLength(0)
@@ -101,13 +110,15 @@ describe('导入校验', () => {
       schemaVersion: 2,
       exportedAt: payload.exportedAt,
       packVersion: payload.packVersion,
-      data: { ...payload.data, dictationLogs: undefined },
+      data: { ...payload.data, dictationLogs: undefined, recallLogs: undefined },
     }
     const validated = backupService.validateBackup(legacyPayload)
     expect(validated.data.dictationLogs).toEqual([])
+    expect(validated.data.recallLogs).toEqual([])
 
     const result = await backupService.restoreAll(validated)
     expect(result.dictationLogs).toBe(0)
+    expect(result.recallLogs).toBe(0)
     expect(await database.dictationLogs.count()).toBe(0)
     expect(await database.cards.count()).toBe(2)
   })
