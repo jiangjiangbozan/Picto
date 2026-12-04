@@ -11,6 +11,7 @@
 | `PRD-雅思词汇学习工具-v0.5.md` | 产品需求基线（开发执行依据，第 10 章为里程碑计划） |
 | `general-agents.md` | 跨项目公共工程规范（第 1–15 章按硬规则执行） |
 | `app/` | Vue 3 前端（TS + Vite + Pinia + Dexie + UnoCSS + Vitest），见 `app/AGENTS.md` 与 `app/docs/architecture.md` |
+| `launcher/` | Go 单文件启动器：把 `app/dist` 内嵌成 `Picto.exe`，供非开发机双击使用 |
 
 ## 当前进度（2026-12-02）
 
@@ -28,6 +29,19 @@ npm run dev        # 本地开发（Vite 开发服务器）
 npm run test:unit  # 单元测试
 npm run lint && npm run type-check && npm run build   # 静态门禁 + 生产构建
 ```
+
+## 分发给别人（离线单文件版）
+
+`launcher/` 是 Go 写的本地启动器：把 `app/dist` 内嵌进 `Picto.exe`，在本机 `http://127.0.0.1:17866/` 提供静态服务并自动唤起默认浏览器。对方电脑不需要 Node、不需要联网、不需要装任何依赖，双击即用。
+
+```powershell
+cd launcher
+pwsh -File build.ps1        # 前端构建 → 复制产物 → go vet/gofmt → 编译 → 打包
+```
+
+产物在 `release/`：`Picto.exe`（约 9 MB，单文件即可发给别人）、`使用说明.txt`、`退出Picto.bat`、`Picto-离线版.zip`。
+
+为什么不直接双击 `index.html`：`file://` 源下浏览器会拒绝 IndexedDB 与文件系统访问，学习记录根本存不下来。启动器固定用 `127.0.0.1:17866` 这一个源，数据才会稳定落在同一份 IndexedDB 里；换端口或换 `localhost` 都会变成另一份空库，所以启动器把 `localhost` 302 回 `127.0.0.1`，并且不做端口自增（端口被占用时直接弹窗报错）。
 
 ## 内容与版权
 

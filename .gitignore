@@ -6,6 +6,10 @@ coverage/
 *.tsbuildinfo
 *.local
 
+# 启动器构建产物（launcher/build.ps1 生成，不入库）
+launcher/web/
+release/
+
 # 环境变量与密钥（API Key 不进仓库，PRD 9.4）
 .env
 .env.*
