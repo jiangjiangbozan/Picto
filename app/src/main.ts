@@ -1,3 +1,7 @@
+// Element Plus 组件库（general-agents 17 章：Vue 用 Element Plus 控样式）。
+// 手动按需引入组件（脚本里显式 import），样式全量引入一次；深色 css-vars 由 <html class="dark"> 驱动。
+import 'element-plus/dist/index.css'
+import 'element-plus/theme-chalk/dark/css-vars.css'
 import 'virtual:uno.css'
 import './assets/main.css'
 

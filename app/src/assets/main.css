@@ -38,6 +38,76 @@
   --c-success: #34c98e;
 }
 
+/*
+ * Element Plus 主题对齐（官方「运行时覆盖 CSS 变量」方式）。
+ * 主色覆盖为品牌绿，浅/深两套；light-* 用 color-mix 从主色推导，
+ * 避免手写 9 档色值（浅色向 white 混、深色向 EP 深色背景混，与 EP 原生算法一致）。
+ * html.dark 选择器与 element-plus 深色 css-vars 同权重，本文件后加载故覆盖生效。
+ */
+:root {
+  --el-color-primary: #0f9d6a;
+  --el-color-primary-light-3: color-mix(in srgb, var(--el-color-primary) 70%, white);
+  --el-color-primary-light-5: color-mix(in srgb, var(--el-color-primary) 50%, white);
+  --el-color-primary-light-7: color-mix(in srgb, var(--el-color-primary) 30%, white);
+  --el-color-primary-light-8: color-mix(in srgb, var(--el-color-primary) 20%, white);
+  --el-color-primary-light-9: color-mix(in srgb, var(--el-color-primary) 10%, white);
+  --el-color-primary-dark-2: color-mix(in srgb, var(--el-color-primary) 80%, white);
+  --el-color-success: #0f9d6a;
+  --el-color-success-light-3: color-mix(in srgb, var(--el-color-success) 70%, white);
+  --el-color-success-light-5: color-mix(in srgb, var(--el-color-success) 50%, white);
+  --el-color-success-light-7: color-mix(in srgb, var(--el-color-success) 30%, white);
+  --el-color-success-light-8: color-mix(in srgb, var(--el-color-success) 20%, white);
+  --el-color-success-light-9: color-mix(in srgb, var(--el-color-success) 10%, white);
+  --el-color-success-dark-2: color-mix(in srgb, var(--el-color-success) 80%, white);
+  --el-color-danger: #d23b3b;
+  --el-color-danger-light-3: color-mix(in srgb, var(--el-color-danger) 70%, white);
+  --el-color-danger-light-5: color-mix(in srgb, var(--el-color-danger) 50%, white);
+  --el-color-danger-light-7: color-mix(in srgb, var(--el-color-danger) 30%, white);
+  --el-color-danger-light-8: color-mix(in srgb, var(--el-color-danger) 20%, white);
+  --el-color-danger-light-9: color-mix(in srgb, var(--el-color-danger) 10%, white);
+  --el-color-danger-dark-2: color-mix(in srgb, var(--el-color-danger) 80%, white);
+  --el-color-warning: #b7791f;
+  --el-color-warning-light-3: color-mix(in srgb, var(--el-color-warning) 70%, white);
+  --el-color-warning-light-5: color-mix(in srgb, var(--el-color-warning) 50%, white);
+  --el-color-warning-light-7: color-mix(in srgb, var(--el-color-warning) 30%, white);
+  --el-color-warning-light-8: color-mix(in srgb, var(--el-color-warning) 20%, white);
+  --el-color-warning-light-9: color-mix(in srgb, var(--el-color-warning) 10%, white);
+  --el-color-warning-dark-2: color-mix(in srgb, var(--el-color-warning) 80%, white);
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+}
+
+html.dark {
+  --el-color-primary: #34c98e;
+  --el-color-primary-light-3: color-mix(in srgb, var(--el-color-primary) 70%, var(--el-bg-color));
+  --el-color-primary-light-5: color-mix(in srgb, var(--el-color-primary) 50%, var(--el-bg-color));
+  --el-color-primary-light-7: color-mix(in srgb, var(--el-color-primary) 30%, var(--el-bg-color));
+  --el-color-primary-light-8: color-mix(in srgb, var(--el-color-primary) 20%, var(--el-bg-color));
+  --el-color-primary-light-9: color-mix(in srgb, var(--el-color-primary) 10%, var(--el-bg-color));
+  --el-color-primary-dark-2: color-mix(in srgb, var(--el-color-primary) 80%, white);
+  --el-color-success: #34c98e;
+  --el-color-success-light-3: color-mix(in srgb, var(--el-color-success) 70%, var(--el-bg-color));
+  --el-color-success-light-5: color-mix(in srgb, var(--el-color-success) 50%, var(--el-bg-color));
+  --el-color-success-light-7: color-mix(in srgb, var(--el-color-success) 30%, var(--el-bg-color));
+  --el-color-success-light-8: color-mix(in srgb, var(--el-color-success) 20%, var(--el-bg-color));
+  --el-color-success-light-9: color-mix(in srgb, var(--el-color-success) 10%, var(--el-bg-color));
+  --el-color-success-dark-2: color-mix(in srgb, var(--el-color-success) 80%, white);
+  --el-color-danger: #ef5f5f;
+  --el-color-danger-light-3: color-mix(in srgb, var(--el-color-danger) 70%, var(--el-bg-color));
+  --el-color-danger-light-5: color-mix(in srgb, var(--el-color-danger) 50%, var(--el-bg-color));
+  --el-color-danger-light-7: color-mix(in srgb, var(--el-color-danger) 30%, var(--el-bg-color));
+  --el-color-danger-light-8: color-mix(in srgb, var(--el-color-danger) 20%, var(--el-bg-color));
+  --el-color-danger-light-9: color-mix(in srgb, var(--el-color-danger) 10%, var(--el-bg-color));
+  --el-color-danger-dark-2: color-mix(in srgb, var(--el-color-danger) 80%, white);
+  --el-color-warning: #dca54a;
+  --el-color-warning-light-3: color-mix(in srgb, var(--el-color-warning) 70%, var(--el-bg-color));
+  --el-color-warning-light-5: color-mix(in srgb, var(--el-color-warning) 50%, var(--el-bg-color));
+  --el-color-warning-light-7: color-mix(in srgb, var(--el-color-warning) 30%, var(--el-bg-color));
+  --el-color-warning-light-8: color-mix(in srgb, var(--el-color-warning) 20%, var(--el-bg-color));
+  --el-color-warning-light-9: color-mix(in srgb, var(--el-color-warning) 10%, var(--el-bg-color));
+  --el-color-warning-dark-2: color-mix(in srgb, var(--el-color-warning) 80%, white);
+}
+
 html,
 body,
 #app {

@@ -16,7 +16,9 @@
     "apply-reviews": "node scripts/apply-reviews.mjs"
   },
   "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
     "dexie": "^4.4.7",
+    "element-plus": "^2.14.9",
     "pinia": "^4.0.3",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1"

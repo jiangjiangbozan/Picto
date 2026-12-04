@@ -3,17 +3,25 @@
  * @description 统计页（PRD 4.7 / 10.1）：概览、打卡、听写、回忆检查、图像帮助度与最近复习记录。
  * 数据全部来自服务层；图像帮助度只统计有反馈的图片，无反馈时诚实提示（PRD 3.2 指标）。
  */
+import {
+  ElButton,
+  ElProgress,
+  ElStatistic,
+  ElTable,
+  ElTableColumn,
+  ElTag,
+} from 'element-plus'
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import type { ExperimentReport } from '@/core/experiment'
 import type { Grade, ReviewLog } from '@/models/learning'
 import { getEntry, getPack } from '@/packs/environment-60'
 import { dailyStatsService } from '@/services/dailyStatsService'
 import { dictationService } from '@/services/dictationService'
+import { experimentService } from '@/services/experimentService'
 import { feedbackService } from '@/services/feedbackService'
 import { notebookService } from '@/services/notebookService'
 import { recallService, type RecallStageStats } from '@/services/recallService'
-import { experimentService } from '@/services/experimentService'
-import type { ExperimentReport } from '@/core/experiment'
 import { studyService } from '@/services/studyService'
 import { formatClock, formatMonthDay } from '@/utils/datetime'
 
@@ -42,10 +50,10 @@ const recentLogs = ref<ReviewLog[]>([])
 const experiment = ref<ExperimentReport | null>(null)
 const experimentRows = computed(() =>
   experiment.value
-    ? ([
+    ? [
         { label: 'A 组（有图）', stages: experiment.value.groupA.stages },
         { label: 'B 组（无图）', stages: experiment.value.groupB.stages },
-      ] as const)
+      ]
     : [],
 )
 
@@ -104,45 +112,31 @@ function lemmaOf(entryId: string): string {
 function percent(value: number): string {
   return `${Math.round(value * 100)}%`
 }
+
+function accuracyPercent(value: number): number {
+  return Math.round(value * 100)
+}
 </script>
 
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
       <h1 class="text-xl font-bold">学习统计</h1>
-      <RouterLink to="/" class="text-sm text-muted underline-offset-4 hover:underline">返回首页</RouterLink>
+      <RouterLink to="/" class="no-underline">
+        <el-button link type="primary">返回首页</el-button>
+      </RouterLink>
     </div>
 
     <!-- 概览 -->
     <section class="rounded-2xl border border-border bg-surface p-5">
       <h2 class="mb-3 text-base font-semibold">概览</h2>
-      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div>
-          <p class="text-2xl font-bold text-text">{{ totalReviews }}</p>
-          <p class="text-sm text-muted">累计评分次数</p>
-        </div>
-        <div>
-          <p class="text-2xl font-bold text-text">{{ learnedEntries }}</p>
-          <p class="text-sm text-muted">已学词</p>
-        </div>
-        <div>
-          <p class="text-2xl font-bold text-text">{{ notebookCount }}</p>
-          <p class="text-sm text-muted">生词本条目</p>
-        </div>
-        <div>
-          <p class="text-2xl font-bold text-text">{{ dueToday }}</p>
-          <p class="text-sm text-muted">今日到期</p>
-        </div>
-      </div>
-      <div class="mt-4 grid grid-cols-2 gap-4">
-        <div>
-          <p class="text-2xl font-bold text-text">{{ streak }}</p>
-          <p class="text-sm text-muted">连续学习天数</p>
-        </div>
-        <div>
-          <p class="text-2xl font-bold text-text">{{ totalStudyDays }}</p>
-          <p class="text-sm text-muted">累计学习天数</p>
-        </div>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        <el-statistic title="累计评分次数" :value="totalReviews" />
+        <el-statistic title="已学词" :value="learnedEntries" />
+        <el-statistic title="生词本条目" :value="notebookCount" />
+        <el-statistic title="今日到期" :value="dueToday" />
+        <el-statistic title="连续学习天数" :value="streak" />
+        <el-statistic title="累计学习天数" :value="totalStudyDays" />
       </div>
     </section>
 
@@ -151,10 +145,13 @@ function percent(value: number): string {
       <div class="rounded-2xl border border-border bg-surface p-5 text-sm">
         <h2 class="mb-3 text-base font-semibold">词汇听写</h2>
         <p v-if="dictation.total === 0" class="text-muted">还没有听写记录。</p>
-        <p v-else class="text-text">
-          共 {{ dictation.total }} 题 · 正确 {{ dictation.correct }} 题 ·
-          正确率 <strong>{{ percent(dictation.accuracy) }}</strong>
-        </p>
+        <template v-else>
+          <p class="mb-2 text-text">
+            共 {{ dictation.total }} 题 · 正确 {{ dictation.correct }} 题 ·
+            正确率 <strong>{{ percent(dictation.accuracy) }}</strong>
+          </p>
+          <el-progress :percentage="accuracyPercent(dictation.accuracy)" :stroke-width="8" />
+        </template>
       </div>
 
       <div class="rounded-2xl border border-border bg-surface p-5 text-sm">
@@ -187,7 +184,10 @@ function percent(value: number): string {
           />
           <span class="w-32 truncate text-text">{{ row.lemmas.join('、') }}</span>
           <span class="text-muted">有帮助 {{ row.helpful }} · 不贴切 {{ row.mismatched }}</span>
-          <span class="ml-auto font-semibold text-text">{{ percent(row.rate) }}</span>
+          <span class="ml-auto flex w-40 items-center gap-2">
+            <el-progress :percentage="accuracyPercent(row.rate)" :stroke-width="6" class="flex-1" />
+            <span class="font-semibold text-text">{{ percent(row.rate) }}</span>
+          </span>
         </li>
       </ul>
     </section>
@@ -199,56 +199,57 @@ function percent(value: number): string {
         A 组（有图）/ B 组（无图）各 30 词，对比 24 小时与 7 日回忆留存；仅首批 60 词参与，扩展词不参与。
       </p>
       <p v-if="!experiment" class="text-muted">暂无实验数据。</p>
-      <div v-else class="overflow-x-auto">
-        <table class="w-full text-left text-text">
-          <thead>
-            <tr class="text-muted">
-              <th class="py-1 pr-4 font-normal">分组</th>
-              <th class="py-1 pr-4 font-normal">24 小时回忆</th>
-              <th class="py-1 pr-4 font-normal">7 日回忆</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in experimentRows" :key="row.label" class="border-t border-border">
-              <td class="py-2 pr-4 font-semibold">{{ row.label }}</td>
-              <td v-for="stage in (['24h', '7d'] as const)" :key="stage" class="py-2 pr-4">
-                <template v-if="row.stages[stage].total > 0">
-                  {{ row.stages[stage].recalled }}/{{ row.stages[stage].total }}
-                  <span class="text-muted">（{{ percent(row.stages[stage].rate) }}）</span>
-                  <span v-if="!row.stages[stage].sampleEnough" class="ml-1 text-warn">样本不足</span>
-                </template>
-                <span v-else class="text-muted">暂无记录</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <template v-else>
+        <el-table :data="experimentRows" border>
+          <el-table-column prop="label" label="分组" min-width="110" />
+          <el-table-column label="24 小时回忆" min-width="150">
+            <template #default="{ row }">
+              <template v-if="row.stages['24h'].total > 0">
+                {{ row.stages['24h'].recalled }}/{{ row.stages['24h'].total }}
+                <span class="text-muted">（{{ percent(row.stages['24h'].rate) }}）</span>
+                <el-tag v-if="!row.stages['24h'].sampleEnough" type="warning" size="small" class="ml-1">样本不足</el-tag>
+              </template>
+              <span v-else class="text-muted">暂无记录</span>
+            </template>
+          </el-table-column>
+          <el-table-column label="7 日回忆" min-width="150">
+            <template #default="{ row }">
+              <template v-if="row.stages['7d'].total > 0">
+                {{ row.stages['7d'].recalled }}/{{ row.stages['7d'].total }}
+                <span class="text-muted">（{{ percent(row.stages['7d'].rate) }}）</span>
+                <el-tag v-if="!row.stages['7d'].sampleEnough" type="warning" size="small" class="ml-1">样本不足</el-tag>
+              </template>
+              <span v-else class="text-muted">暂无记录</span>
+            </template>
+          </el-table-column>
+        </el-table>
         <p class="mt-3 text-text">
           A 组图片帮助度：
           <template v-if="experiment.aImageHelpfulness.n > 0">
             有帮助 {{ experiment.aImageHelpfulness.helpful }}/{{ experiment.aImageHelpfulness.n }}
             （{{ percent(experiment.aImageHelpfulness.rate) }}）
-            <span v-if="!experiment.aImageHelpfulness.sampleEnough" class="ml-1 text-warn">样本不足</span>
+            <el-tag v-if="!experiment.aImageHelpfulness.sampleEnough" type="warning" size="small" class="ml-1">样本不足</el-tag>
           </template>
           <span v-else class="text-muted">暂无反馈</span>
         </p>
         <p class="mt-1 text-xs text-muted">
           每组每阶段至少 {{ experiment.minSample }} 条记录才具备对照意义，未达到时仅展示、不作结论。
         </p>
-      </div>
+      </template>
     </section>
 
     <!-- 最近复习记录 -->
     <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
       <div class="mb-3 flex items-center justify-between">
         <h2 class="text-base font-semibold">最近复习</h2>
-        <RouterLink to="/history" class="text-primary underline-offset-4 hover:underline">查看全部</RouterLink>
+        <RouterLink to="/history" class="no-underline">
+          <el-button link type="primary">查看全部</el-button>
+        </RouterLink>
       </div>
       <p v-if="recentLogs.length === 0" class="text-muted">还没有复习记录。</p>
       <ul v-else class="divide-y divide-border">
         <li v-for="log in recentLogs" :key="log.id" class="flex flex-wrap items-center gap-3 py-2">
-          <span class="w-14 rounded-full bg-surface-muted px-2 py-0.5 text-center text-xs text-text">
-            {{ GRADE_LABELS[log.grade] }}
-          </span>
+          <el-tag size="small" effect="plain">{{ GRADE_LABELS[log.grade] }}</el-tag>
           <RouterLink :to="`/word/${log.entryId}`" class="font-semibold text-text underline-offset-4 hover:underline">
             {{ lemmaOf(log.entryId) }}
           </RouterLink>

@@ -6,6 +6,8 @@
 // 未通过人工审核的词条在背面给出提示（PRD 5.4）。
 // 上一张（只读回顾，不重复评分）与稍后（移到队尾）见 PRD 4.3 线框；
 // 图片加载失败显示文案并隐藏破图，不影响学习（PRD 10.2）。
+import { Headset } from '@element-plus/icons-vue'
+import { ElButton, ElTag } from 'element-plus'
 import { ref, watch } from 'vue'
 import type { Grade, ImageFeedbackRating } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
@@ -55,43 +57,16 @@ watch(
         <p v-if="entry.phonetic" class="text-muted">{{ entry.phonetic.uk ?? entry.phonetic.us }}</p>
       </div>
 
-      <button
-        type="button"
-        class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary"
-        aria-label="播放发音"
-        @click="emit('replay')"
-      >
-        播放发音
-      </button>
+      <el-button :icon="Headset" aria-label="播放发音" @click="emit('replay')">播放发音</el-button>
 
       <p class="text-sm text-muted">先在脑中回忆它的意思</p>
 
-      <button
-        type="button"
-        class="rounded-xl bg-primary px-8 py-3 text-base font-semibold text-white transition-colors duration-200 hover:bg-primary-hover"
-        @click="emit('flip')"
-      >
-        显示答案
-      </button>
+      <el-button type="primary" size="large" class="px-10" @click="emit('flip')">显示答案</el-button>
 
       <!-- 上一张（只读回顾）/ 稍后（移到队尾），PRD 4.3 线框 -->
       <div class="flex w-full max-w-sm gap-2">
-        <button
-          type="button"
-          class="flex-1 rounded-lg border border-border bg-surface-muted px-3 py-2 text-sm text-text transition-colors duration-200 hover:border-primary disabled:cursor-not-allowed disabled:opacity-50"
-          :disabled="!canGoBack"
-          @click="emit('previous')"
-        >
-          上一张
-        </button>
-        <button
-          type="button"
-          class="flex-1 rounded-lg border border-border bg-surface-muted px-3 py-2 text-sm text-text transition-colors duration-200 hover:border-primary disabled:cursor-not-allowed disabled:opacity-50"
-          :disabled="!canPostpone"
-          @click="emit('postpone')"
-        >
-          稍后
-        </button>
+        <el-button class="flex-1" :disabled="!canGoBack" @click="emit('previous')">上一张</el-button>
+        <el-button class="flex-1" :disabled="!canPostpone" @click="emit('postpone')">稍后</el-button>
       </div>
     </div>
 
@@ -105,9 +80,9 @@ watch(
 
       <p class="text-xl font-semibold">{{ entry.meaningZh }}</p>
 
-      <div v-if="entry.qualityStatus !== 'accepted'" class="self-start rounded-full bg-warn/15 px-3 py-1 text-xs text-warn">
+      <el-tag v-if="entry.qualityStatus !== 'accepted'" type="warning" effect="light" class="self-start">
         内容待人工审核
-      </div>
+      </el-tag>
 
       <!-- 场景图与帮助度反馈（PRD 7.1）：只有 A 组词条有图；用户可关图；反馈后显示已记录状态。 -->
       <div v-if="entry.imageFile && showImage" class="rounded-lg border border-border overflow-hidden">
@@ -124,24 +99,22 @@ watch(
         </p>
         <div class="flex items-center gap-2 p-2 text-xs">
           <span class="text-muted">这张图对你有帮助吗？</span>
-          <button
-            type="button"
-            class="rounded-md border px-2 py-1 transition-colors duration-200"
-            :class="feedback === 'helpful' ? 'border-primary bg-primary-soft text-primary' : 'border-border text-text hover:border-primary'"
+          <el-button
+            size="small"
+            :type="feedback === 'helpful' ? 'primary' : 'default'"
             :disabled="feedback === 'mismatched'"
             @click="emit('feedback', 'helpful')"
           >
             有帮助
-          </button>
-          <button
-            type="button"
-            class="rounded-md border px-2 py-1 transition-colors duration-200"
-            :class="feedback === 'mismatched' ? 'border-danger bg-danger-soft text-danger' : 'border-border text-text hover:border-danger'"
+          </el-button>
+          <el-button
+            size="small"
+            :type="feedback === 'mismatched' ? 'danger' : 'default'"
             :disabled="feedback === 'helpful'"
             @click="emit('feedback', 'mismatched')"
           >
             不贴切
-          </button>
+          </el-button>
           <span v-if="feedback" class="text-muted">已记录</span>
         </div>
       </div>
@@ -155,50 +128,28 @@ watch(
         <p v-if="entry.exampleZh" class="text-sm text-muted">{{ entry.exampleZh }}</p>
       </div>
 
-      <button
-        type="button"
-        class="self-start rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-xs text-text transition-colors duration-200 hover:border-primary disabled:cursor-not-allowed disabled:opacity-60"
+      <el-button
+        class="self-start"
+        size="small"
         :disabled="inNotebook"
         @click="emit('addToNotebook')"
       >
         {{ inNotebook ? '已在生词本' : '加入生词本' }}
-      </button>
+      </el-button>
 
       <div v-if="reviewing" class="mt-auto flex flex-col gap-2 pt-4">
         <p class="rounded-lg bg-surface-muted px-3 py-2 text-xs text-muted">
           正在回顾上一张，不重复评分。
         </p>
-        <button
-          type="button"
-          class="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-hover"
-          @click="emit('backToCurrent')"
-        >
-          回到当前题
-        </button>
+        <el-button type="primary" class="self-start" @click="emit('backToCurrent')">回到当前题</el-button>
       </div>
 
       <div v-else class="mt-auto flex gap-2 pt-4">
-        <button
-          type="button"
-          class="flex-1 rounded-lg border border-danger bg-danger-soft px-3 py-2.5 text-sm font-semibold text-danger transition-colors duration-200 hover:border-danger"
-          @click="onGrade(1)"
-        >
-          忘记<br /><span class="font-normal text-xs">Again</span>
-        </button>
-        <button
-          type="button"
-          class="flex-1 rounded-lg border border-border bg-surface-muted px-3 py-2.5 text-sm font-semibold text-text transition-colors duration-200 hover:border-primary"
-          @click="onGrade(2)"
-        >
-          认识<br /><span class="font-normal text-xs">Good</span>
-        </button>
-        <button
-          type="button"
-          class="flex-1 rounded-lg border border-primary bg-primary-soft px-3 py-2.5 text-sm font-semibold text-primary transition-colors duration-200 hover:bg-primary/20"
-          @click="onGrade(3)"
-        >
-          秒懂<br /><span class="font-normal text-xs">Easy</span>
-        </button>
+        <el-button class="flex-1" type="danger" plain size="large" @click="onGrade(1)">
+          忘记
+        </el-button>
+        <el-button class="flex-1" size="large" @click="onGrade(2)">认识</el-button>
+        <el-button class="flex-1" type="primary" plain size="large" @click="onGrade(3)">秒懂</el-button>
       </div>
       <p class="text-center text-xs text-muted">快捷键：1 忘记 · 2 认识 · 3 秒懂 · R 重播发音</p>
     </div>

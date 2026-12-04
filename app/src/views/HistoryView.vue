@@ -2,7 +2,9 @@
 /**
  * @description 完整复习历史（PRD 6.1）：按评分时间倒序分页浏览全部复习记录，50 条/页。
  * 数据来自 studyService.listReviewLogsPage；单词链接进入词条详情，可继续查看单词语境。
+ * 分页用 el-pagination（PRD 17 章：分页固定在表格下方）。
  */
+import { ElButton, ElEmpty, ElPagination, ElSkeleton, ElTag } from 'element-plus'
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { Grade, ReviewLog } from '@/models/learning'
@@ -18,8 +20,6 @@ const total = ref(0)
 const page = ref(1)
 const loading = ref(false)
 const errorMessage = ref('')
-
-const totalPages = () => Math.max(1, Math.ceil(total.value / PAGE_SIZE))
 
 function lemmaOf(entryId: string): string {
   return getEntry(entryId)?.lemma ?? entryId
@@ -42,11 +42,9 @@ async function load(): Promise<void> {
   }
 }
 
-function goTo(next: number): void {
-  const bounded = Math.min(Math.max(1, next), totalPages())
-  if (bounded === page.value) return
-  page.value = bounded
-  load()
+async function onPageChange(next: number): Promise<void> {
+  page.value = next
+  await load()
 }
 
 onMounted(load)
@@ -56,7 +54,9 @@ onMounted(load)
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
       <h1 class="text-xl font-bold">复习历史</h1>
-      <RouterLink to="/stats" class="text-sm text-muted underline-offset-4 hover:underline">返回统计</RouterLink>
+      <RouterLink to="/stats" class="no-underline">
+        <el-button link type="primary">返回统计</el-button>
+      </RouterLink>
     </div>
 
     <p class="text-sm text-muted">
@@ -64,14 +64,13 @@ onMounted(load)
     </p>
 
     <p v-if="errorMessage" class="text-sm text-danger">{{ errorMessage }}</p>
-    <p v-else-if="loading" class="text-sm text-muted">加载中……</p>
-    <p v-else-if="logs.length === 0" class="text-sm text-muted">还没有复习记录。</p>
+
+    <el-skeleton v-if="loading" :rows="5" animated />
+    <el-empty v-else-if="logs.length === 0" description="还没有复习记录" />
 
     <ul v-else class="divide-y divide-border rounded-2xl border border-border bg-surface px-5 text-sm">
       <li v-for="log in logs" :key="log.id" class="flex flex-wrap items-center gap-3 py-2">
-        <span class="w-14 rounded-full bg-surface-muted px-2 py-0.5 text-center text-xs text-text">
-          {{ GRADE_LABELS[log.grade] }}
-        </span>
+        <el-tag size="small" effect="plain">{{ GRADE_LABELS[log.grade] }}</el-tag>
         <RouterLink
           :to="`/word/${log.entryId}`"
           class="font-semibold text-text underline-offset-4 hover:underline"
@@ -85,24 +84,15 @@ onMounted(load)
       </li>
     </ul>
 
-    <div v-if="logs.length > 0" class="flex items-center justify-center gap-3">
-      <button
-        type="button"
-        class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary disabled:cursor-not-allowed disabled:opacity-50"
-        :disabled="page <= 1"
-        @click="goTo(page - 1)"
-      >
-        上一页
-      </button>
-      <span class="text-sm text-muted">第 {{ page }} / {{ totalPages() }} 页</span>
-      <button
-        type="button"
-        class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary disabled:cursor-not-allowed disabled:opacity-50"
-        :disabled="page >= totalPages()"
-        @click="goTo(page + 1)"
-      >
-        下一页
-      </button>
+    <div v-if="logs.length > 0" class="flex justify-center">
+      <el-pagination
+        v-model:current-page="page"
+        :page-size="PAGE_SIZE"
+        :total="total"
+        layout="prev, pager, next, total"
+        background
+        @current-change="onPageChange"
+      />
     </div>
   </div>
 </template>

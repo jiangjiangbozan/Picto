@@ -1,7 +1,26 @@
 <script setup lang="ts">
 // 设置页（PRD 9.x）：每日新词目标、暂停新词、计划休息日、数据导出/导入/清空。
 // 危险操作遵循 general-agents 10.9：导入覆盖前自动备份下载 + 二次确认；清空需二次确认。
-import { onMounted, ref } from 'vue'
+// 交互控件统一用 Element Plus（general-agents 17 章），布局与语义色仍走 UnoCSS。
+import { Download, Link, Upload } from '@element-plus/icons-vue'
+import {
+  ElAlert,
+  ElButton,
+  ElCollapse,
+  ElCollapseItem,
+  ElDatePicker,
+  ElInputNumber,
+  ElMessage,
+  ElMessageBox,
+  ElOption,
+  ElProgress,
+  ElSelect,
+  ElSwitch,
+  ElTag,
+  ElUpload,
+  type UploadFile,
+} from 'element-plus'
+import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { todayInBusinessZone } from '@/core/dayStats'
 import type { Card } from '@/models/learning'
@@ -39,11 +58,8 @@ const imagesEnabled = ref(true)
 const restDays = ref<string[]>([])
 const restDayInput = ref('')
 const saving = ref(false)
-const saveMessage = ref('')
 const importError = ref('')
 const importResult = ref<RestoreResult | null>(null)
-const clearArmed = ref(false)
-const clearDone = ref(false)
 
 // 本地文件夹自动备份（第八阶段）：File System Access API 绑定文件夹，
 // 定时把全部数据写成时间戳 JSON + latest 汇总；仅应用打开时生效（D35）。
@@ -71,6 +87,12 @@ const STORAGE_WARN_BYTES = 500 * 1024 * 1024
 const storageUsageBytes = ref(0)
 const storageQuotaBytes = ref(0)
 const storageSupported = ref(true)
+
+/** 存储用量占配额的百分比（el-progress 展示）。 */
+const storagePercent = computed(() => {
+  if (!storageQuotaBytes.value) return 0
+  return Math.min(100, Math.round((storageUsageBytes.value / storageQuotaBytes.value) * 100))
+})
 
 onMounted(async () => {
   dailyNewGoal.value = await settingsService.getDailyNewGoal()
@@ -100,6 +122,7 @@ async function onBindFolder(): Promise<void> {
   try {
     folderBinding.value = await folderSyncService.bindFolder()
     folderBackups.value = await folderSyncService.listBackups()
+    ElMessage.success('已绑定本地文件夹')
   } catch (error) {
     folderError.value = error instanceof Error ? error.message : '绑定文件夹失败'
   }
@@ -116,11 +139,20 @@ async function onReauthorize(): Promise<void> {
 }
 
 async function onUnbindFolder(): Promise<void> {
-  if (!window.confirm('解除文件夹绑定？已写入文件夹的备份文件不会被删除。')) return
+  try {
+    await ElMessageBox.confirm('解除文件夹绑定？已写入文件夹的备份文件不会被删除。', '解除绑定', {
+      type: 'warning',
+      confirmButtonText: '解除绑定',
+      cancelButtonText: '取消',
+    })
+  } catch {
+    return
+  }
   await folderSyncService.unbind()
   folderBinding.value = null
   folderBackups.value = []
   folderSaveResult.value = null
+  ElMessage.success('已解除绑定')
 }
 
 async function onSaveToFolder(): Promise<void> {
@@ -130,6 +162,7 @@ async function onSaveToFolder(): Promise<void> {
     folderSaveResult.value = await folderSyncService.saveNow()
     folderLastAutoSave.value = await settingsService.getLastAutoSave()
     folderBackups.value = await folderSyncService.listBackups()
+    ElMessage.success('已保存到绑定文件夹')
   } catch (error) {
     folderError.value = error instanceof Error ? error.message : '保存到文件夹失败'
   } finally {
@@ -142,17 +175,27 @@ async function onAutoSaveMinutesChange(): Promise<void> {
   const bounded = Number.isFinite(parsed) ? Math.min(1440, Math.max(0, parsed)) : 0
   autoSaveMinutes.value = bounded
   await settingsService.setAutoSaveMinutes(bounded)
+  ElMessage.success(bounded > 0 ? `已开启自动保存（每 ${bounded} 分钟）` : '已关闭自动保存')
 }
 
 async function onRestoreFromFolder(): Promise<void> {
   folderError.value = ''
   folderRestoreResult.value = null
-  if (!window.confirm('从绑定文件夹恢复最近一次自动备份？恢复按“更新时间”逐条合并，导入前会先下载一份当前数据备份。')) return
+  try {
+    await ElMessageBox.confirm(
+      '从绑定文件夹恢复最近一次自动备份？恢复按“更新时间”逐条合并，导入前会先下载一份当前数据备份。',
+      '从文件夹恢复',
+      { type: 'warning', confirmButtonText: '恢复', cancelButtonText: '取消' },
+    )
+  } catch {
+    return
+  }
   folderBusy.value = true
   try {
     backupService.downloadBackup(await backupService.exportAll())
     folderRestoreResult.value = await folderSyncService.restoreLatest()
     await loadSuspendedCards()
+    ElMessage.success('已从文件夹恢复最近备份')
   } catch (error) {
     folderError.value = error instanceof Error ? error.message : '从文件夹恢复失败'
   } finally {
@@ -195,6 +238,7 @@ async function onResumeSuspended(entryId: string): Promise<void> {
   try {
     await studyService.resumeSuspendedCard(entryId)
     await loadSuspendedCards()
+    ElMessage.success('已恢复学习')
   } catch (error) {
     suspendedError.value = error instanceof Error ? error.message : String(error)
   }
@@ -202,11 +246,19 @@ async function onResumeSuspended(entryId: string): Promise<void> {
 
 async function onDeleteSuspended(card: Card): Promise<void> {
   suspendedError.value = ''
-  const label = card.entryId
-  if (!window.confirm(`删除该挂起卡片（${label}）？其复习日志会作为历史保留。`)) return
+  try {
+    await ElMessageBox.confirm(`删除该挂起卡片（${card.entryId}）？其复习日志会作为历史保留。`, '删除挂起卡片', {
+      type: 'warning',
+      confirmButtonText: '删除',
+      cancelButtonText: '取消',
+    })
+  } catch {
+    return
+  }
   try {
     await studyService.deleteSuspendedCard(card.entryId)
     await loadSuspendedCards()
+    ElMessage.success('已删除挂起卡片')
   } catch (error) {
     suspendedError.value = error instanceof Error ? error.message : String(error)
   }
@@ -216,10 +268,19 @@ async function onReassignSuspended(oldEntryId: string): Promise<void> {
   suspendedError.value = ''
   const newEntryId = reassignTargets.value[oldEntryId]
   if (!newEntryId) return
-  if (!window.confirm(`把挂起卡片 ${oldEntryId} 重新关联到 ${newEntryId}？旧卡片的 SRS 进度不迁移。`)) return
+  try {
+    await ElMessageBox.confirm(
+      `把挂起卡片 ${oldEntryId} 重新关联到 ${newEntryId}？旧卡片的 SRS 进度不迁移。`,
+      '重新关联',
+      { type: 'warning', confirmButtonText: '确认关联', cancelButtonText: '取消' },
+    )
+  } catch {
+    return
+  }
   try {
     await studyService.reassociateSuspendedCard(oldEntryId, newEntryId)
     await loadSuspendedCards()
+    ElMessage.success('已重新关联')
   } catch (error) {
     suspendedError.value = error instanceof Error ? error.message : String(error)
   }
@@ -227,14 +288,13 @@ async function onReassignSuspended(oldEntryId: string): Promise<void> {
 
 async function savePlan(): Promise<void> {
   saving.value = true
-  saveMessage.value = ''
   try {
     const goal = Math.min(30, Math.max(1, Math.round(dailyNewGoal.value)))
     dailyNewGoal.value = goal
     await settingsService.setDailyNewGoal(goal)
     await settingsService.setNewCardsPaused(newCardsPaused.value)
     await settingsService.setImagesEnabled(imagesEnabled.value)
-    saveMessage.value = '已保存'
+    ElMessage.success('学习计划已保存')
   } finally {
     saving.value = false
   }
@@ -253,33 +313,35 @@ async function removeRestDay(date: string): Promise<void> {
   await settingsService.setRestDays(restDays.value)
 }
 
-function exportData(): void {
-  backupService.exportAll().then((payload) => {
-    backupService.downloadBackup(payload)
-    saveMessage.value = '已导出 JSON 备份文件'
-  })
+async function exportData(): Promise<void> {
+  const payload = await backupService.exportAll()
+  backupService.downloadBackup(payload)
+  ElMessage.success('已导出 JSON 备份文件')
 }
 
-async function importData(event: Event): Promise<void> {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
+async function onImportFileChange(uploadFile: UploadFile): Promise<void> {
+  const file = uploadFile.raw
   importError.value = ''
   importResult.value = null
   if (!file) return
   try {
     const payload = backupService.validateBackup(JSON.parse(await file.text()))
-    const confirmed = window.confirm(
-      '导入按“更新时间”逐条合并：冲突记录较新者保留，本地多出的记录不会删除。导入前会自动下载一份当前数据备份，是否继续？',
-    )
-    if (!confirmed) return
+    try {
+      await ElMessageBox.confirm(
+        '导入按“更新时间”逐条合并：冲突记录较新者保留，本地多出的记录不会删除。导入前会自动下载一份当前数据备份，是否继续？',
+        '导入数据',
+        { type: 'warning', confirmButtonText: '继续导入', cancelButtonText: '取消' },
+      )
+    } catch {
+      return
+    }
     // 合并前自动备份（PRD 9.2）：先导出并下载当前数据，再执行合并恢复。
     backupService.downloadBackup(await backupService.exportAll())
     importResult.value = await backupService.restoreAll(payload)
     await loadSuspendedCards()
+    ElMessage.success('导入合并完成')
   } catch (error) {
     importError.value = error instanceof Error ? error.message : '导入失败：文件无法解析'
-  } finally {
-    input.value = ''
   }
 }
 
@@ -298,14 +360,18 @@ function tableLabel(name: string): string {
 }
 
 async function clearData(): Promise<void> {
-  if (!clearArmed.value) {
-    clearArmed.value = true
+  try {
+    await ElMessageBox.confirm('将删除全部学习记录且不可恢复，确认清空？', '清空本地数据', {
+      type: 'error',
+      confirmButtonText: '确认清空',
+      cancelButtonText: '取消',
+    })
+  } catch {
     return
   }
   await backupService.clearAll()
-  clearArmed.value = false
-  clearDone.value = true
   await loadSuspendedCards()
+  ElMessage.success('本地数据已清空')
 }
 </script>
 
@@ -313,68 +379,47 @@ async function clearData(): Promise<void> {
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
       <h1 class="text-xl font-bold">设置</h1>
-      <RouterLink to="/" class="text-sm text-muted underline-offset-4 hover:underline">返回首页</RouterLink>
+      <RouterLink to="/" class="no-underline">
+        <el-button link type="primary">返回首页</el-button>
+      </RouterLink>
     </div>
 
     <section class="rounded-2xl border border-border bg-surface p-5">
       <h2 class="mb-1 text-base font-semibold">学习计划</h2>
       <p class="mb-4 text-sm text-muted">每日目标影响新词量；到期复习不受影响。</p>
-      <label class="mb-1 block text-sm text-text">每日新词目标（1–30）</label>
-      <input
-        v-model.number="dailyNewGoal"
-        type="number"
-        min="1"
-        max="30"
-        class="mb-3 w-32 rounded-lg border border-border bg-surface-muted px-3 py-2 text-text"
-      />
-      <label class="mb-3 flex items-center gap-2 text-sm text-text">
-        <input v-model="newCardsPaused" type="checkbox" class="h-4 w-4" />
+      <div class="mb-4 flex items-center gap-3">
+        <span class="text-sm text-text">每日新词目标（1–30）</span>
+        <el-input-number v-model="dailyNewGoal" :min="1" :max="30" />
+      </div>
+      <div class="mb-4 flex items-center gap-3 text-sm text-text">
+        <el-switch v-model="newCardsPaused" />
         暂停新词（只复习到期卡片）
-      </label>
-      <label class="mb-3 flex items-center gap-2 text-sm text-text">
-        <input v-model="imagesEnabled" type="checkbox" class="h-4 w-4" />
+      </div>
+      <div class="mb-4 flex items-center gap-3 text-sm text-text">
+        <el-switch v-model="imagesEnabled" />
         显示场景图片（关闭可节省流量，不影响学习）
-      </label>
-      <button
-        type="button"
-        class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text disabled:opacity-50"
-        :disabled="saving"
-        @click="savePlan"
-      >
-        保存计划
-      </button>
-      <span v-if="saveMessage" class="ml-3 text-sm text-success">{{ saveMessage }}</span>
+      </div>
+      <el-button type="primary" :loading="saving" @click="savePlan">保存计划</el-button>
     </section>
 
     <section class="rounded-2xl border border-border bg-surface p-5">
       <h2 class="mb-1 text-base font-semibold">计划休息日</h2>
       <p class="mb-4 text-sm text-muted">休息日不打断连续学习统计，也无需打卡。</p>
-      <div class="mb-3 flex gap-2">
-        <input
+      <div class="mb-3 flex items-center gap-2">
+        <el-date-picker
           v-model="restDayInput"
           type="date"
-          class="rounded-lg border border-border bg-surface-muted px-3 py-2 text-sm text-text"
+          value-format="YYYY-MM-DD"
+          placeholder="选择日期"
+          class="w-40"
         />
-        <button
-          type="button"
-          class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text"
-          @click="addRestDay"
-        >
-          添加
-        </button>
+        <el-button @click="addRestDay">添加</el-button>
       </div>
-      <ul v-if="restDays.length" class="flex flex-wrap gap-2">
-        <li
-          v-for="date in restDays"
-          :key="date"
-          class="flex items-center gap-2 rounded-full border border-border bg-surface-muted px-3 py-1 text-sm text-text"
-        >
-          <span>{{ date }}</span>
-          <button type="button" class="text-muted hover:text-text" :aria-label="`删除休息日 ${date}`" @click="removeRestDay(date)">
-            ✕
-          </button>
-        </li>
-      </ul>
+      <div v-if="restDays.length" class="flex flex-wrap gap-2">
+        <el-tag v-for="date in restDays" :key="date" closable @close="removeRestDay(date)">
+          {{ date }}
+        </el-tag>
+      </div>
       <p v-else class="text-sm text-muted">尚未设置休息日</p>
     </section>
 
@@ -390,68 +435,33 @@ async function clearData(): Promise<void> {
         </p>
 
         <div v-if="folderBinding" class="mb-4 space-y-3">
-          <p class="text-text">
-            已绑定文件夹：<strong>{{ folderBinding.name }}</strong>
-            <span v-if="folderBinding.permission === 'granted'" class="ml-1 text-success">（已授权）</span>
-            <span v-else-if="folderBinding.permission === 'prompt'" class="ml-1 text-warn">（需要重新授权）</span>
-            <span v-else class="ml-1 text-danger">（已拒绝，需重新授权）</span>
-          </p>
+          <div class="flex items-center gap-2">
+            <span class="text-text">
+              已绑定文件夹：<strong>{{ folderBinding.name }}</strong>
+            </span>
+            <el-tag v-if="folderBinding.permission === 'granted'" type="success" size="small">已授权</el-tag>
+            <el-tag v-else-if="folderBinding.permission === 'prompt'" type="warning" size="small">需要重新授权</el-tag>
+            <el-tag v-else type="danger" size="small">已拒绝，需重新授权</el-tag>
+          </div>
           <p class="text-muted">{{ lastAutoSaveText() }}</p>
           <div class="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary disabled:opacity-50"
-              :disabled="folderBusy"
-              @click="onSaveToFolder"
-            >
-              立即保存
-            </button>
-            <button
-              v-if="folderBinding.permission !== 'granted'"
-              type="button"
-              class="rounded-lg border border-primary bg-surface-muted px-4 py-2 text-sm text-primary transition-colors duration-200"
-              @click="onReauthorize"
-            >
+            <el-button :disabled="folderBusy" @click="onSaveToFolder">立即保存</el-button>
+            <el-button v-if="folderBinding.permission !== 'granted'" type="primary" @click="onReauthorize">
               重新授权
-            </button>
-            <button
-              type="button"
-              class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary"
-              @click="onBindFolder"
-            >
-              更换文件夹
-            </button>
-            <button
-              type="button"
-              class="rounded-lg border border-danger bg-surface-muted px-4 py-2 text-sm text-danger transition-colors duration-200"
-              @click="onUnbindFolder"
-            >
-              解除绑定
-            </button>
+            </el-button>
+            <el-button @click="onBindFolder">更换文件夹</el-button>
+            <el-button type="danger" plain @click="onUnbindFolder">解除绑定</el-button>
           </div>
 
           <div class="flex items-center gap-2">
-            <label class="text-text" for="auto-save-minutes">自动保存间隔</label>
-            <input
-              id="auto-save-minutes"
-              v-model.number="autoSaveMinutes"
-              type="number"
-              min="0"
-              max="1440"
-              class="w-24 rounded-lg border border-border bg-surface-muted px-3 py-2 text-sm text-text"
-              @change="onAutoSaveMinutesChange"
-            />
+            <span class="text-text">自动保存间隔</span>
+            <el-input-number v-model="autoSaveMinutes" :min="0" :max="1440" @change="onAutoSaveMinutesChange" />
             <span class="text-muted">分钟（0 = 关闭）</span>
           </div>
 
-          <button
-            type="button"
-            class="rounded-lg border border-primary bg-surface-muted px-4 py-2 text-sm text-primary transition-colors duration-200 disabled:opacity-50"
-            :disabled="folderBusy"
-            @click="onRestoreFromFolder"
-          >
+          <el-button type="primary" :disabled="folderBusy" @click="onRestoreFromFolder">
             从文件夹恢复最近备份
-          </button>
+          </el-button>
 
           <p v-if="folderSaveResult" class="text-success">
             已保存：{{ folderSaveResult.fileName }}
@@ -463,24 +473,18 @@ async function clearData(): Promise<void> {
             保留本地 {{ mergeTotals(folderRestoreResult).skipped }} 条
           </p>
 
-          <details v-if="folderBackups.length > 0">
-            <summary class="cursor-pointer text-muted">文件夹内备份文件（{{ folderBackups.length }} 个）</summary>
-            <ul class="mt-2 space-y-1 text-xs text-muted">
-              <li v-for="item in folderBackups.slice(0, 10)" :key="item.name">
-                {{ item.name }}<span v-if="item.isLatest" class="ml-1 text-primary">（恢复用汇总）</span>
-              </li>
-            </ul>
-          </details>
+          <el-collapse v-if="folderBackups.length > 0" class="border-0">
+            <el-collapse-item :title="`文件夹内备份文件（${folderBackups.length} 个）`">
+              <ul class="space-y-1 text-xs text-muted">
+                <li v-for="item in folderBackups.slice(0, 10)" :key="item.name">
+                  {{ item.name }}<span v-if="item.isLatest" class="ml-1 text-primary">（恢复用汇总）</span>
+                </li>
+              </ul>
+            </el-collapse-item>
+          </el-collapse>
         </div>
 
-        <button
-          v-else
-          type="button"
-          class="rounded-lg border border-primary bg-surface-muted px-4 py-2 text-sm text-primary transition-colors duration-200"
-          @click="onBindFolder"
-        >
-          绑定本地文件夹
-        </button>
+        <el-button v-else type="primary" :icon="Link" @click="onBindFolder">绑定本地文件夹</el-button>
         <p v-if="folderError" class="mt-3 text-sm text-danger">{{ folderError }}</p>
       </template>
     </section>
@@ -491,17 +495,10 @@ async function clearData(): Promise<void> {
         全部数据仅存储在本机浏览器中。建议每周导出一次 JSON 备份。
       </p>
       <div class="mb-4 flex flex-wrap gap-2">
-        <button
-          type="button"
-          class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text"
-          @click="exportData"
-        >
-          导出数据
-        </button>
-        <label class="cursor-pointer rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text">
-          导入数据
-          <input type="file" accept="application/json" class="hidden" @change="importData" />
-        </label>
+        <el-button :icon="Download" @click="exportData">导出数据</el-button>
+        <el-upload :auto-upload="false" :show-file-list="false" accept=".json,application/json" :on-change="onImportFileChange">
+          <el-button :icon="Upload">导入数据</el-button>
+        </el-upload>
       </div>
       <p v-if="importError" class="mb-3 text-sm text-danger">{{ importError }}</p>
       <div v-if="importResult" class="mb-3 space-y-2 text-sm text-text">
@@ -523,32 +520,7 @@ async function clearData(): Promise<void> {
       </div>
 
       <div class="mt-4 border-t border-border pt-4">
-        <button
-          v-if="!clearArmed"
-          type="button"
-          class="rounded-lg border border-danger bg-surface-muted px-4 py-2 text-sm text-danger"
-          @click="clearData"
-        >
-          清空本地数据
-        </button>
-        <div v-else class="flex items-center gap-3">
-          <span class="text-sm text-danger">将删除全部学习记录且不可恢复，确认清空？</span>
-          <button
-            type="button"
-            class="rounded-lg border border-danger bg-danger px-4 py-2 text-sm text-white"
-            @click="clearData"
-          >
-            确认清空
-          </button>
-          <button
-            type="button"
-            class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text"
-            @click="clearArmed = false"
-          >
-            取消
-          </button>
-        </div>
-        <p v-if="clearDone" class="mt-3 text-sm text-success">本地数据已清空</p>
+        <el-button type="danger" plain @click="clearData">清空本地数据</el-button>
       </div>
     </section>
 
@@ -570,44 +542,29 @@ async function clearData(): Promise<void> {
           <span v-if="item.entry" class="text-muted">{{ item.entry.meaningZh }}</span>
 
           <span class="ml-auto flex flex-wrap items-center gap-2">
-            <button
-              v-if="item.entry"
-              type="button"
-              class="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs text-text transition-colors duration-200 hover:border-primary"
-              @click="onResumeSuspended(item.card.entryId)"
-            >
+            <el-button v-if="item.entry" size="small" @click="onResumeSuspended(item.card.entryId)">
               恢复学习
-            </button>
+            </el-button>
 
-            <select
+            <el-select
               v-model="reassignTargets[item.card.entryId]"
-              class="max-w-56 rounded-lg border border-border bg-surface px-2 py-1.5 text-xs text-text"
+              placeholder="重新关联到…"
+              size="small"
+              filterable
+              class="max-w-56"
               aria-label="选择要重新关联的词条"
             >
-              <option value="">重新关联到…</option>
-              <option
+              <el-option
                 v-for="entry in pack.entries.filter((candidate) => !activeEntryIds.has(candidate.id))"
                 :key="entry.id"
                 :value="entry.id"
-              >
-                {{ entry.lemma }}（{{ entry.meaningZh }}）
-              </option>
-            </select>
-            <button
-              type="button"
-              class="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs text-text disabled:opacity-50"
-              :disabled="!reassignTargets[item.card.entryId]"
-              @click="onReassignSuspended(item.card.entryId)"
-            >
+                :label="`${entry.lemma}（${entry.meaningZh}）`"
+              />
+            </el-select>
+            <el-button size="small" :disabled="!reassignTargets[item.card.entryId]" @click="onReassignSuspended(item.card.entryId)">
               确认关联
-            </button>
-            <button
-              type="button"
-              class="rounded-lg border border-danger bg-surface px-3 py-1.5 text-xs text-danger"
-              @click="onDeleteSuspended(item.card)"
-            >
-              删除
-            </button>
+            </el-button>
+            <el-button size="small" type="danger" plain @click="onDeleteSuspended(item.card)">删除</el-button>
           </span>
         </li>
       </ul>
@@ -624,14 +581,17 @@ async function clearData(): Promise<void> {
           本应用已使用 <strong>{{ formatMegabytes(storageUsageBytes) }}</strong>
           <span class="text-muted">（浏览器配额 {{ formatMegabytes(storageQuotaBytes) }}）</span>
         </p>
-        <p
+        <el-progress :percentage="storagePercent" :stroke-width="10" class="mb-3" />
+        <el-alert
           v-if="storageUsageBytes >= STORAGE_WARN_BYTES"
-          class="mb-3 rounded-lg bg-warn/15 px-3 py-2 text-warn"
-        >
-          存储用量已超过约 500 MB 提示阈值，建议检查并清理缓存（清理优先级：可重新生成的
-          AI 图片 → 可重新生成的 TTS 音频 → 手动选择的其他缓存；学习记录绝不自动清理）。
-        </p>
-        <p class="mb-3 text-muted">
+          type="warning"
+          :closable="false"
+          show-icon
+          title="存储用量已超过约 500 MB 提示阈值，建议检查并清理缓存"
+          description="清理优先级：可重新生成的 AI 图片 → 可重新生成的 TTS 音频 → 手动选择的其他缓存；学习记录绝不自动清理。"
+          class="mb-3"
+        />
+        <p class="text-muted">
           当前版本的学习资源（词包内容与场景图）随应用内置，尚未启用运行时生成缓存，
           因此没有可单独清理的缓存项；如存储紧张，可在上方导出备份后「清空本地数据」再恢复。
         </p>

@@ -5,9 +5,9 @@
  * 隐藏输入框只负责捕获按键；首个按键开始计时，速度与准确率实时更新。
  * 完全打对自动进入下一词；打错可按退格修正，或回车跳过（计错误）。
  */
+import { ElAlert, ElButton, ElProgress, ElResult, ElTag } from 'element-plus'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import type { Entry } from '@/models/word-pack'
 import {
   computeRollingWpm,
   computeTypingStats,
@@ -17,6 +17,7 @@ import {
   round1,
   topErrorChars,
 } from '@/core/typing'
+import type { Entry } from '@/models/word-pack'
 import { getPack } from '@/packs/environment-60'
 import { settingsService } from '@/services/settingsService'
 import { typingService } from '@/services/typingService'
@@ -55,6 +56,9 @@ let lastInputValue = ''
 
 const current = computed<Entry | undefined>(() => round.value[currentIndex.value])
 const progress = computed(() => `${currentIndex.value + 1} / ${round.value.length}`)
+const progressPercent = computed(() =>
+  round.value.length === 0 ? 0 : Math.round(((currentIndex.value + (finished.value ? 1 : 0)) / round.value.length) * 100),
+)
 
 /** 实时指标：速度用滚动窗口估算（5 秒窗口），准确率为累计口径。 */
 const liveStats = computed(() => {
@@ -157,7 +161,7 @@ function onInput(): void {
 
 function advance(): void {
   if (currentIndex.value + 1 >= round.value.length) {
-    finishRound()
+    void finishRound()
   } else {
     currentIndex.value += 1
     input.value = ''
@@ -197,7 +201,7 @@ async function finishRound(): Promise<void> {
       durationMs: elapsedMs(),
       totalChars: totalChars.value,
       errors: errors.value,
-      errorCounts: errorCounts.value,
+      errorCounts: { ...errorCounts.value },
     })
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : String(error)
@@ -237,47 +241,60 @@ onBeforeUnmount(stopTicker)
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
       <h1 class="text-xl font-bold">单词打字</h1>
-      <RouterLink to="/typing" class="text-sm text-muted underline-offset-4 hover:underline">返回打字练习</RouterLink>
+      <RouterLink to="/typing" class="no-underline">
+        <el-button link type="primary">返回打字练习</el-button>
+      </RouterLink>
     </div>
 
     <template v-if="finished">
-      <section class="rounded-2xl border border-border bg-surface p-6 text-center text-sm">
-        <h2 class="mb-2 text-lg font-bold">本轮完成</h2>
-        <p class="mb-1 text-text">
-          速度 <strong class="text-2xl">{{ lastWpm }}</strong> WPM ·
-          准确率 <strong class="text-2xl">{{ Math.round(lastAccuracy * 100) }}%</strong>
-        </p>
-        <p class="mb-1 text-muted">错误 {{ errors }} 次（含跳过的词 {{ wrongWordCount }} 个）</p>
-        <p v-if="sessionTopErrors.length > 0" class="mb-1 text-muted">
-          常错字符：
-          <span v-for="(item, index) in sessionTopErrors" :key="item.char" class="text-text">
-            {{ item.char === ' ' ? '空格' : item.char }} ×{{ item.count }}<span v-if="index < sessionTopErrors.length - 1">、</span>
-          </span>
-        </p>
-        <p v-if="sessionSuggestion" class="mb-2 text-warn">{{ sessionSuggestion }}</p>
-        <p class="mb-4">
-          <span v-if="lastWpm >= goal" class="text-success">已达目标 {{ goal }} WPM</span>
-          <span v-else class="text-muted">目标 {{ goal }} WPM，还差 {{ round1(Math.max(0, goal - lastWpm)) }}</span>
-        </p>
-        <div class="flex justify-center gap-2">
-          <button
-            type="button"
-            class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary"
-            @click="restart"
-          >
-            再来一轮
-          </button>
-          <RouterLink to="/typing" class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text no-underline transition-colors duration-200 hover:border-primary">
-            返回入口
-          </RouterLink>
-        </div>
-        <p v-if="errorMessage" class="mt-2 text-danger">{{ errorMessage }}</p>
+      <section class="rounded-2xl border border-border bg-surface p-6 text-sm">
+        <el-result icon="success" title="本轮完成">
+          <template #sub-title>
+            <p class="text-muted">
+              速度 <strong class="text-2xl text-text">{{ lastWpm }}</strong> WPM ·
+              准确率 <strong class="text-2xl text-text">{{ Math.round(lastAccuracy * 100) }}%</strong>
+            </p>
+          </template>
+          <template #extra>
+            <div class="mx-auto max-w-sm text-left">
+              <p class="mb-1 text-muted">错误 {{ errors }} 次（含跳过的词 {{ wrongWordCount }} 个）</p>
+              <p v-if="sessionTopErrors.length > 0" class="mb-2 text-muted">
+                常错字符：
+                <el-tag v-for="item in sessionTopErrors" :key="item.char" size="small" effect="plain" class="mr-1">
+                  {{ item.char === ' ' ? '空格' : item.char }} ×{{ item.count }}
+                </el-tag>
+              </p>
+              <el-alert
+                v-if="sessionSuggestion"
+                type="warning"
+                :closable="false"
+                show-icon
+                :title="sessionSuggestion"
+                class="mb-3"
+              />
+              <p class="mb-4">
+                <el-tag v-if="lastWpm >= goal" type="success">已达目标 {{ goal }} WPM</el-tag>
+                <el-tag v-else type="info">目标 {{ goal }} WPM，还差 {{ round1(Math.max(0, goal - lastWpm)) }}</el-tag>
+              </p>
+              <div class="flex justify-center gap-2">
+                <el-button type="primary" @click="restart">再来一轮</el-button>
+                <RouterLink to="/typing" class="no-underline">
+                  <el-button>返回入口</el-button>
+                </RouterLink>
+              </div>
+              <p v-if="errorMessage" class="mt-2 text-danger">{{ errorMessage }}</p>
+            </div>
+          </template>
+        </el-result>
       </section>
     </template>
 
     <template v-else>
-      <div class="flex items-center justify-between text-sm text-muted">
+      <div class="flex items-center justify-between gap-3 text-sm text-muted">
         <span>第 {{ progress }} 词</span>
+        <span class="flex-1">
+          <el-progress :percentage="progressPercent" :stroke-width="8" :show-text="false" />
+        </span>
         <span>
           速度 <strong class="text-text">{{ liveStats.wpm }}</strong> WPM ·
           准确率 <strong class="text-text">{{ Math.round(liveStats.accuracy * 100) }}%</strong>

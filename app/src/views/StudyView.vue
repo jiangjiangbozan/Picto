@@ -2,8 +2,9 @@
 // 学习页（PRD 4.3 / 5.3）：
 // 进入即创建或恢复会话；刷新 / 重新打开时若存在未结束会话，提示“继续上次学习 / 重新开始”。
 // 键盘快捷键：Space 翻面、1/2/3 评分（翻面后）、R 重播发音；输入框聚焦时不生效（PRD 6.1）。
+import { ElButton, ElEmpty, ElResult, ElSkeleton } from 'element-plus'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute, useRouter, RouterLink } from 'vue-router'
 import StudyCard from '@/components/study/StudyCard.vue'
 import type { SessionMode } from '@/models/learning'
 import { notebookService } from '@/services/notebookService'
@@ -118,29 +119,25 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- 加载中 -->
-  <div v-if="store.phase === 'loading'" class="flex justify-center py-16 text-muted">加载中…</div>
+  <div v-if="store.phase === 'loading'" class="flex justify-center py-16">
+    <el-skeleton :rows="3" animated class="w-full max-w-md" />
+  </div>
 
   <!-- 中断恢复提示 -->
   <section v-else-if="store.phase === 'pending-resume'" class="space-y-4">
     <h1 class="text-xl font-bold">上次学习还没有结束</h1>
     <p class="text-sm text-muted">可以从中断的位置继续，或者重新开始一轮。</p>
     <div class="flex gap-2">
-      <button
-        type="button"
-        class="flex-1 rounded-lg bg-primary px-4 py-2.5 font-semibold text-white transition-colors duration-200 hover:bg-primary-hover"
-        @click="store.chooseResume(true)"
-      >
+      <el-button type="primary" size="large" class="flex-1" @click="store.chooseResume(true)">
         继续上次学习
-      </button>
-      <button
-        type="button"
-        class="flex-1 rounded-lg border border-border bg-surface-muted px-4 py-2.5 font-semibold text-text transition-colors duration-200 hover:border-primary"
-        @click="store.chooseResume(false)"
-      >
-        重新开始
-      </button>
+      </el-button>
+      <el-button size="large" class="flex-1" @click="store.chooseResume(false)">重新开始</el-button>
     </div>
-    <RouterLink to="/" class="inline-block text-sm text-muted underline">返回首页</RouterLink>
+    <div>
+      <RouterLink to="/" class="no-underline">
+        <el-button link type="primary">返回首页</el-button>
+      </RouterLink>
+    </div>
   </section>
 
   <!-- 学习进行中 -->
@@ -148,13 +145,7 @@ onBeforeUnmount(() => {
     <header class="flex items-center justify-between gap-3">
       <span class="text-sm font-semibold text-muted">{{ modeLabel }}</span>
       <span class="text-sm text-muted">{{ store.progress.done }} / {{ store.progress.total }}</span>
-      <button
-        type="button"
-        class="text-sm text-muted underline transition-colors duration-200 hover:text-text"
-        @click="onExit"
-      >
-        退出
-      </button>
+      <el-button link @click="onExit">退出</el-button>
     </header>
 
     <StudyCard
@@ -182,33 +173,38 @@ onBeforeUnmount(() => {
 
   <!-- 空队列 -->
   <section v-else-if="store.phase === 'empty'" class="space-y-4 text-center py-16">
-    <h1 class="text-xl font-bold">现在没有可学习的卡片</h1>
-    <p class="text-sm text-muted">
-      到期卡片都已处理完，新词会在到期的复习之后加入。<br />可以晚点再来看看。
-    </p>
-    <RouterLink to="/" class="inline-block rounded-lg bg-primary px-6 py-2.5 font-semibold text-white no-underline">
-      返回首页
+    <el-empty description="现在没有可学习的卡片。到期卡片都已处理完，新词会在到期的复习之后加入。" />
+    <RouterLink to="/" class="no-underline">
+      <el-button type="primary" size="large">返回首页</el-button>
     </RouterLink>
   </section>
 
   <!-- 一轮完成小结 -->
   <section v-else-if="store.phase === 'finished' && store.summary" class="space-y-5">
-    <h1 class="text-xl font-bold">本轮完成 🎉</h1>
-
-    <div class="grid grid-cols-3 gap-3 text-center">
-      <div class="rounded-lg border border-danger bg-danger-soft py-3">
-        <p class="text-2xl font-bold text-danger">{{ store.summary.counts.again }}</p>
-        <p class="text-xs text-muted">忘记</p>
-      </div>
-      <div class="rounded-lg border border-border bg-surface-muted py-3">
-        <p class="text-2xl font-bold">{{ store.summary.counts.good }}</p>
-        <p class="text-xs text-muted">认识</p>
-      </div>
-      <div class="rounded-lg border border-primary bg-primary-soft py-3">
-        <p class="text-2xl font-bold text-primary">{{ store.summary.counts.easy }}</p>
-        <p class="text-xs text-muted">秒懂</p>
-      </div>
-    </div>
+    <el-result icon="success" title="本轮完成 🎉">
+      <template #sub-title>
+        <span class="text-sm text-muted">
+          本轮共评分
+          {{ store.summary.counts.again + store.summary.counts.good + store.summary.counts.easy }} 张卡片
+        </span>
+      </template>
+      <template #extra>
+        <div class="grid w-full grid-cols-3 gap-3 text-center">
+          <div class="rounded-lg border border-danger bg-danger-soft py-3">
+            <p class="text-2xl font-bold text-danger">{{ store.summary.counts.again }}</p>
+            <p class="text-xs text-muted">忘记</p>
+          </div>
+          <div class="rounded-lg border border-border bg-surface-muted py-3">
+            <p class="text-2xl font-bold">{{ store.summary.counts.good }}</p>
+            <p class="text-xs text-muted">认识</p>
+          </div>
+          <div class="rounded-lg border border-primary bg-primary-soft py-3">
+            <p class="text-2xl font-bold text-primary">{{ store.summary.counts.easy }}</p>
+            <p class="text-xs text-muted">秒懂</p>
+          </div>
+        </div>
+      </template>
+    </el-result>
 
     <section v-if="store.summary.againEntries.length > 0" class="space-y-2">
       <h2 class="text-sm font-semibold text-muted">忘记的词（10 分钟后重试）</h2>
@@ -231,11 +227,8 @@ onBeforeUnmount(() => {
       <p v-else class="text-muted">暂无待复习卡片，今天可以休息了。</p>
     </section>
 
-    <RouterLink
-      to="/"
-      class="block rounded-lg bg-primary px-6 py-2.5 text-center font-semibold text-white no-underline transition-colors duration-200 hover:bg-primary-hover"
-    >
-      返回首页
+    <RouterLink to="/" class="block no-underline">
+      <el-button type="primary" size="large" class="w-full">返回首页</el-button>
     </RouterLink>
   </section>
 </template>

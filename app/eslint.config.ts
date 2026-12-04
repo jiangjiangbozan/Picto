@@ -21,6 +21,14 @@ export default defineConfigWithVueTs(
   vueTsConfigs.recommended,
 
   {
+    // 组件手动按需引入：模板用到的组件必须显式 import（Element Plus 未全局注册），
+    // 漏 import 会让组件渲染成无样式文本，此规则在提交前拦住这类错误。
+    name: 'app/component-imports',
+    files: ['**/*.vue'],
+    rules: { 'vue/no-undef-components': 'error' },
+  },
+
+  {
     ...pluginVitest.configs.recommended,
     files: ['src/**/__tests__/*'],
   },

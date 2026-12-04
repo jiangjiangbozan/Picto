@@ -5,6 +5,7 @@
  * 隐藏输入框只负责捕获按键；首个按键开始计时，速度（WPM）与准确率实时更新。
  * 全部打对自动完成，也可中途「结束并保存」。
  */
+import { ElAlert, ElButton, ElCard, ElProgress, ElResult, ElTag } from 'element-plus'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import rawArticles from '@/packs/typing-articles.json'
@@ -140,7 +141,7 @@ function onInput(): void {
   }
   lastInputValue = input.value
   if (article.value && input.value === text) {
-    finishSession()
+    void finishSession()
   }
 }
 
@@ -162,7 +163,7 @@ async function finishSession(): Promise<void> {
       durationMs: elapsedMs(),
       totalChars: totalChars.value,
       errors: errors.value,
-      errorCounts: errorCounts.value,
+      errorCounts: { ...errorCounts.value },
     })
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : String(error)
@@ -199,67 +200,72 @@ onBeforeUnmount(stopTicker)
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
       <h1 class="text-xl font-bold">文章打字</h1>
-      <RouterLink to="/typing" class="text-sm text-muted underline-offset-4 hover:underline">返回打字练习</RouterLink>
+      <RouterLink to="/typing" class="no-underline">
+        <el-button link type="primary">返回打字练习</el-button>
+      </RouterLink>
     </div>
 
     <template v-if="!article">
       <p class="text-sm text-muted">选择一篇文章开始（文章为原创雅思风格练习短文，非真题）。</p>
       <ul class="space-y-3">
         <li v-for="item in articles" :key="item.id">
-          <button
-            type="button"
-            class="w-full rounded-2xl border border-border bg-surface p-5 text-left transition-colors duration-200 hover:border-primary"
-            @click="pickArticle(item)"
-          >
-            <h2 class="mb-1 text-base font-semibold text-text">{{ item.title }}</h2>
-            <p class="text-sm text-muted">{{ item.description }} · {{ item.text.length }} 字符</p>
+          <button type="button" class="w-full cursor-pointer border-0 bg-transparent p-0 text-left" @click="pickArticle(item)">
+            <el-card shadow="hover" class="w-full">
+              <h2 class="mb-1 text-base font-semibold">{{ item.title }}</h2>
+              <p class="text-sm text-muted">{{ item.description }} · {{ item.text.length }} 字符</p>
+            </el-card>
           </button>
         </li>
       </ul>
     </template>
 
     <template v-else-if="finished">
-      <section class="rounded-2xl border border-border bg-surface p-6 text-center text-sm">
-        <h2 class="mb-2 text-lg font-bold">{{ article.title }} · 完成</h2>
-        <p class="mb-1 text-text">
-          速度 <strong class="text-2xl">{{ lastWpm }}</strong> WPM ·
-          准确率 <strong class="text-2xl">{{ Math.round(lastAccuracy * 100) }}%</strong>
-        </p>
-        <p class="mb-1 text-muted">错误 {{ errors }} 次</p>
-        <p v-if="sessionTopErrors.length > 0" class="mb-1 text-muted">
-          常错字符：
-          <span v-for="(item, index) in sessionTopErrors" :key="item.char" class="text-text">
-            {{ item.char === ' ' ? '空格' : item.char }} ×{{ item.count }}<span v-if="index < sessionTopErrors.length - 1">、</span>
-          </span>
-        </p>
-        <p v-if="sessionSuggestion" class="mb-2 text-warn">{{ sessionSuggestion }}</p>
-        <p class="mb-4">
-          <span v-if="lastWpm >= goal" class="text-success">已达目标 {{ goal }} WPM</span>
-          <span v-else class="text-muted">目标 {{ goal }} WPM，还差 {{ round1(Math.max(0, goal - lastWpm)) }}</span>
-        </p>
-        <div class="flex justify-center gap-2">
-          <button
-            type="button"
-            class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary"
-            @click="article = null"
-          >
-            选择其他文章
-          </button>
-          <button
-            type="button"
-            class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary"
-            @click="pickArticle(article)"
-          >
-            重打一遍
-          </button>
-        </div>
-        <p v-if="errorMessage" class="mt-2 text-danger">{{ errorMessage }}</p>
+      <section class="rounded-2xl border border-border bg-surface p-6 text-sm">
+        <el-result icon="success" :title="`${article.title} · 完成`">
+          <template #sub-title>
+            <p class="text-muted">
+              速度 <strong class="text-2xl text-text">{{ lastWpm }}</strong> WPM ·
+              准确率 <strong class="text-2xl text-text">{{ Math.round(lastAccuracy * 100) }}%</strong>
+            </p>
+          </template>
+          <template #extra>
+            <div class="mx-auto max-w-sm text-left">
+              <p class="mb-1 text-muted">错误 {{ errors }} 次</p>
+              <p v-if="sessionTopErrors.length > 0" class="mb-2 text-muted">
+                常错字符：
+                <el-tag v-for="item in sessionTopErrors" :key="item.char" size="small" effect="plain" class="mr-1">
+                  {{ item.char === ' ' ? '空格' : item.char }} ×{{ item.count }}
+                </el-tag>
+              </p>
+              <el-alert
+                v-if="sessionSuggestion"
+                type="warning"
+                :closable="false"
+                show-icon
+                :title="sessionSuggestion"
+                class="mb-3"
+              />
+              <p class="mb-4">
+                <el-tag v-if="lastWpm >= goal" type="success">已达目标 {{ goal }} WPM</el-tag>
+                <el-tag v-else type="info">目标 {{ goal }} WPM，还差 {{ round1(Math.max(0, goal - lastWpm)) }}</el-tag>
+              </p>
+              <div class="flex justify-center gap-2">
+                <el-button @click="article = null">选择其他文章</el-button>
+                <el-button type="primary" @click="pickArticle(article)">重打一遍</el-button>
+              </div>
+              <p v-if="errorMessage" class="mt-2 text-danger">{{ errorMessage }}</p>
+            </div>
+          </template>
+        </el-result>
       </section>
     </template>
 
     <template v-else>
-      <div class="flex items-center justify-between text-sm text-muted">
+      <div class="flex items-center justify-between gap-3 text-sm text-muted">
         <span>进度 {{ progress }}%</span>
+        <span class="flex-1">
+          <el-progress :percentage="progress" :stroke-width="8" :show-text="false" />
+        </span>
         <span>
           速度 <strong class="text-text">{{ liveStats.wpm }}</strong> WPM ·
           准确率 <strong class="text-text">{{ Math.round(liveStats.accuracy * 100) }}%</strong>
@@ -300,13 +306,7 @@ onBeforeUnmount(stopTicker)
         </p>
         <div class="mt-4 flex items-center justify-between text-xs text-muted">
           <p>点击任意位置开始打字；输入与原文不一致的字符会变红并降低准确率。</p>
-          <button
-            type="button"
-            class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary"
-            @click="finishSession"
-          >
-            结束并保存
-          </button>
+          <el-button size="small" @click="finishSession">结束并保存</el-button>
         </div>
       </section>
     </template>
