@@ -5,6 +5,8 @@ import { database } from '@/db/database'
 export const DEFAULT_DAILY_NEW_GOAL = 10
 /** 打字练习默认目标速度（WPM）；用户可在打字入口页自行调整。 */
 export const DEFAULT_TYPING_GOAL_WPM = 30
+/** 本地文件夹自动备份默认间隔（分钟）；仅在已绑定文件夹且应用打开时生效。 */
+export const DEFAULT_AUTO_SAVE_MINUTES = 5
 
 const KEYS = {
   dailyNewGoal: 'dailyNewGoal',
@@ -13,6 +15,9 @@ const KEYS = {
   newCardsPaused: 'newCardsPaused',
   imagesEnabled: 'imagesEnabled',
   typingGoalWpm: 'typingGoalWpm',
+  folderBinding: 'folderBinding',
+  autoSaveMinutes: 'autoSaveMinutes',
+  lastAutoSave: 'lastAutoSave',
 } as const
 
 function isString(value: unknown): value is string {
@@ -78,5 +83,42 @@ export const settingsService = {
 
   async setTypingGoalWpm(value: number): Promise<void> {
     await database.settings.put({ key: KEYS.typingGoalWpm, value })
+  },
+
+  /** 自动备份间隔（分钟）；0 = 关闭。负值或非法值回落默认值。 */
+  async getAutoSaveMinutes(): Promise<number> {
+    const row = await database.settings.get(KEYS.autoSaveMinutes)
+    return typeof row?.value === 'number' && row.value >= 0 ? row.value : DEFAULT_AUTO_SAVE_MINUTES
+  },
+
+  async setAutoSaveMinutes(value: number): Promise<void> {
+    await database.settings.put({ key: KEYS.autoSaveMinutes, value })
+  },
+
+  /** 绑定的本地文件夹句柄（File System Access API）；句柄可结构化克隆进 IndexedDB。 */
+  async getFolderBinding(): Promise<FileSystemDirectoryHandle | undefined> {
+    const row = await database.settings.get(KEYS.folderBinding)
+    return row?.value instanceof FileSystemDirectoryHandle ? row.value : undefined
+  },
+
+  async setFolderBinding(handle: FileSystemDirectoryHandle): Promise<void> {
+    await database.settings.put({ key: KEYS.folderBinding, value: handle })
+  },
+
+  async clearFolderBinding(): Promise<void> {
+    await database.settings.delete(KEYS.folderBinding)
+  },
+
+  async getLastAutoSave(): Promise<{ at: number; status: 'ok' | 'error' | 'permission'; detail?: string } | undefined> {
+    const row = await database.settings.get(KEYS.lastAutoSave)
+    if (typeof row?.value !== 'object' || row.value === null) return undefined
+    const value = row.value as { at?: unknown; status?: unknown; detail?: unknown }
+    if (typeof value.at !== 'number') return undefined
+    if (value.status !== 'ok' && value.status !== 'error' && value.status !== 'permission') return undefined
+    return { at: value.at, status: value.status, detail: typeof value.detail === 'string' ? value.detail : undefined }
+  },
+
+  async setLastAutoSave(result: { at: number; status: 'ok' | 'error' | 'permission'; detail?: string }): Promise<void> {
+    await database.settings.put({ key: KEYS.lastAutoSave, value: result })
   },
 }

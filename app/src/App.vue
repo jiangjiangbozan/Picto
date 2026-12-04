@@ -1,9 +1,11 @@
 <script setup lang="ts">
 // 应用外壳：品牌头 + 主题切换 + 路由出口。
 // 颜色一律走语义 CSS 变量（uno.config.ts 映射），不在此写死色值。
-import { ref } from 'vue'
+// 挂载时启动本地文件夹自动备份调度（仅当用户已绑定文件夹且开启自动保存时生效）。
+import { onMounted, ref } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import { currentTheme, setThemePreference } from '@/utils/theme'
+import { folderSyncService } from '@/services/folderSyncService'
 
 const theme = ref<'light' | 'dark'>(currentTheme())
 
@@ -12,6 +14,10 @@ function onToggleTheme(): void {
   setThemePreference(next)
   theme.value = next
 }
+
+onMounted(() => {
+  folderSyncService.startAutoSave()
+})
 </script>
 
 <template>

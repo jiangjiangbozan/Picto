@@ -10,6 +10,13 @@ import { getPack } from '@/packs/environment-60'
 import { backupService, type BackupTableName, type RestoreResult } from '@/services/backupService'
 import { settingsService } from '@/services/settingsService'
 import { studyService } from '@/services/studyService'
+import {
+  folderSyncService,
+  type BackupFileInfo,
+  type FolderBindingInfo,
+  type SaveResult,
+} from '@/services/folderSyncService'
+import { formatClock, formatMonthDay } from '@/utils/datetime'
 
 const pack = getPack()
 
@@ -38,6 +45,18 @@ const importResult = ref<RestoreResult | null>(null)
 const clearArmed = ref(false)
 const clearDone = ref(false)
 
+// 本地文件夹自动备份（第八阶段）：File System Access API 绑定文件夹，
+// 定时把全部数据写成时间戳 JSON + latest 汇总；仅应用打开时生效（D35）。
+const folderSupported = folderSyncService.isSupported()
+const folderBinding = ref<FolderBindingInfo | null>(null)
+const folderSaveResult = ref<SaveResult | null>(null)
+const folderLastAutoSave = ref<{ at: number; status: 'ok' | 'error' | 'permission'; detail?: string } | undefined>(undefined)
+const folderError = ref('')
+const folderRestoreResult = ref<RestoreResult | null>(null)
+const folderBusy = ref(false)
+const autoSaveMinutes = ref(0)
+const folderBackups = ref<BackupFileInfo[]>([])
+
 // 孤立卡片（PRD 5.3）：词包升级或导入后失效的挂起卡片，由用户选择删除或重新关联。
 const suspendedCards = ref<Array<{ card: Card; entry: Entry | undefined }>>([])
 const reassignTargets = ref<Record<string, string>>({})
@@ -60,7 +79,95 @@ onMounted(async () => {
   restDays.value = [...(await settingsService.getRestDays())]
   await loadSuspendedCards()
   await loadStorageUsage()
+  await loadFolderBackup()
 })
+
+async function loadFolderBackup(): Promise<void> {
+  if (!folderSupported) return
+  const [binding, minutes, last] = await Promise.all([
+    folderSyncService.getBinding(),
+    settingsService.getAutoSaveMinutes(),
+    settingsService.getLastAutoSave(),
+  ])
+  folderBinding.value = binding ?? null
+  autoSaveMinutes.value = minutes
+  folderLastAutoSave.value = last
+  folderBackups.value = binding ? await folderSyncService.listBackups() : []
+}
+
+async function onBindFolder(): Promise<void> {
+  folderError.value = ''
+  try {
+    folderBinding.value = await folderSyncService.bindFolder()
+    folderBackups.value = await folderSyncService.listBackups()
+  } catch (error) {
+    folderError.value = error instanceof Error ? error.message : '绑定文件夹失败'
+  }
+}
+
+async function onReauthorize(): Promise<void> {
+  folderError.value = ''
+  try {
+    await folderSyncService.requestPermission()
+    folderBinding.value = (await folderSyncService.getBinding()) ?? null
+  } catch (error) {
+    folderError.value = error instanceof Error ? error.message : '重新授权失败'
+  }
+}
+
+async function onUnbindFolder(): Promise<void> {
+  if (!window.confirm('解除文件夹绑定？已写入文件夹的备份文件不会被删除。')) return
+  await folderSyncService.unbind()
+  folderBinding.value = null
+  folderBackups.value = []
+  folderSaveResult.value = null
+}
+
+async function onSaveToFolder(): Promise<void> {
+  folderError.value = ''
+  folderBusy.value = true
+  try {
+    folderSaveResult.value = await folderSyncService.saveNow()
+    folderLastAutoSave.value = await settingsService.getLastAutoSave()
+    folderBackups.value = await folderSyncService.listBackups()
+  } catch (error) {
+    folderError.value = error instanceof Error ? error.message : '保存到文件夹失败'
+  } finally {
+    folderBusy.value = false
+  }
+}
+
+async function onAutoSaveMinutesChange(): Promise<void> {
+  const parsed = Number.parseInt(String(autoSaveMinutes.value), 10)
+  const bounded = Number.isFinite(parsed) ? Math.min(1440, Math.max(0, parsed)) : 0
+  autoSaveMinutes.value = bounded
+  await settingsService.setAutoSaveMinutes(bounded)
+}
+
+async function onRestoreFromFolder(): Promise<void> {
+  folderError.value = ''
+  folderRestoreResult.value = null
+  if (!window.confirm('从绑定文件夹恢复最近一次自动备份？恢复按“更新时间”逐条合并，导入前会先下载一份当前数据备份。')) return
+  folderBusy.value = true
+  try {
+    backupService.downloadBackup(await backupService.exportAll())
+    folderRestoreResult.value = await folderSyncService.restoreLatest()
+    await loadSuspendedCards()
+  } catch (error) {
+    folderError.value = error instanceof Error ? error.message : '从文件夹恢复失败'
+  } finally {
+    folderBusy.value = false
+  }
+}
+
+function lastAutoSaveText(): string {
+  const last = folderLastAutoSave.value
+  if (!last) return '尚未自动保存'
+  const time = `${formatMonthDay(last.at)} ${formatClock(last.at)}`
+  if (last.status === 'ok') return `上次保存：${time}`
+  if (last.status === 'permission') return `上次尝试：${time}（权限未授权，未写入）`
+  return `上次尝试：${time}（失败：${last.detail ?? '未知原因'}）`
+}
 
 async function loadStorageUsage(): Promise<void> {
   if (!navigator.storage?.estimate) {
@@ -269,6 +376,113 @@ async function clearData(): Promise<void> {
         </li>
       </ul>
       <p v-else class="text-sm text-muted">尚未设置休息日</p>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
+      <h2 class="mb-1 text-base font-semibold">本地文件夹自动备份</h2>
+      <p v-if="!folderSupported" class="mb-3 text-warn">
+        当前浏览器不支持绑定本地文件夹（需要 Chromium 系浏览器）。你仍可用下方「数据管理」手动导出/导入 JSON。
+      </p>
+      <template v-else>
+        <p class="mb-4 text-muted">
+          绑定一个本地文件夹后，全部用户数据会定期自动写入其中（时间戳 JSON + 最近备份汇总文件），
+          出现意外时可直接从该文件夹恢复。注意：自动保存只在应用打开期间执行。
+        </p>
+
+        <div v-if="folderBinding" class="mb-4 space-y-3">
+          <p class="text-text">
+            已绑定文件夹：<strong>{{ folderBinding.name }}</strong>
+            <span v-if="folderBinding.permission === 'granted'" class="ml-1 text-success">（已授权）</span>
+            <span v-else-if="folderBinding.permission === 'prompt'" class="ml-1 text-warn">（需要重新授权）</span>
+            <span v-else class="ml-1 text-danger">（已拒绝，需重新授权）</span>
+          </p>
+          <p class="text-muted">{{ lastAutoSaveText() }}</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary disabled:opacity-50"
+              :disabled="folderBusy"
+              @click="onSaveToFolder"
+            >
+              立即保存
+            </button>
+            <button
+              v-if="folderBinding.permission !== 'granted'"
+              type="button"
+              class="rounded-lg border border-primary bg-surface-muted px-4 py-2 text-sm text-primary transition-colors duration-200"
+              @click="onReauthorize"
+            >
+              重新授权
+            </button>
+            <button
+              type="button"
+              class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary"
+              @click="onBindFolder"
+            >
+              更换文件夹
+            </button>
+            <button
+              type="button"
+              class="rounded-lg border border-danger bg-surface-muted px-4 py-2 text-sm text-danger transition-colors duration-200"
+              @click="onUnbindFolder"
+            >
+              解除绑定
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label class="text-text" for="auto-save-minutes">自动保存间隔</label>
+            <input
+              id="auto-save-minutes"
+              v-model.number="autoSaveMinutes"
+              type="number"
+              min="0"
+              max="1440"
+              class="w-24 rounded-lg border border-border bg-surface-muted px-3 py-2 text-sm text-text"
+              @change="onAutoSaveMinutesChange"
+            />
+            <span class="text-muted">分钟（0 = 关闭）</span>
+          </div>
+
+          <button
+            type="button"
+            class="rounded-lg border border-primary bg-surface-muted px-4 py-2 text-sm text-primary transition-colors duration-200 disabled:opacity-50"
+            :disabled="folderBusy"
+            @click="onRestoreFromFolder"
+          >
+            从文件夹恢复最近备份
+          </button>
+
+          <p v-if="folderSaveResult" class="text-success">
+            已保存：{{ folderSaveResult.fileName }}
+            <span v-if="folderSaveResult.deletedOld > 0">（清理 {{ folderSaveResult.deletedOld }} 份旧备份）</span>
+          </p>
+          <p v-if="folderRestoreResult" class="text-success">
+            恢复完成：新增 {{ mergeTotals(folderRestoreResult).added }} 条 ·
+            覆盖 {{ mergeTotals(folderRestoreResult).updated }} 条 ·
+            保留本地 {{ mergeTotals(folderRestoreResult).skipped }} 条
+          </p>
+
+          <details v-if="folderBackups.length > 0">
+            <summary class="cursor-pointer text-muted">文件夹内备份文件（{{ folderBackups.length }} 个）</summary>
+            <ul class="mt-2 space-y-1 text-xs text-muted">
+              <li v-for="item in folderBackups.slice(0, 10)" :key="item.name">
+                {{ item.name }}<span v-if="item.isLatest" class="ml-1 text-primary">（恢复用汇总）</span>
+              </li>
+            </ul>
+          </details>
+        </div>
+
+        <button
+          v-else
+          type="button"
+          class="rounded-lg border border-primary bg-surface-muted px-4 py-2 text-sm text-primary transition-colors duration-200"
+          @click="onBindFolder"
+        >
+          绑定本地文件夹
+        </button>
+        <p v-if="folderError" class="mt-3 text-sm text-danger">{{ folderError }}</p>
+      </template>
     </section>
 
     <section class="rounded-2xl border border-border bg-surface p-5">
