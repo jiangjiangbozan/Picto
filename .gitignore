@@ -1,10 +1,13 @@
-# 依赖与产物
+# 依赖与构建产物
 node_modules/
 dist/
 dist-ssr/
+out/
 coverage/
 *.tsbuildinfo
 *.local
+.turbo/
+.vite/
 
 # 启动器构建产物（launcher/build.ps1 生成，不入库）
 launcher/web/
@@ -18,8 +21,32 @@ release/
 # AI 生成任务进度（本地任务清单，PRD 7.3）
 scripts/ai-tasks/*.progress.json
 
-# 编辑器与系统
+# 日志与临时文件
+*.log
+*.tmp
+*.temp
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 编辑器与 IDE
 .vscode/*
 !.vscode/extensions.json
 .idea/
+.fleet/
+*.swp
+*.swo
+*~
+
+# 操作系统
 .DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# 包管理器缓存与配置（个人化开关不入库，避免影响他人安装）
+.pnpm-store/
+.yarn/
+.npm/
+.eslintcache
