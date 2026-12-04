@@ -1,7 +1,8 @@
 // 数据备份服务（PRD 9.2）：一键导出全部学习状态为单个 JSON 文件；
 // 导入前做边界校验（格式、schema 版本、必填结构、重复 ID），恢复前由调用方
 // 自动下载当前数据备份并二次确认；恢复后按当前词包校验卡片引用（失效则挂起）。
-// 导入策略为「全量覆盖」（先清空后写入），比逐条合并更可预期，风险由自动备份兜底。
+// 导入为逐条合并：同主键冲突按“更新时间”取舍，较新者胜、持平保留本地；
+// 本地存在而备份中没有的记录不删除。settings 无时间字段，冲突时以导入值覆盖（恢复意图）。
 import { database } from '@/db/database'
 import type { SettingRow } from '@/db/database'
 import type {
@@ -39,15 +40,25 @@ export interface BackupPayload {
   }
 }
 
+export type BackupTableName =
+  | 'cards'
+  | 'reviewLogs'
+  | 'notebook'
+  | 'sessions'
+  | 'settings'
+  | 'imageFeedback'
+  | 'dictationLogs'
+  | 'recallLogs'
+
+/** 单表合并结果：新增（本地无此记录）、覆盖（冲突且导入较新）、跳过（冲突且本地较新或持平）。 */
+export interface TableMergeStats {
+  added: number
+  updated: number
+  skipped: number
+}
+
 export interface RestoreResult {
-  cards: number
-  reviewLogs: number
-  notebook: number
-  sessions: number
-  settings: number
-  imageFeedback: number
-  dictationLogs: number
-  recallLogs: number
+  tables: Record<BackupTableName, TableMergeStats>
   suspendedEntryIds: string[]
 }
 
@@ -109,48 +120,33 @@ export const backupService = {
     return payload as BackupPayload
   },
 
-  /** 全量恢复：单事务内清空并写入；随后按当前词包校验卡片引用。 */
+  /**
+   * 逐条合并恢复（PRD 9.2）：八张表在单事务内逐条对比本地记录，
+   * 冲突按“更新时间”取舍；随后按当前词包校验卡片引用（失效则挂起）。
+   */
   async restoreAll(payload: BackupPayload): Promise<RestoreResult> {
     const data = payload.data
-    const result = await database.transaction(
+    const tables = await database.transaction(
       'rw',
       [database.cards, database.reviewLogs, database.notebook, database.sessions, database.settings, database.imageFeedback, database.dictationLogs, database.recallLogs],
       async () => {
-        await Promise.all([
-          database.cards.clear(),
-          database.reviewLogs.clear(),
-          database.notebook.clear(),
-          database.sessions.clear(),
-          database.settings.clear(),
-          database.imageFeedback.clear(),
-          database.dictationLogs.clear(),
-          database.recallLogs.clear(),
-        ])
-        await Promise.all([
-          database.cards.bulkAdd(data.cards),
-          database.reviewLogs.bulkAdd(data.reviewLogs),
-          database.notebook.bulkAdd(data.notebook),
-          database.sessions.bulkAdd(data.sessions),
-          database.settings.bulkAdd(data.settings),
-          database.imageFeedback.bulkAdd(data.imageFeedback),
-          database.dictationLogs.bulkAdd(data.dictationLogs),
-          database.recallLogs.bulkAdd(data.recallLogs),
-        ])
-        return {
-          cards: data.cards.length,
-          reviewLogs: data.reviewLogs.length,
-          notebook: data.notebook.length,
-          sessions: data.sessions.length,
-          settings: data.settings.length,
-          imageFeedback: data.imageFeedback.length,
-          dictationLogs: data.dictationLogs.length,
-          recallLogs: data.recallLogs.length,
-        }
+        const [cards, reviewLogs, notebook, sessions, settings, imageFeedback, dictationLogs, recallLogs] =
+          await Promise.all([
+            mergeTable<Card>(database.cards, data.cards, (row) => row.entryId, (row) => row.updatedAt, false),
+            mergeTable<ReviewLog>(database.reviewLogs, data.reviewLogs, (row) => row.id, (row) => row.reviewedAt, false),
+            mergeTable<NotebookEntry>(database.notebook, data.notebook, (row) => row.id, (row) => row.createdAt, false),
+            mergeTable<StudySession>(database.sessions, data.sessions, (row) => row.id, (row) => row.endedAt ?? row.startedAt, false),
+            mergeTable<SettingRow>(database.settings, data.settings, (row) => row.key, () => 0, true),
+            mergeTable<ImageFeedback>(database.imageFeedback, data.imageFeedback, (row) => row.id, (row) => row.createdAt, false),
+            mergeTable<DictationLog>(database.dictationLogs, data.dictationLogs, (row) => row.id, (row) => row.createdAt, false),
+            mergeTable<RecallLog>(database.recallLogs, data.recallLogs, (row) => row.id, (row) => row.checkedAt, false),
+          ])
+        return { cards, reviewLogs, notebook, sessions, settings, imageFeedback, dictationLogs, recallLogs }
       },
     )
     const suspendedEntryIds = await syncPackData()
     await settingsService.setPackVersion(getPack().version)
-    return { ...result, suspendedEntryIds }
+    return { tables, suspendedEntryIds }
   },
 
   /** 清空本地全部数据（不含词包静态内容）；由设置页二次确认后调用。 */
@@ -192,4 +188,43 @@ function assertUniqueIds<T>(table: string, rows: T[], getId: (row: T) => string)
     if (seen.has(id)) throw new Error(`备份数据表 ${table} 存在重复 ID：${id}`)
     seen.add(id)
   }
+}
+
+/** 满足合并所需的最小表接口（Dexie Table 的结构子集），避免把合并逻辑绑死在具体表类型上。 */
+interface MergeableTable<T> {
+  bulkGet(keys: string[]): Promise<Array<T | undefined>>
+  add(row: T): Promise<unknown>
+  put(row: T): Promise<unknown>
+}
+
+/**
+ * 单表合并：按主键逐条对比。
+ * - 本地没有 → 新增；
+ * - 冲突且导入时间更新（或该表约定导入优先）→ 覆盖；
+ * - 冲突且本地较新或持平 → 跳过（保留本地）。
+ * 本地存在而导入中没有的记录保留不动（合并而非清空覆盖）。
+ */
+async function mergeTable<T>(
+  table: MergeableTable<T>,
+  imported: T[],
+  getId: (row: T) => string,
+  getTimestamp: (row: T) => number,
+  importedWinsOnConflict: boolean,
+): Promise<TableMergeStats> {
+  const existing = await table.bulkGet(imported.map(getId))
+  const stats: TableMergeStats = { added: 0, updated: 0, skipped: 0 }
+  for (let index = 0; index < imported.length; index += 1) {
+    const row = imported[index]!
+    const local = existing[index]
+    if (!local) {
+      await table.add(row)
+      stats.added += 1
+    } else if (importedWinsOnConflict || getTimestamp(row) > getTimestamp(local)) {
+      await table.put(row)
+      stats.updated += 1
+    } else {
+      stats.skipped += 1
+    }
+  }
+  return stats
 }

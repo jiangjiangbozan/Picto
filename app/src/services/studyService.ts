@@ -66,6 +66,17 @@ export const studyService = {
     return database.cards.get(entryId)
   },
 
+  /** 累计评分次数（统计页概览）。 */
+  async getTotalReviewCount(): Promise<number> {
+    return database.reviewLogs.count()
+  },
+
+  /** 已学词数：有至少一次评分记录的卡片数（统计页概览）。 */
+  async getLearnedEntryCount(): Promise<number> {
+    const cards = await database.cards.toArray()
+    return cards.filter((card) => card.reps > 0).length
+  },
+
   /** 批量词条的卡片状态，键为 entryId（词包浏览页一次性取齐）。 */
   async getCardsByEntryIds(entryIds: string[]): Promise<Map<string, Card>> {
     const cards = await database.cards.bulkGet(entryIds)
@@ -142,6 +153,57 @@ export const studyService = {
 
   async getSessionReviewLogs(sessionId: string): Promise<ReviewLog[]> {
     return database.reviewLogs.where('sessionId').equals(sessionId).toArray()
+  },
+
+  /** 某词条的复习历史（PRD 6.1「复习历史」P0）：按评分时间倒序。 */
+  async getReviewLogsForEntry(entryId: string): Promise<ReviewLog[]> {
+    const logs = await database.reviewLogs.where('entryId').equals(entryId).toArray()
+    return logs.sort((left, right) => right.reviewedAt - left.reviewedAt)
+  },
+
+  /** 全局最近 N 条复习记录（统计页用），按评分时间倒序。 */
+  async listRecentReviewLogs(limit: number): Promise<ReviewLog[]> {
+    return database.reviewLogs.orderBy('reviewedAt').reverse().limit(limit).toArray()
+  },
+
+  /** 挂起卡片列表（PRD 5.3「孤立卡片」）：词条已失效的 entry 为 undefined。 */
+  async listSuspendedCards(): Promise<Array<{ card: Card; entry: Entry | undefined }>> {
+    const cards = await database.cards.where('state').equals('suspended').toArray()
+    return cards
+      .map((card) => ({ card, entry: getEntry(card.entryId) }))
+      .sort((left, right) => left.card.updatedAt - right.card.updatedAt)
+  },
+
+  /** 删除挂起卡片（用户显式选择）；复习日志是历史事实，保留不动。 */
+  async deleteSuspendedCard(entryId: string): Promise<void> {
+    const card = await database.cards.get(entryId)
+    if (!card) throw new Error(`卡片不存在：${entryId}`)
+    if (card.state !== 'suspended') throw new Error('只能删除挂起状态的卡片')
+    await database.cards.delete(entryId)
+  },
+
+  /**
+   * 重新关联：把失效词条的挂起卡片指向用户选定的新词条。
+   * SRS 成熟度属于旧词，不迁移——为新词条建一张新卡，旧卡删除（历史留在 reviewLogs）。
+   */
+  async reassociateSuspendedCard(oldEntryId: string, newEntryId: string): Promise<void> {
+    if (!getEntry(newEntryId)) throw new Error(`目标词条不存在：${newEntryId}`)
+    await database.transaction('rw', [database.cards], async () => {
+      const old = await database.cards.get(oldEntryId)
+      if (!old) throw new Error(`卡片不存在：${oldEntryId}`)
+      if (old.state !== 'suspended') throw new Error('只能重新关联挂起状态的卡片')
+      await database.cards.delete(oldEntryId)
+      await database.cards.put(createNewCard(newEntryId, Date.now()))
+    })
+  },
+
+  /** 恢复学习：词条仍存在而被挂起的卡片回到复习队列（保留间隔与难度历史），立即到期。 */
+  async resumeSuspendedCard(entryId: string): Promise<void> {
+    const card = await database.cards.get(entryId)
+    if (!card) throw new Error(`卡片不存在：${entryId}`)
+    if (card.state !== 'suspended') throw new Error('只能恢复挂起状态的卡片')
+    const now = Date.now()
+    await database.cards.update(entryId, { state: 'review', dueAt: now, updatedAt: now })
   },
 
   /**

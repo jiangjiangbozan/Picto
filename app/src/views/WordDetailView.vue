@@ -5,7 +5,7 @@
  */
 import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import type { Card } from '@/models/learning'
+import type { Card, Grade, ReviewLog } from '@/models/learning'
 import { getEntry, getExperimentGroup } from '@/packs/environment-60'
 import { notebookService } from '@/services/notebookService'
 import { settingsService } from '@/services/settingsService'
@@ -15,6 +15,8 @@ import { speakEnglish } from '@/utils/speech'
 
 const route = useRoute()
 
+const GRADE_LABELS: Record<Grade, string> = { 1: '忘记', 2: '认识', 3: '秒懂' }
+
 const entryId = computed(() => String(route.params.id))
 const entry = computed(() => getEntry(entryId.value))
 const card = ref<Card | undefined>(undefined)
@@ -22,6 +24,7 @@ const imagesEnabled = ref(true)
 const inNotebook = ref(false)
 const inStudyPlan = ref(false)
 const imageFailed = ref(false)
+const reviewHistory = ref<ReviewLog[]>([])
 
 onMounted(async () => {
   imagesEnabled.value = await settingsService.getImagesEnabled()
@@ -36,12 +39,14 @@ watch(entryId, async () => {
 async function loadStates(): Promise<void> {
   if (!entry.value) return
   card.value = await studyService.getCard(entry.value.id)
-  const [hasEntry, planned] = await Promise.all([
+  const [hasEntry, planned, history] = await Promise.all([
     notebookService.hasEntry(entry.value.id),
     notebookService.isInStudyPlan(entry.value.id),
+    studyService.getReviewLogsForEntry(entry.value.id),
   ])
   inNotebook.value = hasEntry
   inStudyPlan.value = planned
+  reviewHistory.value = history.slice(0, 10)
 }
 
 async function onAddToNotebook(): Promise<void> {
@@ -176,6 +181,22 @@ function displayDueAt(): string {
           <dd class="text-text">{{ card.reps }} 次 · {{ card.lapses }} 次</dd>
         </div>
       </dl>
+    </section>
+
+    <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
+      <h2 class="mb-3 text-base font-semibold">复习历史</h2>
+      <p v-if="reviewHistory.length === 0" class="text-muted">还没有复习记录，去学习页完成第一轮评分吧。</p>
+      <ul v-else class="divide-y divide-border">
+        <li v-for="log in reviewHistory" :key="log.id" class="flex flex-wrap items-center gap-3 py-2">
+          <span class="w-14 rounded-full bg-surface-muted px-2 py-0.5 text-center text-xs text-text">
+            {{ GRADE_LABELS[log.grade] }}
+          </span>
+          <span class="text-muted">
+            {{ formatMonthDay(log.reviewedAt) }} {{ formatClock(log.reviewedAt) }}
+          </span>
+          <span class="ml-auto text-muted">下次复习：{{ formatMonthDay(log.nextDueAt) }} {{ formatClock(log.nextDueAt) }}</span>
+        </li>
+      </ul>
     </section>
   </div>
 </template>

@@ -78,6 +78,12 @@ export const dailyStatsService = {
     return computeStreak(today, days)
   },
 
+  /** 累计学习天数：全部会话归属日（业务时区）去重计数。 */
+  async getTotalStudyDays(): Promise<number> {
+    const sessions = await database.sessions.toArray()
+    return new Set(sessions.map((session) => toSessionDate(session))).size
+  },
+
   /** 最近 12 周日历网格（列=周，行=周一至周日，未来日期为 null）。 */
   async getCalendarGrid(now: number): Promise<ReturnType<typeof buildCalendarGrid>> {
     const today = todayInBusinessZone(now)

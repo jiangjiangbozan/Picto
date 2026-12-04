@@ -107,6 +107,52 @@ describe('评分事务', () => {
   })
 })
 
+describe('挂起卡片人工处理（PRD 5.3 孤立卡片）', () => {
+  async function seedSuspended(): Promise<void> {
+    await database.cards.put({ ...createNewCard('es-001', NOW), state: 'suspended' })
+    await database.cards.put({ ...createNewCard('not-in-pack', NOW), state: 'suspended' })
+  }
+
+  it('重新关联：旧卡删除、为新词条建新卡，SRS 历史不迁移', async () => {
+    await seedSuspended()
+    await studyService.reassociateSuspendedCard('not-in-pack', 'es-002')
+
+    expect(await database.cards.get('not-in-pack')).toBeUndefined()
+    const card = await database.cards.get('es-002')
+    expect(card?.state).toBe('new')
+    expect(card?.reps).toBe(0)
+    expect(card?.dueAt).toBe(0)
+  })
+
+  it('恢复学习：词条仍存在的挂起卡回到复习队列并立即到期', async () => {
+    await seedSuspended()
+    await studyService.resumeSuspendedCard('es-001')
+
+    const card = await database.cards.get('es-001')
+    expect(card?.state).toBe('review')
+    expect(card?.dueAt).toBeGreaterThan(0)
+  })
+
+  it('删除：仅删卡片，复习日志保留；非挂起卡拒绝操作', async () => {
+    await seedSuspended()
+    await database.reviewLogs.add({
+      id: 'log-1',
+      entryId: 'not-in-pack',
+      grade: 2,
+      reviewedAt: NOW,
+      previousDueAt: 0,
+      nextDueAt: NOW,
+      sessionId: 'session-1',
+    })
+    await studyService.deleteSuspendedCard('not-in-pack')
+
+    expect(await database.cards.get('not-in-pack')).toBeUndefined()
+    expect(await database.reviewLogs.count()).toBe(1)
+    await database.cards.put(createNewCard('es-003', NOW))
+    await expect(studyService.deleteSuspendedCard('es-003')).rejects.toThrow('挂起')
+  })
+})
+
 describe('词包版本引导', () => {
   it('首次启动写入词包版本，不产生任何变更', async () => {
     const change = await bootstrapPack()
@@ -269,7 +315,7 @@ describe('数据库版本迁移（PRD 10.3）', () => {
         firstReviewedAt: NOW,
         checkedAt: NOW,
       }),
-    ).rejects.toThrow('recallLogs')
+    ).rejects.toThrow(Dexie.ConstraintError)
     expect(await database.recallLogs.count()).toBe(1)
   })
 })

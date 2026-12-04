@@ -117,23 +117,65 @@ describe('导入校验', () => {
     expect(validated.data.recallLogs).toEqual([])
 
     const result = await backupService.restoreAll(validated)
-    expect(result.dictationLogs).toBe(0)
-    expect(result.recallLogs).toBe(0)
-    expect(await database.dictationLogs.count()).toBe(0)
+    // 合并语义：旧备份不含这两张表 = 不触碰本地记录，保留原样。
+    expect(result.tables.dictationLogs).toEqual({ added: 0, updated: 0, skipped: 0 })
+    expect(result.tables.recallLogs).toEqual({ added: 0, updated: 0, skipped: 0 })
+    expect(await database.dictationLogs.count()).toBe(1)
+    expect(await database.recallLogs.count()).toBe(1)
     expect(await database.cards.count()).toBe(2)
   })
 })
 
-describe('恢复与清空', () => {
-  it('恢复为全量覆盖：导入后库内数据与备份一致', async () => {
+describe('恢复与清空（PRD 9.2 冲突按更新时间处理）', () => {
+  it('全新导入全部为新增；本地多余记录保留（合并而非清空覆盖）', async () => {
     await seed()
     const payload = await backupService.exportAll()
     await database.cards.put(createNewCard('es-003', NOW))
 
     const result = await backupService.restoreAll(payload)
-    expect(result.cards).toBe(2)
+    expect(result.tables.cards).toEqual({ added: 0, updated: 0, skipped: 2 })
     const cards = await database.cards.toArray()
-    expect(cards.map((card) => card.entryId).sort()).toEqual(['es-001', 'es-002'])
+    expect(cards.map((card) => card.entryId).sort()).toEqual(['es-001', 'es-002', 'es-003'])
+  })
+
+  it('卡片冲突按更新时间：导入较新则覆盖，较旧或持平保留本地', async () => {
+    await seed()
+    const payload = await backupService.exportAll()
+    // 备份中 es-001 较新（updatedAt +1）→ 覆盖本地；es-002 较旧 → 跳过。
+    payload.data.cards = payload.data.cards.map((card) =>
+      card.entryId === 'es-001'
+        ? { ...card, updatedAt: card.updatedAt + 1, intervalDays: 7 }
+        : { ...card, updatedAt: card.updatedAt - 1, intervalDays: 99 },
+    )
+    const result = await backupService.restoreAll(payload)
+    expect(result.tables.cards).toEqual({ added: 0, updated: 1, skipped: 1 })
+    expect((await database.cards.get('es-001'))?.intervalDays).toBe(7)
+    expect((await database.cards.get('es-002'))?.intervalDays).toBe(0)
+  })
+
+  it('只追加日志（reviewLogs 等）同 ID 冲突按时间比较，持平跳过', async () => {
+    await database.reviewLogs.add({
+      id: 'log-1',
+      entryId: 'es-001',
+      grade: 2,
+      reviewedAt: NOW,
+      previousDueAt: 0,
+      nextDueAt: NOW,
+      sessionId: 'session-1',
+    })
+    const payload = await backupService.exportAll()
+    const result = await backupService.restoreAll(payload)
+    expect(result.tables.reviewLogs).toEqual({ added: 0, updated: 0, skipped: 1 })
+    expect(await database.reviewLogs.count()).toBe(1)
+  })
+
+  it('settings 无时间字段：冲突以导入值覆盖（恢复意图）', async () => {
+    await seed()
+    const payload = await backupService.exportAll()
+    payload.data.settings = [{ key: 'dailyNewGoal', value: 25 }]
+    const result = await backupService.restoreAll(payload)
+    expect(result.tables.settings).toEqual({ added: 0, updated: 1, skipped: 0 })
+    expect(await database.settings.get('dailyNewGoal')).toEqual({ key: 'dailyNewGoal', value: 25 })
   })
 
   it('恢复后按当前词包校验引用，失效卡片被挂起', async () => {

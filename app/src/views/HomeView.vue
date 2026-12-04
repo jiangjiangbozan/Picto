@@ -150,6 +150,13 @@ onMounted(async () => {
         >
           词包浏览
         </button>
+        <button
+          type="button"
+          class="rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-sm text-text transition-colors duration-200 hover:border-primary"
+          @click="router.push('/stats')"
+        >
+          学习统计
+        </button>
       </div>
     </section>
 

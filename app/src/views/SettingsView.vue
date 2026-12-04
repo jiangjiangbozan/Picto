@@ -4,11 +4,25 @@
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { todayInBusinessZone } from '@/core/dayStats'
+import type { Card } from '@/models/learning'
+import type { Entry } from '@/models/word-pack'
 import { getPack } from '@/packs/environment-60'
-import { backupService, type RestoreResult } from '@/services/backupService'
+import { backupService, type BackupTableName, type RestoreResult } from '@/services/backupService'
 import { settingsService } from '@/services/settingsService'
+import { studyService } from '@/services/studyService'
 
 const pack = getPack()
+
+const TABLE_LABELS: Record<BackupTableName, string> = {
+  cards: '卡片',
+  reviewLogs: '复习记录',
+  notebook: '生词本',
+  sessions: '学习会话',
+  settings: '设置',
+  imageFeedback: '图片反馈',
+  dictationLogs: '听写记录',
+  recallLogs: '回忆检查',
+}
 
 const dailyNewGoal = ref(10)
 const newCardsPaused = ref(false)
@@ -22,12 +36,63 @@ const importResult = ref<RestoreResult | null>(null)
 const clearArmed = ref(false)
 const clearDone = ref(false)
 
+// 孤立卡片（PRD 5.3）：词包升级或导入后失效的挂起卡片，由用户选择删除或重新关联。
+const suspendedCards = ref<Array<{ card: Card; entry: Entry | undefined }>>([])
+const reassignTargets = ref<Record<string, string>>({})
+const suspendedError = ref('')
+
+/** 已有卡片（非挂起）占用的词条不可作为重新关联目标（主键冲突）。 */
+const activeEntryIds = ref(new Set<string>())
+
 onMounted(async () => {
   dailyNewGoal.value = await settingsService.getDailyNewGoal()
   newCardsPaused.value = await settingsService.getNewCardsPaused()
   imagesEnabled.value = await settingsService.getImagesEnabled()
   restDays.value = [...(await settingsService.getRestDays())]
+  await loadSuspendedCards()
 })
+
+async function loadSuspendedCards(): Promise<void> {
+  suspendedCards.value = await studyService.listSuspendedCards()
+  const cardsByEntry = await studyService.getCardsByEntryIds(pack.entries.map((entry) => entry.id))
+  activeEntryIds.value = new Set(cardsByEntry.keys())
+  reassignTargets.value = {}
+}
+
+async function onResumeSuspended(entryId: string): Promise<void> {
+  suspendedError.value = ''
+  try {
+    await studyService.resumeSuspendedCard(entryId)
+    await loadSuspendedCards()
+  } catch (error) {
+    suspendedError.value = error instanceof Error ? error.message : String(error)
+  }
+}
+
+async function onDeleteSuspended(card: Card): Promise<void> {
+  suspendedError.value = ''
+  const label = card.entryId
+  if (!window.confirm(`删除该挂起卡片（${label}）？其复习日志会作为历史保留。`)) return
+  try {
+    await studyService.deleteSuspendedCard(card.entryId)
+    await loadSuspendedCards()
+  } catch (error) {
+    suspendedError.value = error instanceof Error ? error.message : String(error)
+  }
+}
+
+async function onReassignSuspended(oldEntryId: string): Promise<void> {
+  suspendedError.value = ''
+  const newEntryId = reassignTargets.value[oldEntryId]
+  if (!newEntryId) return
+  if (!window.confirm(`把挂起卡片 ${oldEntryId} 重新关联到 ${newEntryId}？旧卡片的 SRS 进度不迁移。`)) return
+  try {
+    await studyService.reassociateSuspendedCard(oldEntryId, newEntryId)
+    await loadSuspendedCards()
+  } catch (error) {
+    suspendedError.value = error instanceof Error ? error.message : String(error)
+  }
+}
 
 async function savePlan(): Promise<void> {
   saving.value = true
@@ -73,17 +138,32 @@ async function importData(event: Event): Promise<void> {
   try {
     const payload = backupService.validateBackup(JSON.parse(await file.text()))
     const confirmed = window.confirm(
-      '导入将覆盖当前全部学习数据。导入前会自动下载一份当前数据备份，是否继续？',
+      '导入按“更新时间”逐条合并：冲突记录较新者保留，本地多出的记录不会删除。导入前会自动下载一份当前数据备份，是否继续？',
     )
     if (!confirmed) return
-    // 覆盖前自动备份（PRD 9.2）：先导出并下载当前数据，再执行恢复。
+    // 合并前自动备份（PRD 9.2）：先导出并下载当前数据，再执行合并恢复。
     backupService.downloadBackup(await backupService.exportAll())
     importResult.value = await backupService.restoreAll(payload)
+    await loadSuspendedCards()
   } catch (error) {
     importError.value = error instanceof Error ? error.message : '导入失败：文件无法解析'
   } finally {
     input.value = ''
   }
+}
+
+function mergeTotals(result: RestoreResult): { added: number; updated: number; skipped: number } {
+  const totals = { added: 0, updated: 0, skipped: 0 }
+  for (const table of Object.keys(result.tables) as BackupTableName[]) {
+    totals.added += result.tables[table].added
+    totals.updated += result.tables[table].updated
+    totals.skipped += result.tables[table].skipped
+  }
+  return totals
+}
+
+function tableLabel(name: string): string {
+  return TABLE_LABELS[name as BackupTableName] ?? name
 }
 
 async function clearData(): Promise<void> {
@@ -94,6 +174,7 @@ async function clearData(): Promise<void> {
   await backupService.clearAll()
   clearArmed.value = false
   clearDone.value = true
+  await loadSuspendedCards()
 }
 </script>
 
@@ -185,13 +266,21 @@ async function clearData(): Promise<void> {
         </label>
       </div>
       <p v-if="importError" class="mb-3 text-sm text-danger">{{ importError }}</p>
-      <div v-if="importResult" class="mb-3 text-sm text-text">
+      <div v-if="importResult" class="mb-3 space-y-2 text-sm text-text">
         <p>
-          导入完成：卡片 {{ importResult.cards }} 张、复习记录 {{ importResult.reviewLogs }} 条、
-          会话 {{ importResult.sessions }} 个、图片反馈 {{ importResult.imageFeedback }} 条。
+          合并完成：新增 {{ mergeTotals(importResult).added }} 条 ·
+          覆盖 {{ mergeTotals(importResult).updated }} 条 ·
+          保留本地 {{ mergeTotals(importResult).skipped }} 条（较新或持平）
         </p>
+        <ul class="space-y-1 text-muted">
+          <li v-for="(stats, table) in importResult.tables" :key="table">
+            <template v-if="stats.added || stats.updated || stats.skipped">
+              {{ tableLabel(table) }}：新增 {{ stats.added }} · 覆盖 {{ stats.updated }} · 跳过 {{ stats.skipped }}
+            </template>
+          </li>
+        </ul>
         <p v-if="importResult.suspendedEntryIds.length" class="text-warn">
-          有 {{ importResult.suspendedEntryIds.length }} 张卡片因词条已不在当前词包而被挂起。
+          有 {{ importResult.suspendedEntryIds.length }} 张卡片因词条已不在当前词包而被挂起，见下方「孤立卡片」。
         </p>
       </div>
 
@@ -223,6 +312,68 @@ async function clearData(): Promise<void> {
         </div>
         <p v-if="clearDone" class="mt-3 text-sm text-success">本地数据已清空</p>
       </div>
+    </section>
+
+    <section v-if="suspendedCards.length" class="rounded-2xl border border-border bg-surface p-5">
+      <h2 class="mb-1 text-base font-semibold">孤立卡片</h2>
+      <p class="mb-4 text-sm text-muted">
+        这些卡片引用的词条已不在当前词包中。删除或重新关联由你决定，复习日志不会被静默丢弃。
+      </p>
+      <ul class="space-y-3">
+        <li
+          v-for="item in suspendedCards"
+          :key="item.card.entryId"
+          class="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-surface-muted p-3 text-sm"
+        >
+          <span class="font-semibold text-text">
+            {{ item.entry ? item.entry.lemma : item.card.entryId }}
+            <span v-if="!item.entry" class="ml-1 font-normal text-warn">词条已失效</span>
+          </span>
+          <span v-if="item.entry" class="text-muted">{{ item.entry.meaningZh }}</span>
+
+          <span class="ml-auto flex flex-wrap items-center gap-2">
+            <button
+              v-if="item.entry"
+              type="button"
+              class="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs text-text transition-colors duration-200 hover:border-primary"
+              @click="onResumeSuspended(item.card.entryId)"
+            >
+              恢复学习
+            </button>
+
+            <select
+              v-model="reassignTargets[item.card.entryId]"
+              class="max-w-56 rounded-lg border border-border bg-surface px-2 py-1.5 text-xs text-text"
+              aria-label="选择要重新关联的词条"
+            >
+              <option value="">重新关联到…</option>
+              <option
+                v-for="entry in pack.entries.filter((candidate) => !activeEntryIds.has(candidate.id))"
+                :key="entry.id"
+                :value="entry.id"
+              >
+                {{ entry.lemma }}（{{ entry.meaningZh }}）
+              </option>
+            </select>
+            <button
+              type="button"
+              class="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs text-text disabled:opacity-50"
+              :disabled="!reassignTargets[item.card.entryId]"
+              @click="onReassignSuspended(item.card.entryId)"
+            >
+              确认关联
+            </button>
+            <button
+              type="button"
+              class="rounded-lg border border-danger bg-surface px-3 py-1.5 text-xs text-danger"
+              @click="onDeleteSuspended(item.card)"
+            >
+              删除
+            </button>
+          </span>
+        </li>
+      </ul>
+      <p v-if="suspendedError" class="mt-3 text-sm text-danger">{{ suspendedError }}</p>
     </section>
 
     <section class="rounded-2xl border border-border bg-surface p-5 text-sm text-muted">

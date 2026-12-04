@@ -2,13 +2,15 @@
 // 学习页（PRD 4.3 / 5.3）：
 // 进入即创建或恢复会话；刷新 / 重新打开时若存在未结束会话，提示“继续上次学习 / 重新开始”。
 // 键盘快捷键：Space 翻面、1/2/3 评分（翻面后）、R 重播发音；输入框聚焦时不生效（PRD 6.1）。
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import StudyCard from '@/components/study/StudyCard.vue'
 import type { SessionMode } from '@/models/learning'
 import { notebookService } from '@/services/notebookService'
 import { settingsService } from '@/services/settingsService'
+import { studyService } from '@/services/studyService'
 import { useStudyStore } from '@/stores/study'
+import { formatClock, formatMonthDay } from '@/utils/datetime'
 import { speakEnglish } from '@/utils/speech'
 
 const route = useRoute()
@@ -82,6 +84,26 @@ function onKeydown(event: KeyboardEvent): void {
 
 // 图片开关（PRD 4.6：用户可关闭图片节省流量），学习页挂载时读取一次。
 const showImage = ref(true)
+
+// 小结展示下一次复习时间（PRD 4.2）：到期未复习优先，其次最近一次未来到期。
+const nextDue = ref<{ dueAt: number; count: number } | null>(null)
+const overdueCount = ref(0)
+
+watch(
+  () => store.phase,
+  async (phase) => {
+    if (phase !== 'finished') return
+    const now = Date.now()
+    const [upcoming, due] = await Promise.all([studyService.getUpcomingDueCards(now), studyService.getDueCounts(now)])
+    overdueCount.value = due.learning + due.review
+    if (upcoming.length === 0) {
+      nextDue.value = null
+      return
+    }
+    const earliest = upcoming.reduce((min, item) => Math.min(min, item.dueAt), upcoming[0]!.dueAt)
+    nextDue.value = { dueAt: earliest, count: upcoming.length }
+  },
+)
 
 onMounted(async () => {
   window.addEventListener('keydown', onKeydown)
@@ -196,6 +218,17 @@ onBeforeUnmount(() => {
           <span class="text-muted">{{ entry.meaningZh }}</span>
         </li>
       </ul>
+    </section>
+
+    <section class="rounded-lg bg-surface-muted px-4 py-3 text-sm">
+      <p v-if="overdueCount > 0" class="text-text">
+        还有 <strong>{{ overdueCount }}</strong> 张到期卡待复习，现在就可以开始。
+      </p>
+      <p v-else-if="nextDue" class="text-text">
+        下一次复习：{{ formatMonthDay(nextDue.dueAt) }} {{ formatClock(nextDue.dueAt) }}
+        <span class="text-muted">（共 {{ nextDue.count }} 张到期）</span>
+      </p>
+      <p v-else class="text-muted">暂无待复习卡片，今天可以休息了。</p>
     </section>
 
     <RouterLink

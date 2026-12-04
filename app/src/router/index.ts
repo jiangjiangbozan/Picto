@@ -45,6 +45,11 @@ const router = createRouter({
       name: 'recall',
       component: () => import('@/views/RecallView.vue'),
     },
+    {
+      path: '/stats',
+      name: 'stats',
+      component: () => import('@/views/StatsView.vue'),
+    },
   ],
 })
 

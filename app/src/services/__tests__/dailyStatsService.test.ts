@@ -112,4 +112,14 @@ describe('每日统计聚合', () => {
     const classifications = await dailyStatsService.getClassifications(today, today)
     expect(classifications.get(today)).toBe('idle')
   })
+
+  it('累计学习天数按会话归属日去重', async () => {
+    const dayStart = startOfToday(NOW)
+    await database.sessions.bulkAdd([
+      makeSession('s-a', dayStart, dayStart + 3_600_000, 'review', 10, 8),
+      makeSession('s-b', dayStart + 3_600_000, dayStart + 3_600_000 + 600_000, 'light', 5, 5),
+      makeSession('s-c', dayStart - 2 * 86_400_000, dayStart - 2 * 86_400_000 + 300_000, 'review', 5, 2),
+    ])
+    expect(await dailyStatsService.getTotalStudyDays()).toBe(2)
+  })
 })
