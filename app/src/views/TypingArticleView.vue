@@ -84,7 +84,8 @@ function stopTicker(): void {
 }
 
 function focusInput(): void {
-  nextTick(() => hiddenInput.value?.focus())
+  // preventScroll：隐藏输入框聚焦不应引起页面滚动（否则会滚到输入框所在位置，看不到文章开头）。
+  nextTick(() => hiddenInput.value?.focus({ preventScroll: true }))
 }
 
 function onInput(): void {
@@ -229,6 +230,20 @@ onBeforeUnmount(stopTicker)
         class="typing-surface relative cursor-text rounded-2xl border border-border bg-surface p-6"
         @click="focusInput"
       >
+        <!-- 隐藏输入框只用于捕获按键，放在区块最顶部（绝对定位到左上角），
+             避免浏览器「聚焦滚动」把页面滚到文章末尾。 -->
+        <input
+          ref="hiddenInput"
+          v-model="input"
+          type="text"
+          class="absolute left-0 top-0 h-px w-px opacity-0"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          aria-label="打字输入（隐藏）"
+          @input="onInput"
+        />
         <h2 class="mb-3 text-base font-semibold">{{ article.title }}</h2>
         <p class="select-none whitespace-pre-wrap font-mono text-2xl leading-relaxed tracking-wide">
           <span
@@ -242,19 +257,6 @@ onBeforeUnmount(stopTicker)
             }"
           >{{ item.ch }}</span>
         </p>
-        <!-- 隐藏输入框只用于捕获按键；视觉呈现由上方覆盖式文字完成。 -->
-        <input
-          ref="hiddenInput"
-          v-model="input"
-          type="text"
-          class="absolute h-px w-px opacity-0"
-          autocomplete="off"
-          autocapitalize="off"
-          autocorrect="off"
-          spellcheck="false"
-          aria-label="打字输入（隐藏）"
-          @input="onInput"
-        />
         <div class="mt-4 flex items-center justify-between text-xs text-muted">
           <p>点击任意位置开始打字；输入与原文不一致的字符会变红并降低准确率。</p>
           <button

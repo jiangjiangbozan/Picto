@@ -90,7 +90,8 @@ function stopTicker(): void {
 }
 
 function focusInput(): void {
-  nextTick(() => hiddenInput.value?.focus())
+  // preventScroll：隐藏输入框聚焦不应引起页面滚动。
+  nextTick(() => hiddenInput.value?.focus({ preventScroll: true }))
 }
 
 function onInput(): void {
@@ -245,6 +246,20 @@ onBeforeUnmount(stopTicker)
         class="typing-surface relative cursor-text rounded-2xl border border-border bg-surface p-8"
         @click="focusInput"
       >
+        <!-- 隐藏输入框只用于捕获按键，放在区块最顶部，避免聚焦滚动。 -->
+        <input
+          ref="hiddenInput"
+          v-model="input"
+          type="text"
+          class="absolute left-0 top-0 h-px w-px opacity-0"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          aria-label="单词输入（隐藏）"
+          @input="onInput"
+          @keydown="onKeydown"
+        />
         <p class="mb-1 text-center text-2xl font-bold text-text">{{ current?.meaningZh }}</p>
         <p class="mb-6 text-center text-sm text-muted">{{ current?.pos }} · 打出对应的英文单词（不分大小写）</p>
         <p class="select-none text-center font-mono text-4xl tracking-widest">
@@ -259,20 +274,6 @@ onBeforeUnmount(stopTicker)
             }"
           >{{ item.ch }}</span>
         </p>
-        <!-- 隐藏输入框只用于捕获按键；视觉呈现由上方覆盖式字符完成。 -->
-        <input
-          ref="hiddenInput"
-          v-model="input"
-          type="text"
-          class="absolute h-px w-px opacity-0"
-          autocomplete="off"
-          autocapitalize="off"
-          autocorrect="off"
-          spellcheck="false"
-          aria-label="单词输入（隐藏）"
-          @input="onInput"
-          @keydown="onKeydown"
-        />
         <p class="mt-6 text-center text-xs text-muted">点击任意位置开始打字；完全打对自动进入下一词，回车跳过当前词。</p>
       </section>
     </template>
