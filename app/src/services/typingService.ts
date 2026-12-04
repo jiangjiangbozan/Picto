@@ -27,11 +27,13 @@ export interface TypingSessionInput {
 export const typingService = {
   /** 记录一次练习（含中途提前结束的文章练习）。 */
   async submitLog(input: TypingSessionInput): Promise<TypingLog> {
+    // errorCounts 可能来自 Vue 响应式 Proxy，IndexedDB 结构化克隆不支持 Proxy，
+    // 必须先展开成普通对象再入库（DataCloneError 的来源）。
     const log: TypingLog = {
       id: crypto.randomUUID(),
       createdAt: Date.now(),
       ...input,
-      ...(input.errorCounts ? { errorCounts: input.errorCounts } : {}),
+      ...(input.errorCounts ? { errorCounts: { ...input.errorCounts } } : {}),
     }
     await database.typingLogs.add(log)
     return log

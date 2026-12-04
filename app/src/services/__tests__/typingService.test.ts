@@ -31,6 +31,14 @@ describe('typingService', () => {
     expect(await database.typingLogs.count()).toBe(1)
   })
 
+  it('submitLog 接受 Proxy 包装的 errorCounts（展开成普通对象，避免 DataCloneError）', async () => {
+    const proxy = new Proxy({ e: 2 }, {})
+    const log = await typingService.submitLog({ ...base, mode: 'word', sourceId: '10', errorCounts: proxy })
+    expect(log.errorCounts).toEqual({ e: 2 })
+    const stored = await database.typingLogs.get(log.id)
+    expect(stored?.errorCounts).toEqual({ e: 2 })
+  })
+
   it('getTotals 汇总总数、最好与平均', async () => {
     await typingService.submitLog({ ...base, mode: 'word', sourceId: '10', wpm: 20, accuracy: 0.8 })
     await typingService.submitLog({ ...base, mode: 'word', sourceId: '10', wpm: 40, accuracy: 1 })
