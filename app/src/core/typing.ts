@@ -28,6 +28,15 @@ export function isWordCorrect(typed: string, target: string): boolean {
 }
 
 /**
+ * 单个字符是否打对（用于逐字符着色）：空串或不匹配返回 false。
+ * ignoreCase 为 true 时大小写不敏感（单词模式），false 时逐字符严格比对（文章模式，含空格与标点）。
+ */
+export function isCharMatch(typedChar: string, targetChar: string, ignoreCase: boolean): boolean {
+  if (typedChar.length !== 1 || targetChar.length !== 1) return false
+  return ignoreCase ? typedChar.toLowerCase() === targetChar.toLowerCase() : typedChar === targetChar
+}
+
+/**
  * 由已累计的正确/敲击字符数与耗时计算即时速度指标。
  * 尚未开始（0 分钟）时 WPM 记 0，避免除零。
  */

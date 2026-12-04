@@ -1,13 +1,14 @@
 <script setup lang="ts">
 /**
- * @description 文章打字练习：打雅思风格原创短文，实时显示速度与准确率。
- * 首个按键开始计时；全部打对自动完成，也可中途「结束并保存」提前收尾。
- * 正确前缀高亮为绿色，当前待打字符高亮为黄色。
+ * @description 文章打字练习（覆盖式，无输入框）：直接对着原文打字，
+ * 打对的字符变绿、打错的变红、当前位置高亮，支持空格与标点。
+ * 隐藏输入框只负责捕获按键；首个按键开始计时，速度（WPM）与准确率实时更新。
+ * 全部打对自动完成，也可中途「结束并保存」。
  */
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import rawArticles from '@/packs/typing-articles.json'
-import { computeTypingStats, countMatchedPrefix } from '@/core/typing'
+import { computeTypingStats, isCharMatch } from '@/core/typing'
 import { settingsService } from '@/services/settingsService'
 import { typingService } from '@/services/typingService'
 
@@ -18,6 +19,11 @@ interface TypingArticle {
   qualityStatus: string
   description: string
   text: string
+}
+
+interface RenderChar {
+  ch: string
+  state: 'correct' | 'wrong' | 'current' | 'rest'
 }
 
 const articles = ref<TypingArticle[]>((rawArticles as { articles: TypingArticle[] }).articles)
@@ -33,25 +39,27 @@ const lastWpm = ref(0)
 const lastAccuracy = ref(0)
 const goal = ref(0)
 const errorMessage = ref('')
+const hiddenInput = ref<HTMLInputElement | null>(null)
 let ticker: ReturnType<typeof setInterval> | undefined
 let lastInputValue = ''
 
-const matchedCount = computed(() => countMatchedPrefix(input.value, article.value?.text ?? ''))
-
-/** 展示文本三段：已正确输入（绿）、当前待打字符（黄）、剩余（灰）。 */
-const displayParts = computed(() => {
+/** 逐字符渲染：已打位置用「打出的字符」覆盖原文，按对错着色；当前位置高亮。 */
+const renderChars = computed<RenderChar[]>(() => {
   const text = article.value?.text ?? ''
-  const matched = matchedCount.value
-  return {
-    done: text.slice(0, matched),
-    currentChar: text.slice(matched, matched + 1),
-    rest: text.slice(matched + 1),
-  }
+  const typed = input.value
+  return [...text].map((ch, index) => {
+    if (index < typed.length) {
+      const typedChar = typed[index] ?? ch
+      return { ch: typedChar, state: isCharMatch(typedChar, ch, false) ? 'correct' : 'wrong' }
+    }
+    if (index === typed.length) return { ch, state: 'current' }
+    return { ch, state: 'rest' }
+  })
 })
 
 const progress = computed(() => {
   const text = article.value?.text ?? ''
-  return text.length > 0 ? Math.round((matchedCount.value / text.length) * 100) : 0
+  return text.length > 0 ? Math.round((input.value.length / text.length) * 100) : 0
 })
 
 const liveStats = computed(() => computeTypingStats(correctChars.value, totalChars.value, elapsedMs()))
@@ -75,20 +83,32 @@ function stopTicker(): void {
   ticker = undefined
 }
 
+function focusInput(): void {
+  nextTick(() => hiddenInput.value?.focus())
+}
+
 function onInput(): void {
-  const target = article.value?.text ?? ''
-  const matchedBefore = countMatchedPrefix(lastInputValue, target)
-  const matchedAfter = countMatchedPrefix(input.value, target)
+  const text = article.value?.text ?? ''
+  // 超出原文长度的输入截断，多出的字符按错误计。
+  if (input.value.length > text.length) {
+    errors.value += input.value.length - text.length
+    totalChars.value += input.value.length - text.length
+    input.value = input.value.slice(0, text.length)
+    lastInputValue = input.value
+  }
   startTimerIfNeeded()
   const delta = input.value.length - lastInputValue.length
   if (delta > 0) {
     totalChars.value += delta
-    const gained = Math.max(0, matchedAfter - matchedBefore)
-    correctChars.value += gained
-    errors.value += delta - gained
+    for (let index = lastInputValue.length; index < input.value.length; index += 1) {
+      const typedChar = input.value[index] ?? ''
+      const targetChar = text[index] ?? ''
+      if (isCharMatch(typedChar, targetChar, false)) correctChars.value += 1
+      else errors.value += 1
+    }
   }
   lastInputValue = input.value
-  if (article.value && input.value === article.value.text) {
+  if (article.value && input.value === text) {
     finishSession()
   }
 }
@@ -131,6 +151,7 @@ function pickArticle(selected: TypingArticle): void {
   lastAccuracy.value = 0
   errorMessage.value = ''
   stopTicker()
+  focusInput()
 }
 
 onMounted(async () => {
@@ -198,28 +219,44 @@ onBeforeUnmount(stopTicker)
       <div class="flex items-center justify-between text-sm text-muted">
         <span>进度 {{ progress }}%</span>
         <span>
-          速度 {{ liveStats.wpm }} WPM · 准确率 {{ Math.round(liveStats.accuracy * 100) }}%（目标 {{ goal }} WPM）
+          速度 <strong class="text-text">{{ liveStats.wpm }}</strong> WPM ·
+          准确率 <strong class="text-text">{{ Math.round(liveStats.accuracy * 100) }}%</strong>
+          <span class="ml-2">（目标 {{ goal }} WPM）</span>
         </span>
       </div>
 
-      <section class="rounded-2xl border border-border bg-surface p-6">
+      <section
+        class="typing-surface relative cursor-text rounded-2xl border border-border bg-surface p-6"
+        @click="focusInput"
+      >
         <h2 class="mb-3 text-base font-semibold">{{ article.title }}</h2>
-        <p class="mb-4 whitespace-pre-wrap font-mono text-base leading-relaxed">
-          <span class="text-success">{{ displayParts.done }}</span><span class="bg-warn/30 text-text">{{ displayParts.currentChar }}</span><span class="text-muted">{{ displayParts.rest }}</span>
+        <p class="select-none whitespace-pre-wrap font-mono text-2xl leading-relaxed tracking-wide">
+          <span
+            v-for="(item, index) in renderChars"
+            :key="index"
+            :class="{
+              'text-success': item.state === 'correct',
+              'text-danger bg-danger/10 rounded-sm': item.state === 'wrong',
+              'text-text border-b-2 border-primary': item.state === 'current',
+              'text-muted': item.state === 'rest',
+            }"
+          >{{ item.ch }}</span>
         </p>
-        <textarea
+        <!-- 隐藏输入框只用于捕获按键；视觉呈现由上方覆盖式文字完成。 -->
+        <input
+          ref="hiddenInput"
           v-model="input"
-          rows="4"
-          class="w-full rounded-xl border border-border bg-surface-muted px-4 py-3 font-mono text-base text-text"
+          type="text"
+          class="absolute h-px w-px opacity-0"
           autocomplete="off"
           autocapitalize="off"
           autocorrect="off"
           spellcheck="false"
-          aria-label="打字输入区"
+          aria-label="打字输入（隐藏）"
           @input="onInput"
         />
-        <div class="mt-3 flex items-center justify-between">
-          <p class="text-xs text-muted">打完全文自动完成；输入与原文不一致的字符会降低准确率。</p>
+        <div class="mt-4 flex items-center justify-between text-xs text-muted">
+          <p>点击任意位置开始打字；输入与原文不一致的字符会变红并降低准确率。</p>
           <button
             type="button"
             class="rounded-lg border border-border bg-surface-muted px-4 py-2 text-sm text-text transition-colors duration-200 hover:border-primary"

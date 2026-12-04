@@ -1,6 +1,6 @@
 // 打字练习核心纯函数测试：前缀匹配、大小写不敏感判定、速度/准确率口径与平均值。
 import { describe, expect, it } from 'vitest'
-import { computeAverage, computeTypingStats, countMatchedPrefix, isWordCorrect } from '@/core/typing'
+import { computeAverage, computeTypingStats, countMatchedPrefix, isCharMatch, isWordCorrect } from '@/core/typing'
 
 describe('countMatchedPrefix', () => {
   it('统计与目标串一致的连续前缀长度', () => {
@@ -24,6 +24,26 @@ describe('isWordCorrect', () => {
     expect(isWordCorrect('apple', 'apple')).toBe(true)
     expect(isWordCorrect('apples', 'apple')).toBe(false)
     expect(isWordCorrect('', 'apple')).toBe(false)
+  })
+})
+
+describe('isCharMatch', () => {
+  it('文章模式：严格逐字符比对（区分大小写，支持空格与标点）', () => {
+    expect(isCharMatch('a', 'a', false)).toBe(true)
+    expect(isCharMatch('A', 'a', false)).toBe(false)
+    expect(isCharMatch(' ', ' ', false)).toBe(true)
+    expect(isCharMatch(',', ',', false)).toBe(true)
+    expect(isCharMatch('.', ',', false)).toBe(false)
+  })
+
+  it('单词模式：大小写不敏感', () => {
+    expect(isCharMatch('A', 'a', true)).toBe(true)
+    expect(isCharMatch('b', 'a', true)).toBe(false)
+  })
+
+  it('非单字符输入不匹配', () => {
+    expect(isCharMatch('', 'a', false)).toBe(false)
+    expect(isCharMatch('ab', 'a', false)).toBe(false)
   })
 })
 

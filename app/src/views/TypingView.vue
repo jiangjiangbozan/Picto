@@ -85,14 +85,14 @@ function accuracyText(accuracy: number): string {
         class="rounded-2xl border border-border bg-surface p-5 no-underline transition-colors duration-200 hover:border-primary"
       >
         <h2 class="mb-1 text-base font-semibold text-text">单词模式</h2>
-        <p class="text-sm text-muted">随机抽取词库单词，按中文释义打出英文拼写，每轮 10 词。</p>
+        <p class="text-sm text-muted">按中文释义打出英文单词，覆盖式逐字着色，每轮 10 词。</p>
       </RouterLink>
       <RouterLink
         to="/typing/article"
         class="rounded-2xl border border-border bg-surface p-5 no-underline transition-colors duration-200 hover:border-primary"
       >
         <h2 class="mb-1 text-base font-semibold text-text">文章模式</h2>
-        <p class="text-sm text-muted">打雅思风格原创短文，适合练习连续输入的节奏与标点。</p>
+        <p class="text-sm text-muted">对着原文直接打字，覆盖式逐字着色，支持空格与标点。</p>
       </RouterLink>
     </section>
 

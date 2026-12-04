@@ -1,18 +1,24 @@
 <script setup lang="ts">
 /**
- * @description 单词打字练习：按中文释义打出英文单词，每轮 10 词。
- * 首个按键开始计时，输入时实时更新速度（WPM）与准确率，回车确认。
- * 确认正确进入下一词；打错按错键计入错误，回车确认错误也计入。
+ * @description 单词打字练习（覆盖式，无输入框）：看中文释义打英文单词，
+ * 打出的字符覆盖在单词上：正确变绿、错误变红、当前位置高亮（大小写不敏感）。
+ * 隐藏输入框只负责捕获按键；首个按键开始计时，速度与准确率实时更新。
+ * 完全打对自动进入下一词；打错可按退格修正，或回车跳过（计错误）。
  */
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { Entry } from '@/models/word-pack'
-import { computeTypingStats, countMatchedPrefix, isWordCorrect } from '@/core/typing'
+import { computeTypingStats, isCharMatch, isWordCorrect } from '@/core/typing'
 import { getPack } from '@/packs/environment-60'
 import { settingsService } from '@/services/settingsService'
 import { typingService } from '@/services/typingService'
 
 const ROUND_SIZE = 10
+
+interface RenderChar {
+  ch: string
+  state: 'correct' | 'wrong' | 'current' | 'rest'
+}
 
 const pack = getPack()
 
@@ -30,14 +36,27 @@ const lastWpm = ref(0)
 const lastAccuracy = ref(0)
 const goal = ref(0)
 const errorMessage = ref('')
+const hiddenInput = ref<HTMLInputElement | null>(null)
 let ticker: ReturnType<typeof setInterval> | undefined
-/** 上一次输入框内容，用于计算本次敲击的增量（支持删除重打）。 */
 let lastInputValue = ''
 
 const current = computed<Entry | undefined>(() => round.value[currentIndex.value])
 const progress = computed(() => `${currentIndex.value + 1} / ${round.value.length}`)
-
 const liveStats = computed(() => computeTypingStats(correctChars.value, totalChars.value, elapsedMs()))
+
+/** 逐字符渲染当前单词：已打位置显示打出的字符（大小写不敏感判色），其余显示原文。 */
+const renderChars = computed<RenderChar[]>(() => {
+  const target = current.value?.lemma ?? ''
+  const typed = input.value
+  return [...target].map((ch, index) => {
+    if (index < typed.length) {
+      const typedChar = typed[index] ?? ch
+      return { ch: typedChar, state: isCharMatch(typedChar, ch, true) ? 'correct' : 'wrong' }
+    }
+    if (index === typed.length) return { ch, state: 'current' }
+    return { ch, state: 'rest' }
+  })
+})
 
 function elapsedMs(): number {
   return startedAt.value > 0 ? now.value - startedAt.value : 0
@@ -70,37 +89,60 @@ function stopTicker(): void {
   ticker = undefined
 }
 
+function focusInput(): void {
+  nextTick(() => hiddenInput.value?.focus())
+}
+
 function onInput(): void {
   const target = current.value?.lemma ?? ''
-  const matchedBefore = countMatchedPrefix(lastInputValue, target)
-  const matchedAfter = countMatchedPrefix(input.value, target)
+  // 超出单词长度的输入截断，多出的字符按错误计。
+  if (input.value.length > target.length) {
+    const overflow = input.value.length - target.length
+    errors.value += overflow
+    totalChars.value += overflow
+    input.value = input.value.slice(0, target.length)
+    lastInputValue = input.value
+  }
   startTimerIfNeeded()
   const delta = input.value.length - lastInputValue.length
   if (delta > 0) {
-    // 本次新增敲击字符数：每个新字符都计入敲击总数，其中与目标一致的部分计入正确数。
     totalChars.value += delta
-    const gained = Math.max(0, matchedAfter - matchedBefore)
-    correctChars.value += gained
-    errors.value += delta - gained
+    for (let index = lastInputValue.length; index < input.value.length; index += 1) {
+      const typedChar = input.value[index] ?? ''
+      const targetChar = target[index] ?? ''
+      if (isCharMatch(typedChar, targetChar, true)) correctChars.value += 1
+      else errors.value += 1
+    }
   }
   lastInputValue = input.value
+  // 打满单词长度且完全正确 → 自动进入下一词（与在线打字测试一致）。
+  if (input.value.length === target.length && isWordCorrect(input.value, target)) {
+    advance()
+  }
+}
+
+function advance(): void {
+  if (currentIndex.value + 1 >= round.value.length) {
+    finishRound()
+  } else {
+    currentIndex.value += 1
+    input.value = ''
+    lastInputValue = ''
+  }
 }
 
 function onKeydown(event: KeyboardEvent): void {
   if (event.key !== 'Enter') return
+  event.preventDefault()
   const target = current.value?.lemma ?? ''
   startTimerIfNeeded()
   if (isWordCorrect(input.value, target)) {
-    if (currentIndex.value + 1 >= round.value.length) {
-      finishRound()
-    } else {
-      currentIndex.value += 1
-      input.value = ''
-      lastInputValue = ''
-    }
+    advance()
   } else {
+    // 打错或未打满时回车：跳过该词并计一次错误。
     errors.value += 1
     wrongWordCount.value += 1
+    advance()
   }
 }
 
@@ -143,6 +185,7 @@ function restart(): void {
   errorMessage.value = ''
   lastInputValue = ''
   stopTicker()
+  focusInput()
 }
 
 onMounted(async () => {
@@ -167,7 +210,7 @@ onBeforeUnmount(stopTicker)
           速度 <strong class="text-2xl">{{ lastWpm }}</strong> WPM ·
           准确率 <strong class="text-2xl">{{ Math.round(lastAccuracy * 100) }}%</strong>
         </p>
-        <p class="mb-1 text-muted">错误 {{ errors }} 次（含拼错词 {{ wrongWordCount }} 个）</p>
+        <p class="mb-1 text-muted">错误 {{ errors }} 次（含跳过的词 {{ wrongWordCount }} 个）</p>
         <p class="mb-4">
           <span v-if="lastWpm >= goal" class="text-success">已达目标 {{ goal }} WPM</span>
           <span v-else class="text-muted">目标 {{ goal }} WPM，还差 {{ Math.max(0, goal - lastWpm) }}</span>
@@ -192,26 +235,45 @@ onBeforeUnmount(stopTicker)
       <div class="flex items-center justify-between text-sm text-muted">
         <span>第 {{ progress }} 词</span>
         <span>
-          速度 {{ liveStats.wpm }} WPM · 准确率 {{ Math.round(liveStats.accuracy * 100) }}%（目标 {{ goal }} WPM）
+          速度 <strong class="text-text">{{ liveStats.wpm }}</strong> WPM ·
+          准确率 <strong class="text-text">{{ Math.round(liveStats.accuracy * 100) }}%</strong>
+          <span class="ml-2">（目标 {{ goal }} WPM）</span>
         </span>
       </div>
 
-      <section v-if="current" class="rounded-2xl border border-border bg-surface p-6">
-        <p class="mb-1 text-center text-2xl font-bold text-text">{{ current.meaningZh }}</p>
-        <p class="mb-4 text-center text-sm text-muted">{{ current.pos }} · 打出对应的英文单词</p>
+      <section
+        class="typing-surface relative cursor-text rounded-2xl border border-border bg-surface p-8"
+        @click="focusInput"
+      >
+        <p class="mb-1 text-center text-2xl font-bold text-text">{{ current?.meaningZh }}</p>
+        <p class="mb-6 text-center text-sm text-muted">{{ current?.pos }} · 打出对应的英文单词（不分大小写）</p>
+        <p class="select-none text-center font-mono text-4xl tracking-widest">
+          <span
+            v-for="(item, index) in renderChars"
+            :key="index"
+            :class="{
+              'text-success': item.state === 'correct',
+              'text-danger bg-danger/10 rounded-sm': item.state === 'wrong',
+              'text-text border-b-2 border-primary': item.state === 'current',
+              'text-muted': item.state === 'rest',
+            }"
+          >{{ item.ch }}</span>
+        </p>
+        <!-- 隐藏输入框只用于捕获按键；视觉呈现由上方覆盖式字符完成。 -->
         <input
+          ref="hiddenInput"
           v-model="input"
           type="text"
-          class="w-full rounded-xl border border-border bg-surface-muted px-4 py-3 text-center text-xl text-text"
+          class="absolute h-px w-px opacity-0"
           autocomplete="off"
           autocapitalize="off"
           autocorrect="off"
           spellcheck="false"
-          :aria-label="current.meaningZh"
+          aria-label="单词输入（隐藏）"
           @input="onInput"
           @keydown="onKeydown"
         />
-        <p class="mt-3 text-center text-xs text-muted">按 Enter 确认</p>
+        <p class="mt-6 text-center text-xs text-muted">点击任意位置开始打字；完全打对自动进入下一词，回车跳过当前词。</p>
       </section>
     </template>
   </div>
