@@ -87,6 +87,12 @@ Dexie `picto` 库：`cards`（主键 entryId，索引 `[state+dueAt]`）、`revi
 | D26 | 孤立卡片处理（设置页列表）：词条失效的挂起卡可「删除」（复习日志保留，属历史事实）或「重新关联」（SRS 成熟度属于旧词不迁移——为新词建 new 卡、删旧卡）；词条仍存在的挂起卡提供「恢复学习」（state→review 立即到期，保留间隔与难度） | PRD 5.3 词包升级规则；删除与重新关联为破坏性操作需二次确认，恢复学习可逆不确认 |
 | D27 | 学习小结显示下一次复习（PRD 4.2）：有到期未复习卡优先提示「还有 N 张待复习」；否则显示最早未来到期时间与数量；均无则明示可以休息。口语化的下一步提示，不催逼 | PRD 4.7「完成反馈：给出具体进展和下一步，不用焦虑文案」 |
 | D28 | 独立统计页 `/stats`（PRD 10.1 P1）：概览（累计评分/已学词/生词本/今日到期/连续与累计天数）、听写统计、回忆检查留存、场景图帮助度（只展示有反馈的图片，按反馈量排序）、最近 10 条复习记录；全部数据经服务层读取 | 图像帮助度为 PRD 3.2 指标，原 statsByImage 已实现但无展示 |
+| D29 | 存储与缓存（PRD 7.3/7.4）：设置页用 `navigator.storage.estimate()` 展示用量/配额，超过约 500MB 产品阈值提示检查缓存（清理优先级：可重新生成 AI 图 → TTS 音频 → 用户手动选择，学习记录绝不自动清理）；当前场景图随应用内置、无运行时生成缓存，因此清理区诚实声明「当前无运行时缓存需清理」，不做造假的清理按钮 | PRD 7.4；estimate 是估算值，仅作提示依据 |
+| D30 | 词库扩展按「每词群一个 JSON 文件」分批落地（`groups/g07.json`…）：基础 60 词留在 pack.json，扩展组由 index.ts 合并进 WordPack；`packId` 保留历史名 `environment-60`（重命名将牵动目录与十余处 import，收益低），仅改 title/描述并升 version 2；新词条 `id=ie-####`、`source:ai`、`qualityStatus:unreviewed`、无 mnemonic/imageFile，variants 为 []；听写按 lemma 精确匹配，新增词全词包查重（基础 60 词与既有扩展组都要避开） | PRD 5.3「不复制竞品」；版权边界：不照搬《雅思词汇真经》词表与释义，改为自建「雅思高频核心词」AI 草稿 |
+| D31 | 词包内容人工审核闭环（PRD 5.4）：审核决定存 Dexie `wordReviews`（主键 entryId，覆盖式幂等）；`/review` 页按待审核/已通过/已驳回分栏、通过/驳回、统计、导出决定 JSON；`scripts/apply-reviews.mjs` 把导出决定回写 pack.json / groups/*.json 的 qualityStatus（只改这一个字段）；审核闭环分两步：本地决定 → 导出回写词包文件，避免把页面操作直接写静态文件 | PRD 5.4 人工审核；决定与词包文件分离，回写走脚本可审计 |
+| D32 | 打字练习（第七阶段）：core/typing.ts 纯函数（WPM=正确字符÷5÷分钟、准确率=正确÷已敲、前缀匹配、大小写不敏感判词）+ typingLogs 表（schema v5，与 wordReviews 同批迁移）+ typingService；目标速度存 settings `typingGoalWpm`（默认 30）；`/typing` 入口、`/typing/word`（按释义打词、每轮 10 词、回车确认）、`/typing/article`（打原创雅思风格短文，原文高亮前缀）；练习记录独立于 SRS，只追加 | 版权边界：雅思真题文章受版权保护，文章模式使用原创练习短文（typing-articles.json，source:ai 待审核） |
+| D33 | 图像价值实验分析（PRD 1.3 验证）：core/experiment.ts 纯函数汇总 A/B 两组 24h/7d 回忆正确率与 A 组图片帮助度（只统计当前图片反馈，与帮助度口径一致）；每组每阶段 ≥10 条记录才具备对照意义，不足时展示数据并标「样本不足」、不作结论；实验对象只有首批 60 词，扩展词不参与对照；展示在统计页 | 小样本对比易被噪声主导，先建口径与展示，数据积累后再下结论 |
+| D34 | 完整复习历史 `/history`（PRD 6.1 P0 延伸）：50 条/页按评分时间倒序分页，`listReviewLogsPage(offset, limit)` 走 indexedDB 排序游标；统计页「最近复习」加「查看全部」入口；备份升级 schema v5，wordReviews/typingLogs 纳入导出/合并/清空，冲突同样按更新时间取舍（wordReviews 以 reviewedAt、typingLogs 以 createdAt），≤4 旧备份缺这两张表按空表导入 | PRD 9.2；全量历史分页避免一次拉取数千条记录阻塞渲染 |
 
 ## 9. 验证门禁
 

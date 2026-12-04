@@ -3,7 +3,7 @@
  * @description 统计页（PRD 4.7 / 10.1）：概览、打卡、听写、回忆检查、图像帮助度与最近复习记录。
  * 数据全部来自服务层；图像帮助度只统计有反馈的图片，无反馈时诚实提示（PRD 3.2 指标）。
  */
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { Grade, ReviewLog } from '@/models/learning'
 import { getEntry, getPack } from '@/packs/environment-60'
@@ -12,6 +12,8 @@ import { dictationService } from '@/services/dictationService'
 import { feedbackService } from '@/services/feedbackService'
 import { notebookService } from '@/services/notebookService'
 import { recallService, type RecallStageStats } from '@/services/recallService'
+import { experimentService } from '@/services/experimentService'
+import type { ExperimentReport } from '@/core/experiment'
 import { studyService } from '@/services/studyService'
 import { formatClock, formatMonthDay } from '@/utils/datetime'
 
@@ -37,10 +39,19 @@ const dictation = ref({ total: 0, correct: 0, accuracy: 0 })
 const recall = ref<Record<'24h' | '7d', RecallStageStats> | null>(null)
 const imageStats = ref<ImageStatRow[]>([])
 const recentLogs = ref<ReviewLog[]>([])
+const experiment = ref<ExperimentReport | null>(null)
+const experimentRows = computed(() =>
+  experiment.value
+    ? ([
+        { label: 'A 组（有图）', stages: experiment.value.groupA.stages },
+        { label: 'B 组（无图）', stages: experiment.value.groupB.stages },
+      ] as const)
+    : [],
+)
 
 onMounted(async () => {
   const now = Date.now()
-  const [reviews, learned, notebook, due, streakValue, totalDays, dictationStats, recallStats, imageByFile, recent] =
+  const [reviews, learned, notebook, due, streakValue, totalDays, dictationStats, recallStats, imageByFile, recent, experimentReport] =
     await Promise.all([
       studyService.getTotalReviewCount(),
       studyService.getLearnedEntryCount(),
@@ -52,6 +63,7 @@ onMounted(async () => {
       recallService.getStats(),
       feedbackService.statsByImage(),
       studyService.listRecentReviewLogs(10),
+      experimentService.getReport(),
     ])
   totalReviews.value = reviews
   learnedEntries.value = learned
@@ -63,6 +75,7 @@ onMounted(async () => {
   recall.value = recallStats
   imageStats.value = buildImageRows(imageByFile)
   recentLogs.value = recent
+  experiment.value = experimentReport
 })
 
 /** 把「图片 → 反馈计数」转成带词条名与有帮助率的展示行，无反馈图片不展示。 */
@@ -179,9 +192,57 @@ function percent(value: number): string {
       </ul>
     </section>
 
+    <!-- 图像价值对照实验（PRD 1.3 验证） -->
+    <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
+      <h2 class="mb-1 text-base font-semibold">图像价值对照实验</h2>
+      <p class="mb-4 text-muted">
+        A 组（有图）/ B 组（无图）各 30 词，对比 24 小时与 7 日回忆留存；仅首批 60 词参与，扩展词不参与。
+      </p>
+      <p v-if="!experiment" class="text-muted">暂无实验数据。</p>
+      <div v-else class="overflow-x-auto">
+        <table class="w-full text-left text-text">
+          <thead>
+            <tr class="text-muted">
+              <th class="py-1 pr-4 font-normal">分组</th>
+              <th class="py-1 pr-4 font-normal">24 小时回忆</th>
+              <th class="py-1 pr-4 font-normal">7 日回忆</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in experimentRows" :key="row.label" class="border-t border-border">
+              <td class="py-2 pr-4 font-semibold">{{ row.label }}</td>
+              <td v-for="stage in (['24h', '7d'] as const)" :key="stage" class="py-2 pr-4">
+                <template v-if="row.stages[stage].total > 0">
+                  {{ row.stages[stage].recalled }}/{{ row.stages[stage].total }}
+                  <span class="text-muted">（{{ percent(row.stages[stage].rate) }}）</span>
+                  <span v-if="!row.stages[stage].sampleEnough" class="ml-1 text-warn">样本不足</span>
+                </template>
+                <span v-else class="text-muted">暂无记录</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="mt-3 text-text">
+          A 组图片帮助度：
+          <template v-if="experiment.aImageHelpfulness.n > 0">
+            有帮助 {{ experiment.aImageHelpfulness.helpful }}/{{ experiment.aImageHelpfulness.n }}
+            （{{ percent(experiment.aImageHelpfulness.rate) }}）
+            <span v-if="!experiment.aImageHelpfulness.sampleEnough" class="ml-1 text-warn">样本不足</span>
+          </template>
+          <span v-else class="text-muted">暂无反馈</span>
+        </p>
+        <p class="mt-1 text-xs text-muted">
+          每组每阶段至少 {{ experiment.minSample }} 条记录才具备对照意义，未达到时仅展示、不作结论。
+        </p>
+      </div>
+    </section>
+
     <!-- 最近复习记录 -->
     <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
-      <h2 class="mb-3 text-base font-semibold">最近复习</h2>
+      <div class="mb-3 flex items-center justify-between">
+        <h2 class="text-base font-semibold">最近复习</h2>
+        <RouterLink to="/history" class="text-primary underline-offset-4 hover:underline">查看全部</RouterLink>
+      </div>
       <p v-if="recentLogs.length === 0" class="text-muted">还没有复习记录。</p>
       <ul v-else class="divide-y divide-border">
         <li v-for="log in recentLogs" :key="log.id" class="flex flex-wrap items-center gap-3 py-2">

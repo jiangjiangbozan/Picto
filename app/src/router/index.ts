@@ -50,6 +50,31 @@ const router = createRouter({
       name: 'stats',
       component: () => import('@/views/StatsView.vue'),
     },
+    {
+      path: '/review',
+      name: 'review',
+      component: () => import('@/views/ReviewView.vue'),
+    },
+    {
+      path: '/history',
+      name: 'history',
+      component: () => import('@/views/HistoryView.vue'),
+    },
+    {
+      path: '/typing',
+      name: 'typing',
+      component: () => import('@/views/TypingView.vue'),
+    },
+    {
+      path: '/typing/word',
+      name: 'typing-word',
+      component: () => import('@/views/TypingWordView.vue'),
+    },
+    {
+      path: '/typing/article',
+      name: 'typing-article',
+      component: () => import('@/views/TypingArticleView.vue'),
+    },
   ],
 })
 

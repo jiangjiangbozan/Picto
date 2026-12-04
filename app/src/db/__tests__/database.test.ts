@@ -318,4 +318,88 @@ describe('数据库版本迁移（PRD 10.3）', () => {
     ).rejects.toThrow(Dexie.ConstraintError)
     expect(await database.recallLogs.count()).toBe(1)
   })
+
+  it('v4 旧数据升级到 v5 后原样保留，wordReviews 与 typingLogs 表可用', async () => {
+    await database.delete()
+    // 用仅注册到 v4 schema 的实例模拟“第 5/6 周用户”的存量数据。
+    const legacy = new Dexie('picto')
+    legacy.version(1).stores({
+      cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+      reviewLogs: 'id, entryId, reviewedAt, sessionId',
+      notebook: 'id, entryId, createdAt',
+      sessions: 'id, startedAt, endedAt',
+      settings: 'key',
+    })
+    legacy.version(2).stores({
+      cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+      reviewLogs: 'id, entryId, reviewedAt, sessionId',
+      notebook: 'id, entryId, createdAt',
+      sessions: 'id, startedAt, endedAt',
+      settings: 'key',
+      imageFeedback: 'id, entryId, createdAt',
+    })
+    legacy.version(3).stores({
+      cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+      reviewLogs: 'id, entryId, reviewedAt, sessionId',
+      notebook: 'id, entryId, createdAt',
+      sessions: 'id, startedAt, endedAt',
+      settings: 'key',
+      imageFeedback: 'id, entryId, createdAt',
+      dictationLogs: 'id, entryId, createdAt',
+    })
+    legacy.version(4).stores({
+      cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+      reviewLogs: 'id, entryId, reviewedAt, sessionId',
+      notebook: 'id, entryId, createdAt',
+      sessions: 'id, startedAt, endedAt',
+      settings: 'key',
+      imageFeedback: 'id, entryId, createdAt',
+      dictationLogs: 'id, entryId, createdAt',
+      recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
+    })
+    await legacy.open()
+    await legacy.table('cards').put(createNewCard('es-001', NOW))
+    await legacy.table('recallLogs').put({
+      id: 'recall-1',
+      entryId: 'es-001',
+      stage: '24h',
+      recalled: true,
+      firstReviewedAt: NOW,
+      checkedAt: NOW,
+    })
+    legacy.close()
+
+    await database.open()
+    expect(await database.cards.get('es-001')).toBeDefined()
+    expect(await database.recallLogs.get('recall-1')).toBeDefined()
+
+    await database.wordReviews.put({
+      entryId: 'ie-0001',
+      status: 'accepted',
+      reviewedAt: NOW,
+    })
+    expect(await database.wordReviews.count()).toBe(1)
+    // wordReviews 主键 entryId：同词条决定覆盖旧值，不新增行。
+    await database.wordReviews.put({
+      entryId: 'ie-0001',
+      status: 'rejected',
+      note: '释义待改',
+      reviewedAt: NOW,
+    })
+    expect(await database.wordReviews.count()).toBe(1)
+
+    await database.typingLogs.add({
+      id: 'typing-1',
+      mode: 'word',
+      sourceId: '10',
+      wpm: 25,
+      accuracy: 0.9,
+      goalWpm: 30,
+      durationMs: 60_000,
+      totalChars: 120,
+      errors: 5,
+      createdAt: NOW,
+    })
+    expect(await database.typingLogs.count()).toBe(1)
+  })
 })

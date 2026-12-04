@@ -1,19 +1,31 @@
-// 词包完整性测试：校验 60 词、6 词群、引用与字段完整性。
-// 断言的是“管道通不通”与数据关系，不断言逐字段快照（general-agents 11.2）。
+// 词包完整性测试：校验基础词群（g01–g06 各 10 词）、扩展词群（g07+ 各 100 词）、
+// 引用与字段完整性。断言的是“管道通不通”与数据关系，不断言逐字段快照（general-agents 11.2）。
 import { describe, expect, it } from 'vitest'
-import { getEntriesByGroup, getExperimentGroup, getPack } from '@/packs/environment-60'
+import {
+  getEntriesByGroup,
+  getExperimentEntryIds,
+  getExperimentGroup,
+  getPack,
+} from '@/packs/environment-60'
+
+const BASE_GROUP_IDS = ['g01', 'g02', 'g03', 'g04', 'g05', 'g06']
 
 describe('词包数据完整性', () => {
   const pack = getPack()
+  const baseGroups = pack.groups.filter((group) => BASE_GROUP_IDS.includes(group.id))
+  const extensionGroups = pack.groups.filter((group) => !BASE_GROUP_IDS.includes(group.id))
 
-  it('首批 60 词，分 6 个词群', () => {
-    expect(pack.entries.length).toBe(60)
-    expect(pack.groups.length).toBe(6)
+  it('基础词群 6 个，扩展词群按 100 词一批追加，词条总数随批次增长', () => {
+    expect(baseGroups).toHaveLength(6)
+    expect(pack.entries.length).toBeGreaterThanOrEqual(60)
+    expect(extensionGroups.length).toBeGreaterThanOrEqual(1)
   })
 
-  it('词条 id 唯一，且不使用 lemma 作为主键', () => {
+  it('词条 id 唯一，lemma 全词包唯一（听写按 lemma 匹配），且不使用 lemma 作为主键', () => {
     const ids = pack.entries.map((entry) => entry.id)
+    const lemmas = pack.entries.map((entry) => entry.lemma)
     expect(new Set(ids).size).toBe(ids.length)
+    expect(new Set(lemmas).size).toBe(lemmas.length)
     for (const entry of pack.entries) {
       expect(entry.id).not.toBe(entry.lemma)
     }
@@ -30,9 +42,12 @@ describe('词包数据完整性', () => {
     }
   })
 
-  it('每个词群恰好 10 个词（A/B 对照实验可按词群配对）', () => {
-    for (const group of pack.groups) {
+  it('基础词群各 10 词，扩展词群各 100 词（分批生成的口径）', () => {
+    for (const group of baseGroups) {
       expect(getEntriesByGroup(group.id).length).toBe(10)
+    }
+    for (const group of extensionGroups) {
+      expect(getEntriesByGroup(group.id).length).toBe(100)
     }
   })
 
@@ -42,21 +57,24 @@ describe('词包数据完整性', () => {
     }
   })
 
-  it('MVP 首轮内容全部标记待人工审核（unreviewed），不伪装成已审核', () => {
+  it('全部词条均为 AI 草稿待人工审核（unreviewed），不伪装成已审核', () => {
     for (const entry of pack.entries) {
       expect(entry.qualityStatus).toBe('unreviewed')
     }
   })
 
-  it('60 词都有助记，A/B 分组各 30 词且与图片字段一致', () => {
-    const groupA = pack.entries.filter((entry) => getExperimentGroup(entry.id) === 'A')
-    const groupB = pack.entries.filter((entry) => getExperimentGroup(entry.id) === 'B')
-    for (const entry of pack.entries) {
-      expect(entry.mnemonic?.trim().length).toBeGreaterThan(0)
-    }
+  it('实验范围仅首批 60 词：A/B 各 30，A 组有图、B 组无图，首批词均有助记', () => {
+    const { groupA, groupB } = getExperimentEntryIds()
     expect(groupA).toHaveLength(30)
     expect(groupB).toHaveLength(30)
-    expect(groupA.every((entry) => entry.imageFile)).toBe(true)
-    expect(groupB.every((entry) => entry.imageFile === undefined)).toBe(true)
+    const entriesA = pack.entries.filter((entry) => groupA.includes(entry.id))
+    const entriesB = pack.entries.filter((entry) => groupB.includes(entry.id))
+    for (const entry of entriesA) expect(entry.imageFile).toBeTruthy()
+    for (const entry of entriesB) expect(entry.imageFile).toBeUndefined()
+    for (const entry of [...entriesA, ...entriesB]) {
+      expect(entry.mnemonic?.trim().length).toBeGreaterThan(0)
+    }
+    for (const entry of entriesA) expect(getExperimentGroup(entry.id)).toBe('A')
+    for (const entry of entriesB) expect(getExperimentGroup(entry.id)).toBe('B')
   })
 })

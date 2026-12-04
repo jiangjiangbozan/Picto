@@ -98,3 +98,29 @@ export interface RecallLog {
   firstReviewedAt: number
   checkedAt: number
 }
+
+/** 人工审核决定（PRD 5.4）：AI 草稿经人工通过/驳回后才改变质量状态。 */
+export interface WordReview {
+  entryId: string
+  status: 'accepted' | 'rejected'
+  /** 驳回原因等备注，可空。 */
+  note?: string
+  reviewedAt: number
+}
+
+export type TypingMode = 'word' | 'article'
+
+/** 一次打字练习的完成记录（第七阶段）：只追加，独立于 SRS 统计。 */
+export interface TypingLog {
+  id: string
+  mode: TypingMode
+  /** 单词模式=该轮词条数；文章模式=文章 id。 */
+  sourceId: string
+  wpm: number
+  accuracy: number
+  goalWpm: number
+  durationMs: number
+  totalChars: number
+  errors: number
+  createdAt: number
+}

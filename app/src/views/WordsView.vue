@@ -40,9 +40,20 @@ function stateLabel(entryId: string): string {
       {{ pack.title }} · {{ pack.entries.length }} 词 · 内容为 AI 生成草稿，正在人工审核中
     </p>
 
-    <section v-for="group in pack.groups" :key="group.id" class="rounded-2xl border border-border bg-surface p-5">
-      <h2 class="mb-3 text-base font-semibold">{{ group.title }}</h2>
-      <ul class="divide-y divide-border">
+    <!-- 词群折叠展示：扩展词库规模大（2000+），默认收起，按需展开。 -->
+    <details
+      v-for="(group, index) in pack.groups"
+      :key="group.id"
+      class="group rounded-2xl border border-border bg-surface p-5"
+      :open="index === 0"
+    >
+      <summary class="cursor-pointer list-none text-base font-semibold">
+        <span class="mr-2">{{ group.title }}</span>
+        <span class="text-sm font-normal text-muted">
+          {{ pack.entries.filter((item) => item.groupId === group.id).length }} 词
+        </span>
+      </summary>
+      <ul class="mt-3 divide-y divide-border">
         <li v-for="entry in pack.entries.filter((item) => item.groupId === group.id)" :key="entry.id">
           <RouterLink
             :to="`/word/${entry.id}`"
@@ -58,6 +69,6 @@ function stateLabel(entryId: string): string {
           </RouterLink>
         </li>
       </ul>
-    </section>
+    </details>
   </div>
 </template>

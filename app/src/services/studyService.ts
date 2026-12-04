@@ -166,6 +166,11 @@ export const studyService = {
     return database.reviewLogs.orderBy('reviewedAt').reverse().limit(limit).toArray()
   },
 
+  /** 完整复习历史分页（PRD 6.1）：按评分时间倒序，offset/limit 语义与前端页码一致。 */
+  async listReviewLogsPage(offset: number, limit: number): Promise<ReviewLog[]> {
+    return database.reviewLogs.orderBy('reviewedAt').reverse().offset(offset).limit(limit).toArray()
+  },
+
   /** 挂起卡片列表（PRD 5.3「孤立卡片」）：词条已失效的 entry 为 undefined。 */
   async listSuspendedCards(): Promise<Array<{ card: Card; entry: Entry | undefined }>> {
     const cards = await database.cards.where('state').equals('suspended').toArray()

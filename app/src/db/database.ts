@@ -11,6 +11,8 @@ import type {
   RecallLog,
   ReviewLog,
   StudySession,
+  TypingLog,
+  WordReview,
 } from '@/models/learning'
 
 export interface SettingRow {
@@ -27,6 +29,8 @@ export type PictoDatabase = Dexie & {
   imageFeedback: EntityTable<ImageFeedback, 'id'>
   dictationLogs: EntityTable<DictationLog, 'id'>
   recallLogs: EntityTable<RecallLog, 'id'>
+  wordReviews: EntityTable<WordReview, 'entryId'>
+  typingLogs: EntityTable<TypingLog, 'id'>
 }
 
 export const database = new Dexie('picto') as PictoDatabase
@@ -71,4 +75,19 @@ database.version(4).stores({
   imageFeedback: 'id, entryId, createdAt',
   dictationLogs: 'id, entryId, createdAt',
   recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
+})
+
+// v5：新增 wordReviews（人工审核决定，PRD 5.4）与 typingLogs（打字练习记录，第七阶段）；
+// 仅加表不改动既有表结构。
+database.version(5).stores({
+  cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
+  dictationLogs: 'id, entryId, createdAt',
+  recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
+  wordReviews: '&entryId, status, reviewedAt',
+  typingLogs: '&id, mode, createdAt',
 })

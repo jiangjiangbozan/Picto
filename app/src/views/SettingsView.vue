@@ -22,6 +22,8 @@ const TABLE_LABELS: Record<BackupTableName, string> = {
   imageFeedback: '图片反馈',
   dictationLogs: '听写记录',
   recallLogs: '回忆检查',
+  wordReviews: '词包审核决定',
+  typingLogs: '打字练习记录',
 }
 
 const dailyNewGoal = ref(10)
@@ -44,13 +46,35 @@ const suspendedError = ref('')
 /** 已有卡片（非挂起）占用的词条不可作为重新关联目标（主键冲突）。 */
 const activeEntryIds = ref(new Set<string>())
 
+// 存储用量（PRD 7.3/7.4）：navigator.storage.estimate 估算 IndexedDB 等站点存储；
+// 达到约 500MB 产品阈值时提醒检查缓存。用量为估算值，不代表浏览器统一配额。
+const STORAGE_WARN_BYTES = 500 * 1024 * 1024
+const storageUsageBytes = ref(0)
+const storageQuotaBytes = ref(0)
+const storageSupported = ref(true)
+
 onMounted(async () => {
   dailyNewGoal.value = await settingsService.getDailyNewGoal()
   newCardsPaused.value = await settingsService.getNewCardsPaused()
   imagesEnabled.value = await settingsService.getImagesEnabled()
   restDays.value = [...(await settingsService.getRestDays())]
   await loadSuspendedCards()
+  await loadStorageUsage()
 })
+
+async function loadStorageUsage(): Promise<void> {
+  if (!navigator.storage?.estimate) {
+    storageSupported.value = false
+    return
+  }
+  const estimate = await navigator.storage.estimate()
+  storageUsageBytes.value = estimate.usage ?? 0
+  storageQuotaBytes.value = estimate.quota ?? 0
+}
+
+function formatMegabytes(bytes: number): string {
+  return `${Math.max(1, Math.round(bytes / 1024 / 1024))} MB`
+}
 
 async function loadSuspendedCards(): Promise<void> {
   suspendedCards.value = await studyService.listSuspendedCards()
@@ -376,11 +400,38 @@ async function clearData(): Promise<void> {
       <p v-if="suspendedError" class="mt-3 text-sm text-danger">{{ suspendedError }}</p>
     </section>
 
+    <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
+      <h2 class="mb-1 text-base font-semibold">存储与缓存</h2>
+      <p v-if="!storageSupported" class="mb-3 text-muted">
+        当前浏览器不支持存储用量估算。全部学习数据仍保存在本机 IndexedDB 中。
+      </p>
+      <template v-else>
+        <p class="mb-3 text-text">
+          本应用已使用 <strong>{{ formatMegabytes(storageUsageBytes) }}</strong>
+          <span class="text-muted">（浏览器配额 {{ formatMegabytes(storageQuotaBytes) }}）</span>
+        </p>
+        <p
+          v-if="storageUsageBytes >= STORAGE_WARN_BYTES"
+          class="mb-3 rounded-lg bg-warn/15 px-3 py-2 text-warn"
+        >
+          存储用量已超过约 500 MB 提示阈值，建议检查并清理缓存（清理优先级：可重新生成的
+          AI 图片 → 可重新生成的 TTS 音频 → 手动选择的其他缓存；学习记录绝不自动清理）。
+        </p>
+        <p class="mb-3 text-muted">
+          当前版本的学习资源（词包内容与场景图）随应用内置，尚未启用运行时生成缓存，
+          因此没有可单独清理的缓存项；如存储紧张，可在上方导出备份后「清空本地数据」再恢复。
+        </p>
+      </template>
+    </section>
+
     <section class="rounded-2xl border border-border bg-surface p-5 text-sm text-muted">
       <h2 class="mb-2 text-base font-semibold text-text">词包信息</h2>
       <p>当前词包：{{ pack.title }}（v{{ pack.version }}，共 {{ pack.entries.length }} 词）</p>
       <p class="mt-1">
         词包内容由 AI 生成（source:ai），处于待人工审核状态（qualityStatus:unreviewed），仅用于学习与效果验证。
+      </p>
+      <p class="mt-1">
+        <RouterLink to="/review" class="text-primary underline-offset-4 hover:underline">词包内容人工审核</RouterLink>
       </p>
       <p class="mt-1">今日（业务时区）：{{ todayInBusinessZone(Date.now()) }}</p>
     </section>

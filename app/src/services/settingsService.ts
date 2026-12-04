@@ -3,6 +3,8 @@
 import { database } from '@/db/database'
 
 export const DEFAULT_DAILY_NEW_GOAL = 10
+/** 打字练习默认目标速度（WPM）；用户可在打字入口页自行调整。 */
+export const DEFAULT_TYPING_GOAL_WPM = 30
 
 const KEYS = {
   dailyNewGoal: 'dailyNewGoal',
@@ -10,6 +12,7 @@ const KEYS = {
   restDays: 'restDays',
   newCardsPaused: 'newCardsPaused',
   imagesEnabled: 'imagesEnabled',
+  typingGoalWpm: 'typingGoalWpm',
 } as const
 
 function isString(value: unknown): value is string {
@@ -65,5 +68,15 @@ export const settingsService = {
 
   async setImagesEnabled(enabled: boolean): Promise<void> {
     await database.settings.put({ key: KEYS.imagesEnabled, value: enabled })
+  },
+
+  /** 打字练习目标速度（WPM）；非正数视为未设置，回落默认值。 */
+  async getTypingGoalWpm(): Promise<number> {
+    const row = await database.settings.get(KEYS.typingGoalWpm)
+    return typeof row?.value === 'number' && row.value > 0 ? row.value : DEFAULT_TYPING_GOAL_WPM
+  },
+
+  async setTypingGoalWpm(value: number): Promise<void> {
+    await database.settings.put({ key: KEYS.typingGoalWpm, value })
   },
 }

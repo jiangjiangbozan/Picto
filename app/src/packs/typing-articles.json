@@ -1,0 +1,28 @@
+{
+  "articles": [
+    {
+      "id": "typing-a01",
+      "title": "The Quiet Benefits of Public Libraries",
+      "source": "ai",
+      "qualityStatus": "unreviewed",
+      "description": "雅思风格原创短文：公共服务与社会价值",
+      "text": "Public libraries are often described as quiet places, but their value to a community is far from silent. For many people, a library is the only place where they can borrow books, use a computer, or simply find a warm seat on a cold day. Students without a desk at home come here to study for exams, while older residents attend free classes on how to use the internet. Unlike cafés, libraries do not require anyone to buy something before sitting down. This open door helps to reduce inequality, because access to information should not depend on how much money a family has. Some people argue that digital books have made libraries unnecessary, yet the numbers tell a different story. Visits to public libraries have stayed stable in many cities, and the demand for quiet study space continues to grow. The lesson is simple: a building that welcomes everyone does more than store books. It holds a community together."
+    },
+    {
+      "id": "typing-a02",
+      "title": "Why City Parks Matter More Than Ever",
+      "source": "ai",
+      "qualityStatus": "unreviewed",
+      "description": "雅思风格原创短文：城市生活与环境",
+      "text": "As cities grow taller and busier, the parks between the buildings become more precious. Green spaces give residents a place to walk, run, or simply breathe air that is slightly cleaner than the air beside a main road. Doctors have long suspected that spending time in nature lowers stress, and recent studies support this idea. People who live near a park report better sleep and fewer visits to the hospital for minor complaints. Parks also help the environment in practical ways. Trees absorb rainwater, which reduces the pressure on drains during storms, and their shade cools the streets in summer. For children, a park is a classroom without walls, where running and climbing teach balance, confidence, and social skills. City governments sometimes see parks as empty land waiting to be developed, but the true value of this land grows every year. Once a park is built over, it is almost impossible to bring back."
+    },
+    {
+      "id": "typing-a03",
+      "title": "The Slow Return of Home Cooking",
+      "source": "ai",
+      "qualityStatus": "unreviewed",
+      "description": "雅思风格原创短文：饮食与生活方式",
+      "text": "For decades, the trend in rich countries pointed in one direction: less time in the kitchen and more money spent on food prepared by someone else. Busy parents bought frozen meals, while young workers lived on takeaways and instant noodles. Cooking was seen as a chore, a waste of time that machines and restaurants could handle better. Recently, however, the direction has begun to change. More people are discovering that cooking at home is cheaper, healthier, and often more enjoyable than they expected. A person who learns five simple recipes can feed a family well without a large budget or special skills. Cooking also gives people control over what they eat, which matters in an age of hidden sugar, salt, and additives. It would be wrong to say that everyone must cook every day, or that fast food has no place in modern life. But the growing interest in home cooking suggests that many people want to slow down and take part in their own meals again."
+    }
+  ]
+}

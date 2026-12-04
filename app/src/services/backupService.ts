@@ -13,6 +13,8 @@ import type {
   RecallLog,
   ReviewLog,
   StudySession,
+  TypingLog,
+  WordReview,
 } from '@/models/learning'
 import { getPack } from '@/packs/environment-60'
 import { syncPackData } from '@/services/packService'
@@ -20,8 +22,8 @@ import { settingsService } from '@/services/settingsService'
 import { todayInBusinessZone } from '@/core/dayStats'
 
 export const BACKUP_FORMAT = 'picto-backup'
-/** 随 recallLogs 表（第 5 阶段）新增；≤3 的旧备份缺少该表，导入时按空表处理。 */
-export const CURRENT_SCHEMA_VERSION = 4
+/** v5：随 wordReviews / typingLogs 表（第七阶段）新增；≤4 的旧备份缺少这两张表，导入时按空表处理。 */
+export const CURRENT_SCHEMA_VERSION = 5
 
 export interface BackupPayload {
   format: 'picto-backup'
@@ -37,6 +39,8 @@ export interface BackupPayload {
     imageFeedback: ImageFeedback[]
     dictationLogs: DictationLog[]
     recallLogs: RecallLog[]
+    wordReviews: WordReview[]
+    typingLogs: TypingLog[]
   }
 }
 
@@ -49,6 +53,8 @@ export type BackupTableName =
   | 'imageFeedback'
   | 'dictationLogs'
   | 'recallLogs'
+  | 'wordReviews'
+  | 'typingLogs'
 
 /** 单表合并结果：新增（本地无此记录）、覆盖（冲突且导入较新）、跳过（冲突且本地较新或持平）。 */
 export interface TableMergeStats {
@@ -64,7 +70,7 @@ export interface RestoreResult {
 
 export const backupService = {
   async exportAll(): Promise<BackupPayload> {
-    const [cards, reviewLogs, notebook, sessions, settings, imageFeedback, dictationLogs, recallLogs] =
+    const [cards, reviewLogs, notebook, sessions, settings, imageFeedback, dictationLogs, recallLogs, wordReviews, typingLogs] =
       await Promise.all([
         database.cards.toArray(),
         database.reviewLogs.toArray(),
@@ -74,13 +80,26 @@ export const backupService = {
         database.imageFeedback.toArray(),
         database.dictationLogs.toArray(),
         database.recallLogs.toArray(),
+        database.wordReviews.toArray(),
+        database.typingLogs.toArray(),
       ])
     return {
       format: BACKUP_FORMAT,
       schemaVersion: CURRENT_SCHEMA_VERSION,
       exportedAt: Date.now(),
       packVersion: getPack().version,
-      data: { cards, reviewLogs, notebook, sessions, settings, imageFeedback, dictationLogs, recallLogs },
+      data: {
+        cards,
+        reviewLogs,
+        notebook,
+        sessions,
+        settings,
+        imageFeedback,
+        dictationLogs,
+        recallLogs,
+        wordReviews,
+        typingLogs,
+      },
     }
   },
 
@@ -104,11 +123,16 @@ export const backupService = {
         throw new Error(`备份缺少数据表：${table}`)
       }
     }
-    // v3 起备份含 dictationLogs，v4 起含 recallLogs；更旧的备份合法，导入时按空表处理。
+    // v3 起备份含 dictationLogs，v4 起含 recallLogs，v5 起含 wordReviews / typingLogs；
+    // 更旧的备份合法，导入时按空表处理。
     const dictationLogs = Array.isArray(data.dictationLogs) ? data.dictationLogs : []
     const recallLogs = Array.isArray(data.recallLogs) ? data.recallLogs : []
+    const wordReviews = Array.isArray(data.wordReviews) ? data.wordReviews : []
+    const typingLogs = Array.isArray(data.typingLogs) ? data.typingLogs : []
     data.dictationLogs = dictationLogs
     data.recallLogs = recallLogs
+    data.wordReviews = wordReviews
+    data.typingLogs = typingLogs
     assertUniqueIds('cards', data.cards, (row) => row.entryId)
     assertUniqueIds('reviewLogs', data.reviewLogs, (row) => row.id)
     assertUniqueIds('notebook', data.notebook, (row) => row.id)
@@ -117,20 +141,33 @@ export const backupService = {
     assertUniqueIds('imageFeedback', data.imageFeedback, (row) => row.id)
     assertUniqueIds('dictationLogs', data.dictationLogs, (row) => row.id)
     assertUniqueIds('recallLogs', data.recallLogs, (row) => row.id)
+    assertUniqueIds('wordReviews', data.wordReviews, (row) => row.entryId)
+    assertUniqueIds('typingLogs', data.typingLogs, (row) => row.id)
     return payload as BackupPayload
   },
 
   /**
-   * 逐条合并恢复（PRD 9.2）：八张表在单事务内逐条对比本地记录，
+   * 逐条合并恢复（PRD 9.2）：十张表在单事务内逐条对比本地记录，
    * 冲突按“更新时间”取舍；随后按当前词包校验卡片引用（失效则挂起）。
    */
   async restoreAll(payload: BackupPayload): Promise<RestoreResult> {
     const data = payload.data
     const tables = await database.transaction(
       'rw',
-      [database.cards, database.reviewLogs, database.notebook, database.sessions, database.settings, database.imageFeedback, database.dictationLogs, database.recallLogs],
+      [
+        database.cards,
+        database.reviewLogs,
+        database.notebook,
+        database.sessions,
+        database.settings,
+        database.imageFeedback,
+        database.dictationLogs,
+        database.recallLogs,
+        database.wordReviews,
+        database.typingLogs,
+      ],
       async () => {
-        const [cards, reviewLogs, notebook, sessions, settings, imageFeedback, dictationLogs, recallLogs] =
+        const [cards, reviewLogs, notebook, sessions, settings, imageFeedback, dictationLogs, recallLogs, wordReviews, typingLogs] =
           await Promise.all([
             mergeTable<Card>(database.cards, data.cards, (row) => row.entryId, (row) => row.updatedAt, false),
             mergeTable<ReviewLog>(database.reviewLogs, data.reviewLogs, (row) => row.id, (row) => row.reviewedAt, false),
@@ -140,8 +177,10 @@ export const backupService = {
             mergeTable<ImageFeedback>(database.imageFeedback, data.imageFeedback, (row) => row.id, (row) => row.createdAt, false),
             mergeTable<DictationLog>(database.dictationLogs, data.dictationLogs, (row) => row.id, (row) => row.createdAt, false),
             mergeTable<RecallLog>(database.recallLogs, data.recallLogs, (row) => row.id, (row) => row.checkedAt, false),
+            mergeTable<WordReview>(database.wordReviews, data.wordReviews, (row) => row.entryId, (row) => row.reviewedAt, false),
+            mergeTable<TypingLog>(database.typingLogs, data.typingLogs, (row) => row.id, (row) => row.createdAt, false),
           ])
-        return { cards, reviewLogs, notebook, sessions, settings, imageFeedback, dictationLogs, recallLogs }
+        return { cards, reviewLogs, notebook, sessions, settings, imageFeedback, dictationLogs, recallLogs, wordReviews, typingLogs }
       },
     )
     const suspendedEntryIds = await syncPackData()
@@ -153,7 +192,18 @@ export const backupService = {
   async clearAll(): Promise<void> {
     await database.transaction(
       'rw',
-      [database.cards, database.reviewLogs, database.notebook, database.sessions, database.settings, database.imageFeedback, database.dictationLogs, database.recallLogs],
+      [
+        database.cards,
+        database.reviewLogs,
+        database.notebook,
+        database.sessions,
+        database.settings,
+        database.imageFeedback,
+        database.dictationLogs,
+        database.recallLogs,
+        database.wordReviews,
+        database.typingLogs,
+      ],
       async () => {
         await Promise.all([
           database.cards.clear(),
@@ -164,6 +214,8 @@ export const backupService = {
           database.imageFeedback.clear(),
           database.dictationLogs.clear(),
           database.recallLogs.clear(),
+          database.wordReviews.clear(),
+          database.typingLogs.clear(),
         ])
       },
     )

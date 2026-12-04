@@ -12,7 +12,8 @@
     "type-check": "vue-tsc --build",
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
-    "lint:eslint": "eslint . --fix --cache"
+    "lint:eslint": "eslint . --fix --cache",
+    "apply-reviews": "node scripts/apply-reviews.mjs"
   },
   "dependencies": {
     "dexie": "^4.4.7",
