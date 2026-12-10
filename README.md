@@ -58,7 +58,7 @@ Picto 把雅思备考拆成四件事：**背词、精听、机考、输出练习
 
 ## Getting Started
 
-**直接使用**：从 [Releases](https://github.com/jiangjiangbozan/Picto/releases) 下载 `Picto-离线版.zip`，解压后双击 `Picto.exe`，浏览器会自动打开 `http://127.0.0.1:17866/`。
+**直接使用**：从 [Releases](https://github.com/jiangjiangbozan/Picto/releases) 下载 `Picto-offline.zip`，解压后双击 `Picto.exe`，浏览器会自动打开 `http://127.0.0.1:17866/`。
 
 > 学习记录按 `127.0.0.1:17866` 这个地址存放在浏览器 IndexedDB 中，请固定通过启动器打开；换地址或换端口会看到一份空库。
 >
@@ -82,7 +82,7 @@ cd Picto/launcher
 pwsh -File build.ps1
 ```
 
-需要 Go ≥ 1.23、PowerShell 7。产物在 `release/`：`Picto.exe` 与 `Picto-离线版.zip`。
+需要 Go ≥ 1.23、PowerShell 7。产物在 `release/`：`Picto.exe` 与 `Picto-offline.zip`。
 
 ## Known Limitations
 
