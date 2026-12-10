@@ -1,12 +1,12 @@
 // 学习会话 UI 状态（PRD 9.1：Pinia 管理页面与学习会话状态）。
 // 持久化与业务规则在 services/studyService，本 store 只编排界面状态与调用顺序，
 // 不直接修改 SRS 字段（PRD 6.6）。
-import { computed, ref } from 'vue'
+import { computed, ref, toRaw } from 'vue'
 import { defineStore } from 'pinia'
 import type { Grade, ImageFeedbackRating, SessionMode, StudySession } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
-import { getEntry } from '@/packs/environment-60'
 import { feedbackService } from '@/services/feedbackService'
+import { findEntry } from '@/services/entryCatalog'
 import { EmptyQueueError, studyService } from '@/services/studyService'
 
 export type StudyPhase = 'loading' | 'pending-resume' | 'active' | 'empty' | 'finished'
@@ -59,7 +59,8 @@ export const useStudyStore = defineStore('study', () => {
     if (!candidate) return
     resumeCandidate.value = null
     if (continueLast) {
-      const bundle = await studyService.resumeSession(candidate)
+      // Pinia 的 ref 会深度代理对象；IndexedDB 不能克隆 Proxy，这里传原始会话。
+      const bundle = await studyService.resumeSession(toRaw(candidate))
       applyBundle(bundle)
       phase.value = 'active'
     } else {
@@ -152,7 +153,7 @@ export const useStudyStore = defineStore('study', () => {
     const logs = await studyService.getSessionReviewLogs(sessionId)
     const againEntryIds = [...new Set(logs.filter((log) => log.grade === 1).map((log) => log.entryId))]
     const againEntries = againEntryIds
-      .map((entryId) => getEntry(entryId))
+      .map((entryId) => findEntry(entryId))
       .filter((entry): entry is Entry => entry !== undefined)
     summary.value = { mode: finished.mode, counts: { ...finished.gradeCounts }, againEntries }
   }

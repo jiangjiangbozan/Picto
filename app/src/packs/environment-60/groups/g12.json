@@ -1,0 +1,3220 @@
+{
+ "group": {
+  "id": "g12",
+  "title": "Chapter 12 饮食健康",
+  "description": "共 169 词"
+ },
+ "entries": [
+  {
+   "id": "zj-1704",
+   "packId": "environment-60",
+   "lemma": "order",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.次序；整齐 v.命令",
+   "phonetic": {
+    "uk": "/ˈɔːdə(r)/",
+    "us": "/ˈɔːrdər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1704.webp",
+   "example": "We learn a language in order to communicate.",
+   "exampleZh": "我们学习一种语言是为了交流。",
+   "mnemonic": "词源记忆：该词后来则衍生出了“（世俗）社会中的等级或级别”和“命令或指令”（源于“保持秩序”）的含义，而“军事和荣誉勋位”的意思则来源于十字军骑士兄弟会…"
+  },
+  {
+   "id": "zj-1705",
+   "packId": "environment-60",
+   "lemma": "food",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.食物",
+   "phonetic": {
+    "uk": "/fuːd/",
+    "us": "/fuːd/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1705.webp",
+   "example": "We sell good quality food at reasonable prices.",
+   "exampleZh": "我们以公道的价格出售优质食品。",
+   "mnemonic": "词源记忆：这个单词是个名词，在中古英语中原作foode、fode，源自古英语foda（食物，滋养品，燃料），更早来源于原始日耳曼语fodon，fodon源于日耳曼语fod-（食物），再往前追溯，food最早的词源是原始印欧语pat-…"
+  },
+  {
+   "id": "zj-1706",
+   "packId": "environment-60",
+   "lemma": "diet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.日常饮食；(医生指定的)特别饮食；节食",
+   "phonetic": {
+    "uk": "/ˈdaɪət/",
+    "us": "/ˈdaɪət/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1706.webp",
+   "example": "It's never too late to improve your diet.",
+   "exampleZh": "改善饮食什么时候都不嫌晚。",
+   "mnemonic": "词源记忆：作为动词，该词出现于14世纪晚期，表示“节食”“规范某人的饮食”，源自古法语dieter和diete（饮食，少量，食品）…"
+  },
+  {
+   "id": "zj-1707",
+   "packId": "environment-60",
+   "lemma": "appetite",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.食欲；强烈欲望",
+   "phonetic": {
+    "uk": "/ˈæpɪtaɪt/",
+    "us": "/ˈæpɪtaɪt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1707.webp",
+   "example": "She went for a long walk to work up an appetite.",
+   "exampleZh": "她为了增加食欲散了很长时间的步。",
+   "mnemonic": "词源记忆：后经古法语apetit（欲望，渴望）和盎格鲁法语appetit进入英语…"
+  },
+  {
+   "id": "zj-1708",
+   "packId": "environment-60",
+   "lemma": "treat",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.请(客)对待治疗",
+   "phonetic": {
+    "uk": "/triːt/",
+    "us": "/triːt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1708.webp",
+   "example": "We treat boys exactly the same as girls.",
+   "exampleZh": "男孩、女孩我们完全同等对待。",
+   "mnemonic": "词源记忆：作动词时，该词来源于古法语traitier（处理，行动，阐明），往前可追溯拉丁语tractare（管理，处理，自我引导），但这个拉丁语单词最初是表达“用力地拉拽”的意思…"
+  },
+  {
+   "id": "zj-1709",
+   "packId": "environment-60",
+   "lemma": "cater",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.为……提供饮食；满足......的需要",
+   "phonetic": {
+    "uk": "/ˈkeɪtə(r)/",
+    "us": "/ˈkeɪtər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1709.webp",
+   "example": "They only publish novels which cater to the mass-market.",
+   "exampleZh": "他们只出版迎合大众市场的小说。",
+   "mnemonic": "词根词缀：词源同catch, 指抓，拿，购买。后词义指招待，承办宴席。"
+  },
+  {
+   "id": "zj-1710",
+   "packId": "environment-60",
+   "lemma": "provision",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.供应；预备；【~s】食品供应",
+   "phonetic": {
+    "uk": "/prəˈvɪʒ(ə)n/",
+    "us": "/prəˈvɪʒn; prəˈvɪʒən/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1710.webp",
+   "example": "There is a lack of adequate provision for disabled students.",
+   "exampleZh": "为残疾学生提供的服务不够。",
+   "mnemonic": "词根词缀：pro-前 + -vis-看见 + -ion名词词尾"
+  },
+  {
+   "id": "zj-1711",
+   "packId": "environment-60",
+   "lemma": "edible",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.可以吃的",
+   "phonetic": {
+    "uk": "/ˈedəb(ə)l/",
+    "us": "/ˈedəb(ə)l/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1711.webp",
+   "example": "The thallium content of chook is also lower than safe edible value.",
+   "exampleZh": "鸡不同部位的铊含量均低于铊的安全食用标准。",
+   "mnemonic": "词根词缀：-ed-吃 + -ible置于动词之后变为被动意义"
+  },
+  {
+   "id": "zj-1712",
+   "packId": "environment-60",
+   "lemma": "recipe",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.食谱；秘诀",
+   "phonetic": {
+    "uk": "/ˈresəpɪ/",
+    "us": "/ˈresəpi/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1712.webp",
+   "example": "This recipe is foolproof—it works every time.",
+   "exampleZh": "这个食谱绝对管用，每次都万无一失。",
+   "mnemonic": "词源记忆：这个单词出现在16世纪80年代，原意为“医疗处方”，源自中古法语récipé，在此之前则是由拉丁语recipe（服用）演化而来…"
+  },
+  {
+   "id": "zj-1713",
+   "packId": "environment-60",
+   "lemma": "restaurant",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.餐馆",
+   "phonetic": {
+    "uk": "/ˈrestrɒnt/",
+    "us": "/ˈrestrɑːnt; ˈrestərɑːnt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1713.webp",
+   "example": "The restaurant is deservedly popular.",
+   "exampleZh": "这餐馆为大众喜爱是理所当然的。",
+   "mnemonic": "词源记忆：根据记载，在1765年的时候有个名叫Boulanger的法国人开了一家专门售卖肉汤的店铺，而这种肉汤在当时的法国就叫做restaurant，有着“能使人恢复体力的东西”的字面含义…"
+  },
+  {
+   "id": "zj-1714",
+   "packId": "environment-60",
+   "lemma": "refectory",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (学校或其他机构的)食堂，餐厅",
+   "phonetic": {
+    "uk": "/rɪˈfektəri/",
+    "us": "/rɪˈfektəri/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1714.webp",
+   "example": "They eat most days in the college refectory .",
+   "exampleZh": "他们多数都是在学院的餐厅里吃饭。",
+   "mnemonic": "词根词缀：red-,再，重新，-fect,做，词源同 fact,effect.比喻用法。比较 recreation."
+  },
+  {
+   "id": "zj-1715",
+   "packId": "environment-60",
+   "lemma": "cafeteria",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.自助餐厅",
+   "phonetic": {
+    "uk": "/ˌkæfəˈtɪəriə/",
+    "us": "/ˌkæfəˈtɪriə/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1715.webp",
+   "example": "Hot and cold food is available in the cafeteria.",
+   "exampleZh": "自助餐厅有冷热食物供应。",
+   "mnemonic": "词根词缀：词源同coffee. -teria, 地名后缀。原指兼卖咖啡的小餐馆。"
+  },
+  {
+   "id": "zj-1716",
+   "packId": "environment-60",
+   "lemma": "buffet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.自助餐",
+   "phonetic": {
+    "uk": "/ˈbʌfeɪ; ˈbʊfeɪ/",
+    "us": "/bəˈfeɪ; ˈbʌfət/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1716.webp",
+   "example": "It is a buffet, right? I love wedding buffets.",
+   "exampleZh": "那是一个自助餐，对吗？我最喜欢婚礼自助餐了。",
+   "mnemonic": "词源记忆：来自法语bufet, 桌子，橱柜，后指餐厅自助餐…"
+  },
+  {
+   "id": "zj-1717",
+   "packId": "environment-60",
+   "lemma": "barbecue",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.烧烤野餐；烤架  v.烧烤",
+   "phonetic": {
+    "uk": "/ˈbɑːbɪkjuː/",
+    "us": "/ˈbɑːrbɪkjuː/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1717.webp",
+   "example": "She shut the dog in the shed while she prepared the barbecue.",
+   "exampleZh": "她做烤肉时把狗关在窝里。",
+   "mnemonic": "词源记忆：作动词时，该词表示在烤架上“烧烤”“烘干”，首见于17世纪60年代，它的词源同其名词词性…"
+  },
+  {
+   "id": "zj-1718",
+   "packId": "environment-60",
+   "lemma": "supper",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.晚餐",
+   "phonetic": {
+    "uk": "/ˈsʌpə(r)/",
+    "us": "/ˈsʌpər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1718.webp",
+   "example": "At supper, everyone was in high spirits.",
+   "exampleZh": "晚饭时每个人都情绪高昂。",
+   "mnemonic": "词源记忆：单词supper源于古法语soper（晚餐），后者是动词不定式soper（吃晚餐）的名词用法，来源于日耳曼语…"
+  },
+  {
+   "id": "zj-1719",
+   "packId": "environment-60",
+   "lemma": "banquet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.宴会",
+   "phonetic": {
+    "uk": "/ˈbæŋkwɪt/",
+    "us": "/ˈbæŋkwɪt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1719.webp",
+   "example": "He was arranging floral centrepieces in the banquet hall.",
+   "exampleZh": "他正在宴会大厅摆放餐桌中央的装饰花束。",
+   "mnemonic": "词源记忆：原指几个朋友在小凳上吃点心，短暂休息，-et, 小词后缀…"
+  },
+  {
+   "id": "zj-1720",
+   "packId": "environment-60",
+   "lemma": "refreshment",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.【~s】茶点，点心",
+   "phonetic": {
+    "uk": "/rɪˈfreʃmənt/",
+    "us": "/rɪˈfreʃmənt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1720.webp",
+   "example": "There is a refreshment kitchenette and barbecue.",
+   "exampleZh": "有一个点心小厨房和烤架。",
+   "mnemonic": "词根词缀：re-回 + fresh新鲜的 + -ment"
+  },
+  {
+   "id": "zj-1721",
+   "packId": "environment-60",
+   "lemma": "snack",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.快餐，小吃，零食",
+   "phonetic": {
+    "uk": "/snæk/",
+    "us": "/snæk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1721.webp",
+   "example": "It is customary to offer a drink or a snack to guests.",
+   "exampleZh": "通常用饮料或小吃招待客人。",
+   "mnemonic": "词源记忆：作为动词，该词在14世纪表示“咬”，可能来自中古荷兰语或佛兰芒语snacken（抓，咬）…"
+  },
+  {
+   "id": "zj-1722",
+   "packId": "environment-60",
+   "lemma": "appetiser",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "( = appetizer) n.开胃饮料，开胃小吃",
+   "phonetic": {
+    "uk": "/ˈæpəˌtaɪzə(r)/",
+    "us": "/ˈæpəˌtaɪzər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1722.webp",
+   "example": "We served some crackers and cheese as an appetiser.",
+   "exampleZh": "我们上了些饼干和奶酪作为开胃品。",
+   "mnemonic": "同根词联想：appetizing（开胃的；促进食欲的）、appetising（促进食欲的；美味可口的；开胃的，诱人的）、appetitive（食欲的；有食欲的；开胃的）"
+  },
+  {
+   "id": "zj-1723",
+   "packId": "environment-60",
+   "lemma": "cuisine",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.菜肴；烹饪",
+   "phonetic": {
+    "uk": "/kwɪˈziːn/",
+    "us": "/kwɪˈziːn/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1723.webp",
+   "example": "The hotel restaurant is noted for its excellent cuisine.",
+   "exampleZh": "这家饭店的餐厅以美味佳肴闻名遐迩。",
+   "mnemonic": "词根词缀：词源同cook,culinary."
+  },
+  {
+   "id": "zj-1724",
+   "packId": "environment-60",
+   "lemma": "menu",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.菜单",
+   "phonetic": {
+    "uk": "/ˈmenjuː/",
+    "us": "/ˈmenjuː/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1724.webp",
+   "example": "The menu varies with the season.",
+   "exampleZh": "菜单随季节而变动。",
+   "mnemonic": "词源记忆：这个单词是由法语menu de repas（所上餐点清单）演化而来的，法语menu的形容词含义为“小的”或“具体的”，首见于11世纪，由拉丁语minutus（小的）演化而来，minutus是minuere（减少）的过去分词…"
+  },
+  {
+   "id": "zj-1725",
+   "packId": "environment-60",
+   "lemma": "takeaway",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.【英】外卖餐馆，外卖食物",
+   "phonetic": {
+    "uk": "/ˈteɪkəweɪ/",
+    "us": "/ˈteɪkəweɪ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1725.webp",
+   "example": "I never take chopsticks or plastic forks when I buy takeaway food.",
+   "exampleZh": "当我买外卖食物时，我从不使用筷子或塑料叉子。",
+   "mnemonic": "同根词联想：takeout（外卖的，供顾客带出外吃的）"
+  },
+  {
+   "id": "zj-1726",
+   "packId": "environment-60",
+   "lemma": "chef",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.厨师",
+   "phonetic": {
+    "uk": "/ʃef/",
+    "us": "/ʃef/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1726.webp",
+   "example": "Michael is a professionally-trained chef.",
+   "exampleZh": "迈克尔是受过职业培训的厨师。",
+   "mnemonic": "词源记忆：来自chief, 主要的…"
+  },
+  {
+   "id": "zj-1727",
+   "packId": "environment-60",
+   "lemma": "gourmet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.美食家  adj.美味佳肴的",
+   "phonetic": {
+    "uk": "/ˈɡʊəmeɪ/",
+    "us": "/ɡʊrˈmeɪ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1727.webp",
+   "example": "The couple share a love of gourmet cooking.",
+   "exampleZh": "这对夫妇都有烹饪美食的爱好。",
+   "mnemonic": "词源记忆：可能来自groom, 仆人，管酒的人，词义进一步引申为品酒家，美食家…"
+  },
+  {
+   "id": "zj-1728",
+   "packId": "environment-60",
+   "lemma": "vegetarian",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.素食者  adj.素食的无肉的",
+   "phonetic": {
+    "uk": "/ˌvedʒəˈteəriən/",
+    "us": "/ˌvedʒəˈteriən/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1728.webp",
+   "example": "He was a vegetarian, and a fussy one to boot.",
+   "exampleZh": "他是个素食主义者，而且过于讲究。",
+   "mnemonic": "词源记忆：这个单词的广泛应用得益于1847年在英国小镇拉姆斯盖特成立的素食主义者协会，这个协会旨在推广素食主义…"
+  },
+  {
+   "id": "zj-1729",
+   "packId": "environment-60",
+   "lemma": "cutlery",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.餐具；刀具",
+   "phonetic": {
+    "uk": "/ˈkʌtləri/",
+    "us": "/ˈkʌtləri/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1729.webp",
+   "example": "Tables are set with white china and gold-banded silver cutlery.",
+   "exampleZh": "桌上摆好了白色瓷器和镶着金边的银制餐具。",
+   "mnemonic": "词源记忆：这个单词出现在14世纪中期，最初写作cutellerie，意思是“刀匠的工艺”“刀具的艺术”“刀具（行业的）交易”等，演变自古法语coutelerie（餐具，刀具，刀具制造），更早的词源为coutel（刀），拉丁语culte…"
+  },
+  {
+   "id": "zj-1730",
+   "packId": "environment-60",
+   "lemma": "silver",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.银；银器adj，银的；银色的",
+   "phonetic": {
+    "uk": "/ˈsɪlvə(r)/",
+    "us": "/ˈsɪlvər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1730.webp",
+   "example": "She won a silver medal in the high jump.",
+   "exampleZh": "她跳高得了银牌。",
+   "mnemonic": "词源记忆：而在化学用语中表示银的符号是Ag，它来自拉丁语中的argentum（银）…"
+  },
+  {
+   "id": "zj-1731",
+   "packId": "environment-60",
+   "lemma": "ceramic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.陶瓷的 n.陶瓷制品",
+   "phonetic": {
+    "uk": "/səˈræmɪk/",
+    "us": "/səˈræmɪk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1731.webp",
+   "example": "I studied ceramic engineering at school.",
+   "exampleZh": "我在学校攻读陶瓷工程学。",
+   "mnemonic": "词根词缀：可能来自词根crem, 燃烧，词源同carbon, cremate, hearth."
+  },
+  {
+   "id": "zj-1732",
+   "packId": "environment-60",
+   "lemma": "porcelain",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.瓷器；瓷",
+   "phonetic": {
+    "uk": "/ˈpɔːsəlɪn/",
+    "us": "/ˈpɔːrsəlɪn/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1732.webp",
+   "example": "There were lilies everywhere in tall white porcelain vases.",
+   "exampleZh": "到处都是插在白瓷高花瓶里的百合花。",
+   "mnemonic": "词根词缀：来自中古法语procelaine,来自意大利语porcellana,贝壳，瓷器，因其相似的光泽而得名，来自拉丁语porcellus,小猪，词源同pork,-elle,小词后缀。据说是因为贝壳的孔隙有如母猪的外阴而得名。"
+  },
+  {
+   "id": "zj-1733",
+   "packId": "environment-60",
+   "lemma": "bowl",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.碗",
+   "phonetic": {
+    "uk": "/bəʊl/",
+    "us": "/boʊl/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1733.webp",
+   "example": "The glass bowl smashed into a thousand pieces.",
+   "exampleZh": "玻璃碗咣的一声摔了个粉碎。",
+   "mnemonic": "词源记忆：该词的另一层名词词义为“球”“球体”，源自古法语boule（球）和拉丁语bulla（球形突出物）…"
+  },
+  {
+   "id": "zj-1734",
+   "packId": "environment-60",
+   "lemma": "dish",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.碟；菜肴",
+   "phonetic": {
+    "uk": "/dɪʃ/",
+    "us": "/dɪʃ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1734.webp",
+   "example": "Try this new dish, created by our head chef.",
+   "exampleZh": "品尝一下这道新菜吧，是我们厨师长首创的。",
+   "mnemonic": "词源记忆：此外，这个单词还可用作动词，表示“将食物装在盘子里”或“准备食物”，来源于其名词词性以及含义…"
+  },
+  {
+   "id": "zj-1735",
+   "packId": "environment-60",
+   "lemma": "saucer",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.茶托，茶碟",
+   "phonetic": {
+    "uk": "/ˈsɔːsə(r)/",
+    "us": "/ˈsɔːsər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1735.webp",
+   "example": "I replaced the cup carefully in the saucer.",
+   "exampleZh": "我小心翼翼地将杯子放回茶碟。",
+   "mnemonic": "词源记忆：它最早出现在14世纪中期，源自拉丁语salsus，后来演化成salsarius（盐或盐味的）的中性名词后期拉丁语salsarium，经由古法语saussier（装酱汁、调料的碟子）和盎格鲁拉丁语saucerium进入英语…"
+  },
+  {
+   "id": "zj-1736",
+   "packId": "environment-60",
+   "lemma": "tray",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.盘，托盘",
+   "phonetic": {
+    "uk": "/treɪ/",
+    "us": "/treɪ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1736.webp",
+   "example": "He set the tray upon the table.",
+   "exampleZh": "他把盘子放在桌上。",
+   "mnemonic": "词源记忆：这个单词源自原始印欧语词根deru-（坚固，稳固）的变体drou-，后经由原始日耳曼语traujam（木制容器）进入古英语，在古英语中写作treg或trig，表示“边缘很低的木盘或木板”…"
+  },
+  {
+   "id": "zj-1737",
+   "packId": "environment-60",
+   "lemma": "fork",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.餐叉；分岔处",
+   "phonetic": {
+    "uk": "/fɔːk/",
+    "us": "/fɔːrk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1737.webp",
+   "example": "He dug his fork into the steak.",
+   "exampleZh": "他把餐叉叉进牛排。",
+   "mnemonic": "词源记忆：除了表示“叉子”外，fork还引申出“岔口”“分流处”“（自行车或摩托车的）车叉”等含义…"
+  },
+  {
+   "id": "zj-1738",
+   "packId": "environment-60",
+   "lemma": "knife",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.刀",
+   "phonetic": {
+    "uk": "/naɪf/",
+    "us": "/naɪf/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1738.webp",
+   "example": "This knife needs sharpening.",
+   "exampleZh": "这把刀需要磨了。",
+   "mnemonic": "词源记忆：它源于古英语cnif，更早的词源可能是古挪威语knifr（刀，长匕首），再往前可以追溯至原始日耳曼语knibaz，但更早的词源不详…"
+  },
+  {
+   "id": "zj-1739",
+   "packId": "environment-60",
+   "lemma": "spoon",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 匙，调羹",
+   "phonetic": {
+    "uk": "/spuːn/",
+    "us": "/spuːn/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1739.webp",
+   "example": "He stirred his coffee with a spoon.",
+   "exampleZh": "他用匙搅了搅咖啡。",
+   "mnemonic": "词源记忆：作名词时，这个单词在古英语中原作spon（碎片，木屑，削片），演变自原始日耳曼语spe-nu-，最早词源是原始印欧语spe-（长的，木片）…"
+  },
+  {
+   "id": "zj-1740",
+   "packId": "environment-60",
+   "lemma": "glass",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.玻璃；玻璃杯",
+   "phonetic": {
+    "uk": "/ɡlɑːs/",
+    "us": "/ɡlæs/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1740.webp",
+   "example": "She put the glass down carefully.",
+   "exampleZh": "她小心翼翼地放下玻璃杯。",
+   "mnemonic": "词源记忆：作为名词时，该词在古英语中的对应词为glæs（玻璃，玻璃器皿），作为形容词时，该词在古英语中的对应词为glæs，由其动词词性演化而来…"
+  },
+  {
+   "id": "zj-1741",
+   "packId": "environment-60",
+   "lemma": "mug",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.大杯，马克杯",
+   "phonetic": {
+    "uk": "/mʌɡ/",
+    "us": "/mʌɡ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1741.webp",
+   "example": "He picked up his mug and blew off the steam.",
+   "exampleZh": "他端起杯子吹掉蒸汽。",
+   "mnemonic": "词源记忆：此外，从19世纪起，mug还是一个动词，原义是“（在拳击中）打脸”，更常见的词义是“（在公共场合）行凶抢劫”，俚语中也可表“做夸张表情，做鬼脸”…"
+  },
+  {
+   "id": "zj-1742",
+   "packId": "environment-60",
+   "lemma": "kettle",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.水壶【美】锅",
+   "phonetic": {
+    "uk": "/ˈket(ə)l/",
+    "us": "/ˈket(ə)l/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1742.webp",
+   "example": "The kettle needs a new element.",
+   "exampleZh": "这个电壶需要一根新电热丝。",
+   "mnemonic": "词源记忆：短语kettle of fish表示“一团糟”“混乱”，据说是源于苏格兰的风俗，来自在划船聚会或野餐时在户外煮满了鱼的水壶…"
+  },
+  {
+   "id": "zj-1743",
+   "packId": "environment-60",
+   "lemma": "pan",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.平底锅【美】烤盘",
+   "phonetic": {
+    "uk": "/pæn/",
+    "us": "/pæn/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1743.webp",
+   "example": "He put the frying pan on the gas burner.",
+   "exampleZh": "他把煎锅放到煤气灶上。",
+   "mnemonic": "词源记忆：它的词源还可追溯到原始日耳曼语panno（平底锅），更早的词源为通俗拉丁语patna…"
+  },
+  {
+   "id": "zj-1744",
+   "packId": "environment-60",
+   "lemma": "pot",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.锅；壶",
+   "phonetic": {
+    "uk": "/pɒt/",
+    "us": "/pɑːt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1744.webp",
+   "example": "Let me see, how about hot pot?",
+   "exampleZh": "我想想，吃火锅怎么样？",
+   "mnemonic": "词源记忆：作为名词，它目前可追溯到的最早词源是通俗拉丁语中的pottus，pottus在低地德语和罗曼语族中发展出的新词，又进入古法语和后期古英语，分别演变为pot（壶，容器）和pott（容器），这两个词便是现代英语pot的直接词源…"
+  },
+  {
+   "id": "zj-1745",
+   "packId": "environment-60",
+   "lemma": "stove",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.炉子",
+   "phonetic": {
+    "uk": "/stəʊv/",
+    "us": "/stoʊv/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1745.webp",
+   "example": "I came in and kindled a fire in the stove.",
+   "exampleZh": "我进来把炉子点着了。",
+   "mnemonic": "词根词缀：可能来自中古低地德语 stove,暖室，沐浴室，来自 Proto-Germanic*stubo,暖室，起居室，加 热的屋子，词源同 stew.该词义为该词原义。后引申词义炉子，炉具。"
+  },
+  {
+   "id": "zj-1746",
+   "packId": "environment-60",
+   "lemma": "furnace",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.熔炉",
+   "phonetic": {
+    "uk": "/ˈfɜːnɪs/",
+    "us": "/ˈfɜːrnɪs/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1746.webp",
+   "example": "Their first job was to rewire the whole house and install a new furnace.",
+   "exampleZh": "他们的第一份工作是给整个房子重新布线，并安装一个新火炉。",
+   "mnemonic": "词根词缀：来自拉丁语fornax, 炉子，烤炉，来自PIE*gwher, 热，暖和，词源同warm, thermal,burn."
+  },
+  {
+   "id": "zj-1747",
+   "packId": "environment-60",
+   "lemma": "oven",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.烤炉，烤箱",
+   "phonetic": {
+    "uk": "/ˈʌv(ə)n/",
+    "us": "/ˈʌv(ə)n/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1747.webp",
+   "example": "Open a window, it's like an oven in here!",
+   "exampleZh": "打开窗户。这儿热得像火炉！",
+   "mnemonic": "词源记忆：该词在古英语中写作ofen（熔炉，烤箱），往前追溯则来自原始日耳曼语ukhnaz，更早的词源为原始印欧语aukw-（做饭的盆），但最初aukw-可能意为“被挖空的东西”…"
+  },
+  {
+   "id": "zj-1748",
+   "packId": "environment-60",
+   "lemma": "tin",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.锡；罐头",
+   "phonetic": {
+    "uk": "/tɪn/",
+    "us": "/tɪn/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1748.webp",
+   "example": "Several young men were kicking a tin can along the middle of the road.",
+   "exampleZh": "几个小伙子正在马路中间踢着一个锡罐。",
+   "mnemonic": "词源记忆：它的化学符号Sn则来源于（公元150～700年所用的）后期拉丁语stannum…"
+  },
+  {
+   "id": "zj-1749",
+   "packId": "environment-60",
+   "lemma": "lid",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.盖子",
+   "phonetic": {
+    "uk": "/lɪd/",
+    "us": "/lɪd/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1749.webp",
+   "example": "He pressed the lid firmly shut.",
+   "exampleZh": "他把盖子盖得紧紧的。",
+   "mnemonic": "词源记忆：与该词相关的短语put the lid on出现于1906年，字面意思就是“盖上盖子”，比喻含义为“结束”“对……进行压制”等…"
+  },
+  {
+   "id": "zj-1750",
+   "packId": "environment-60",
+   "lemma": "drink",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.饮，喝；喝酒n.饮料",
+   "phonetic": {
+    "uk": "/drɪŋk/",
+    "us": "/drɪŋk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1750.webp",
+   "example": "You shouldn't drink and drive.",
+   "exampleZh": "你不该酒后驾车。",
+   "mnemonic": "词源记忆：作为动词时，该词在古英语中写作drincan（喝，吞），来自原始日耳曼语drenkanan，再往前追溯则词源不详…"
+  },
+  {
+   "id": "zj-1751",
+   "packId": "environment-60",
+   "lemma": "beverage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (水以外的)饮料",
+   "phonetic": {
+    "uk": "/ˈbevərɪdʒ/",
+    "us": "/ˈbevərɪdʒ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1751.webp",
+   "example": "We were obliged, faute de mieux, to drink the local beverage.",
+   "exampleZh": "因为没有更好的饮料，我们只好将就着喝当地的。",
+   "mnemonic": "词根词缀：bever饮 + -age名词词尾"
+  },
+  {
+   "id": "zj-1752",
+   "packId": "environment-60",
+   "lemma": "juice",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.果汁，菜汁",
+   "phonetic": {
+    "uk": "/dʒuːs/",
+    "us": "/dʒuːs/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1752.webp",
+   "example": "The juice contains no artificial preservatives.",
+   "exampleZh": "这种果汁不含人工防腐剂。",
+   "mnemonic": "词源记忆：作为名词时，该词出现在大约14世纪，曾写作jus、juis和jouis，原意为“通过熬煮草药而获得的液体”，源自古法语jus（汁液，树液，液体），在此之前源自拉丁语ius（肉汤，酱汁，果汁，汤），最初则是由原始印欧语词根ye…"
+  },
+  {
+   "id": "zj-1753",
+   "packId": "environment-60",
+   "lemma": "soda",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.无水碳酸钠；苏打水；【美】汽水",
+   "phonetic": {
+    "uk": "/ˈsəʊdə/",
+    "us": "/ˈsoʊdə/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1753.webp",
+   "example": "The soda was warm and had gone flat.",
+   "exampleZh": "这汽水是温的，已走了气。",
+   "mnemonic": "词源记忆：来自意大利语soda, 来自英语ar."
+  },
+  {
+   "id": "zj-1754",
+   "packId": "environment-60",
+   "lemma": "coffee",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.咖啡",
+   "phonetic": {
+    "uk": "/ˈkɒfi/",
+    "us": "/ˈkɔːfi/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1754.webp",
+   "example": "He sipped his coffee pleasurably.",
+   "exampleZh": "他怡然地品味着咖啡。",
+   "mnemonic": "词源记忆：英语里的coffee break就可以体现这一点，它的字面含义是“咖啡时间”，其实是在工作时间内为了喝咖啡和聊天而作的短暂休息…"
+  },
+  {
+   "id": "zj-1755",
+   "packId": "environment-60",
+   "lemma": "alcohol",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.酒精，乙醇酒",
+   "phonetic": {
+    "uk": "/ˈælkəhɒl/",
+    "us": "/ˈælkəhɔːl/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1755.webp",
+   "example": "Nobody under 18 is allowed to buy alcohol.",
+   "exampleZh": "未满18岁者不得买酒。",
+   "mnemonic": "词源记忆：来自阿拉伯语，-cohol, 同kohl, 眼影粉末，由矿物质提炼而来，喻指精华…"
+  },
+  {
+   "id": "zj-1756",
+   "packId": "environment-60",
+   "lemma": "liquor",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.烈性酒",
+   "phonetic": {
+    "uk": "/ˈlɪkə(r)/",
+    "us": "/ˈlɪkər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1756.webp",
+   "example": "The room was filled with cases of liquor.",
+   "exampleZh": "房间里满是一箱箱的烈性酒。",
+   "mnemonic": "词根词缀：-liqu-液体 + -or物"
+  },
+  {
+   "id": "zj-1757",
+   "packId": "environment-60",
+   "lemma": "whisky",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "(=whiskey) n.威士忌酒",
+   "phonetic": {
+    "uk": "/ˈwɪski/",
+    "us": "/ˈwɪski/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1757.webp",
+   "example": "He took another slug of whisky.",
+   "exampleZh": "他又喝了一点威士忌。",
+   "mnemonic": "同根词联想：whiskey（威士忌酒的）"
+  },
+  {
+   "id": "zj-1758",
+   "packId": "environment-60",
+   "lemma": "brandy",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.白兰地酒",
+   "phonetic": {
+    "uk": "/ˈbrændi/",
+    "us": "/ˈbrændi/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1758.webp",
+   "example": "I gave him some brandy to ease the pain.",
+   "exampleZh": "我给了他一些白兰地以减轻疼痛。",
+   "mnemonic": "词根词缀：brand蒸馏 + -y名词词尾 同源词：brand, burn, broil"
+  },
+  {
+   "id": "zj-1759",
+   "packId": "environment-60",
+   "lemma": "drunk",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.醉的",
+   "phonetic": {
+    "uk": "/drʌŋk/",
+    "us": "/drʌŋk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1759.webp",
+   "example": "He was arrested for drunk driving.",
+   "exampleZh": "他因为醉酒驾车被拘留了。",
+   "mnemonic": "词源记忆：这个单词是动词drink（喝酒，喝水）的过去式和过去分词形式，从14世纪中期起该词也可用作形容词，意思是“喝醉的”“醉酒的”…"
+  },
+  {
+   "id": "zj-1760",
+   "packId": "environment-60",
+   "lemma": "peel",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "V. 剥落；掉漆；脱皮",
+   "phonetic": {
+    "uk": "/piːl/",
+    "us": "/piːl/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1760.webp",
+   "example": "The paint is starting to peel off.",
+   "exampleZh": "油漆开始起皮剥落了。",
+   "mnemonic": "词源记忆：在1853年，这个单词引申出了表达keep (one's) eyes peeled，意为“保持警惕”…"
+  },
+  {
+   "id": "zj-1761",
+   "packId": "environment-60",
+   "lemma": "tobacco",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.烟草",
+   "phonetic": {
+    "uk": "/təˈbækəʊ/",
+    "us": "/təˈbækoʊ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1761.webp",
+   "example": "We need to take a firm line on tobacco advertising.",
+   "exampleZh": "我们需要对烟草广告采取强硬的态度。",
+   "mnemonic": "词源记忆：来自西班牙语 tobaco,烟草，该词或来自阿拉伯语 tabaq,一种草药植物，或来自南美某土著语 词的拼写俗化…"
+  },
+  {
+   "id": "zj-1762",
+   "packId": "environment-60",
+   "lemma": "cigarette",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.香烟",
+   "phonetic": {
+    "uk": "/ˌsɪɡəˈret/",
+    "us": "/ˈsɪɡəret; ˌsɪɡəˈret/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1762.webp",
+   "example": "He drew on an American cigarette.",
+   "exampleZh": "他吸了一口美国香烟。",
+   "mnemonic": "词源记忆：来自cigar,雪茄，-ette,小词后缀…"
+  },
+  {
+   "id": "zj-1763",
+   "packId": "environment-60",
+   "lemma": "sober",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.清醒的头脑清醒的  v.(使)醒酒",
+   "phonetic": {
+    "uk": "/ˈsəʊbə(r)/",
+    "us": "/ˈsoʊbər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1763.webp",
+   "example": "They taught me how to be sober and sane.",
+   "exampleZh": "他们教了我如何保持清醒和理智。",
+   "mnemonic": "词源记忆：来自古法语sobre, 来自拉丁语sōbrius, 来自se-(\"without\") + ebrius(\"intoxicated\"), 来自原始印欧语*h₁egʷʰ-(\"drink\")."
+  },
+  {
+   "id": "zj-1764",
+   "packId": "environment-60",
+   "lemma": "vegetable",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.蔬菜",
+   "phonetic": {
+    "uk": "/ˈvedʒtəb(ə)l/",
+    "us": "/ˈvedʒtəbl/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1764.webp",
+   "example": "Recently much of their energy has gone into planting a large vegetable garden.",
+   "exampleZh": "最近，他们的大部分精力已经花在种植一个大型蔬菜园上。",
+   "mnemonic": "词源记忆：其名词用法出现在15世纪中期，衍生自其形容词词性，最初指任何植物，1767年开始特指“（可食用的）蔬菜”，1921年它出现了“生活单调乏味的人”的意思，1976年还引申出“植物人”的含义…"
+  },
+  {
+   "id": "zj-1765",
+   "packId": "environment-60",
+   "lemma": "tomato",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.番茄",
+   "phonetic": {
+    "uk": "/təˈmɑːtəʊ/",
+    "us": "/təˈmeɪtoʊ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1765.webp",
+   "example": "Norman cut open his pie and squirted tomato sauce into it.",
+   "exampleZh": "诺曼切开他的馅饼，往里面挤了番茄酱。",
+   "mnemonic": "词源记忆：在墨西哥南部有一个印第安人部落，叫纳瓦特（Nahuatl），而这个单词就是源自于阿兹特克语系纳瓦特语中的tomatl（字面意思为“肿胀饱满的水果”），再往前可追溯到tomana（肿胀）…"
+  },
+  {
+   "id": "zj-1766",
+   "packId": "environment-60",
+   "lemma": "potato",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.马铃薯",
+   "phonetic": {
+    "uk": "/pəˈteɪtəʊ/",
+    "us": "/pəˈteɪtoʊ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1766.webp",
+   "example": "On the menu is wiener schnitzel and potato salad.",
+   "exampleZh": "菜单上有维也纳炸小牛排和土豆沙拉。",
+   "mnemonic": "词源记忆：到了16世纪90年代，这一名称被拓展到了普通的秘鲁白马铃薯上，最初被（误）称为Virginia potato（弗吉尼亚土豆）…"
+  },
+  {
+   "id": "zj-1767",
+   "packId": "environment-60",
+   "lemma": "pea",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.豌豆",
+   "phonetic": {
+    "uk": "/piː/",
+    "us": "/piː/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1767.webp",
+   "example": "The tumour had shrunk to the size of a pea.",
+   "exampleZh": "肿瘤已缩小到豌豆大小。",
+   "mnemonic": "词源记忆：17世纪早期或中期，中古英语里的豌豆被称作pease，它既可以表示单数也可以表示整体概念，就像wheat（大麦）和corn（玉米）一样…"
+  },
+  {
+   "id": "zj-1768",
+   "packId": "environment-60",
+   "lemma": "bean",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.豆",
+   "phonetic": {
+    "uk": "/biːn/",
+    "us": "/biːn/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1768.webp",
+   "example": "It has instructions for making a winter bean salad.",
+   "exampleZh": "它有制作冬季豆沙拉的说明。",
+   "mnemonic": "词源记忆：该词最初的词源不详，有人认为它源自原始印欧语词根bha-bhā-（蚕豆）…"
+  },
+  {
+   "id": "zj-1769",
+   "packId": "environment-60",
+   "lemma": "cucumber",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.黄瓜",
+   "phonetic": {
+    "uk": "/ˈkjuːkʌmbə(r)/",
+    "us": "/ˈkjuːkʌmbər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1769.webp",
+   "example": "Our family always eat cucumber.",
+   "exampleZh": "我们家经常吃黄瓜。",
+   "mnemonic": "词源记忆：这一拉丁语cucumerem还是意大利语cocomero、西班牙语cohombro和葡萄牙语cogombro的词源…"
+  },
+  {
+   "id": "zj-1770",
+   "packId": "environment-60",
+   "lemma": "cabbage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.洋白菜，卷心菜，甘蓝",
+   "phonetic": {
+    "uk": "/ˈkæbɪdʒ/",
+    "us": "/ˈkæbɪdʒ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1770.webp",
+   "example": "Purple cabbage goes into the pot.",
+   "exampleZh": "把紫甘蓝放进锅里。",
+   "mnemonic": "词源记忆：将某人的头比作卷心菜通常是一种蔑视与毁谤，用法起源于古法语中cabus一词（卷心菜头，笨蛋，傻瓜）…"
+  },
+  {
+   "id": "zj-1771",
+   "packId": "environment-60",
+   "lemma": "onion",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.洋葱",
+   "phonetic": {
+    "uk": "/ˈʌnjən/",
+    "us": "/ˈʌnjən/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1771.webp",
+   "example": "When the oil is hot, add the sliced onion.",
+   "exampleZh": "油热之后，加入切好的洋葱。",
+   "mnemonic": "词源记忆：名词onion出现在12世纪早期的英语中，演变自盎格鲁法语union，古法语oignon（洋葱）和拉丁语unionem也是它的祖先…"
+  },
+  {
+   "id": "zj-1772",
+   "packId": "environment-60",
+   "lemma": "mushroom",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.蘑菇  v.呈蘑菇状扩散",
+   "phonetic": {
+    "uk": "/ˈmʌʃrʊm/",
+    "us": "/ˈmʌʃrʊm/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1772.webp",
+   "example": "I prefer dried mushroom clear soup.",
+   "exampleZh": "我要香菇清汤。",
+   "mnemonic": "词源记忆：这个单词还可以作动词，源于1741年，含义是“快速增长或者扩张”，是由其名词词性衍生而来的…"
+  },
+  {
+   "id": "zj-1773",
+   "packId": "environment-60",
+   "lemma": "eggplant",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.茄子",
+   "phonetic": {
+    "uk": "/ˈeɡplɑːnt/",
+    "us": "/ˈeɡplænt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1773.webp",
+   "example": "Now you just alternate layers of that mixture and eggplant.",
+   "exampleZh": "现在你只用把那种混合物与茄子一层层交叠起来。",
+   "mnemonic": "词根词缀：egg蛋 + plant植物"
+  },
+  {
+   "id": "zj-1774",
+   "packId": "environment-60",
+   "lemma": "carrot",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.胡萝卜",
+   "phonetic": {
+    "uk": "/ˈkærət/",
+    "us": "/ˈkærət/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1774.webp",
+   "example": "He made a snowman with a carrot nose!",
+   "exampleZh": "他堆了一个长着胡萝卜鼻子的雪人！",
+   "mnemonic": "词源记忆：该词大约出现于16世纪，当时写作karette，来自中古法语carrotte，往前追溯可至拉丁语carota，再往前则是希腊语karoton（胡萝卜），最终可能源自原始印欧语kre-，来自词根ker-（头，角）…"
+  },
+  {
+   "id": "zj-1775",
+   "packId": "environment-60",
+   "lemma": "turnip",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.芜菁",
+   "phonetic": {
+    "uk": "/ˈtɜːnɪp/",
+    "us": "/ˈtɜːrnɪp/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1775.webp",
+   "example": "He yoked his oxen, and drew the turnip to the court, and gave it to the king.",
+   "exampleZh": "他给他的牛套上牛轭，把萝卜牵到院子里，献给国王。",
+   "mnemonic": "词源记忆：一种类似萝卜的根茎植物，来自中古英语 turnape,蔓菁，芜菁，可能来自 turn,旋转，neep, 萝卜…"
+  },
+  {
+   "id": "zj-1776",
+   "packId": "environment-60",
+   "lemma": "radish",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.樱桃萝卜",
+   "phonetic": {
+    "uk": "/ˈrædɪʃ/",
+    "us": "/ˈrædɪʃ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1776.webp",
+   "example": "With my chopsticks, I put a radish pickle into her mouth!",
+   "exampleZh": "我用筷子夹了一块泡萝卜放进她嘴里！",
+   "mnemonic": "词根词缀：来自拉丁语 radix 的主格 radicem,根，萝卜，来自 PIE*wrad,根，枝，词源同 wort,root,rhizome."
+  },
+  {
+   "id": "zj-1777",
+   "packId": "environment-60",
+   "lemma": "strip",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.剥去，除去  n.条，带",
+   "phonetic": {
+    "uk": "/strɪp/",
+    "us": "/strɪp/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1777.webp",
+   "example": "The islands are separated by a narrow strip of water.",
+   "exampleZh": "岛屿之间一衣带水。",
+   "mnemonic": "词源记忆：到了1939年，该词还有“酒吧街”的意思，最初指Los Angeles’ Sunset Strip（洛杉矶的落日酒吧街），是美式英语的说法…"
+  },
+  {
+   "id": "zj-1778",
+   "packId": "environment-60",
+   "lemma": "hull",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(果实等的)外壳；船体 v.剥去(果实等的)外壳",
+   "phonetic": {
+    "uk": "/hʌl/",
+    "us": "/hʌl/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1778.webp",
+   "example": "They climbed onto the upturned hull and waited to be rescued.",
+   "exampleZh": "他们爬上了倾覆的船体，等候救援。",
+   "mnemonic": "词根词缀：来自古英语hulu,豆荚，壳，来自Proto-Germanic*hulus,覆盖，隐藏，来自PIE*kel,遮盖，隐藏，词源同hall,cell.船体义可能来自同一词源，因形如豆荚而得名。"
+  },
+  {
+   "id": "zj-1779",
+   "packId": "environment-60",
+   "lemma": "cherry",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.樱桃；樱桃树",
+   "phonetic": {
+    "uk": "/ˈtʃeri/",
+    "us": "/ˈtʃeri/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1779.webp",
+   "example": "The cherry blossom came out early in Washington this year.",
+   "exampleZh": "华盛顿的樱花今年开得早。",
+   "mnemonic": "词源记忆：这个单词出现在大约14世纪，指的是“一种著名的树木的浆状核果”（也就是“樱桃”），早前曾作为姓氏Chyrimuth（字面含义为“樱桃嘴”）出现…"
+  },
+  {
+   "id": "zj-1780",
+   "packId": "environment-60",
+   "lemma": "berry",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.浆果",
+   "phonetic": {
+    "uk": "/ˈberi/",
+    "us": "/ˈberi/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1780.webp",
+   "example": "This means that not only clothing but lipstick, nails, and even hair will all be worn in various shades of berry red.",
+   "exampleZh": "这意味着，不仅仅是服装，而且口红、指甲油甚至头发的颜色都将被涂成不同深浅的浆果红色。",
+   "mnemonic": "词源记忆：在现代英语里，berry一词还引申出了“果仁”“果核”以及“虾子”“鱼子”“卵”的含义…"
+  },
+  {
+   "id": "zj-1781",
+   "packId": "environment-60",
+   "lemma": "grape",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.葡萄",
+   "phonetic": {
+    "uk": "/ɡreɪp/",
+    "us": "/ɡreɪp/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1781.webp",
+   "example": "The colouring pigments from the skins are not allowed to bleed into the grape juice.",
+   "exampleZh": "这些果皮的色素不允许掺混进葡萄汁中。",
+   "mnemonic": "词源记忆：这个单词最初的含义可能是“用于摘葡萄的钩子”，后来该词取代了古英语中的winberige（酒果）…"
+  },
+  {
+   "id": "zj-1782",
+   "packId": "environment-60",
+   "lemma": "papaya",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.番木瓜",
+   "phonetic": {
+    "uk": "/pəˈpaɪə/",
+    "us": "/pəˈpaɪə/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1782.webp",
+   "example": "If you like, add some tropical fruits such as pineapple or papaya.",
+   "exampleZh": "如果你喜欢，可以加入一些热带水果，如菠萝或木瓜。",
+   "mnemonic": "词源记忆：这个单词由西班牙语演化而来，在此之前可能也源自阿拉瓦语（西印度群岛的土著语言）papaya…"
+  },
+  {
+   "id": "zj-1783",
+   "packId": "environment-60",
+   "lemma": "peach",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.桃子",
+   "phonetic": {
+    "uk": "/piːtʃ/",
+    "us": "/piːtʃ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1783.webp",
+   "example": "Rain begins to fall and peach trees blossom.",
+   "exampleZh": "雨开始下，桃树就开花了。",
+   "mnemonic": "词源记忆：俚语peach an cream的字面含义是“桃子和奶油”，其实是用来形容“(女子皮肤)细如凝脂，艳若桃李”的…"
+  },
+  {
+   "id": "zj-1784",
+   "packId": "environment-60",
+   "lemma": "pear",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.梨",
+   "phonetic": {
+    "uk": "/peə(r)/",
+    "us": "/per/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1784.webp",
+   "example": "In gardens, cankers are most prominent on apples and pear trees.",
+   "exampleZh": "花园树木中患溃疡病最多的是苹果树和梨树。",
+   "mnemonic": "词源记忆：此外，这个单词可能还与希腊语apion （梨子）和apios （梨子树）拥有共同的词源…"
+  },
+  {
+   "id": "zj-1785",
+   "packId": "environment-60",
+   "lemma": "plum",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.李子；梅子",
+   "phonetic": {
+    "uk": "/plʌm/",
+    "us": "/plʌm/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1785.webp",
+   "example": "Italian plum tomatoes have a full flavour, and are best for cooking.",
+   "exampleZh": "意大利李子形番茄有着浓郁的味道，最适合烹饪。",
+   "mnemonic": "词源记忆：发展到早期现代英语时期，古英语词plume的最后一个元音被删去，形成今天我们见到的plum一词…"
+  },
+  {
+   "id": "zj-1786",
+   "packId": "environment-60",
+   "lemma": "orange",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.橙子",
+   "phonetic": {
+    "uk": "/ˈɒrɪndʒ/",
+    "us": "/ˈɔːrɪndʒ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1786.webp",
+   "example": "The setting sun cast an orange glow over the mountains.",
+   "exampleZh": "橘红色的夕阳辉映着群山。",
+   "mnemonic": "词源记忆：词组orange juice源于1723年，意思是“橙汁”…"
+  },
+  {
+   "id": "zj-1787",
+   "packId": "environment-60",
+   "lemma": "melon",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.瓜，甜瓜",
+   "phonetic": {
+    "uk": "/ˈmelən/",
+    "us": "/ˈmelən/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1787.webp",
+   "example": "It tastes something like melon.",
+   "exampleZh": "这吃起来有点像甜瓜。",
+   "mnemonic": "词源记忆：需注意的是，melon在希腊语除了指苹果，也指其它各种各样的水果，尤其是外来品种，如peach,字面意思为波斯苹果…"
+  },
+  {
+   "id": "zj-1788",
+   "packId": "environment-60",
+   "lemma": "lemon",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.柠檬",
+   "phonetic": {
+    "uk": "/ˈlemən/",
+    "us": "/ˈlemən/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1788.webp",
+   "example": "Grilled trout needs only a squeeze of lemon.",
+   "exampleZh": "烤鳟鱼只需要一点柠檬榨汁。",
+   "mnemonic": "词源记忆：作为名词时，该词的意思是“柠檬”，它是一种柑桔属水果，lemon一词最早出现在15世纪，当时写作lymon，源自波斯语limun，经由普罗旺斯或意大利语进入古法语limon（柑桔属水果），最后进入英语…"
+  },
+  {
+   "id": "zj-1789",
+   "packId": "environment-60",
+   "lemma": "kiwi",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.猕猴桃，奇异果",
+   "phonetic": {
+    "uk": "/ˈkiːwi/",
+    "us": "/ˈkiːwi/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1789.webp",
+   "example": "Many children like to eat kiwi fruit.",
+   "exampleZh": "许多孩子喜欢吃猕猴桃。",
+   "mnemonic": "场景联想：把「猕猴桃，奇异果」记成例句里那一幕——许多孩子喜欢吃猕猴桃。"
+  },
+  {
+   "id": "zj-1790",
+   "packId": "environment-60",
+   "lemma": "crop",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.庄稼；收成，产量",
+   "phonetic": {
+    "uk": "/krɒp/",
+    "us": "/krɑːp/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1790.webp",
+   "example": "Luffa is a kind of monoecious melon crop.",
+   "exampleZh": "丝瓜是一种雌雄同株的瓜类作物。",
+   "mnemonic": "词源记忆：在古英语中的对应词为cropp（幼芽或草本植物的顶部，药用植物除了根部之外的任何部分）…"
+  },
+  {
+   "id": "zj-1791",
+   "packId": "environment-60",
+   "lemma": "corn",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.【英】(小麦等)谷物【美】玉米",
+   "phonetic": {
+    "uk": "/kɔːn/",
+    "us": "/kɔːrn/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1791.webp",
+   "example": "Candy corn is my favorite Halloween candy.",
+   "exampleZh": "玉米糖是我最喜欢的万圣节糖果。",
+   "mnemonic": "词源记忆：再往前，它的词源可追溯至原始印欧语词根gre-no-（谷物），在古英语中，单词corn指的是“内含种子的谷物”，而不是某种特定的植物…"
+  },
+  {
+   "id": "zj-1792",
+   "packId": "environment-60",
+   "lemma": "grain",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.谷物；颗粒",
+   "phonetic": {
+    "uk": "/ɡreɪn/",
+    "us": "/ɡreɪn/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1792.webp",
+   "example": "The peasants store up the grain against famine.",
+   "exampleZh": "农民们贮粮备荒。",
+   "mnemonic": "词源记忆：该词最早源自原始印欧语词根gre-no-，意思是“谷粒”…"
+  },
+  {
+   "id": "zj-1793",
+   "packId": "environment-60",
+   "lemma": "wheat",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.小麦",
+   "phonetic": {
+    "uk": "/wiːt/",
+    "us": "/wiːt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1793.webp",
+   "example": "A bumper wheat harvest is anticipated [expected] this year.",
+   "exampleZh": "今年小麦可望获得丰收。",
+   "mnemonic": "词源记忆：小麦作为一种来源于欧洲大陆的谷物，在1528年的时候被带到了新西班牙总督区（西班牙在美洲的殖民地），后扩散到整个美洲大陆…"
+  },
+  {
+   "id": "zj-1794",
+   "packId": "environment-60",
+   "lemma": "reap",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.收割；收获",
+   "phonetic": {
+    "uk": "/riːp/",
+    "us": "/riːp/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1794.webp",
+   "example": "Machines that reap and thresh in one operation.",
+   "exampleZh": "同时完成收割和脱粒的机器。",
+   "mnemonic": "词源记忆：来自古英语 ripan,收割，来自 Proto-Germanic*ripana,抓取，来自 PIE*rep,抓走，夺取，词源 同 rape,rip."
+  },
+  {
+   "id": "zj-1795",
+   "packId": "environment-60",
+   "lemma": "flour",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.面粉；粉状物质",
+   "phonetic": {
+    "uk": "/ˈflaʊə(r)/",
+    "us": "/ˈflaʊər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1795.webp",
+   "example": "The flour is ground using traditional methods.",
+   "exampleZh": "这面粉是用传统方法磨制而成。",
+   "mnemonic": "词源记忆：与该词相似的词汇是古法语flor，flor既可以指称“花（朵）”，也可以指称“粗面粉或细面粉”…"
+  },
+  {
+   "id": "zj-1796",
+   "packId": "environment-60",
+   "lemma": "porridge",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.麦片粥",
+   "phonetic": {
+    "uk": "/ˈpɒrɪdʒ/",
+    "us": "/ˈpɔːrɪdʒ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1796.webp",
+   "example": "You can have muesli, porridge, or cereal.",
+   "exampleZh": "你可以吃什锦麦片、麦片粥或谷类食物。",
+   "mnemonic": "词根词缀：改写自pottage,浓汤，肉汁，词源同pot.可能是受中古英语porray(韭菜汤)影响，来自拉丁语porrum,韭菜。引申词义面糊，粥。"
+  },
+  {
+   "id": "zj-1797",
+   "packId": "environment-60",
+   "lemma": "paste",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.糨糊；面团",
+   "phonetic": {
+    "uk": "/peɪst/",
+    "us": "/peɪst/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1797.webp",
+   "example": "This function allows you to cut and paste text.",
+   "exampleZh": "本功能可使你剪切并粘贴文本。",
+   "mnemonic": "词源记忆：它来自古法语paste（面团，糕点），往前追溯则来自后期拉丁语pasta（面团，糕点）…"
+  },
+  {
+   "id": "zj-1798",
+   "packId": "environment-60",
+   "lemma": "livestock",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.家畜",
+   "phonetic": {
+    "uk": "/ˈlaɪvstɒk/",
+    "us": "/ˈlaɪvstɑːk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1798.webp",
+   "example": "The heavy rains and flooding killed scores of livestock.",
+   "exampleZh": "大雨和洪水淹死了许多家畜。",
+   "mnemonic": "词源记忆：live,活的，stock,家畜…"
+  },
+  {
+   "id": "zj-1799",
+   "packId": "environment-60",
+   "lemma": "chicken",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.鸡",
+   "phonetic": {
+    "uk": "/ˈtʃɪkɪn/",
+    "us": "/ˈtʃɪkɪn/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1799.webp",
+   "example": "Mom gives the last chicken wing to my sister.",
+   "exampleZh": "妈妈把最后一块鸡翅给了妹妹。",
+   "mnemonic": "词源记忆：作名词时，这个单词源于古英语单词cicen，意思是“家养小母鸡”或“任何鸟类的幼鸟”…"
+  },
+  {
+   "id": "zj-1800",
+   "packId": "environment-60",
+   "lemma": "turkey",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.火鸡",
+   "phonetic": {
+    "uk": "/ˈtɜːki/",
+    "us": "/ˈtɜːrki/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1800.webp",
+   "example": "Pam was in the middle of basting the turkey.",
+   "exampleZh": "潘姆正忙着往火鸡上浇汁。",
+   "mnemonic": "词源记忆：该词表示国家名称“土耳其”的用法则出现在14世纪末期，它源于中世纪拉丁语Turchia…"
+  },
+  {
+   "id": "zj-1801",
+   "packId": "environment-60",
+   "lemma": "beef",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.牛肉",
+   "phonetic": {
+    "uk": "/biːf/",
+    "us": "/biːf/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1801.webp",
+   "example": "Pete gobbled all the beef stew.",
+   "exampleZh": "皮特狼吞虎咽地吃完了所有的炖牛肉。",
+   "mnemonic": "词源记忆：后来很多法语词汇进入了英语，作为统治阶级的法国人说法语，而底层的盎格鲁撒克逊人说古英语…"
+  },
+  {
+   "id": "zj-1802",
+   "packId": "environment-60",
+   "lemma": "pork",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.猪肉",
+   "phonetic": {
+    "uk": "/pɔːk/",
+    "us": "/pɔːrk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1802.webp",
+   "example": "Legs of pork were cured and smoked over the fire.",
+   "exampleZh": "猪腿在火上经过了烟熏处理。",
+   "mnemonic": "词源记忆：1801年，在美语中，pork barrel字面含义是“放猪肉的桶”，但是从1907年起，该短语演衍生出了“政治分肥（政府为捞得政治利益而增加对某一地区的拨款）”的含义，即“猪肉桶政策”…"
+  },
+  {
+   "id": "zj-1803",
+   "packId": "environment-60",
+   "lemma": "mutton",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.羊肉",
+   "phonetic": {
+    "uk": "/ˈmʌtn/",
+    "us": "/ˈmʌt(ə)n/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1803.webp",
+   "example": "This mutton has got a strong smell.",
+   "exampleZh": "这羊肉的味道很重。",
+   "mnemonic": "词源记忆：跟beef, pork和veal一样,mutton是由诺曼底人带入英语的…"
+  },
+  {
+   "id": "zj-1804",
+   "packId": "environment-60",
+   "lemma": "sausage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.香肠",
+   "phonetic": {
+    "uk": "/ˈsɒsɪdʒ/",
+    "us": "/ˈsɔːsɪdʒ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1804.webp",
+   "example": "The knife for cutting sausage was sitting in the sink.",
+   "exampleZh": "用于切香肠的刀在水槽里。",
+   "mnemonic": "词源记忆：该词可追溯至原始印欧语词根sal-（盐）…"
+  },
+  {
+   "id": "zj-1805",
+   "packId": "environment-60",
+   "lemma": "fish",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.鱼v.钓鱼",
+   "phonetic": {
+    "uk": "/fɪʃ/",
+    "us": "/fɪʃ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1805.webp",
+   "example": "The fish was cooked to perfection.",
+   "exampleZh": "这鱼烹得恰到好处。",
+   "mnemonic": "词源记忆：作为动词时，该词在古英语中写作fiscian，意为“钓鱼”和“（尝试）捕鱼”，由其名词词根演化而来…"
+  },
+  {
+   "id": "zj-1806",
+   "packId": "environment-60",
+   "lemma": "pond",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.池塘",
+   "phonetic": {
+    "uk": "/pɒnd/",
+    "us": "/pɑːnd/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1806.webp",
+   "example": "The evening breeze ruffled the pond.",
+   "exampleZh": "那傍晚的微风吹皱了水塘的表面。",
+   "mnemonic": "词源记忆：单词pond在后来有了许多引申义，短语pond scum最早出现于1864年，它表示“绿藻类层”…"
+  },
+  {
+   "id": "zj-1807",
+   "packId": "environment-60",
+   "lemma": "rod",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.杆，竿",
+   "phonetic": {
+    "uk": "/rɒd/",
+    "us": "/rɑːd/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1807.webp",
+   "example": "Her mother was there, trying to put a curtain rod up over the little window.",
+   "exampleZh": "她妈妈在那儿，正试着给小窗上安一根挂帘杆。",
+   "mnemonic": "词源记忆：该词最早源于原始印欧语词根reudh-（清洁地面），后来进入原始日耳曼语写作rudd-（棍棒），最后演化成古英语中的rodd（棒，杆），可能和古挪威语rudda同源…"
+  },
+  {
+   "id": "zj-1808",
+   "packId": "environment-60",
+   "lemma": "dairy",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.乳制品；乳品店  adj.乳制的",
+   "phonetic": {
+    "uk": "/ˈdeəri/",
+    "us": "/ˈderi/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1808.webp",
+   "example": "He avoids all meat and dairy products.",
+   "exampleZh": "他不吃任何肉类和奶制品。",
+   "mnemonic": "词源记忆：该词最早出现于14世纪初，dairy曾写作daerie（制作奶酪或芝士的建筑物，牛奶场），后者是由盎格鲁法语-erie（来源自拉丁语-arius，表示特质、特性或某类事物）和中古英语的daie（短语daie maid意思就是…"
+  },
+  {
+   "id": "zj-1809",
+   "packId": "environment-60",
+   "lemma": "milk",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.奶 v.挤奶",
+   "phonetic": {
+    "uk": "/mɪlk/",
+    "us": "/mɪlk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1809.webp",
+   "example": "The calf lapped up the bucket of milk.",
+   "exampleZh": "牛犊把那桶牛奶津津有味地喝光了。",
+   "mnemonic": "词源记忆：16世纪20年代时该词引申出了“榨取利益”和“抽取”的比喻意义，短语milk of human kindness的说法来源于莎士比亚的名作《麦克白》，意思是“恻隐之心”…"
+  },
+  {
+   "id": "zj-1810",
+   "packId": "environment-60",
+   "lemma": "yogurt",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.酸奶",
+   "phonetic": {
+    "uk": "/ˈjɒɡət/",
+    "us": "/ˈjoʊɡərt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1810.webp",
+   "example": "This yogurt comes in ten different flavours.",
+   "exampleZh": "这种酸奶有十种不同的味道。",
+   "mnemonic": "词源记忆：词根yog有“凝结”之意，并与yogun（强烈的，热情的）、yogush（水蒸气液化）和yogur（揉，捏，按摩）这三个单词有关…"
+  },
+  {
+   "id": "zj-1811",
+   "packId": "environment-60",
+   "lemma": "cream",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.奶油",
+   "phonetic": {
+    "uk": "/kriːm/",
+    "us": "/kriːm/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1811.webp",
+   "example": "Can I have a lick of your ice cream?",
+   "exampleZh": "我能尝一口你的冰激凌吗？",
+   "mnemonic": "词源记忆：除了基本含义“乳脂”“奶油”外，16世纪80年代起，cream还可引申表示“精华”“最精彩的部分”…"
+  },
+  {
+   "id": "zj-1812",
+   "packId": "environment-60",
+   "lemma": "cheese",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.奶酪",
+   "phonetic": {
+    "uk": "/tʃiːz/",
+    "us": "/tʃiːz/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1812.webp",
+   "example": "We need a break for cheese and chocolate.",
+   "exampleZh": "我们需要休息一下，吃点奶酪和巧克力。",
+   "mnemonic": "词源记忆：这个单词的动词词性出现在1812年，最初是盗贼的行话，意思是“停下（做某事）”或“快跑”…"
+  },
+  {
+   "id": "zj-1813",
+   "packId": "environment-60",
+   "lemma": "supplement",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 营养补剂；补贴   v. 增补，补充",
+   "phonetic": {
+    "uk": "/ˈsʌplɪmənt/",
+    "us": "/ˈsʌplɪmənt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1813.webp",
+   "example": "Online education can supplement the traditional kind.",
+   "exampleZh": "在线教育可以作为传统教育形式的补充。",
+   "mnemonic": "词根词缀：sup-下 + -ple-充满 + -ment名词词尾"
+  },
+  {
+   "id": "zj-1814",
+   "packId": "environment-60",
+   "lemma": "butter",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.黄油v.涂黄油",
+   "phonetic": {
+    "uk": "/ˈbʌtə(r)/",
+    "us": "/ˈbʌtər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1814.webp",
+   "example": "The edge is as blunt as an old butter knife.",
+   "exampleZh": "刃钝得跟一把老黄油刀一样。",
+   "mnemonic": "词源记忆：作动词时，butter表示“给……抹黄油”，这一用法源自古英语buterian（涂黄油于），词源和其名词词性一致…"
+  },
+  {
+   "id": "zj-1815",
+   "packId": "environment-60",
+   "lemma": "salad",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.色拉",
+   "phonetic": {
+    "uk": "/ˈsæləd/",
+    "us": "/ˈsæləd/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1815.webp",
+   "example": "I decorated the fruit salad with a sprig of mint.",
+   "exampleZh": "我用小薄荷枝装点水果色拉。",
+   "mnemonic": "词源记忆：该词源自同一个世纪出现的古法语单词salade，更早的词源为通俗拉丁语中的salata…"
+  },
+  {
+   "id": "zj-1816",
+   "packId": "environment-60",
+   "lemma": "sandwich",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.把……夹入 n.三明治",
+   "phonetic": {
+    "uk": "/ˈsænwɪtʃ/",
+    "us": "/ˈsænwɪtʃ; ˈsænwɪdʒ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1816.webp",
+   "example": "I ordered a beer and a sandwich.",
+   "exampleZh": "我要了一杯啤酒，一个三明治。",
+   "mnemonic": "词源记忆：爵位名Sandwich来自英国肯特郡的一个地名，在古英语中写作Sandwicæ，字面意思是“沙滩海港（或贸易中心）”…"
+  },
+  {
+   "id": "zj-1817",
+   "packId": "environment-60",
+   "lemma": "hamburger",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.汉堡包；汉堡牛肉饼",
+   "phonetic": {
+    "uk": "/ˈhæmbɜːɡə(r)/",
+    "us": "/ˈhæmbɜːrɡər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1817.webp",
+   "example": "We stopped at a drive-in for a hamburger.",
+   "exampleZh": "我们在一家“免下车”餐馆停下来吃汉堡包。",
+   "mnemonic": "词源记忆：1939年burger一词出现，1940年时，beefburger（牛肉汉堡）也出现了…"
+  },
+  {
+   "id": "zj-1818",
+   "packId": "environment-60",
+   "lemma": "loaf",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.一条(面包)v.游荡，闲逛",
+   "phonetic": {
+    "uk": "/ləʊf/",
+    "us": "/loʊf/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1818.webp",
+   "example": "He was sawing energetically at a loaf of bread.",
+   "exampleZh": "他正用力切着一条面包。",
+   "mnemonic": "词源记忆：但是该词可能和古英语中的hlifian（升高）有关联，因为面团在烤制的过程中会膨胀…"
+  },
+  {
+   "id": "zj-1819",
+   "packId": "environment-60",
+   "lemma": "pie",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.馅饼，派",
+   "phonetic": {
+    "uk": "/paɪ/",
+    "us": "/paɪ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1819.webp",
+   "example": "Pumpkin pie is a traditional American dish served on Thanksgiving.",
+   "exampleZh": "南瓜馅饼是美国传统的感恩节食物。",
+   "mnemonic": "词源记忆：单词pie的第一层含义表示“喜鹊”，始于13世纪中叶，源于古法语pie，往前可追溯到拉丁语pica（喜鹊）…"
+  },
+  {
+   "id": "zj-1820",
+   "packId": "environment-60",
+   "lemma": "pizza",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.比萨饼",
+   "phonetic": {
+    "uk": "/ˈpiːtsə/",
+    "us": "/ˈpiːtsə/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1820.webp",
+   "example": "I had a whole pizza to myself.",
+   "exampleZh": "我独自吃了一整个比萨饼。",
+   "mnemonic": "词源记忆：该词源于意大利语pizza，意为“披萨”，原指“蛋糕”“果馅饼”，起源不详…"
+  },
+  {
+   "id": "zj-1821",
+   "packId": "environment-60",
+   "lemma": "pasta",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.意大利面食",
+   "phonetic": {
+    "uk": "/ˈpæstə/",
+    "us": "/ˈpɑːstə/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1821.webp",
+   "example": "They stock every imaginable type of pasta.",
+   "exampleZh": "他们备有各种能想到的意大利面食。",
+   "mnemonic": "词源记忆：单词pasta来自希腊语pasta（大麦粥），原指“撒上盐的食物”，词源来自原始印欧语词根kwet-（摇）衍生出的passein（撒，洒），后经后期拉丁语pasta（面团，糕点蛋糕，面食）传入意大利语，最后进入英语…"
+  },
+  {
+   "id": "zj-1822",
+   "packId": "environment-60",
+   "lemma": "spaghetti",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.意大利细面条",
+   "phonetic": {
+    "uk": "/spəˈɡeti/",
+    "us": "/spəˈɡeti/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1822.webp",
+   "example": "She ate three platefuls of spaghetti.",
+   "exampleZh": "她吃了三盘意大利面条。",
+   "mnemonic": "词源记忆：这个单词来自意大利语spaghetto（细绳，线）的复数形式spaghetti，字面意思就是“像细绳子一样的面食”，具体来源不详…"
+  },
+  {
+   "id": "zj-1823",
+   "packId": "environment-60",
+   "lemma": "soup",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.汤",
+   "phonetic": {
+    "uk": "/suːp/",
+    "us": "/suːp/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1823.webp",
+   "example": "Martina contented herself with a bowl of soup.",
+   "exampleZh": "马丁娜喝了一碗汤就心满意足了。",
+   "mnemonic": "词源记忆：再往前，还可追溯至原始日耳曼语sup-，源自原始印欧语sub-，由词根seue-（取液）衍生而来的…"
+  },
+  {
+   "id": "zj-1824",
+   "packId": "environment-60",
+   "lemma": "pudding",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 冷布丁；热布丁糕",
+   "phonetic": {
+    "uk": "/ˈpʊdɪŋ/",
+    "us": "/ˈpʊdɪŋ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1824.webp",
+   "example": "All that she would have to do was warm up the pudding.",
+   "exampleZh": "她所需要做的只是加热布丁。",
+   "mnemonic": "词源记忆：这一词出现在14世纪初，可能来自西日耳曼语词干pud-（膨胀），另一个可能的词源是古法语boudin（香肠），往前可追溯到通俗拉丁语botellinus和拉丁语botellus（香肠）…"
+  },
+  {
+   "id": "zj-1825",
+   "packId": "environment-60",
+   "lemma": "biscuit",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.【英】饼干【美】烤饼，小圆面包",
+   "phonetic": {
+    "uk": "/ˈbɪskɪt/",
+    "us": "/ˈbɪskɪt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1825.webp",
+   "example": "Someone has selfishly emptied the biscuit jar.",
+   "exampleZh": "有人自私地吃光了饼干罐里的饼干。",
+   "mnemonic": "词源记忆：最初这个单词是指“干硬的薄面包”，从1818年开始才在美国表示“小而圆的软面包”，也就是我们熟知的“饼干”“小点心”…"
+  },
+  {
+   "id": "zj-1826",
+   "packId": "environment-60",
+   "lemma": "jam",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.果酱",
+   "phonetic": {
+    "uk": "/dʒæm/",
+    "us": "/dʒæm/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1826.webp",
+   "example": "We were stuck in a traffic jam.",
+   "exampleZh": "我们遇上了交通阻塞。",
+   "mnemonic": "词源记忆：它可能是由中古英语cham（咬东西，咬牙切齿）的变体演化而来，作为名词时，该词出现在18世纪30年代，意为“果酱”，可能是源自它作为动词时“将东西压塞在一起”的含义，因而有了“将果实压碎成果酱”之意…"
+  },
+  {
+   "id": "zj-1827",
+   "packId": "environment-60",
+   "lemma": "nut",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.坚果；螺母",
+   "phonetic": {
+    "uk": "/nʌt/",
+    "us": "/nʌt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1827.webp",
+   "example": "They seldom remember where they buried every nut.",
+   "exampleZh": "他们不太记得自己把各个坚果都埋在哪儿了。",
+   "mnemonic": "词源记忆：17世纪10年代，该词引申出了“螺母”“螺帽”的含义，所以词组nuts and bolts意为“基本要素”…"
+  },
+  {
+   "id": "zj-1828",
+   "packId": "environment-60",
+   "lemma": "chocolate",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.巧克力",
+   "phonetic": {
+    "uk": "/ˈtʃɒklət/",
+    "us": "/ˈtʃɔːklət/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1828.webp",
+   "example": "He has a weakness for chocolate.",
+   "exampleZh": "他爱吃巧克力。",
+   "mnemonic": "词源记忆：该词来自墨西哥西班牙语chocolate，后者又源于阿兹特克语chocola-tl和cacahua-tl（或其中之一），而a-tl意为“水”，前半部分的chocol可能与xocalia（使……变酸或变苦）一词相关…"
+  },
+  {
+   "id": "zj-1829",
+   "packId": "environment-60",
+   "lemma": "ice cream",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.冰激凌",
+   "phonetic": {
+    "uk": "/ˈaɪs kriːm/",
+    "us": "/ˈaɪs kriːm/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1829.webp",
+   "example": "She was always treating him to ice cream.",
+   "exampleZh": "她总请他吃冰淇淋。",
+   "mnemonic": "词源记忆：它由名词ice（冰）和名词cream（奶油）组合而成，字面意思是“冰的奶油”，再想想冰激凌的制作材料便不难理解这个词的构成了…"
+  },
+  {
+   "id": "zj-1830",
+   "packId": "environment-60",
+   "lemma": "vanilla",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.香草adj.香草味的",
+   "phonetic": {
+    "uk": "/vəˈnɪlə/",
+    "us": "/vəˈnɪlə/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1830.webp",
+   "example": "I added a dollop of vanilla ice cream to the pie.",
+   "exampleZh": "我在馅饼中加了一块香草冰淇淋。",
+   "mnemonic": "词源记忆：在19世纪晚期，该词引申出了“一般选择”“普通选择”的名词性含义，作为名词，它出现在17世纪60年代，意为“香草”和“香子兰（豆）”，源自西班牙语vaina（鞘，外皮）的指小词vainilla（香草植物）…"
+  },
+  {
+   "id": "zj-1831",
+   "packId": "environment-60",
+   "lemma": "mustard",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.芥末；芥菜",
+   "phonetic": {
+    "uk": "/ˈmʌstəd/",
+    "us": "/ˈmʌstərd/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1831.webp",
+   "example": "A little mustard is served on the side to add further piquancy.",
+   "exampleZh": "旁边加上一点芥末来增添辛辣味。",
+   "mnemonic": "词源记忆：“芥末”之所以与“新酒”和“葡萄汁”有关，是来自古罗马时期的芥末烹调方法，即把未发酵的酸葡萄汁与芥末籽拌在一起用以给面团调味…"
+  },
+  {
+   "id": "zj-1832",
+   "packId": "environment-60",
+   "lemma": "wasabi",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.山葵；山葵根",
+   "phonetic": {
+    "uk": "/wəˈsɑːbi/",
+    "us": "/wəˈsɑːbi/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1832.webp",
+   "example": "I like to have sashimi and sushi with wasabi. That makes the taste delicious.",
+   "exampleZh": "我喜欢吃有芥末的生鱼片和寿司。这使得味道很美味。",
+   "mnemonic": "场景联想：把「山葵」记成例句里那一幕——我喜欢吃有芥末的生鱼片和寿司。这使得味道很美味。"
+  },
+  {
+   "id": "zj-1833",
+   "packId": "environment-60",
+   "lemma": "pepper",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.胡椒粉；柿子椒",
+   "phonetic": {
+    "uk": "/ˈpepə(r)/",
+    "us": "/ˈpepər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1833.webp",
+   "example": "She shook some pepper onto her sandwich.",
+   "exampleZh": "她在她的三明治上撒了些胡椒。",
+   "mnemonic": "词源记忆：作动词时，这个单词出现在17世纪10年代，由其名词词性衍生而来，最初的含义是“撒上辣椒”“撒上胡椒粉”等含义…"
+  },
+  {
+   "id": "zj-1834",
+   "packId": "environment-60",
+   "lemma": "ginger",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.姜",
+   "phonetic": {
+    "uk": "/ˈdʒɪndʒə(r)/",
+    "us": "/ˈdʒɪndʒər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1834.webp",
+   "example": "She was a mature lady with dyed ginger hair.",
+   "exampleZh": "她是个成年女子，头发染成了姜黄色。",
+   "mnemonic": "词源记忆：它源于古英语gingifer和gingiber，往前则来自后期拉丁语gingiber和拉丁语zingiberi，还可追溯到希腊语zingiberis，单词zingiberis来源于中期印度语singabera，最初来自梵文s…"
+  },
+  {
+   "id": "zj-1835",
+   "packId": "environment-60",
+   "lemma": "garlic",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.蒜",
+   "phonetic": {
+    "uk": "/ˈɡɑːlɪk/",
+    "us": "/ˈɡɑːrlɪk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1835.webp",
+   "example": "The generous amount of garlic adds flavour.",
+   "exampleZh": "大量的蒜会增添滋味。",
+   "mnemonic": "词源记忆：这个单词是个名词，来源于中古英语garlek，往前可追溯到古英语garlec和garleac（大蒜），后者由gar（长矛）和leac（韭葱）组成…"
+  },
+  {
+   "id": "zj-1836",
+   "packId": "environment-60",
+   "lemma": "scallion",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.大葱",
+   "phonetic": {
+    "uk": "/ˈskæliən/",
+    "us": "/ˈskæliən/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1836.webp",
+   "example": "Add in scallion and black mushrooms, stirring until fragrant.",
+   "exampleZh": "放入葱白和香菇炒香。",
+   "mnemonic": "词源记忆：来自盎格鲁法语 escalone,葱，来自通俗拉丁语*escalonia,葱，缩写自拉丁语 cepa Ascalonalonia, 来自 cepa,葱，词源抽 chive,香葱，Ascalonalonia,来自 Ascalo…"
+  },
+  {
+   "id": "zj-1837",
+   "packId": "environment-60",
+   "lemma": "vinegar",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.醋",
+   "phonetic": {
+    "uk": "/ˈvɪnɪɡə(r)/",
+    "us": "/ˈvɪnɪɡər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1837.webp",
+   "example": "If the sauce seems too sweet, add a dash of red wine vinegar.",
+   "exampleZh": "如果酱太甜，就加少许红酒醋。",
+   "mnemonic": "词源记忆：在拉丁语中，“醋”写作vinum acetum，其字面意义即为“变酸的葡萄酒”…"
+  },
+  {
+   "id": "zj-1838",
+   "packId": "environment-60",
+   "lemma": "salt",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.盐",
+   "phonetic": {
+    "uk": "/sɔːlt; sɒlt/",
+    "us": "/sɔːlt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1838.webp",
+   "example": "Make sure you're getting real food without tons of added salt or sugar.",
+   "exampleZh": "确保你吃到的是真正的食物，没有添加大量的盐或糖。",
+   "mnemonic": "词源记忆：后来进入原始日耳曼语写作saltom，在古英语中写作sealt（盐），是不是跟现代英语中的salt越来越接近了呢…"
+  },
+  {
+   "id": "zj-1839",
+   "packId": "environment-60",
+   "lemma": "sugar",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.糖",
+   "phonetic": {
+    "uk": "/ˈʃʊɡə(r)/",
+    "us": "/ˈʃʊɡər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1839.webp",
+   "example": "She sprinkled sugar over the strawberries.",
+   "exampleZh": "她在草莓上撒了点糖。",
+   "mnemonic": "词源记忆：作名词时，该词最早可追溯到梵文sharkara（蜜糖），之后演变为波斯语中的shakar，再后来是阿拉伯语中的sukkar，传入中世纪拉丁语演变为succarum，之后进入法语后演变为sucre（糖），到13世纪时则演变成单…"
+  },
+  {
+   "id": "zj-1840",
+   "packId": "environment-60",
+   "lemma": "candy",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.糖果",
+   "phonetic": {
+    "uk": "/ˈkændi/",
+    "us": "/ˈkændi/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1840.webp",
+   "example": "Everyone loves Halloween candy!",
+   "exampleZh": "大家都喜欢万圣节糖果！",
+   "mnemonic": "词源记忆：该词源于古法语çucre candi（糖），而它最早出处是阿拉伯语的qandi，qandi来自波斯语qand（蔗糖），往前可能来自梵语khanda（片糖）…"
+  },
+  {
+   "id": "zj-1841",
+   "packId": "environment-60",
+   "lemma": "honey",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.蜂蜜",
+   "phonetic": {
+    "uk": "/ˈhʌni/",
+    "us": "/ˈhʌni/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1841.webp",
+   "example": "Add more honey if you have a sweet tooth.",
+   "exampleZh": "如果你嗜好甜食就多加些蜂蜜。",
+   "mnemonic": "词源记忆：单词honey源自中古英语hony（蜂蜜），由古英语hunig演化而来…"
+  },
+  {
+   "id": "zj-1842",
+   "packId": "environment-60",
+   "lemma": "flavour",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "(=flavor)n.味道口味特色，风格",
+   "phonetic": {
+    "uk": "/ˈfleɪvə(r)/",
+    "us": "/ˈfleɪvər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1842.webp",
+   "example": "Rancid oil will taint the flavour.",
+   "exampleZh": "变质的油会破坏味道。",
+   "mnemonic": "词源记忆：它最初指“基于嗅觉的味觉元素”，直至17世纪，它才有了“味道”的意思…"
+  },
+  {
+   "id": "zj-1843",
+   "packId": "environment-60",
+   "lemma": "sour",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.酸的；闷闷不乐的",
+   "phonetic": {
+    "uk": "/ˈsaʊə(r)/",
+    "us": "/ˈsaʊər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1843.webp",
+   "example": "The stewed apple was sour even with honey.",
+   "exampleZh": "炖过的苹果即使加了蜂蜜也还是酸的。",
+   "mnemonic": "词源记忆：单词sour在英语里本义是“酸的”“发酵的”，13世纪早期开始，它引申为“脾气坏的”…"
+  },
+  {
+   "id": "zj-1844",
+   "packId": "environment-60",
+   "lemma": "sweet",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.甜的；愉快的",
+   "phonetic": {
+    "uk": "/swiːt/",
+    "us": "/swiːt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1844.webp",
+   "example": "What sweet flowers they are!",
+   "exampleZh": "多么可爱的花啊！",
+   "mnemonic": "词源记忆：作为形容词时，它在古英语中的对应词为swete（使感官愉快的，性格好的）…"
+  },
+  {
+   "id": "zj-1845",
+   "packId": "environment-60",
+   "lemma": "bitter",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.苦的；痛苦的；严寒的",
+   "phonetic": {
+    "uk": "/ˈbɪtə(r)/",
+    "us": "/ˈbɪtər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1845.webp",
+   "example": "As the wine ages, it loses its bitter harshness.",
+   "exampleZh": "随着葡萄酒变陈，酒中的苦涩味就会消失。",
+   "mnemonic": "词源记忆：该词是个形容词，在古英语中写作biter，表示“有刺激性味道的”“生气的”“残忍的”之义，来源于原始日耳曼语bitras-，再往前追溯可至原始印欧语词根bheid-（分裂）的添加后缀形式…"
+  },
+  {
+   "id": "zj-1846",
+   "packId": "environment-60",
+   "lemma": "spicy",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.辣的",
+   "phonetic": {
+    "uk": "/ˈspaɪsi/",
+    "us": "/ˈspaɪsi/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1846.webp",
+   "example": "This soup is a spicy variation on a traditional favourite.",
+   "exampleZh": "这种汤是在一种受欢迎的传统汤羹中加了香料。",
+   "mnemonic": "词源记忆：它源自古法语espice，往前可追溯到后期拉丁语species（香料，商品，物件）…"
+  },
+  {
+   "id": "zj-1847",
+   "packId": "environment-60",
+   "lemma": "delicious",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.美昧的",
+   "phonetic": {
+    "uk": "/dɪˈlɪʃəs/",
+    "us": "/dɪˈlɪʃəs/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1847.webp",
+   "example": "This is delicious. You ought to try some.",
+   "exampleZh": "这个菜很可口。你可得尝尝。",
+   "mnemonic": "词源记忆：蛇果是西洋苹果的一种，它的英文名叫作red delicious apple，字面意思是“美味的红苹果”…"
+  },
+  {
+   "id": "zj-1848",
+   "packId": "environment-60",
+   "lemma": "yummy",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.美昧的",
+   "phonetic": {
+    "uk": "/ˈjʌmi/",
+    "us": "/ˈjʌmi/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1848.webp",
+   "example": "I'll bet they have yummy ice cream.",
+   "exampleZh": "我打赌他们有好吃的冰激淋。",
+   "mnemonic": "场景联想：把「美昧的」记成例句里那一幕——我打赌他们有好吃的冰激淋。"
+  },
+  {
+   "id": "zj-1849",
+   "packId": "environment-60",
+   "lemma": "tasty",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.美味的，可口的",
+   "phonetic": {
+    "uk": "/ˈteɪsti/",
+    "us": "/ˈteɪsti/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1849.webp",
+   "example": "Although it is tasty, crab is very filling.",
+   "exampleZh": "螃蟹虽然好吃，但很容易让人饱。",
+   "mnemonic": "同根词联想：tasteful（雅观的；有鉴赏力的；趣味高雅的；有滋味的）、tastefully（雅致地；高雅地）、tastily（风趣地；美味地；高雅地）"
+  },
+  {
+   "id": "zj-1850",
+   "packId": "environment-60",
+   "lemma": "hunger",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.饥饿；饥饿感；渴望",
+   "phonetic": {
+    "uk": "/ˈhʌŋɡə(r)/",
+    "us": "/ˈhʌŋɡər/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1850.webp",
+   "example": "A girl is helping poor kids out of hunger.",
+   "exampleZh": "一个女孩正在帮助贫穷的孩子摆脱饥饿。",
+   "mnemonic": "词根词缀：来自古英语hungor,饥饿，饥荒，来自PIE*kenk,饥饿，饥渴，燃烧，可能来自PIE*skai,照耀，照射，词源同shine,hot,heat.后用于指饥饿，饥渴义不再使用。"
+  },
+  {
+   "id": "zj-1851",
+   "packId": "environment-60",
+   "lemma": "thirsty",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.渴的；渴望的",
+   "phonetic": {
+    "uk": "/ˈθɜːsti/",
+    "us": "/ˈθɜːrsti/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1851.webp",
+   "example": "When a baby is thirsty, it feeds more often.",
+   "exampleZh": "婴儿口渴时，吃奶更频繁。",
+   "mnemonic": "词源记忆：这个单词是个形容词，来源于古英语þurstig（口渴的，贪婪的），由名词thirst（口渴）和-y（形容词词尾）构成…"
+  },
+  {
+   "id": "zj-1852",
+   "packId": "environment-60",
+   "lemma": "spice",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(调味)香料；给生活增添情趣的事",
+   "phonetic": {
+    "uk": "/spaɪs/",
+    "us": "/spaɪs/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1852.webp",
+   "example": "The spice imparts an Eastern flavour to the dish.",
+   "exampleZh": "这种调味品会给菜肴添加一种东方风味。",
+   "mnemonic": "词源记忆：作为动词时，最早出现于14世纪初，由其名词词性衍生而来，或者源自古法语espicier，它的含义是“加香料于……”…"
+  },
+  {
+   "id": "zj-1853",
+   "packId": "environment-60",
+   "lemma": "sauce",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.酱汁",
+   "phonetic": {
+    "uk": "/sɔːs/",
+    "us": "/sɔːs/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1853.webp",
+   "example": "The sauce was thin and tasteless.",
+   "exampleZh": "这酱汁淡而无味。",
+   "mnemonic": "词源记忆：它的本意为“调味汁”，音译为“沙司”（这一说法在西餐厅里较为常见），从16世纪开始该词引申出了“使言语或行为更加激烈的事物”的含义，到1835年，该词可表示“无礼的举动（或态度、言语）”之意，用作俚语时还能指“烈酒”…"
+  },
+  {
+   "id": "zj-1854",
+   "packId": "environment-60",
+   "lemma": "ketchup",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.番茄酱",
+   "phonetic": {
+    "uk": "/ˈketʃəp/",
+    "us": "/ˈketʃəp/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1854.webp",
+   "example": "Would you like ketchup with your fries?",
+   "exampleZh": "你吃炸薯条要番茄酱吗？",
+   "mnemonic": "词源记忆：很多人认为它来自中国闽南语koechiap，是“鲑汁”的意思，指的是一种用腌鱼和香料混合而成的类似酱油一样的调味品，后来，这种调味品及其名称流传至马来群岛，在马来语中被叫作kichap…"
+  },
+  {
+   "id": "zj-1855",
+   "packId": "environment-60",
+   "lemma": "perfume",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.香味，芳香；香水",
+   "phonetic": {
+    "uk": "/ˈpɜːfjuːm/",
+    "us": "/pərˈfjuːm; ˈpɜːrfjuːm/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1855.webp",
+   "example": "She drenched herself in perfume.",
+   "exampleZh": "她浑身洒满香水。",
+   "mnemonic": "词源记忆：该词的动词词性源于16世纪30年代，意思是“充满烟或者蒸汽”，由其名词词性衍生而来，或可追溯至中古法语单词parfumer…"
+  },
+  {
+   "id": "zj-1856",
+   "packId": "environment-60",
+   "lemma": "ingredient",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.成分(烹调的)原料；因素",
+   "phonetic": {
+    "uk": "/ɪnˈɡriːdiənt/",
+    "us": "/ɪnˈɡriːdiənt/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1856.webp",
+   "example": "Coconut is a basic ingredient for many curries.",
+   "exampleZh": "椰子是多种咖喱菜的基本成分。",
+   "mnemonic": "词源记忆：该词来自拉丁语ingredientem（进入，加入），是ingrediens这个单词的主格形式…"
+  },
+  {
+   "id": "zj-1857",
+   "packId": "environment-60",
+   "lemma": "digest",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.消化；理解，领悟",
+   "phonetic": {
+    "uk": "/daɪˈdʒest/",
+    "us": "/daɪˈdʒest/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1857.webp",
+   "example": "Humans cannot digest plants such as grass.",
+   "exampleZh": "人不能消化草类植物。",
+   "mnemonic": "词源记忆：作名词使用的时候，该词出现于14世纪晚期，最初是专门指代古罗马时期查士丁尼皇帝主持编撰的《法学汇编》一书…"
+  },
+  {
+   "id": "zj-1858",
+   "packId": "environment-60",
+   "lemma": "cook",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.烹调，烧，煮 n.厨师",
+   "phonetic": {
+    "uk": "/kʊk/",
+    "us": "/kʊk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1858.webp",
+   "example": "She was an amazingly good cook.",
+   "exampleZh": "她曾是个好得惊人的厨师。",
+   "mnemonic": "词源记忆：作为名词时，它意为“以准备和烹饪食物为职业的人”（即厨师），在古英语中写作coc，由通俗拉丁语cocus（烹制，做饭）演化而来，往前追溯是拉丁语coquus（烹饪，准备食物，成熟，消化，反复考虑，冥思苦想），最早则源自原始印…"
+  },
+  {
+   "id": "zj-1859",
+   "packId": "environment-60",
+   "lemma": "bake",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.烘烤；烤熟",
+   "phonetic": {
+    "uk": "/beɪk/",
+    "us": "/beɪk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1859.webp",
+   "example": "If you win the bake-off, I'm certain that you get to make a speech.",
+   "exampleZh": "如果你在食品烘烤赛上获胜，你肯定得来场获奖感言。",
+   "mnemonic": "词源记忆：该词最早源于原始印欧语bheg-，后者是词根bhē-（使暖和）的扩展形式…"
+  },
+  {
+   "id": "zj-1860",
+   "packId": "environment-60",
+   "lemma": "fry",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.油煎",
+   "phonetic": {
+    "uk": "/fraɪ/",
+    "us": "/fraɪ/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1860.webp",
+   "example": "Chinese usually use animal or peanut oil to fry food.",
+   "exampleZh": "中国人通常用动物油或植物油来炸食物。",
+   "mnemonic": "词源记忆：此外，fry也是一个名词，出现于14世纪早期，它的意思是“鱼苗”，可能来源于盎格鲁法语中一个源自古法语frier、froier（揉，产卵）的名词，更早可追溯到通俗拉丁语frictiare…"
+  },
+  {
+   "id": "zj-1861",
+   "packId": "environment-60",
+   "lemma": "roast",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.烤n.烤肉",
+   "phonetic": {
+    "uk": "/rəʊst/",
+    "us": "/roʊst/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1861.webp",
+   "example": "They serve the most delicious roast beef.",
+   "exampleZh": "他们做最美味的烤牛肉。",
+   "mnemonic": "词源记忆：作为动词，这个单词出现于13世纪晚期，意为“烤”“烘烤”，源于古法语rostir（烤，烧），还可追溯到法兰克语hraustjan，本意是指“在烤架上烹饪”，与日耳曼语里表示“壁炉”“烤架”的单词有关…"
+  },
+  {
+   "id": "zj-1862",
+   "packId": "environment-60",
+   "lemma": "toast",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.向……祝酒，为……干杯烤 n.烤面包片",
+   "phonetic": {
+    "uk": "/təʊst/",
+    "us": "/toʊst/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1862.webp",
+   "example": "She nibbled at a piece of dry toast.",
+   "exampleZh": "她小口啃着一片干面包。",
+   "mnemonic": "词源记忆：作为动词，14世纪末期时，toast的意思是“烤”，它演变自古法语toster（烤，烧烤，燃烧），更早来源于通俗拉丁语tostare，后者是拉丁语动词torrere（晒干，使干燥）的反复动词，追根溯源，toast的终极词源是…"
+  },
+  {
+   "id": "zj-1863",
+   "packId": "environment-60",
+   "lemma": "suck",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.吮吸",
+   "phonetic": {
+    "uk": "/sʌk/",
+    "us": "/sʌk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1863.webp",
+   "example": "Greenfly can literally suck a plant dry.",
+   "exampleZh": "蚜虫的确能把一株植物吸干。",
+   "mnemonic": "词源记忆：作为动词，该词在古英语中写作sucan，表示“吮吸”之义，最初可能是来源于原始日耳曼语的一个仿造词，和拉丁语sugere（吮吸）和succus（果汁）、古爱尔兰语sugim以及威尔士语sugno（吮吸）等词可能为同源词…"
+  },
+  {
+   "id": "zj-1864",
+   "packId": "environment-60",
+   "lemma": "lick",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.舔",
+   "phonetic": {
+    "uk": "/lɪk/",
+    "us": "/lɪk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1864.webp",
+   "example": "What this room needs is a lick of paint.",
+   "exampleZh": "这房间所需要的是刷点儿涂料。",
+   "mnemonic": "词源记忆：作动词时，lick一词源自原始印欧语词根leigh-（舔），经由原始日耳曼语likkon传入古英语后演变成liccian（舔，用舌头卷过）…"
+  },
+  {
+   "id": "zj-1865",
+   "packId": "environment-60",
+   "lemma": "chew",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.咀嚼",
+   "phonetic": {
+    "uk": "/tʃuː/",
+    "us": "/tʃuː/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1865.webp",
+   "example": "After the operation you may find it difficult to chew and swallow.",
+   "exampleZh": "手术后你咀嚼和吞咽都会感到困难。",
+   "mnemonic": "词源记忆：作为动词时，该词在现代意指“咀嚼”“咬”，源于原始印欧语gyeu-（嚼），在西日耳曼语中写作keuwwan，进入古英语后演变成了ceowan（咬,嚼）…"
+  },
+  {
+   "id": "zj-1866",
+   "packId": "environment-60",
+   "lemma": "gum",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.口香糖；树胶",
+   "phonetic": {
+    "uk": "/ɡʌm/",
+    "us": "/ɡʌm/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1866.webp",
+   "example": "He is always chewing gum.",
+   "exampleZh": "他总是在嚼口香糖。",
+   "mnemonic": "词源记忆：其二，这个单词可以用于表示“牙龈”，源自古英语goma ，本意指“上颚”…"
+  },
+  {
+   "id": "zj-1867",
+   "packId": "environment-60",
+   "lemma": "soak",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.浸泡；使湿透",
+   "phonetic": {
+    "uk": "/səʊk/",
+    "us": "/soʊk/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1867.webp",
+   "example": "Give the shirt a good soak before you wash it.",
+   "exampleZh": "把衬衫好好泡一泡再洗。",
+   "mnemonic": "词源记忆：作为动词时，这个单词在古英语中写作socian（不及物动词），意为“浸泡（在液体中）”，由原始日耳曼语sukon演化而来，可能在此之前还源自原始印欧语sug-及词根seue-（获取汁液）…"
+  },
+  {
+   "id": "zj-1868",
+   "packId": "environment-60",
+   "lemma": "dip",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.蘸，浸",
+   "phonetic": {
+    "uk": "/dɪp/",
+    "us": "/dɪp/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1868.webp",
+   "example": "A brief dip into history serves to confirm this view.",
+   "exampleZh": "随便翻阅一下历史就足以证实这种观点。",
+   "mnemonic": "词源记忆：作为动词，这个单词在古英语中原作dyppan（暂时地浸入水中，沉浸以洗礼），来自原始日耳曼语daupejanan，与古英语diepan（沉浸，跌落）相关，diepan也有可能是原始日耳曼语deup-（深的）的使役动词…"
+  },
+  {
+   "id": "zj-1869",
+   "packId": "environment-60",
+   "lemma": "squeeze",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.挤压",
+   "phonetic": {
+    "uk": "/skwiːz/",
+    "us": "/skwiːz/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1869.webp",
+   "example": "We managed to squeeze six people into the car.",
+   "exampleZh": "我们在那辆车上挤进了六个人。",
+   "mnemonic": "词源记忆：作为动词，该词出现于17世纪初期，意为“用力挤压”，可能是quease的变体，来自古英语cwysan（挤压），往前词源不详，最早可能是一个拟声词，模仿挤压物体时发出的声音…"
+  },
+  {
+   "id": "zj-1870",
+   "packId": "environment-60",
+   "lemma": "stir",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.搅动(使)行动",
+   "phonetic": {
+    "uk": "/stɜː(r)/",
+    "us": "/stɜːr/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1870.webp",
+   "example": "Could you give the rice a stir?",
+   "exampleZh": "你把米饭搅一搅好吗？",
+   "mnemonic": "词源记忆：作名词时，该词表示“混乱”“骚动”，可能来自古挪威语styrr（扰乱，骚乱）…"
+  },
+  {
+   "id": "zj-1871",
+   "packId": "environment-60",
+   "lemma": "grind",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.碾碎 n.枯燥乏味的事",
+   "phonetic": {
+    "uk": "/ɡraɪnd/",
+    "us": "/ɡraɪnd/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1871.webp",
+   "example": "There was an old mill that really did grind corn.",
+   "exampleZh": "有一个真正碾磨玉米的老磨坊。",
+   "mnemonic": "词源记忆：该词的名词词性源自其动词词性，作为名词，13世纪时它表示“磨牙或者咀嚼的动作”…"
+  },
+  {
+   "id": "zj-1872",
+   "packId": "environment-60",
+   "lemma": "slice",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.将……切成薄片；切，划 n.(切下的食物)薄片",
+   "phonetic": {
+    "uk": "/slaɪs/",
+    "us": "/slaɪs/"
+   },
+   "groupId": "g12",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1872.webp",
+   "example": "He managed to slice a shot over the net.",
+   "exampleZh": "他设法把球斜切过网。",
+   "mnemonic": "词源记忆：它源自中古法语esclicier，往前可追溯到古法语escliz…"
+  }
+ ]
+}

@@ -1,0 +1,938 @@
+{
+  "paperId": "academic-sample-01",
+  "version": 1,
+  "title": "学术类机考示例套题 01",
+  "subtitle": "Listening 40 题 · Reading 40 题 · Writing 2 题 · Speaking 3 部分",
+  "copyright": "本套题为 Picto 自编示例，题型参照雅思公开样题的格式，题目与文章均为原创虚构内容，不含《剑桥雅思真题》等受版权保护的素材，仅用于功能演示。",
+  "sections": [
+    {
+      "id": "listening",
+      "module": "listening",
+      "title": "Listening",
+      "durationSeconds": 1800,
+      "passages": [],
+      "parts": [
+        {
+          "id": "l-part-1",
+          "title": "Part 1 · 咨询社区游泳中心",
+          "instruction": "Questions 1–6: Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.\nQuestions 7–10: Choose the correct letter, A, B or C.",
+          "audio": {
+            "transcript": "Good morning, Riverside Leisure Centre, how can I help? — Hello, I'd like to join the swimming pool, but before I decide, could I book a trial session? — Of course. Trials run on Tuesdays and Thursdays. One thing to know first: the pool is closed for maintenance on Monday mornings, so please don't come then. — Thanks for telling me. And how much is membership? — For adults it's four hundred and twenty pounds a year; students pay two hundred and eighty-five with a valid card. — I'm a student, so that helps. — Members can book classes seven days in advance, by phone or online. The pool itself is on the second floor, above the gym. — Do new members get anything? — Yes, a free towel and a water bottle. — Good. And where do I collect the card? — At the reception desk, usually within ten minutes. — Is coaching included in the student membership? — No, coaching costs extra. The student rate covers locker hire and the pool, but not coaching or insurance. — One last question: are the evening classes busy? — The seven o'clock class is very popular — there are only twelve places, and it fills up quickly, so book early. — I see. How do I get the timetable? — I'll email it to you this afternoon; we don't post timetables any more."
+          },
+          "questions": [
+            {
+              "id": "l1-q1",
+              "number": 1,
+              "kind": "fill-blank",
+              "prompt": "The pool is closed for maintenance on ______ mornings.",
+              "answer": ["Monday", "Mondays"],
+              "explanation": "原文：the pool is closed for maintenance on Monday mornings。"
+            },
+            {
+              "id": "l1-q2",
+              "number": 2,
+              "kind": "fill-blank",
+              "prompt": "Annual membership for a student costs £______.",
+              "answer": ["285"],
+              "explanation": "原文：students pay two hundred and eighty-five。"
+            },
+            {
+              "id": "l1-q3",
+              "number": 3,
+              "kind": "fill-blank",
+              "prompt": "Members can book classes ______ days in advance.",
+              "answer": ["seven", "7"],
+              "explanation": "原文：Members can book classes seven days in advance。"
+            },
+            {
+              "id": "l1-q4",
+              "number": 4,
+              "kind": "fill-blank",
+              "prompt": "The pool is on the ______ floor of the building.",
+              "answer": ["second", "2nd"],
+              "explanation": "原文：The pool itself is on the second floor。"
+            },
+            {
+              "id": "l1-q5",
+              "number": 5,
+              "kind": "fill-blank",
+              "prompt": "New members receive a free ______.",
+              "answer": ["towel"],
+              "explanation": "原文：a free towel and a water bottle。"
+            },
+            {
+              "id": "l1-q6",
+              "number": 6,
+              "kind": "fill-blank",
+              "prompt": "Membership cards are collected from the ______ desk.",
+              "answer": ["reception"],
+              "explanation": "原文：At the reception desk。"
+            },
+            {
+              "id": "l1-q7",
+              "number": 7,
+              "kind": "single-choice",
+              "prompt": "What would the caller like to do before joining?",
+              "options": ["Book a trial session", "Attend a swimming class", "Pay for a whole year in advance"],
+              "answer": ["A"],
+              "explanation": "开头即提出：could I book a trial session？"
+            },
+            {
+              "id": "l1-q8",
+              "number": 8,
+              "kind": "single-choice",
+              "prompt": "What is included in the student membership?",
+              "options": ["Free coaching", "Locker hire", "Sports insurance"],
+              "answer": ["B"],
+              "explanation": "原文：covers locker hire and the pool, but not coaching or insurance。"
+            },
+            {
+              "id": "l1-q9",
+              "number": 9,
+              "kind": "single-choice",
+              "prompt": "What problem does the receptionist mention about evening classes?",
+              "options": ["They are usually full", "They finish very late", "They cost extra"],
+              "answer": ["A"],
+              "explanation": "原文：only twelve places, and it fills up quickly。"
+            },
+            {
+              "id": "l1-q10",
+              "number": 10,
+              "kind": "single-choice",
+              "prompt": "How will the caller receive the timetable?",
+              "options": ["By email", "By post", "In person"],
+              "answer": ["A"],
+              "explanation": "原文：I'll email it to you this afternoon。"
+            }
+          ]
+        },
+        {
+          "id": "l-part-2",
+          "title": "Part 2 · 城市共享单车项目介绍",
+          "instruction": "Questions 11–15: What does the speaker say about each of the following? Choose five answers from the box and write the correct letter, A–E, next to Questions 11–15.\nQuestions 16–20: Choose the correct letter, A, B or C.",
+          "options": [
+            "A it is free for students",
+            "B it recommends quieter streets",
+            "C it is available at all hours",
+            "D it is run by volunteers",
+            "E it includes insurance"
+          ],
+          "audio": {
+            "transcript": "Welcome to CityCycle, the bike-sharing scheme now in its second year. Our main aim is to cut traffic in the city centre; we are not, as some people assume, a sports programme. Six out of ten journeys are made by commuters travelling to work, although students were the first group to sign up. The mobile app has a route planner that recommends quieter streets instead of the fastest route, which new riders find reassuring. The student pass is free for the first year, which is why so many undergraduates joined early. Bikes can be taken from any docking station at any hour — you can pick one up at three in the morning if you need to — so night-shift workers are not left out. Our repair workshops are run by volunteers from the local cycling club, and the Sunday group rides include insurance. Next year we will open twenty new docking stations; fares will stay exactly the same. The most common complaint, by the way, is bikes left on the pavement, so please use the stands. Finally, rides that begin before seven in the morning or after nine at night cost half price."
+          },
+          "questions": [
+            {
+              "id": "l2-q11",
+              "number": 11,
+              "kind": "matching",
+              "prompt": "the mobile app",
+              "answer": ["B"],
+              "explanation": "原文：route planner that recommends quieter streets。"
+            },
+            {
+              "id": "l2-q12",
+              "number": 12,
+              "kind": "matching",
+              "prompt": "the student pass",
+              "answer": ["A"],
+              "explanation": "原文：The student pass is free for the first year。"
+            },
+            {
+              "id": "l2-q13",
+              "number": 13,
+              "kind": "matching",
+              "prompt": "the docking stations",
+              "answer": ["C"],
+              "explanation": "原文：can be taken from any docking station at any hour。"
+            },
+            {
+              "id": "l2-q14",
+              "number": 14,
+              "kind": "matching",
+              "prompt": "the repair workshops",
+              "answer": ["D"],
+              "explanation": "原文：run by volunteers from the local cycling club。"
+            },
+            {
+              "id": "l2-q15",
+              "number": 15,
+              "kind": "matching",
+              "prompt": "the Sunday group rides",
+              "answer": ["E"],
+              "explanation": "原文：the Sunday group rides include insurance。"
+            },
+            {
+              "id": "l2-q16",
+              "number": 16,
+              "kind": "single-choice",
+              "prompt": "What is the main aim of the scheme?",
+              "options": ["To reduce traffic", "To improve public health", "To support local shops"],
+              "answer": ["A"],
+              "explanation": "原文：Our main aim is to cut traffic in the city centre。"
+            },
+            {
+              "id": "l2-q17",
+              "number": 17,
+              "kind": "single-choice",
+              "prompt": "Which group makes most journeys?",
+              "options": ["Students", "Commuters", "Tourists"],
+              "answer": ["B"],
+              "explanation": "原文：Six out of ten journeys are made by commuters。"
+            },
+            {
+              "id": "l2-q18",
+              "number": 18,
+              "kind": "single-choice",
+              "prompt": "Which problem is mentioned most often?",
+              "options": ["Bikes parked badly", "Bikes being stolen", "Flat tyres"],
+              "answer": ["A"],
+              "explanation": "原文：The most common complaint is bikes left on the pavement。"
+            },
+            {
+              "id": "l2-q19",
+              "number": 19,
+              "kind": "single-choice",
+              "prompt": "What will change next year?",
+              "options": ["More docking stations", "Higher fares", "A longer hire period"],
+              "answer": ["A"],
+              "explanation": "原文：Next year we will open twenty new docking stations。"
+            },
+            {
+              "id": "l2-q20",
+              "number": 20,
+              "kind": "single-choice",
+              "prompt": "How can riders pay less?",
+              "options": ["By joining a loyalty scheme", "By riding outside peak hours", "By recommending a friend"],
+              "answer": ["B"],
+              "explanation": "原文：before seven in the morning or after nine at night cost half price。"
+            }
+          ]
+        },
+        {
+          "id": "l-part-3",
+          "title": "Part 3 · 学生与导师讨论研究项目",
+          "instruction": "Questions 21–25: Choose the correct letter, A, B or C.\nQuestions 26–30: Complete the notes below. Write ONE WORD ONLY for each answer.",
+          "audio": {
+            "transcript": "Tutor: So, how is the project going? Anna: We're comparing two ways of teaching grammar — the traditional worksheet method and a new app. Tutor: Good. Have you finished the questionnaire? Anna: Almost, but we're worried it's too long: forty items. Tutor: Then cut it, but first test it on a few classmates; that will show you which items are unclear. Ben: Our sample is a problem. We only asked students in our own department. Tutor: Yes, that's too narrow. Try two other departments as well. Anna: And for the interviews — should we analyse them with software? Tutor: With only eight interviews, I'd quote them directly in your report and compare the themes with the survey results. Ben: When do you want the first draft? Tutor: The end of the month, please. Include a review of previous research, and use a recorder for the interviews — phone recordings are too poor in quality. Keep each interview to twenty minutes. End the report with a summary of the main findings and a list of references; I'll check the references before you submit."
+          },
+          "questions": [
+            {
+              "id": "l3-q21",
+              "number": 21,
+              "kind": "single-choice",
+              "prompt": "What is the purpose of the students' project?",
+              "options": ["To compare two teaching methods", "To design a new app", "To survey teachers' opinions"],
+              "answer": ["A"],
+              "explanation": "原文：We're comparing two ways of teaching grammar。"
+            },
+            {
+              "id": "l3-q22",
+              "number": 22,
+              "kind": "single-choice",
+              "prompt": "What does the tutor suggest about the questionnaire?",
+              "options": ["Shortening it immediately", "Translating it into another language", "Testing it on classmates first"],
+              "answer": ["C"],
+              "explanation": "原文：first test it on a few classmates。"
+            },
+            {
+              "id": "l3-q23",
+              "number": 23,
+              "kind": "single-choice",
+              "prompt": "Why does the sample need to change?",
+              "options": ["Too few people replied", "The group is too narrow", "The students live too far away"],
+              "answer": ["B"],
+              "explanation": "原文：that's too narrow。"
+            },
+            {
+              "id": "l3-q24",
+              "number": 24,
+              "kind": "single-choice",
+              "prompt": "What should the students do with the interview data?",
+              "options": ["Analyse it with software", "Quote it directly in the report", "Compare it with the app's results"],
+              "answer": ["B"],
+              "explanation": "原文：I'd quote them directly in your report。"
+            },
+            {
+              "id": "l3-q25",
+              "number": 25,
+              "kind": "single-choice",
+              "prompt": "When is the first draft due?",
+              "options": ["Next Monday", "The end of the month", "In two weeks"],
+              "answer": ["B"],
+              "explanation": "原文：The end of the month, please。"
+            },
+            {
+              "id": "l3-q26",
+              "number": 26,
+              "kind": "fill-blank",
+              "prompt": "The report must include a review of previous ______.",
+              "answer": ["research"],
+              "explanation": "原文：Include a review of previous research。"
+            },
+            {
+              "id": "l3-q27",
+              "number": 27,
+              "kind": "fill-blank",
+              "prompt": "The students should use a ______ to record the interviews.",
+              "answer": ["recorder"],
+              "explanation": "原文：use a recorder for the interviews。"
+            },
+            {
+              "id": "l3-q28",
+              "number": 28,
+              "kind": "fill-blank",
+              "prompt": "Each interview should last no more than ______ minutes.",
+              "answer": ["twenty", "20"],
+              "explanation": "原文：Keep each interview to twenty minutes。"
+            },
+            {
+              "id": "l3-q29",
+              "number": 29,
+              "kind": "fill-blank",
+              "prompt": "The report should end with a ______ of the main findings.",
+              "answer": ["summary"],
+              "explanation": "原文：End the report with a summary of the main findings。"
+            },
+            {
+              "id": "l3-q30",
+              "number": 30,
+              "kind": "fill-blank",
+              "prompt": "The tutor will check the ______ before submission.",
+              "answer": ["references"],
+              "explanation": "原文：I'll check the references before you submit。"
+            }
+          ]
+        },
+        {
+          "id": "l-part-4",
+          "title": "Part 4 · 讲座：城市热岛效应",
+          "instruction": "Questions 31–40: Complete the notes below. Write ONE WORD ONLY for each answer.",
+          "audio": {
+            "transcript": "Today I want to look at urban heat islands. The main cause is simple: cities replace vegetation with dark materials such as asphalt and concrete, which absorb sunlight and release it slowly, so the centre stays warm long after sunset — that is, at night. Measurements show that a large city can be up to seven degrees warmer than the surrounding countryside. The consequences are practical: more electricity is used for air conditioning, and air quality falls. Some residents are more at risk than others — older people and young children, for example. So what can planners do? Green roofs are one option; they insulate buildings and reduce surface temperature. Street trees cool the air as well as providing shade. A few cities have opened wind corridors along wide avenues so that cooler air can move through the centre. Singapore is a good example of data-led planning: researchers there used satellites to map hot spots and then targeted planting in those streets. The lesson is that climate should be part of every planning decision, not an afterthought."
+          },
+          "questions": [
+            {
+              "id": "l4-q31",
+              "number": 31,
+              "kind": "fill-blank",
+              "prompt": "Cities replace vegetation with ______ materials such as asphalt.",
+              "answer": ["dark"],
+              "explanation": "原文：replace vegetation with dark materials such as asphalt。"
+            },
+            {
+              "id": "l4-q32",
+              "number": 32,
+              "kind": "fill-blank",
+              "prompt": "These materials release heat slowly at ______.",
+              "answer": ["night"],
+              "explanation": "原文：release it slowly ... at night。"
+            },
+            {
+              "id": "l4-q33",
+              "number": 33,
+              "kind": "fill-blank",
+              "prompt": "A large city can be up to ______ degrees warmer than the countryside.",
+              "answer": ["seven", "7"],
+              "explanation": "原文：up to seven degrees warmer。"
+            },
+            {
+              "id": "l4-q34",
+              "number": 34,
+              "kind": "fill-blank",
+              "prompt": "Higher temperatures increase the demand for ______.",
+              "answer": ["electricity"],
+              "explanation": "原文：more electricity is used for air conditioning。"
+            },
+            {
+              "id": "l4-q35",
+              "number": 35,
+              "kind": "fill-blank",
+              "prompt": "Those most at risk include older people and ______ children.",
+              "answer": ["young"],
+              "explanation": "原文：older people and young children。"
+            },
+            {
+              "id": "l4-q36",
+              "number": 36,
+              "kind": "fill-blank",
+              "prompt": "One solution is to install ______ roofs.",
+              "answer": ["green"],
+              "explanation": "原文：Green roofs are one option。"
+            },
+            {
+              "id": "l4-q37",
+              "number": 37,
+              "kind": "fill-blank",
+              "prompt": "Street trees provide shade and ______.",
+              "answer": ["cooling"],
+              "explanation": "原文：Street trees cool the air as well as providing shade。"
+            },
+            {
+              "id": "l4-q38",
+              "number": 38,
+              "kind": "fill-blank",
+              "prompt": "Some cities have created ______ corridors to improve airflow.",
+              "answer": ["wind"],
+              "explanation": "原文：opened wind corridors along wide avenues。"
+            },
+            {
+              "id": "l4-q39",
+              "number": 39,
+              "kind": "fill-blank",
+              "prompt": "Researchers in Singapore used ______ to map hot spots.",
+              "answer": ["satellites"],
+              "explanation": "原文：used satellites to map hot spots。"
+            },
+            {
+              "id": "l4-q40",
+              "number": 40,
+              "kind": "fill-blank",
+              "prompt": "Planning decisions should always consider ______.",
+              "answer": ["climate"],
+              "explanation": "原文：climate should be part of every planning decision。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading",
+      "module": "reading",
+      "title": "Reading",
+      "durationSeconds": 3600,
+      "passages": [
+        {
+          "id": "r-passage-1",
+          "title": "Passage 1 · Bringing Bees Back to the City",
+          "paragraphs": [
+            "A. For most of the twentieth century the honeybee was thought of as a creature of the countryside. Over the past fifteen years, however, hives have appeared on the roofs of offices, hotels and museums in cities from London to Tokyo. The change has less to do with fashion than with a stubborn problem: bees in farming areas have suffered from disease, pesticide use and the loss of wild flowers.",
+            "B. Urban beekeeping sounds improbable, yet city colonies often do better than rural ones. A study of hives in Paris found that city bees produced, on average, slightly more honey per colony than hives in the surrounding farmland. Researchers offer two explanations. Cities are warmer in winter, and gardens, parks and balconies provide a long, uninterrupted supply of flowers. And because urban areas contain relatively few farms, the bees there are exposed to fewer pesticides.",
+            "C. Not everything is straightforward. The fashion for keeping hives has grown so quickly that some ecologists now warn of overcrowding. Honeybees are generalists: a single colony of 50,000 workers will take nectar from almost any flower in bloom. At high densities they may outcompete wild solitary bees, which are often better pollinators of particular plants. In London the number of hives is estimated to have tripled in a decade, while the area of flower-rich land has barely changed.",
+            "D. Some projects have responded by shifting attention away from honeybees and towards habitat. Rather than installing another hive, volunteers plant strips of wildflowers along streets, railways and the edges of parks. The charity Bees for Cities reports that a metre-wide strip can support dozens of insect species. 'A hive is photogenic,' one ecologist says, 'but a hedge is infrastructure.'",
+            "E. Whether urban beekeeping remains a hobby or becomes part of city food policy is still unclear. What is clear is that the debate has changed how many residents look at ordinary spaces: a balcony, a school roof, a strip of grass beside a road."
+          ]
+        },
+        {
+          "id": "r-passage-2",
+          "title": "Passage 2 · Why Names Slip Away",
+          "paragraphs": [
+            "A. Most of us can recognise a face we have not seen for years but cannot produce the name that belongs to it. The asymmetry is not accidental. A face arrives with information we can rebuild — the shape of a nose, a way of standing — while a name is an arbitrary label attached to a person. There is nothing in the sound 'Ellen' that describes Ellen. Because names carry no description, they give memory far less to work with than faces do.",
+            "B. Names are stored as patterns of sound. Hearing a name activates a small network of related words: 'Baker' may bring to mind bread, ovens, or another Baker met years ago. That network is useful, but it is also fragile, because similar-sounding names compete with one another. In experiments, people asked to learn twelve names beginning with the same letter forgot more of them than people who learned names with different initial letters.",
+            "C. The mental dictionary is not fixed. It grows throughout life: every new acquaintance, place and product adds an entry, and each entry is linked to what we already know. This is why a name learned in one context is easier to recall in that context, and why the network of a sixty-year-old holds far more names than that of a student — along with far more opportunities for confusion.",
+            "D. Age changes the picture. Older adults take longer to retrieve names, though they usually recognise the right one as soon as they hear it. The difficulty lies in the search, not in the storage: the route to the entry becomes slower, while the entry itself remains intact. Sometimes the name refuses to appear at all, a state familiar as the tip of the tongue; it demonstrates that the entry is present but cannot be reached.",
+            "E. Popular advice is seldom helpful. Repeating a new name three times is the classic recommendation, and it rarely survives a two-minute conversation. Rehearsal without meaning leaves a weak trace. What works better is an association: linking the name to a face, a job, a place, or a rhyme, so that the name hangs on something.",
+            "F. The encouraging news is that name retrieval can be trained. In one trial, volunteers practised retrieving the names of fictional characters by matching them to photographs over several weeks; their scores improved, and the improvement lasted after practice stopped. The skill that improved was not raw memory but the habit of paying attention at the moment of introduction — which, researchers note, is where most names are lost."
+          ]
+        },
+        {
+          "id": "r-passage-3",
+          "title": "Passage 3 · The Quiet Rise of Repair Cafés",
+          "paragraphs": [
+            "A. The first repair café opened in 2009 in a community centre in Amsterdam. Its founder, a journalist, had noticed how quickly household objects were thrown away and how few workshops remained where they could be mended. The idea was simple: volunteers with tools would sit in a room once a month, and anyone could bring a broken toaster, lamp or jumper. The aims were environmental rather than commercial. Nothing was sold; nothing was guaranteed.",
+            "B. Fifteen years later there are more than 2,500 such cafés worldwide. Most are small, run by volunteers in libraries, churches and schools, and financed by donations. The objects that arrive are overwhelmingly electrical: kettles, radios, vacuum cleaners. Clothes and bicycles come second. Volunteers include retired engineers and technicians who enjoy explaining what they are doing; visitors are expected to stay and watch rather than drop off an item like a dry-cleaning ticket. 'If you leave it with us, you learn nothing,' one organiser says.",
+            "C. The social effect is often larger than the environmental one. Figures for waste prevented are hard to collect, and no national study has measured them. What organisers report instead is conversation: neighbours who had never spoken, students learning to solder, older visitors teaching a skill that had almost disappeared. In surveys, participants rank the contact with others above the repaired object itself.",
+            "D. There are limits. Manufacturers rarely supply spare parts, and products are redesigned so often that a five-year-old model may be unrepairable in practice. Some countries have begun to legislate: rules now require producers to publish repair manuals and to keep parts available for a set number of years. Campaigners argue that such laws do more than any volunteer can.",
+            "E. Repair cafés will not replace commercial repair, and they are not intended to. Their significance lies elsewhere. By making repair visible — a table, a tool, a person explaining — they change what customers expect from the objects they own, and that expectation, slowly, reaches the companies that make them."
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "r-part-1",
+          "title": "Part 1 · Passage 1",
+          "instruction": "Questions 1–7: Do the following statements agree with the information given in Passage 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.\nQuestions 8–13: Complete the sentences below. Write ONE WORD ONLY for each answer.",
+          "passageId": "r-passage-1",
+          "questions": [
+            {
+              "id": "r1-q1",
+              "number": 1,
+              "kind": "true-false-not-given",
+              "prompt": "Urban beekeeping has spread mainly during the last fifteen years.",
+              "answer": ["TRUE"],
+              "explanation": "A 段：Over the past fifteen years, hives have appeared on the roofs..."
+            },
+            {
+              "id": "r1-q2",
+              "number": 2,
+              "kind": "true-false-not-given",
+              "prompt": "City bees generally produce less honey than bees in farmland.",
+              "answer": ["FALSE"],
+              "explanation": "B 段：city bees produced, on average, slightly more honey per colony。"
+            },
+            {
+              "id": "r1-q3",
+              "number": 3,
+              "kind": "true-false-not-given",
+              "prompt": "Researchers believe that warmer winters help city colonies.",
+              "answer": ["TRUE"],
+              "explanation": "B 段：Cities are warmer in winter。"
+            },
+            {
+              "id": "r1-q4",
+              "number": 4,
+              "kind": "true-false-not-given",
+              "prompt": "Urban bees meet fewer pesticides because cities contain relatively few farms.",
+              "answer": ["TRUE"],
+              "explanation": "B 段：because urban areas contain relatively few farms, the bees there are exposed to fewer pesticides。"
+            },
+            {
+              "id": "r1-q5",
+              "number": 5,
+              "kind": "true-false-not-given",
+              "prompt": "In London the area of flower-rich land has grown as fast as the number of hives.",
+              "answer": ["FALSE"],
+              "explanation": "C 段：hives tripled in a decade, while flower-rich land has barely changed。"
+            },
+            {
+              "id": "r1-q6",
+              "number": 6,
+              "kind": "true-false-not-given",
+              "prompt": "Solitary bees are better at pollinating some plants than honeybees are.",
+              "answer": ["TRUE"],
+              "explanation": "C 段：solitary bees, which are often better pollinators of particular plants。"
+            },
+            {
+              "id": "r1-q7",
+              "number": 7,
+              "kind": "true-false-not-given",
+              "prompt": "The charity Bees for Cities was founded by a university.",
+              "answer": ["NOT GIVEN"],
+              "explanation": "文中只提到该机构发布报告，未提及其创办方。"
+            },
+            {
+              "id": "r1-q8",
+              "number": 8,
+              "kind": "fill-blank",
+              "prompt": "In rural areas bees have suffered from disease, pesticides and the loss of ______ flowers.",
+              "answer": ["wild"],
+              "explanation": "A 段：the loss of wild flowers。"
+            },
+            {
+              "id": "r1-q9",
+              "number": 9,
+              "kind": "fill-blank",
+              "prompt": "City bees produced slightly more ______ per colony than rural bees.",
+              "answer": ["honey"],
+              "explanation": "B 段：slightly more honey per colony。"
+            },
+            {
+              "id": "r1-q10",
+              "number": 10,
+              "kind": "fill-blank",
+              "prompt": "Cities are warmer in ______, which helps colonies survive.",
+              "answer": ["winter"],
+              "explanation": "B 段：Cities are warmer in winter。"
+            },
+            {
+              "id": "r1-q11",
+              "number": 11,
+              "kind": "fill-blank",
+              "prompt": "At high densities honeybees may ______ wild solitary bees.",
+              "answer": ["outcompete"],
+              "explanation": "C 段：they may outcompete wild solitary bees。"
+            },
+            {
+              "id": "r1-q12",
+              "number": 12,
+              "kind": "fill-blank",
+              "prompt": "Volunteers plant strips of ______ along streets and railways.",
+              "answer": ["wildflowers", "wild flowers"],
+              "explanation": "D 段：plant strips of wildflowers along streets, railways。"
+            },
+            {
+              "id": "r1-q13",
+              "number": 13,
+              "kind": "fill-blank",
+              "prompt": "One ecologist describes a hedge as ______.",
+              "answer": ["infrastructure"],
+              "explanation": "D 段：but a hedge is infrastructure。"
+            }
+          ]
+        },
+        {
+          "id": "r-part-2",
+          "title": "Part 2 · Passage 2",
+          "instruction": "Questions 14–19: Reading Passage 2 has six paragraphs, A–F. Choose the correct heading for each paragraph from the list of headings below. Write the correct number, i–viii.\nQuestions 20–22: Choose the correct letter, A, B or C.\nQuestions 23–26: Complete the sentences below. Write ONE WORD ONLY for each answer.",
+          "passageId": "r-passage-2",
+          "options": [
+            "i A network that never stops growing",
+            "ii Why a name is harder to hold than a face",
+            "iii The limits of repetition",
+            "iv A slower search, not a smaller store",
+            "v A skill that can be practised",
+            "vi How sound creates links",
+            "vii The cost of a good first impression",
+            "viii Names that mislead the listener"
+          ],
+          "questions": [
+            {
+              "id": "r2-q14",
+              "number": 14,
+              "kind": "matching",
+              "prompt": "Paragraph A",
+              "answer": ["ii"],
+              "explanation": "A 段核心：名字是任意标签，不像面孔那样带有可重建的信息。"
+            },
+            {
+              "id": "r2-q15",
+              "number": 15,
+              "kind": "matching",
+              "prompt": "Paragraph B",
+              "answer": ["vi"],
+              "explanation": "B 段核心：名字以“声音模式”存储，会激活相关词网络。"
+            },
+            {
+              "id": "r2-q16",
+              "number": 16,
+              "kind": "matching",
+              "prompt": "Paragraph C",
+              "answer": ["i"],
+              "explanation": "C 段核心：心理词典随年龄持续增长。"
+            },
+            {
+              "id": "r2-q17",
+              "number": 17,
+              "kind": "matching",
+              "prompt": "Paragraph D",
+              "answer": ["iv"],
+              "explanation": "D 段核心：老年人是“检索变慢”，不是“存储变少”。"
+            },
+            {
+              "id": "r2-q18",
+              "number": 18,
+              "kind": "matching",
+              "prompt": "Paragraph E",
+              "answer": ["iii"],
+              "explanation": "E 段核心：机械重复效果有限，联想更有效。"
+            },
+            {
+              "id": "r2-q19",
+              "number": 19,
+              "kind": "matching",
+              "prompt": "Paragraph F",
+              "answer": ["v"],
+              "explanation": "F 段核心：名字检索能力可以通过练习提高。"
+            },
+            {
+              "id": "r2-q20",
+              "number": 20,
+              "kind": "single-choice",
+              "prompt": "What does the writer suggest about faces compared with names?",
+              "options": ["Faces are stored as sounds", "Names contain no description of the person", "Faces are forgotten more quickly"],
+              "answer": ["B"],
+              "explanation": "A 段：Because names carry no description。"
+            },
+            {
+              "id": "r2-q21",
+              "number": 21,
+              "kind": "single-choice",
+              "prompt": "What does the 'tip of the tongue' state demonstrate?",
+              "options": ["The name has been lost", "The name is stored but cannot be reached", "The speaker is unusually forgetful"],
+              "answer": ["B"],
+              "explanation": "D 段：it demonstrates that the entry is present but cannot be reached。"
+            },
+            {
+              "id": "r2-q22",
+              "number": 22,
+              "kind": "single-choice",
+              "prompt": "What does the passage say about repeating a name without meaning?",
+              "options": ["It is enough for short meetings", "It is weaker than making an association", "It only helps with unusual names"],
+              "answer": ["B"],
+              "explanation": "E 段：Rehearsal without meaning leaves a weak trace. What works better is an association。"
+            },
+            {
+              "id": "r2-q23",
+              "number": 23,
+              "kind": "fill-blank",
+              "prompt": "Names are stored in the brain as patterns of ______.",
+              "answer": ["sound"],
+              "explanation": "B 段：Names are stored as patterns of sound。"
+            },
+            {
+              "id": "r2-q24",
+              "number": 24,
+              "kind": "fill-blank",
+              "prompt": "People forget more names that begin with the same ______.",
+              "answer": ["letter"],
+              "explanation": "B 段：names beginning with the same letter。"
+            },
+            {
+              "id": "r2-q25",
+              "number": 25,
+              "kind": "fill-blank",
+              "prompt": "Older adults usually ______ a name as soon as they hear it.",
+              "answer": ["recognise", "recognize"],
+              "explanation": "D 段：they usually recognise the right one as soon as they hear it。"
+            },
+            {
+              "id": "r2-q26",
+              "number": 26,
+              "kind": "fill-blank",
+              "prompt": "Researchers say most names are lost at the moment of ______.",
+              "answer": ["introduction"],
+              "explanation": "F 段：at the moment of introduction。"
+            }
+          ]
+        },
+        {
+          "id": "r-part-3",
+          "title": "Part 3 · Passage 3",
+          "instruction": "Questions 27–31: Choose the correct letter, A, B or C.\nQuestions 32–36: Do the following statements agree with the claims of the writer? Write YES, NO or NOT GIVEN.\nQuestions 37–40: Complete the summary below. Write ONE WORD ONLY for each answer.",
+          "passageId": "r-passage-3",
+          "questions": [
+            {
+              "id": "r3-q27",
+              "number": 27,
+              "kind": "single-choice",
+              "prompt": "Why did the founder open the first repair café?",
+              "options": ["To create jobs", "To reduce waste", "To sell second-hand goods"],
+              "answer": ["B"],
+              "explanation": "A 段：The aims were environmental rather than commercial。"
+            },
+            {
+              "id": "r3-q28",
+              "number": 28,
+              "kind": "single-choice",
+              "prompt": "What do most visitors bring?",
+              "options": ["Electrical items", "Clothes", "Bicycles"],
+              "answer": ["A"],
+              "explanation": "B 段：The objects that arrive are overwhelmingly electrical。"
+            },
+            {
+              "id": "r3-q29",
+              "number": 29,
+              "kind": "single-choice",
+              "prompt": "According to surveys, what do participants value most?",
+              "options": ["The repaired object", "Learning a skill", "Meeting other people"],
+              "answer": ["C"],
+              "explanation": "C 段：rank the contact with others above the repaired object itself。"
+            },
+            {
+              "id": "r3-q30",
+              "number": 30,
+              "kind": "single-choice",
+              "prompt": "Why are many products difficult to repair in practice?",
+              "options": ["Spare parts are too expensive", "Models are redesigned too frequently", "Repair is illegal in some countries"],
+              "answer": ["B"],
+              "explanation": "D 段：products are redesigned so often that a five-year-old model may be unrepairable。"
+            },
+            {
+              "id": "r3-q31",
+              "number": 31,
+              "kind": "single-choice",
+              "prompt": "What does the writer conclude about repair cafés?",
+              "options": ["They will replace commercial repair", "They change what customers expect", "They are growing mainly in cities"],
+              "answer": ["B"],
+              "explanation": "E 段：they change what customers expect from the objects they own。"
+            },
+            {
+              "id": "r3-q32",
+              "number": 32,
+              "kind": "yes-no-not-given",
+              "prompt": "Repair cafés are run for profit.",
+              "answer": ["NO"],
+              "explanation": "A、B 段：Nothing was sold；financed by donations。"
+            },
+            {
+              "id": "r3-q33",
+              "number": 33,
+              "kind": "yes-no-not-given",
+              "prompt": "Some volunteers have professional technical experience.",
+              "answer": ["YES"],
+              "explanation": "B 段：Volunteers include retired engineers and technicians。"
+            },
+            {
+              "id": "r3-q34",
+              "number": 34,
+              "kind": "yes-no-not-given",
+              "prompt": "Visitors are encouraged to leave their objects and collect them later.",
+              "answer": ["NO"],
+              "explanation": "B 段：visitors are expected to stay and watch rather than drop off an item。"
+            },
+            {
+              "id": "r3-q35",
+              "number": 35,
+              "kind": "yes-no-not-given",
+              "prompt": "Some governments have changed the law to support repair.",
+              "answer": ["YES"],
+              "explanation": "D 段：Some countries have begun to legislate。"
+            },
+            {
+              "id": "r3-q36",
+              "number": 36,
+              "kind": "yes-no-not-given",
+              "prompt": "Repair cafés have measurably reduced household waste.",
+              "answer": ["NOT GIVEN"],
+              "explanation": "C 段：Figures for waste prevented are hard to collect, and no national study has measured them。"
+            },
+            {
+              "id": "r3-q37",
+              "number": 37,
+              "kind": "fill-blank",
+              "prompt": "The first repair café opened in a community ______ in Amsterdam.",
+              "answer": ["centre", "center"],
+              "explanation": "A 段：in a community centre in Amsterdam。"
+            },
+            {
+              "id": "r3-q38",
+              "number": 38,
+              "kind": "fill-blank",
+              "prompt": "Volunteers include retired ______ who explain their work.",
+              "answer": ["engineers"],
+              "explanation": "B 段：Volunteers include retired engineers and technicians。"
+            },
+            {
+              "id": "r3-q39",
+              "number": 39,
+              "kind": "fill-blank",
+              "prompt": "New rules require producers to publish repair ______.",
+              "answer": ["manuals"],
+              "explanation": "D 段：require producers to publish repair manuals。"
+            },
+            {
+              "id": "r3-q40",
+              "number": 40,
+              "kind": "fill-blank",
+              "prompt": "The writer says repair cafés change what customers ______ from the objects they own.",
+              "answer": ["expect"],
+              "explanation": "E 段：they change what customers expect from the objects they own。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "module": "writing",
+      "title": "Writing",
+      "durationSeconds": 3600,
+      "passages": [],
+      "parts": [
+        {
+          "id": "w-part-1",
+          "title": "Task 1 · 数据图表描述",
+          "instruction": "You should spend about 20 minutes on this task. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+          "questions": [
+            {
+              "id": "w-q1",
+              "number": 1,
+              "kind": "essay",
+              "prompt": "The table below shows the percentage of households in four countries that owned at least one bicycle in 2005 and 2020.",
+              "bullets": [
+                "国家 | 2005 年 | 2020 年",
+                "日本 | 56% | 61%",
+                "荷兰 | 84% | 88%",
+                "巴西 | 32% | 45%",
+                "肯尼亚 | 12% | 19%"
+              ],
+              "minWords": 150
+            }
+          ]
+        },
+        {
+          "id": "w-part-2",
+          "title": "Task 2 · 议论文",
+          "instruction": "You should spend about 40 minutes on this task. Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words.",
+          "questions": [
+            {
+              "id": "w-q2",
+              "number": 2,
+              "kind": "essay",
+              "prompt": "Some people believe that universities should only offer courses that lead directly to employment, while others think that subjects such as history and literature are equally valuable. Discuss both views and give your own opinion.",
+              "bullets": [
+                "说明“只开设就业导向课程”的理由（学费回报、就业率）",
+                "说明人文社科的价值（批判性思维、长期适应力）",
+                "给出自己的立场并总结"
+              ],
+              "minWords": 250
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "speaking",
+      "module": "speaking",
+      "title": "Speaking",
+      "durationSeconds": 840,
+      "passages": [],
+      "parts": [
+        {
+          "id": "s-part-1",
+          "title": "Part 1 · 日常问答",
+          "instruction": "Answer the questions about familiar topics. 机考形式下由你自行口述并录音，本工具只记录作答要点，不自动评分。",
+          "questions": [
+            {
+              "id": "s-q1",
+              "number": 1,
+              "kind": "speaking",
+              "prompt": "Where do you live now, and what do you like about the area?"
+            },
+            {
+              "id": "s-q2",
+              "number": 2,
+              "kind": "speaking",
+              "prompt": "How do you usually travel to work or school?"
+            },
+            {
+              "id": "s-q3",
+              "number": 3,
+              "kind": "speaking",
+              "prompt": "Do you prefer to study in the morning or in the evening? Why?"
+            },
+            {
+              "id": "s-q4",
+              "number": 4,
+              "kind": "speaking",
+              "prompt": "Is there anything you would like to change about your daily routine?"
+            }
+          ]
+        },
+        {
+          "id": "s-part-2",
+          "title": "Part 2 · 个人陈述",
+          "instruction": "You have one minute to prepare and should talk for one to two minutes. You may make notes below.",
+          "questions": [
+            {
+              "id": "s-q5",
+              "number": 5,
+              "kind": "speaking",
+              "prompt": "Describe a skill you learned as a child that you still use today.",
+              "bullets": [
+                "what the skill was",
+                "who taught you",
+                "how long it took you to learn",
+                "and explain how you feel about this skill now"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "s-part-3",
+          "title": "Part 3 · 深入讨论",
+          "instruction": "Discuss the questions in more depth, giving reasons and examples.",
+          "questions": [
+            {
+              "id": "s-q6",
+              "number": 6,
+              "kind": "speaking",
+              "prompt": "Why do some skills take much longer to learn than others?"
+            },
+            {
+              "id": "s-q7",
+              "number": 7,
+              "kind": "speaking",
+              "prompt": "Should schools teach practical skills such as cooking and basic repairs? Why or why not?"
+            },
+            {
+              "id": "s-q8",
+              "number": 8,
+              "kind": "speaking",
+              "prompt": "How has technology changed the way people learn new skills?"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

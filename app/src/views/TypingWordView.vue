@@ -11,16 +11,22 @@ import { RouterLink } from 'vue-router'
 import {
   computeRollingWpm,
   computeTypingStats,
+  createTypingBuffer,
+  deleteAt,
   errorSuggestion,
+  insertCharAt,
+  isBufferCorrect,
   isCharMatch,
-  isWordCorrect,
+  moveCursor,
   round1,
   topErrorChars,
 } from '@/core/typing'
+import type { TypingBuffer } from '@/core/typing'
 import type { Entry } from '@/models/word-pack'
 import { getPack } from '@/packs/environment-60'
 import { settingsService } from '@/services/settingsService'
 import { typingService } from '@/services/typingService'
+import UiPanel from '@/components/ui/UiPanel.vue'
 
 const ROUND_SIZE = 10
 
@@ -33,7 +39,8 @@ const pack = getPack()
 
 const round = ref<Entry[]>([])
 const currentIndex = ref(0)
-const input = ref('')
+/** 逐字符缓冲区与光标位置：方向键只移动光标，打字覆盖光标处字符。 */
+const buffer = ref<TypingBuffer>(createTypingBuffer(0))
 const startedAt = ref(0)
 const now = ref(0)
 const correctChars = ref(0)
@@ -51,10 +58,10 @@ const keystrokeTimes = ref<number[]>([])
 /** 本轮打错字符分布（字符 → 次数），用于常错字符统计。 */
 const errorCounts = ref<Record<string, number>>({})
 let ticker: ReturnType<typeof setInterval> | undefined
-/** 上一次输入框内容，用于计算本次敲击的增量（支持删除重打）。 */
-let lastInputValue = ''
 
 const current = computed<Entry | undefined>(() => round.value[currentIndex.value])
+const targetChars = computed<string[]>(() => [...(current.value?.lemma ?? '')])
+const cursorAtEnd = computed(() => buffer.value.cursor >= targetChars.value.length)
 const progress = computed(() => `${currentIndex.value + 1} / ${round.value.length}`)
 const progressPercent = computed(() =>
   round.value.length === 0 ? 0 : Math.round(((currentIndex.value + (finished.value ? 1 : 0)) / round.value.length) * 100),
@@ -73,16 +80,15 @@ const sessionSuggestion = computed(() => {
   return worst ? errorSuggestion(worst.char) : ''
 })
 
-/** 逐字符渲染当前单词：已打位置显示打出的字符（大小写不敏感判色），其余显示原文。 */
+/** 逐字符渲染当前单词：显示缓冲区字符（大小写不敏感判色），光标处叠加可见竖线。 */
 const renderChars = computed<RenderChar[]>(() => {
-  const target = current.value?.lemma ?? ''
-  const typed = input.value
-  return [...target].map((ch, index) => {
-    if (index < typed.length) {
-      const typedChar = typed[index] ?? ch
+  const typed = buffer.value.typed
+  return targetChars.value.map((ch, index) => {
+    const typedChar = typed[index]
+    if (typedChar !== null && typedChar !== undefined) {
       return { ch: typedChar, state: isCharMatch(typedChar, ch, true) ? 'correct' : 'wrong' }
     }
-    if (index === typed.length) return { ch, state: 'current' }
+    if (index === buffer.value.cursor) return { ch, state: 'current' }
     return { ch, state: 'rest' }
   })
 })
@@ -123,40 +129,40 @@ function focusInput(): void {
   nextTick(() => hiddenInput.value?.focus({ preventScroll: true }))
 }
 
-function onInput(): void {
-  const target = current.value?.lemma ?? ''
-  // 超出单词长度的输入截断，多出的字符按错误计。
-  if (input.value.length > target.length) {
-    const overflow = input.value.length - target.length
-    for (let count = 0; count < overflow; count += 1) {
-      errors.value += 1
-      totalChars.value += 1
-      keystrokeTimes.value.push(Date.now())
-    }
-    input.value = input.value.slice(0, target.length)
-    lastInputValue = input.value
-  }
+function resetBuffer(): void {
+  buffer.value = createTypingBuffer(targetChars.value.length)
+}
+
+/** 隐藏输入框只负责捕获按键；粘贴/中文输入法的成段文字在这里逐字符处理。 */
+function onNativeInput(event: Event): void {
+  const element = event.target as HTMLInputElement
+  const text = element.value
+  element.value = ''
+  for (const ch of text) handleTypedChar(ch)
+}
+
+function handleTypedChar(ch: string): void {
   startTimerIfNeeded()
-  const delta = input.value.length - lastInputValue.length
-  if (delta > 0) {
-    totalChars.value += delta
-    for (let index = lastInputValue.length; index < input.value.length; index += 1) {
-      const typedChar = input.value[index] ?? ''
-      const targetChar = target[index] ?? ''
-      keystrokeTimes.value.push(Date.now())
-      if (isCharMatch(typedChar, targetChar, true)) {
-        correctChars.value += 1
-      } else {
-        errors.value += 1
-        errorCounts.value[typedChar] = (errorCounts.value[typedChar] ?? 0) + 1
-      }
-    }
+  const target = targetChars.value
+  const state = buffer.value
+  totalChars.value += 1
+  keystrokeTimes.value.push(Date.now())
+  const targetChar = target[state.cursor]
+  if (targetChar === undefined) {
+    // 光标已在末尾：超出的字符按错误计，不写入缓冲区。
+    errors.value += 1
+    errorCounts.value[ch] = (errorCounts.value[ch] ?? 0) + 1
+    return
   }
-  lastInputValue = input.value
-  // 打满单词长度且完全正确 → 自动进入下一词（与在线打字测试一致）。
-  if (input.value.length === target.length && isWordCorrect(input.value, target)) {
-    advance()
+  if (isCharMatch(ch, targetChar, true)) {
+    correctChars.value += 1
+  } else {
+    errors.value += 1
+    errorCounts.value[ch] = (errorCounts.value[ch] ?? 0) + 1
   }
+  buffer.value = insertCharAt(state, ch)
+  // 覆盖修正后全部字符正确 → 自动进入下一词（与在线打字测试一致）。
+  if (isBufferCorrect(buffer.value, target.join(''), true)) advance()
 }
 
 function advance(): void {
@@ -164,23 +170,42 @@ function advance(): void {
     void finishRound()
   } else {
     currentIndex.value += 1
-    input.value = ''
-    lastInputValue = ''
+    resetBuffer()
   }
 }
 
 function onKeydown(event: KeyboardEvent): void {
-  if (event.key !== 'Enter') return
-  event.preventDefault()
-  const target = current.value?.lemma ?? ''
-  startTimerIfNeeded()
-  if (isWordCorrect(input.value, target)) {
+  if (event.isComposing) return
+  const state = buffer.value
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault()
+    buffer.value = { ...state, cursor: moveCursor(state, event.key === 'ArrowLeft' ? -1 : 1) }
+    return
+  }
+  if (event.key === 'Home' || event.key === 'End') {
+    event.preventDefault()
+    buffer.value = { ...state, cursor: event.key === 'Home' ? 0 : state.typed.length }
+    return
+  }
+  if (event.key === 'Backspace' || event.key === 'Delete') {
+    event.preventDefault()
+    buffer.value = deleteAt(state, event.key === 'Backspace')
+    return
+  }
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    startTimerIfNeeded()
+    if (!isBufferCorrect(state, targetChars.value.join(''), true)) {
+      // 打错或未打满时回车：跳过该词并计一次错误。
+      errors.value += 1
+      wrongWordCount.value += 1
+    }
     advance()
-  } else {
-    // 打错或未打满时回车：跳过该词并计一次错误。
-    errors.value += 1
-    wrongWordCount.value += 1
-    advance()
+    return
+  }
+  if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault()
+    handleTypedChar(event.key)
   }
 }
 
@@ -211,7 +236,7 @@ async function finishRound(): Promise<void> {
 function restart(): void {
   round.value = sampleRound()
   currentIndex.value = 0
-  input.value = ''
+  resetBuffer()
   startedAt.value = 0
   now.value = 0
   correctChars.value = 0
@@ -222,7 +247,6 @@ function restart(): void {
   lastWpm.value = 0
   lastAccuracy.value = 0
   errorMessage.value = ''
-  lastInputValue = ''
   keystrokeTimes.value = []
   errorCounts.value = {}
   stopTicker()
@@ -232,6 +256,7 @@ function restart(): void {
 onMounted(async () => {
   goal.value = await settingsService.getTypingGoalWpm()
   round.value = sampleRound()
+  resetBuffer()
 })
 
 onBeforeUnmount(stopTicker)
@@ -247,7 +272,7 @@ onBeforeUnmount(stopTicker)
     </div>
 
     <template v-if="finished">
-      <section class="rounded-2xl border border-border bg-surface p-6 text-sm">
+      <UiPanel class="text-sm">
         <el-result icon="success" title="本轮完成">
           <template #sub-title>
             <p class="text-muted">
@@ -286,7 +311,7 @@ onBeforeUnmount(stopTicker)
             </div>
           </template>
         </el-result>
-      </section>
+      </UiPanel>
     </template>
 
     <template v-else>
@@ -302,15 +327,11 @@ onBeforeUnmount(stopTicker)
         </span>
       </div>
 
-      <section
-        class="typing-surface relative cursor-text rounded-2xl border border-border bg-surface p-8"
-        @click="focusInput"
-      >
+      <UiPanel class="typing-surface relative cursor-text p-8" @click="focusInput">
         <!-- 隐藏输入框只用于捕获按键；fixed 定位在视口中央，聚焦时浏览器无需滚动即可显示，
              页面位置不会因输入框位置而跳动。 -->
         <input
           ref="hiddenInput"
-          v-model="input"
           type="text"
           class="fixed left-1/2 top-1/2 h-px w-px opacity-0"
           autocomplete="off"
@@ -318,25 +339,35 @@ onBeforeUnmount(stopTicker)
           autocorrect="off"
           spellcheck="false"
           aria-label="单词输入（隐藏）"
-          @input="onInput"
+          @input="onNativeInput"
           @keydown="onKeydown"
         />
         <p class="mb-1 text-center text-2xl font-bold text-text">{{ current?.meaningZh }}</p>
         <p class="mb-6 text-center text-sm text-muted">{{ current?.pos }} · 打出对应的英文单词（不分大小写）</p>
-        <p class="select-none text-center font-mono text-4xl tracking-widest">
+        <p class="select-none text-center font-ielts text-4xl tracking-widest">
           <span
             v-for="(item, index) in renderChars"
             :key="index"
+            class="relative"
             :class="{
               'text-success': item.state === 'correct',
               'text-danger bg-danger/10 rounded-sm': item.state === 'wrong',
               'text-text border-b-2 border-primary': item.state === 'current',
               'text-muted': item.state === 'rest',
             }"
-          >{{ item.ch }}</span>
+          ><span
+              v-if="index === buffer.cursor"
+              class="absolute inset-y-0 -left-0.5 w-0.5 animate-pulse rounded-sm bg-primary"
+              aria-hidden="true"
+            />{{ item.ch }}</span><span v-if="cursorAtEnd" class="relative inline-block w-0"><span
+              class="absolute inset-y-0 left-0 w-0.5 animate-pulse rounded-sm bg-primary"
+              aria-hidden="true"
+            /></span>
         </p>
-        <p class="mt-6 text-center text-xs text-muted">点击任意位置开始打字；完全打对自动进入下一词，回车跳过当前词。</p>
-      </section>
+        <p class="mt-6 text-center text-xs text-muted">
+          点击任意位置开始打字；← → 移动光标，退格删除，完全打对自动进入下一词，回车跳过当前词。
+        </p>
+      </UiPanel>
     </template>
   </div>
 </template>

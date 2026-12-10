@@ -4,6 +4,18 @@
  * 浅色 / 深色两套主题都必须可用：.dark 类由 src/utils/theme.ts 维护，
  * 跟随系统时监听 prefers-color-scheme 变化。
  */
+/* UnoCSS 只生成工具类，不带 preflight；缺了这条，w-full + px-* 会比父容器宽出 padding。 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
 :root {
   color-scheme: light;
   --c-bg: #f6f8f7;
@@ -19,6 +31,27 @@
   --c-danger-soft: rgba(210, 59, 59, 0.12);
   --c-warn: #b7791f;
   --c-success: #0f9d6a;
+  --c-info: #2f6fb8;
+  --c-info-soft: rgba(47, 111, 184, 0.12);
+  /* 阴影层级：卡片悬浮 / 弹层 / 固定栏，浅色主题阴影略带绿灰。 */
+  --shadow-sm: 0 1px 2px rgba(26, 41, 36, 0.06);
+  --shadow-md: 0 4px 14px rgba(26, 41, 36, 0.08);
+  --shadow-lg: 0 12px 32px rgba(26, 41, 36, 0.14);
+  /* 雅思试题标准字体为 Arial（官方中文站「特殊安排」页：标准试卷 Arial 11 号）。 */
+  --font-ielts: Arial, Helvetica, sans-serif;
+  /* 统一设计令牌：圆角、间距、动效时长。全站组件只消费这些变量。 */
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --duration-fast: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --c-warn-soft: rgba(183, 121, 31, 0.12);
 }
 
 .dark {
@@ -36,6 +69,12 @@
   --c-danger-soft: rgba(239, 95, 95, 0.16);
   --c-warn: #dca54a;
   --c-success: #34c98e;
+  --c-info: #5c9be0;
+  --c-info-soft: rgba(92, 155, 224, 0.16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.48);
+  --c-warn-soft: rgba(220, 165, 74, 0.16);
 }
 
 /*
@@ -73,8 +112,8 @@
   --el-color-warning-light-8: color-mix(in srgb, var(--el-color-warning) 20%, white);
   --el-color-warning-light-9: color-mix(in srgb, var(--el-color-warning) 10%, white);
   --el-color-warning-dark-2: color-mix(in srgb, var(--el-color-warning) 80%, white);
-  --el-border-radius-base: 8px;
-  --el-border-radius-small: 6px;
+  --el-border-radius-base: var(--radius-control);
+  --el-border-radius-small: var(--space-2);
 }
 
 html.dark {
@@ -119,9 +158,7 @@ body {
   background: var(--c-bg);
   color: var(--c-text);
   font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
+    var(--font-ielts),
     'PingFang SC',
     'Microsoft YaHei',
     sans-serif;
@@ -138,4 +175,188 @@ body {
 
 button {
   font: inherit;
+}
+
+/* 机考正文号：由作答页根节点的 --exam-font-size 驱动，字号可调且保持行距稳定。 */
+.exam-text-sm {
+  font-size: calc(var(--exam-font-size, 16px) - 2px);
+  line-height: 1.75;
+}
+.exam-text {
+  font-size: var(--exam-font-size, 16px);
+  line-height: 1.75;
+}
+
+/*
+ * ---------- 统一组件语言 ----------
+ * 覆盖 Element Plus 的默认观感，使按钮/卡片/输入/弹层与 UnoCSS 原语共享同一套
+ * 圆角、间距、状态色和 180ms 过渡。只改观感，不改组件行为与可访问性。
+ */
+.el-button {
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+.el-button:not(.is-disabled):active {
+  transform: translateY(1px);
+}
+.el-button.is-disabled {
+  opacity: 0.55;
+}
+
+.el-card,
+.el-dialog,
+.el-message-box {
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+.el-card__body {
+  padding: var(--space-5);
+}
+.el-dialog__header,
+.el-message-box__header {
+  padding: var(--space-5) var(--space-5) var(--space-2);
+}
+.el-dialog__body,
+.el-message-box__content {
+  padding: var(--space-3) var(--space-5);
+}
+.el-dialog__footer,
+.el-message-box__btns {
+  padding: var(--space-3) var(--space-5) var(--space-5);
+}
+
+.el-input__wrapper,
+.el-select__wrapper,
+.el-input-number .el-input__wrapper {
+  border-radius: var(--radius-control);
+  box-shadow: 0 0 0 1px var(--c-border) inset;
+  transition: box-shadow var(--duration-fast) var(--ease-standard);
+}
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 1px var(--c-primary) inset;
+}
+
+.el-tag {
+  border-radius: var(--radius-control);
+}
+.el-alert {
+  border-radius: var(--radius-control);
+}
+.el-progress-bar__outer {
+  background-color: var(--c-surface-muted);
+  border-radius: var(--radius-pill);
+}
+.el-progress-bar__inner {
+  border-radius: var(--radius-pill);
+  transition: width var(--duration-fast) linear;
+}
+.el-statistic__number {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/*
+ * ---------- 3D 变换与动效系统 ----------
+ * 真 3D 变换（perspective / preserve-3d / backface）与少量 keyframes 的集中定义。
+ * 组件只用工具类，不各自写 keyframes；prefers-reduced-motion 用户自动降级为无动画。
+ */
+.scene-3d {
+  perspective: 1000px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.5, 1);
+  will-change: transform;
+}
+
+.card-3d.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* 卡片 3D 悬浮：hover 时轻微抬升 + 倾斜，配合阴影产生立体感。 */
+.tilt-3d {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tilt-3d:hover {
+  transform: translateY(-3px) rotateX(2deg);
+}
+
+@keyframes anim-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 动画工具类（短命名，UnoCSS 不感知自定义 keyframes，集中在此消费）。 */
+.anim-pop-in {
+  animation: anim-pop-in 0.45s cubic-bezier(0.34, 1.4, 0.5, 1) both;
+}
+
+/* 竞速轨道位移：跟随 300ms 一次的配速 tick 线性推进，不做弹跳或缓动夸张。 */
+.race-track-move {
+  transition:
+    left 300ms linear,
+    width 300ms linear;
+}
+
+/* 无障碍：用户偏好减少动效时关闭全部装饰动画，保留状态变化本身。 */
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop-in,
+  .card-3d,
+  .tilt-3d,
+  .race-track-move,
+  .el-button {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* 路由切换过渡（App.vue 的 <Transition name="page">）。 */
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none !important;
+  }
 }

@@ -11,17 +11,22 @@
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "lint": "run-s \"lint:*\"",
+    "lint:ci": "oxlint . && eslint .",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "apply-reviews": "node scripts/apply-reviews.mjs"
+    "apply-reviews": "node scripts/apply-reviews.mjs",
+    "optimize:images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
     "dexie": "^4.4.7",
     "element-plus": "^2.14.9",
+    "pdfjs-dist": "^6.5.438",
     "pinia": "^4.0.3",
+    "playwright": "^1.65.2",
     "vue": "^3.5.42",
-    "vue-router": "^5.3.1"
+    "vue-router": "^5.3.1",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.5",

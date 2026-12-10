@@ -1,0 +1,2878 @@
+{
+ "group": {
+  "id": "g10",
+  "title": "Chapter 10 物品材料",
+  "description": "共 151 词"
+ },
+ "entries": [
+  {
+   "id": "zj-1441",
+   "packId": "environment-60",
+   "lemma": "tap",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.轻拍，轻叩；开发",
+   "phonetic": {
+    "uk": "/tæp/",
+    "us": "/tæp/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1441.webp",
+   "example": "We will win the contest if we can tap into our creativity.",
+   "exampleZh": "如果我们能够挖掘出我们的创意，我们就能赢得这次比赛。",
+   "mnemonic": "词源记忆：1952年该词引申出了“委任”的含义，这可能是源于“在委任某人时，轻拍他的肩膀以表示信任”的概念…"
+  },
+  {
+   "id": "zj-1442",
+   "packId": "environment-60",
+   "lemma": "stuff",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 东西；原料",
+   "phonetic": {
+    "uk": "/stʌf/",
+    "us": "/stʌf/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1442.webp",
+   "example": "Do not squander time, for that's the stuff life is made of.",
+   "exampleZh": "不要浪费时间，因为那是组成生命的材料。",
+   "mnemonic": "词源记忆：15世纪时，该词引申出了“支持各类商业贸易的材料”的意思…"
+  },
+  {
+   "id": "zj-1443",
+   "packId": "environment-60",
+   "lemma": "item",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 一项项目，条目",
+   "phonetic": {
+    "uk": "/ˈaɪtəm/",
+    "us": "/ˈaɪtəm/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1443.webp",
+   "example": "Can we move on to the next item on the agenda?",
+   "exampleZh": "我们可以接着讨论下一项议程吗？",
+   "mnemonic": "词源记忆：在拉丁语中，副词item可用来介绍新情况或做阐述，在法语和英语中，它可在列举时用在每一项前表示“数量”…"
+  },
+  {
+   "id": "zj-1444",
+   "packId": "environment-60",
+   "lemma": "merchandise",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 商品",
+   "phonetic": {
+    "uk": "/ˈmɜːtʃəndaɪs/",
+    "us": "/ˈmɜːrtʃəndaɪs/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1444.webp",
+   "example": "Retailers can return defective merchandise.",
+   "exampleZh": "零售商可以退回有瑕疵的商品。",
+   "mnemonic": "词根词缀：merch(-merc-)商 + and(d → t, -ant)名词词尾 + -ise"
+  },
+  {
+   "id": "zj-1445",
+   "packId": "environment-60",
+   "lemma": "souvenir",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 纪念品",
+   "phonetic": {
+    "uk": "/ˌsuːvəˈnɪə(r)/",
+    "us": "/ˌsuːvəˈnɪr; ˈsuːvənɪr/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1445.webp",
+   "example": "I bought the ring as a souvenir of Greece.",
+   "exampleZh": "我买了一枚戒指，留作对希腊的纪念。",
+   "mnemonic": "词源记忆：该词最早的词源为原始印欧语词根gwa-（去，来）的添加后缀形式…"
+  },
+  {
+   "id": "zj-1446",
+   "packId": "environment-60",
+   "lemma": "artefact",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "(= artifact)n. 人造物品；手工艺品",
+   "phonetic": {
+    "uk": "/ˈɑːtɪfækt/",
+    "us": "/ˈɑːrtɪfækt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1446.webp",
+   "example": "The Rosetta Stone is arguably the most famous archaeological artefact ever discovered.",
+   "exampleZh": "罗塞塔石碑可以说是迄今为止发现的最著名的考古文物。",
+   "mnemonic": "场景联想：把「(= artifact)n. 人造物品」记成例句里那一幕——罗塞塔石碑可以说是迄今为止发现的最著名的考古文物。"
+  },
+  {
+   "id": "zj-1447",
+   "packId": "environment-60",
+   "lemma": "material",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 材料，原料；人才 adj. 物质的",
+   "phonetic": {
+    "uk": "/məˈtɪərɪəl/",
+    "us": "/məˈtɪriəl; məˈtɪrɪəl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1447.webp",
+   "example": "Love without material foundation is just a plate of sand. No wind needed,it falls apart quickly.",
+   "exampleZh": "没有物质的爱情，就是一盘沙，都不用风吹走两步路就散了。",
+   "mnemonic": "词源记忆：从词源角度看，material源自拉丁语materia（物质，材料，木材），进入后期拉丁语之后，materia的形容词变体为materialis，经由古法语material成为英语词汇…"
+  },
+  {
+   "id": "zj-1448",
+   "packId": "environment-60",
+   "lemma": "raw",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 天然的，未经加工的；(感情)原始的",
+   "phonetic": {
+    "uk": "/rɔː/",
+    "us": "/rɔː/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1448.webp",
+   "example": "The high cost of raw materials is keeping prices up.",
+   "exampleZh": "昂贵的原料费用使价格居高不下。",
+   "mnemonic": "词源记忆：该词源自原始印欧语词根kreue-（带血的肉，生肉），后经由原始日耳曼语khrawaz传入古英语写作hreaw（未煮的，生的），后由此引申的诸多词义包括“无经验的”“不加掩饰的”“粗犷的”等…"
+  },
+  {
+   "id": "zj-1449",
+   "packId": "environment-60",
+   "lemma": "crude",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 天然的，未经加工的；粗糙的 n. 原油",
+   "phonetic": {
+    "uk": "/kruːd/",
+    "us": "/kruːd/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1449.webp",
+   "example": "Thousands of gallons of crude oil were spilled into the ocean.",
+   "exampleZh": "成千上万加仑的原油泄漏，流进了海洋。",
+   "mnemonic": "词根词缀：来自PIE*kreue, 生肉，带血肉，词源同raw。可能进一下来自PIE*sker, 砍，切，词源同shear,carnal."
+  },
+  {
+   "id": "zj-1450",
+   "packId": "environment-60",
+   "lemma": "necessity",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 必需品，必不可少的事物；必要",
+   "phonetic": {
+    "uk": "/nəˈsesəti/",
+    "us": "/nəˈsesəti/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1450.webp",
+   "example": "We recognize the necessity for a written agreement.",
+   "exampleZh": "我们认为有必要签订一份书面协议。",
+   "mnemonic": "词根词缀：ne-否定 + -cess-行走,退让 → 离开 + -ity名词词尾 → 离不开的"
+  },
+  {
+   "id": "zj-1451",
+   "packId": "environment-60",
+   "lemma": "outfit",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 全套服装；全套装备 v. 配备，装备",
+   "phonetic": {
+    "uk": "/ˈaʊtfɪt/",
+    "us": "/ˈaʊtfɪt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1451.webp",
+   "example": "The revamp includes replacing the old navy uniform with a crisp blue and white cotton outfit.",
+   "exampleZh": "改进的内容包括将旧海军制服换成清新的蓝白相间的棉套装。",
+   "mnemonic": "词源记忆：原指船只远行的配备，引申词义全套装备，out-,向外，fit,匹配，装配…"
+  },
+  {
+   "id": "zj-1452",
+   "packId": "environment-60",
+   "lemma": "kit",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 成套工具",
+   "phonetic": {
+    "uk": "/kɪt/",
+    "us": "/kɪt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1452.webp",
+   "example": "The woman trotted off to the wharf to get her medical kit.",
+   "exampleZh": "这个女人一溜小跑，去码头取药箱。",
+   "mnemonic": "词源记忆：这层含义可能最终来源于古英语单词cythere，往前可追溯至拉丁语单词cithara，再往前则来源于希腊语单词kithara，指古希腊古罗马时期的一种弦乐器…"
+  },
+  {
+   "id": "zj-1453",
+   "packId": "environment-60",
+   "lemma": "utensil",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(家庭)用具，器皿",
+   "phonetic": {
+    "uk": "/juːˈtens(ə)l/",
+    "us": "/juːˈtens(ə)l/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1453.webp",
+   "example": "The only unusual eating utensil is a pair of scissors used for cutting open the packages.",
+   "exampleZh": "唯一不平常的就餐器具是一把剪刀，用来剪开包裹。",
+   "mnemonic": "词根词缀：-ut-用 + ensile"
+  },
+  {
+   "id": "zj-1454",
+   "packId": "environment-60",
+   "lemma": "garbage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [ 尤美 ] 垃圾，废物",
+   "phonetic": {
+    "uk": "/ˈɡɑːbɪdʒ/",
+    "us": "/ˈɡɑːrbɪdʒ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1454.webp",
+   "example": "Regular garbage goes to regular landfills.",
+   "exampleZh": "一般的垃圾会被送到一般的垃圾填埋场。",
+   "mnemonic": "词根词缀：原义为禽类内脏。词源不详，可能来自PIE*sker, 切，撕，词源同shear, carve."
+  },
+  {
+   "id": "zj-1455",
+   "packId": "environment-60",
+   "lemma": "rubbish",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [ 尤英 ] 垃圾，废弃物，废话",
+   "phonetic": {
+    "uk": "/ˈrʌbɪʃ/",
+    "us": "/ˈrʌbɪʃ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1455.webp",
+   "example": "The rubbish in modern landfills does not rot.",
+   "exampleZh": "现代垃圾填埋场里的垃圾不会腐烂。",
+   "mnemonic": "词源记忆：这些碎石没什么利用价值，通常会被扔掉，于是rubbish之后还可指“和碎石一样没价值的东西”，引申为“垃圾”…"
+  },
+  {
+   "id": "zj-1456",
+   "packId": "environment-60",
+   "lemma": "trash",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [ 美 ] 垃圾",
+   "phonetic": {
+    "uk": "/træʃ/",
+    "us": "/træʃ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1456.webp",
+   "example": "The yards are overgrown and cluttered with trash.",
+   "exampleZh": "院子杂草丛生，堆满了垃圾。",
+   "mnemonic": "同根词联想：trashy（没用的；碎屑的；垃圾似的；无价值的）"
+  },
+  {
+   "id": "zj-1457",
+   "packId": "environment-60",
+   "lemma": "recycle",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 使再循环，回收利用；反复应用",
+   "phonetic": {
+    "uk": "/ˌriːˈsaɪkl/",
+    "us": "/ˌriːˈsaɪk(ə)l/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1457.webp",
+   "example": "The objective would be to recycle 98 percent of domestic waste.",
+   "exampleZh": "该目标是循环使用98%的生活垃圾。",
+   "mnemonic": "词源记忆：这个动词出现在1922年，最初被用于描述工业生产过程，由re-（再，重新）和cycle（循环）组合而成…"
+  },
+  {
+   "id": "zj-1458",
+   "packId": "environment-60",
+   "lemma": "reuse",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 再次使用",
+   "phonetic": {
+    "uk": "/ˌriːˈjuːz/",
+    "us": "/ˌriːˈjuːz/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1458.webp",
+   "example": "Copper, brass, and aluminium are separated and remelted for reuse.",
+   "exampleZh": "铜、黄铜和铝被分门别类重新熔化以供再利用。",
+   "mnemonic": "词源记忆：re-,再，重新，use,使用…"
+  },
+  {
+   "id": "zj-1459",
+   "packId": "environment-60",
+   "lemma": "litter",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 垃圾，废弃物 v. 乱丢东西",
+   "phonetic": {
+    "uk": "/ˈlɪtə(r)/",
+    "us": "/ˈlɪtər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1459.webp",
+   "example": "If you see litter in the corridor, pick it up.",
+   "exampleZh": "如果你看到走廊里有垃圾，就把它捡起来。",
+   "mnemonic": "词源记忆：它的名词词性首见于14世纪，意为“扛在肩上的像床一样的运载工具”，源于盎格鲁法语中的litere（可携带的床）和古法语中的litiere（担架，棺架，稻草，寝具），并可追溯到中世纪拉丁语中的lectaria（担架），后者来源…"
+  },
+  {
+   "id": "zj-1460",
+   "packId": "environment-60",
+   "lemma": "waste",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 废物；浪费 v. 浪费",
+   "phonetic": {
+    "uk": "/weɪst/",
+    "us": "/weɪst/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1460.webp",
+   "example": "The waste paper is baled, then sent for recycling.",
+   "exampleZh": "废纸被打成大包，然后送去回收再利用。",
+   "mnemonic": "词源记忆：该词源于盎格鲁法语和古法国北部方言waste，往前追溯则是拉丁语vastus（空的，荒凉的），最初来源亦是原始印欧语wasto-…"
+  },
+  {
+   "id": "zj-1461",
+   "packId": "environment-60",
+   "lemma": "junk",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 无用的东西，废物",
+   "phonetic": {
+    "uk": "/dʒʌŋk/",
+    "us": "/dʒʌŋk/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1461.webp",
+   "example": "We still get junk mail for the previous occupants.",
+   "exampleZh": "我们仍会收到给先前住户的垃圾邮件。",
+   "mnemonic": "词源记忆：从而比喻“无价值的东西”），更早还可追溯到拉丁语iuncus（灯心草，芦苇）…"
+  },
+  {
+   "id": "zj-1462",
+   "packId": "environment-60",
+   "lemma": "landfill",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 垃圾填埋地；垃圾填埋",
+   "phonetic": {
+    "uk": "/ˈlændfɪl/",
+    "us": "/ˈlændfɪl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1462.webp",
+   "example": "Probably a better option than showing pictures of landfill sites.",
+   "exampleZh": "这可能是比展示垃圾填埋场照片更好的选择。",
+   "mnemonic": "词源记忆：用于指垃圾填埋场，land,土地，fill,装满…"
+  },
+  {
+   "id": "zj-1463",
+   "packId": "environment-60",
+   "lemma": "sewerage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 排水系统，污水处理系统；(= sewage)污水",
+   "phonetic": {
+    "uk": "/ˈsuːərɪdʒ/",
+    "us": "/ˈsuːərɪdʒ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1463.webp",
+   "example": "The pollutants that affect water come mainly from industries, farm, and sewerage systems.",
+   "exampleZh": "水的污染源主要来自工业、农场以及排水系统。",
+   "mnemonic": "词源记忆：来自 sewer,下水道，-age,名词后缀，引申词义排水系统…"
+  },
+  {
+   "id": "zj-1464",
+   "packId": "environment-60",
+   "lemma": "detergent",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 洗涤剂",
+   "phonetic": {
+    "uk": "/dɪˈtɜːdʒənt/",
+    "us": "/dɪˈtɜːrdʒənt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1464.webp",
+   "example": "The detergent comes in powder or liquid form.",
+   "exampleZh": "这种洗涤剂有粉状或液态两种。",
+   "mnemonic": "词根词缀：de-, 向下，强调。-terg, 转，磨擦，词源同turn, terse. 引申义洗涤，洗涤剂。"
+  },
+  {
+   "id": "zj-1465",
+   "packId": "environment-60",
+   "lemma": "lotion",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 洁肤乳；润肤乳",
+   "phonetic": {
+    "uk": "/ˈləʊʃn/",
+    "us": "/ˈloʊʃn/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1465.webp",
+   "example": "The lotion cools and refreshes the skin.",
+   "exampleZh": "润肤液使皮肤凉爽清新。",
+   "mnemonic": "词根词缀：来自拉丁语lotio,清洗，词源同lava,dilute,antediluvian.引申词义洁肤液，润肤乳等。"
+  },
+  {
+   "id": "zj-1466",
+   "packId": "environment-60",
+   "lemma": "shampoo",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 用洗发剂洗(头发) n. 洗发剂",
+   "phonetic": {
+    "uk": "/ʃæmˈpuː/",
+    "us": "/ʃæmˈpuː/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1466.webp",
+   "example": "This shampoo smells fruity and leaves the hair beautifully silky.",
+   "exampleZh": "这种洗发香波闻上去有水果味，使头发美丽柔顺。",
+   "mnemonic": "词源记忆：它来自英印语shampoo，还可追溯到印地语champo，后者是champna（按压，揉搓肌肉）的祈使语气…"
+  },
+  {
+   "id": "zj-1467",
+   "packId": "environment-60",
+   "lemma": "soap",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 肥皂 v. 用肥皂擦洗",
+   "phonetic": {
+    "uk": "/səʊp/",
+    "us": "/soʊp/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1467.webp",
+   "example": "Use a soap that is mild on the skin.",
+   "exampleZh": "使用对皮肤刺激性不强的肥皂。",
+   "mnemonic": "词源记忆：原始的肥皂是动物油脂和草木灰碱的混合物，古罗马人和古希腊人都会用油脂来清洁皮肤，而罗曼语中用于描述“肥皂”的词汇则源自后期拉丁语sapo（染发油），再往前追溯与日耳曼语相关…"
+  },
+  {
+   "id": "zj-1468",
+   "packId": "environment-60",
+   "lemma": "tub",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 桶，盆；[ 美 ] 浴缸，浴盆",
+   "phonetic": {
+    "uk": "/tʌb/",
+    "us": "/tʌb/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1468.webp",
+   "example": "She poured all of the bath salts into the swirling water of the tub.",
+   "exampleZh": "她把所有的浴盐都倒进浴缸里旋动的水中。",
+   "mnemonic": "词源记忆：该词源于中古低地德语、中古荷兰语或者中世纪佛兰芒语中的tubbe（浴盆）…"
+  },
+  {
+   "id": "zj-1469",
+   "packId": "environment-60",
+   "lemma": "plug",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 塞子；插头 v. 把……塞住",
+   "phonetic": {
+    "uk": "/plʌɡ/",
+    "us": "/plʌɡ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1469.webp",
+   "example": "She pulled out the plug and let the water drain away.",
+   "exampleZh": "她拔起塞子放掉了水。",
+   "mnemonic": "词源记忆：1902年，这个单词用于表示“电视广告”，这可能是来自动词plug（精力充沛地做……）的意思…"
+  },
+  {
+   "id": "zj-1470",
+   "packId": "environment-60",
+   "lemma": "pipe",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.管子，管道；烟斗",
+   "phonetic": {
+    "uk": "/paɪp/",
+    "us": "/paɪp/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1470.webp",
+   "example": "Copper pipe is sold in lengths.",
+   "exampleZh": "铜管按长度出售。",
+   "mnemonic": "词源记忆：短语pipe up最初表示“吹奏乐器”，后来衍生出“畅所欲言”的意思…"
+  },
+  {
+   "id": "zj-1471",
+   "packId": "environment-60",
+   "lemma": "tube",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 管；(电视机的)显像管；[ 英 ](伦敦)地铁",
+   "phonetic": {
+    "uk": "/tjuːb/",
+    "us": "/tuːb/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1471.webp",
+   "example": "Stop up the other end of the tube, will you?",
+   "exampleZh": "你把管子的另一头堵上好不好？",
+   "mnemonic": "词源记忆：它来自中古法语tube，可追溯到拉丁语tubus（管状物，管子），其最初的起源未知…"
+  },
+  {
+   "id": "zj-1472",
+   "packId": "environment-60",
+   "lemma": "mop",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 拖把 v. 用拖把擦",
+   "phonetic": {
+    "uk": "/mɒp/",
+    "us": "/mɑːp/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1472.webp",
+   "example": "You should pick up a bucket and a mop to clean the house.",
+   "exampleZh": "你应该拿一个水桶和一个拖把去打扫房间。",
+   "mnemonic": "词源记忆：它的动词词性来自其名词词性，1709年时出现在短语mop up中，意为“用拖把擦干净”及“擦拭”…"
+  },
+  {
+   "id": "zj-1473",
+   "packId": "environment-60",
+   "lemma": "broom",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 扫帚 v. 用扫帚扫",
+   "phonetic": {
+    "uk": "/bruːm/",
+    "us": "/bruːm/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1473.webp",
+   "example": "Get a broom and sweep up that glass will you?",
+   "exampleZh": "拿一把扫帚把那些玻璃扫干净，行吗？",
+   "mnemonic": "词源记忆：这个单词源于原始日耳曼语bræmaz（多刺的灌木），最早可追溯至原始印欧语bh(e)rem-（投射，位置）…"
+  },
+  {
+   "id": "zj-1474",
+   "packId": "environment-60",
+   "lemma": "sweep",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 打扫；(迅猛地)吹走；掠过",
+   "phonetic": {
+    "uk": "/swiːp/",
+    "us": "/swiːp/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1474.webp",
+   "example": "Get a broom and sweep up that glass will you?",
+   "exampleZh": "拿一把扫帚把那些玻璃扫干净，行吗？",
+   "mnemonic": "词源记忆：它的具体词源不详，可能源于中古英语swope（扫地）的过去式，再往前来自古英语swapan（清扫），或者可能源于斯堪的纳维亚语…"
+  },
+  {
+   "id": "zj-1475",
+   "packId": "environment-60",
+   "lemma": "mattress",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 床垫",
+   "phonetic": {
+    "uk": "/ˈmætrəs/",
+    "us": "/ˈmætrəs/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1475.webp",
+   "example": "The mattress is best on a solid bed base.",
+   "exampleZh": "床垫最好放在结实的床座上。",
+   "mnemonic": "词源记忆：这是一个名词，源于14世纪的单词materas，意思是“一张床，附有用柔软和富有弹性的材料填充的袋子，通常在短边封好以防止里面东西滑动”…"
+  },
+  {
+   "id": "zj-1476",
+   "packId": "environment-60",
+   "lemma": "carpet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 地毯，毡毯，毛毯",
+   "phonetic": {
+    "uk": "/ˈkɑːpɪt/",
+    "us": "/ˈkɑːrpɪt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1476.webp",
+   "example": "The curtains and carpet are a good match.",
+   "exampleZh": "窗帘和地毯非常相配。",
+   "mnemonic": "词源记忆：这个单词的动词词性源于17世纪20年代，指“以毯子覆盖”，是由其名词词性衍生而来的…"
+  },
+  {
+   "id": "zj-1477",
+   "packId": "environment-60",
+   "lemma": "rug",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 小地毯；(盖肩或腿的)小毯子",
+   "phonetic": {
+    "uk": "/rʌɡ/",
+    "us": "/rʌɡ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1477.webp",
+   "example": "The rug adds a dash of colour to the room.",
+   "exampleZh": "小地毯为房间增添了一点色彩。",
+   "mnemonic": "词源记忆：1942年出现了一个俚语cut a rug，这个短语字面意思是“剪地毯”，但实际意思是“跳舞跳得很好”，尤其指“摇摆起劲，吸引住别人的目光”…"
+  },
+  {
+   "id": "zj-1478",
+   "packId": "environment-60",
+   "lemma": "mat",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 地垫，地席",
+   "phonetic": {
+    "uk": "/mæt/",
+    "us": "/mæt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1478.webp",
+   "example": "Do you think Bostonians put out the welcome mat?",
+   "exampleZh": "你认为波士顿人会热情欢迎你吗？",
+   "mnemonic": "词源记忆：而它的动词词性则源于15世纪早期的单词matten，意思是“做垫子”，由其名词词性衍生而来…"
+  },
+  {
+   "id": "zj-1479",
+   "packId": "environment-60",
+   "lemma": "cushion",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 软垫",
+   "phonetic": {
+    "uk": "/ˈkʊʃ(ə)n/",
+    "us": "/ˈkʊʃn; ˈkuːʃən/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1479.webp",
+   "example": "She embroidered flowers on the cushion covers.",
+   "exampleZh": "她在这些靠垫套上绣了花。",
+   "mnemonic": "词源记忆：到了1863年，该词引申出比喻义“缓和打击”“缓冲”，cushion一词常表示“垫子”，在1860年，这个单词衍生出了一个比喻义“能够吸收震荡和打击的东西”，简而言之就是“缓冲物”…"
+  },
+  {
+   "id": "zj-1480",
+   "packId": "environment-60",
+   "lemma": "pad",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 衬垫，垫；便笺本 v.(用软材料)填塞",
+   "phonetic": {
+    "uk": "/pæd/",
+    "us": "/pæd/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1480.webp",
+   "example": "Have a pad and pencil ready and jot down some of your thoughts.",
+   "exampleZh": "准备一本便笺簿和一支铅笔，迅速地记下你的一些想法。",
+   "mnemonic": "词源记忆：该词可能是从低地德语或者已过时的佛兰德斯语单词pad（脚底）演化而来的，可能源于原始印欧语pent-（行走）…"
+  },
+  {
+   "id": "zj-1481",
+   "packId": "environment-60",
+   "lemma": "blanket",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 毛毯，毯子",
+   "phonetic": {
+    "uk": "/ˈblæŋkɪt/",
+    "us": "/ˈblæŋkɪt; ˈblæŋkət/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1481.webp",
+   "example": "I wrapped a blanket around the baby.",
+   "exampleZh": "我用毯子把婴儿裹了起来。",
+   "mnemonic": "词源记忆：作为名词，该词出现于14世纪初期，当时意为“粗糙的白色羊毛物件”“用于保暖的羊毛大长方形毯子”，来自古法语blanchet（轻的羊毛或法拉绒织物），后者是blanc（白色的）的指小词…"
+  },
+  {
+   "id": "zj-1482",
+   "packId": "environment-60",
+   "lemma": "quilt",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 被子",
+   "phonetic": {
+    "uk": "/kwɪlt/",
+    "us": "/kwɪlt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1482.webp",
+   "example": "The quilt has pretty, scalloped edges and intricate quilting.",
+   "exampleZh": "这床被子有好看的褶皱饰边，而且被面的花纹繁复。",
+   "mnemonic": "词源记忆：作为名词使用时，这个单词出现于14世纪，表示“被子”，源于盎格鲁法语quilte和古法语cuilte、coute（被子，床垫），往前可追溯到拉丁语culcita（床垫，垫枕），具体词源则不详…"
+  },
+  {
+   "id": "zj-1483",
+   "packId": "environment-60",
+   "lemma": "sheet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 被单，床单；一张(纸)；薄板",
+   "phonetic": {
+    "uk": "/ʃiːt/",
+    "us": "/ʃiːt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1483.webp",
+   "example": "What is it with this thin sheet of paper that makes it so precious?",
+   "exampleZh": "到底是什么让这么薄的一张纸如此珍贵？",
+   "mnemonic": "词源记忆：该词另一层含义表示“控制航向的绳子”，首见于13世纪后期，它是古英语单词sceatline的缩写形式，源于sceata（船身的下半部分）…"
+  },
+  {
+   "id": "zj-1484",
+   "packId": "environment-60",
+   "lemma": "pillow",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 枕头",
+   "phonetic": {
+    "uk": "/ˈpɪləʊ/",
+    "us": "/ˈpɪloʊ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1484.webp",
+   "example": "The pillow cover can match up with the sheets.",
+   "exampleZh": "这个枕巾可以和这些被单相配。",
+   "mnemonic": "词源记忆：它最早在拉丁语中的拼写是pulvinus（小垫子，小枕头），后来进入西日耳曼语写作pulwi(n)，传入古英语中写作pyle（枕头），在中古英语中写作pilwe，一直到15世纪中期，这个单词的拼写才演化为现在的样子，即pil…"
+  },
+  {
+   "id": "zj-1485",
+   "packId": "environment-60",
+   "lemma": "sponge",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 海绵",
+   "phonetic": {
+    "uk": "/spʌndʒ/",
+    "us": "/spʌndʒ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1485.webp",
+   "example": "His mind was like a sponge, ready to absorb anything.",
+   "exampleZh": "他的脑子跟海绵似的，什么都能吸收。",
+   "mnemonic": "词源记忆：作名词时，它来自希腊语spongia，与单词spongos（海绵）相关，进入拉丁语后写作spongia（海绵或者海绵状的动物），后来演变到古英语中，写作sponge或spunge…"
+  },
+  {
+   "id": "zj-1486",
+   "packId": "environment-60",
+   "lemma": "towel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 毛巾，手巾",
+   "phonetic": {
+    "uk": "/ˈtaʊəl/",
+    "us": "/ˈtaʊəl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1486.webp",
+   "example": "He flicked me with a wet towel.",
+   "exampleZh": "他用湿毛巾轻打我。",
+   "mnemonic": "词源记忆：这个单词最早可以追溯到原始日耳曼语中的thwahlijan，后者进入弗兰克语中写作thwahlja，后来于12世纪被引进古法语，写作toaille，最终于13世纪中期进入英语世界…"
+  },
+  {
+   "id": "zj-1487",
+   "packId": "environment-60",
+   "lemma": "staple",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 订书钉；主要部分",
+   "phonetic": {
+    "uk": "/ˈsteɪp(ə)l/",
+    "us": "/ˈsteɪp(ə)l/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1487.webp",
+   "example": "Royal gossip is a staple of the tabloid press.",
+   "exampleZh": "围绕王室成员的飞短流长是小报的主要内容。",
+   "mnemonic": "词源记忆：来自盎格鲁法语 estaple 市场，特指官方指定的销售某些特定商品的市场，来自古法语 estaple…"
+  },
+  {
+   "id": "zj-1488",
+   "packId": "environment-60",
+   "lemma": "nail",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 指甲；钉子 v.(用钉子)钉住",
+   "phonetic": {
+    "uk": "/neɪl/",
+    "us": "/neɪl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1488.webp",
+   "example": "They nail shut the front door.",
+   "exampleZh": "他们将前门钉死。",
+   "mnemonic": "词源记忆：这个单词在古英语中写作negel（金属图钉，金属大头针）和nægl（手指甲，脚趾甲）…"
+  },
+  {
+   "id": "zj-1489",
+   "packId": "environment-60",
+   "lemma": "razor",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 剃刀 v.(用剃刀)剃",
+   "phonetic": {
+    "uk": "/ˈreɪzə(r)/",
+    "us": "/ˈreɪzər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1489.webp",
+   "example": "Nurse sharks have razor-sharp but small teeth that seldom penetrate deeply.",
+   "exampleZh": "护士鲨长着剃刀般锋利却细小的牙齿，几乎无法深深刺入猎物身体。",
+   "mnemonic": "词源记忆：从17世纪80年代起，razor-edge开始被用来比喻物体锋利、细微的表层，后来又引申出了“危急关头”的含义…"
+  },
+  {
+   "id": "zj-1490",
+   "packId": "environment-60",
+   "lemma": "shave",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 剃须，刮脸",
+   "phonetic": {
+    "uk": "/ʃeɪv/",
+    "us": "/ʃeɪv/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1490.webp",
+   "example": "He never seemed to need a shave.",
+   "exampleZh": "他似乎从不需要刮脸。",
+   "mnemonic": "词源记忆：除此之外，shave也是一个名词，在古英语中原作sceafa（刮除、擦除的工具），19世纪时，shave意为“刮东西的器具”“剃须”等…"
+  },
+  {
+   "id": "zj-1491",
+   "packId": "environment-60",
+   "lemma": "fuse",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 保险丝；导火线 v.(使)熔化；(使)融合",
+   "phonetic": {
+    "uk": "/fjuːz/",
+    "us": "/fjuːz/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1491.webp",
+   "example": "Changing a fuse is one of those fiddly jobs I hate.",
+   "exampleZh": "换保险丝是我不愿干的麻烦事之一。",
+   "mnemonic": "词根词缀：来自拉丁语fundere, 倾注，倾泻，词源同foundry, alchemy, confused. 用于冶炼学术语，如冶金，炼铁，玻璃冶炼等，引申词义融化，融合。"
+  },
+  {
+   "id": "zj-1492",
+   "packId": "environment-60",
+   "lemma": "cable",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 电缆；缆绳，钢索；电报；有线电视",
+   "phonetic": {
+    "uk": "/ˈkeɪb(ə)l/",
+    "us": "/ˈkeɪb(ə)l/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1492.webp",
+   "example": "We can receive up to 500 cable channels.",
+   "exampleZh": "我们可以接收多达500个有线电视频道。",
+   "mnemonic": "词源记忆：作为名词时，cable一词可以追溯到原始印欧语词根kap-（抓住），后进入拉丁语演变为动词capere（抓，拿，握），传入中世纪拉丁语中演变成capulum（套捕马、牛等用的套索），进入古法国北部方言后为cable，从而在1…"
+  },
+  {
+   "id": "zj-1493",
+   "packId": "environment-60",
+   "lemma": "cord",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 细绳，粗线",
+   "phonetic": {
+    "uk": "/kɔːd/",
+    "us": "/kɔːrd/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1493.webp",
+   "example": "Mary got up, much mystified, and found the cord.",
+   "exampleZh": "玛丽站了起来，有些困惑，她找到了绳子。",
+   "mnemonic": "词源记忆：单词cord出现在14世纪初期，当时写作corde，最初源于原始印欧语词根ghere-（肠线），它传入希腊语时演变成了khorde，引申出“细绳”的含义，之后进入拉丁语演变成chorda（乐器的弦，肠线），进入古法语时演化成…"
+  },
+  {
+   "id": "zj-1494",
+   "packId": "environment-60",
+   "lemma": "strand",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 缕，股；滨，岸",
+   "phonetic": {
+    "uk": "/strænd/",
+    "us": "/strænd/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1494.webp",
+   "example": "She was wearing a strand of crystal beads.",
+   "exampleZh": "她戴着一串水晶珠子。",
+   "mnemonic": "词源记忆：来自古英语 strand,海岸，海滨，来自 Proto-Germanic*strandaz,岸，边，来自 PIE*ster,展开…"
+  },
+  {
+   "id": "zj-1495",
+   "packId": "environment-60",
+   "lemma": "match",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 火柴；比赛；匹配的人或物 v. 与……匹配",
+   "phonetic": {
+    "uk": "/mætʃ/",
+    "us": "/mætʃ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1495.webp",
+   "example": "It should be a humdinger of a match.",
+   "exampleZh": "这应该是一场非常精彩的比赛。",
+   "mnemonic": "词源记忆：而macche（灯芯）则来源于古法语meiche（灯芯），来自通俗拉丁语micca/miccia…"
+  },
+  {
+   "id": "zj-1496",
+   "packId": "environment-60",
+   "lemma": "candle",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 蜡烛",
+   "phonetic": {
+    "uk": "/ˈkænd(ə)l/",
+    "us": "/ˈkændl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1496.webp",
+   "example": "After drawing the curtains, she lit a candle.",
+   "exampleZh": "拉上窗帘后，她点了一根蜡烛。",
+   "mnemonic": "词源记忆：此外，拉丁语candela也是法语chandelle、西班牙语candela、爱尔兰语coinneal等的来源…"
+  },
+  {
+   "id": "zj-1497",
+   "packId": "environment-60",
+   "lemma": "wax",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 蜡；蜂蜡",
+   "phonetic": {
+    "uk": "/wæks/",
+    "us": "/wæks/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1497.webp",
+   "example": "He broke the wax seal and unrolled the paper.",
+   "exampleZh": "他揭去封蜡，把纸卷展开。",
+   "mnemonic": "词源记忆：作为名词，这个单词来自古英语weax（蜜蜂产的物质），可追溯到原始日耳曼语wahsam，其原始印欧语词根是wokso-（蜡）…"
+  },
+  {
+   "id": "zj-1498",
+   "packId": "environment-60",
+   "lemma": "portfolio",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 文件夹，公事包",
+   "phonetic": {
+    "uk": "/pɔːtˈfəʊliəʊ/",
+    "us": "/pɔːrtˈfoʊlioʊ; pɔːrtˈfoʊlɪˌoʊ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1498.webp",
+   "example": "The entire portfolio is worth $160,312. Of this amount, my investment is worth only $7,748.",
+   "exampleZh": "整个投资组合价值为$160312。在这当中，我的投资额仅为$7748。",
+   "mnemonic": "词根词缀：-port-运输,携带 + folio树叶,纸张"
+  },
+  {
+   "id": "zj-1499",
+   "packId": "environment-60",
+   "lemma": "paperback",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 简装书，平装书",
+   "phonetic": {
+    "uk": "/ˈpeɪpəbæk/",
+    "us": "/ˈpeɪpərbæk/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1499.webp",
+   "example": "She said she would buy the book when it comes out in paperback.",
+   "exampleZh": "她说等那本书的平装本面市后她会买一本。",
+   "mnemonic": "词源记忆：比较hardback.，paper,纸，back,封面"
+  },
+  {
+   "id": "zj-1500",
+   "packId": "environment-60",
+   "lemma": "pamphlet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 小册子",
+   "phonetic": {
+    "uk": "/ˈpæmflət/",
+    "us": "/ˈpæmflət/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1500.webp",
+   "example": "We will have to get this pamphlet out before next week.",
+   "exampleZh": "我们必须在下星期前把这本小册子发出去。",
+   "mnemonic": "词源记忆：十二世纪一首拉丁情诗“Pamphilus seu De Amore”红透西域，它由未装订活页形式出现…"
+  },
+  {
+   "id": "zj-1501",
+   "packId": "environment-60",
+   "lemma": "tissue",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 薄绢，薄纸；组织；面巾纸",
+   "phonetic": {
+    "uk": "/ˈtɪʃuː/",
+    "us": "/ˈtɪʃuː/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1501.webp",
+   "example": "The tissue and cartilage of a nose are too soft to fossilize.",
+   "exampleZh": "鼻部的组织和软骨结构太软，无法形成化石。",
+   "mnemonic": "词源记忆：该词最早出现在14世纪中期，它源自原始印欧语词根teks-（编织，编造），进入拉丁语为texere（编织，制作），经由古法语tissu（头巾，缎带，织物的皮带）进入英语，而tissu则是动词tistre（编织）的过去分词ti…"
+  },
+  {
+   "id": "zj-1502",
+   "packId": "environment-60",
+   "lemma": "cover",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 封面；盖子；套子",
+   "phonetic": {
+    "uk": "/ˈkʌvə(r)/",
+    "us": "/ˈkʌvər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1502.webp",
+   "example": "There on the book's cover was a beagle which looked identical to my dog.",
+   "exampleZh": "书的封面上有一只小猎犬，它看起来和我的狗一模一样。",
+   "mnemonic": "词源记忆：作为名词时，该词出现在14世纪中期，意为“覆盖物”，源自其动词词性以及含义…"
+  },
+  {
+   "id": "zj-1503",
+   "packId": "environment-60",
+   "lemma": "Xerox",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.施乐复印件",
+   "phonetic": {
+    "uk": "/ˈzɪərɒks/",
+    "us": "/ˈzɪrɑːks/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1503.webp",
+   "example": "Could you xerox this letter, please?",
+   "exampleZh": "请复印一下这封信好吗？",
+   "mnemonic": "同根词联想：xerographic（静电印刷的）、xerography（[印刷] 静电复印术；电子照相法）"
+  },
+  {
+   "id": "zj-1504",
+   "packId": "environment-60",
+   "lemma": "duplicate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 重复 n. 副本，复制品",
+   "phonetic": {
+    "uk": "/ˈdjuːplɪkeɪt/",
+    "us": "/ˈduːplɪkeɪt; ˈduːplɪkət/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1504.webp",
+   "example": "His task will be to duplicate his success overseas here at home.",
+   "exampleZh": "他的任务将是在国内复制他在海外的成功。",
+   "mnemonic": "词根词缀：-du-双 + -plic-折叠 + -ate动词词尾"
+  },
+  {
+   "id": "zj-1505",
+   "packId": "environment-60",
+   "lemma": "memorandum",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 备忘录；建议书；(= memo)(公司或组织内部的)公务便条",
+   "phonetic": {
+    "uk": "/ˌmeməˈrændəm/",
+    "us": "/ˌmeməˈrændəm/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1505.webp",
+   "example": "The partnership was recently made official through a memorandum of understanding.",
+   "exampleZh": "这一伙伴关系最近通过一份谅解备忘录正式确立。",
+   "mnemonic": "词根词缀：-memor-记忆 + andum"
+  },
+  {
+   "id": "zj-1506",
+   "packId": "environment-60",
+   "lemma": "stationery",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 文具；信纸",
+   "phonetic": {
+    "uk": "/ˈsteɪʃənri/",
+    "us": "/ˈsteɪʃəneri/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1506.webp",
+   "example": "They sell stationery and stuff (like that).",
+   "exampleZh": "他们出售文具之类的东西。",
+   "mnemonic": "词源记忆：该词是一个名词，出现于1727年，缩写自stationery wares（文具商品），本义为“文具商卖的商品”…"
+  },
+  {
+   "id": "zj-1507",
+   "packId": "environment-60",
+   "lemma": "glue",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 胶，胶水",
+   "phonetic": {
+    "uk": "/ɡluː/",
+    "us": "/ɡluː/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1507.webp",
+   "example": "We used glue to stick the broken pieces together.",
+   "exampleZh": "我们用胶把碎片粘到一起。",
+   "mnemonic": "词源记忆：作动词时，它表示“用胶水粘”，出现于14世纪晚期，源自古法语gluer和gluier（涂胶水，粘在一起），这两个词都是由glu（粘鸟胶）演变而来的…"
+  },
+  {
+   "id": "zj-1508",
+   "packId": "environment-60",
+   "lemma": "ink",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 墨水，油墨",
+   "phonetic": {
+    "uk": "/ɪŋk/",
+    "us": "/ɪŋk/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1508.webp",
+   "example": "The ink had run on the wet paper.",
+   "exampleZh": "墨迹在那张湿纸上渗开了。",
+   "mnemonic": "词源记忆：“墨水”的历史很悠久，希腊人和罗马人用煤灰、胶和水混合，制成“墨水”（也叫炭墨），从5世纪直到19世纪，蓝黑墨水（也称鞣酸铁墨水）十分风靡，但缺陷在于其具有腐蚀性，作为书写材料颜色暗淡…"
+  },
+  {
+   "id": "zj-1509",
+   "packId": "environment-60",
+   "lemma": "rubber",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 橡胶；[ 英 ] 橡皮擦",
+   "phonetic": {
+    "uk": "/ˈrʌbə(r)/",
+    "us": "/ˈrʌbər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1509.webp",
+   "example": "The smell of burning rubber filled the air.",
+   "exampleZh": "空气中弥漫着橡胶燃烧的气味。",
+   "mnemonic": "词源记忆：1927年还出现了rubber check的表达，意思是“空头支票”…"
+  },
+  {
+   "id": "zj-1510",
+   "packId": "environment-60",
+   "lemma": "scissors",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 剪刀，剪子",
+   "phonetic": {
+    "uk": "/ˈsɪzəz/",
+    "us": "/ˈsɪzərz/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1510.webp",
+   "example": "Snip, snip, went the scissors.",
+   "exampleZh": "剪刀咔嚓咔嚓地剪着。",
+   "mnemonic": "词源记忆：作为名词，它源于14世纪晚期的单词sisoures，由古法语单词cisoires（大剪刀）衍生而来，更早可追溯至通俗拉丁语单词cisoria（剪东西的工具），再往前追溯可至单词cisus，最终来源于拉丁语动词caedere（…"
+  },
+  {
+   "id": "zj-1511",
+   "packId": "environment-60",
+   "lemma": "shear",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [~s](尤指修剪篱笆用的)大剪刀 v. 剪",
+   "phonetic": {
+    "uk": "/ʃɪə(r)/",
+    "us": "/ʃɪr/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1511.webp",
+   "example": "Competitors have six minutes to shear four sheep.",
+   "exampleZh": "参赛者们有6分钟的时间来给4只羊剪毛。",
+   "mnemonic": "词根词缀：来自古英语 sceran,剪下，切下，来自 Proto-Germanic*sker,剪，切，来自 PIE*sker,剪，切， 词源同 share,sharp.引申诸相关词义。"
+  },
+  {
+   "id": "zj-1512",
+   "packId": "environment-60",
+   "lemma": "edge",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 边缘，边；刀口",
+   "phonetic": {
+    "uk": "/edʒ/",
+    "us": "/edʒ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1512.webp",
+   "example": "The children lead me through the maze of alleys to the edge of the city.",
+   "exampleZh": "孩子们领着我穿过曲径小巷，来到了城市边缘处。",
+   "mnemonic": "词源记忆：由于发音的变化，该词尾部的拼写也发生了变化，在古英语中是-cg，到了中古英语则变成了-gg，最后到了现代英语则是-dge…"
+  },
+  {
+   "id": "zj-1513",
+   "packId": "environment-60",
+   "lemma": "rim",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(圆形物的)外缘，边缘",
+   "phonetic": {
+    "uk": "/rɪm/",
+    "us": "/rɪm/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1513.webp",
+   "example": "Insects that land on the rim of the pitcher slide on the liquid and tumble in.",
+   "exampleZh": "落在水罐边缘的昆虫在液体上滑行，并在里面打滚。",
+   "mnemonic": "词源记忆：作为名词时，该词源自古英语中的rima（边沿，边界，边缘，海岸），单词særima（海边，海的边界）和dægrima（黎明，一天的边界）中便包含这个词…"
+  },
+  {
+   "id": "zj-1514",
+   "packId": "environment-60",
+   "lemma": "element",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(化学中的)元素；组成部分；基本部分",
+   "phonetic": {
+    "uk": "/ˈelɪmənt/",
+    "us": "/ˈelɪmənt; ˈeləmənt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1514.webp",
+   "example": "Chinese opera is an important element of Chinese culture.",
+   "exampleZh": "中国戏曲是中华文化的一个重要元素。",
+   "mnemonic": "词源记忆：来自elementum, 基础，基本…"
+  },
+  {
+   "id": "zj-1515",
+   "packId": "environment-60",
+   "lemma": "factor",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 因素，要素",
+   "phonetic": {
+    "uk": "/ˈfæktə(r)/",
+    "us": "/ˈfæktər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1515.webp",
+   "example": "Remember that confidence is the key factor in success.",
+   "exampleZh": "要记住自信是成功的关键因素。",
+   "mnemonic": "词源记忆：这个单词源于中古法语facteur（代理人，代表），后者在古法语中写作factor和faitor（实干者，作家，创造者），再往前追溯则是拉丁语factor（制作者，执行者），后者是由facere（做）的过去分词词干衍生而来的…"
+  },
+  {
+   "id": "zj-1516",
+   "packId": "environment-60",
+   "lemma": "section",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 部分；章，节",
+   "phonetic": {
+    "uk": "/ˈsekʃ(ə)n/",
+    "us": "/ˈsekʃ(ə)n/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1516.webp",
+   "example": "The section on dialects, that's the kind of thing that's always sort of intrigued me, you know?",
+   "exampleZh": "关于方言的部分总是让我很感兴趣，您知道吗？",
+   "mnemonic": "词源记忆：作为名词时，该词最早出现于14世纪末期，这个单词的意思是“两条直线的交点”“刻度划分”，演变自古法语section或直接来源于拉丁语sectionem（切断，分割），sectionem是单词secare（切割）的过去分词词干…"
+  },
+  {
+   "id": "zj-1517",
+   "packId": "environment-60",
+   "lemma": "tag",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 标签；称号",
+   "phonetic": {
+    "uk": "/tæɡ/",
+    "us": "/tæɡ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1517.webp",
+   "example": "Have you looked at the price tag?",
+   "exampleZh": "你看过价格标签了吗？",
+   "mnemonic": "词根词缀：词源不详，可能来自 PIE*tag,接触，固定，安排，词源同 tangent,taxonomy.引申诸相关词义。"
+  },
+  {
+   "id": "zj-1518",
+   "packId": "environment-60",
+   "lemma": "label",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 标签，标贴",
+   "phonetic": {
+    "uk": "/ˈleɪb(ə)l/",
+    "us": "/ˈleɪb(ə)l/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1518.webp",
+   "example": "If you label something as vegan, then the whole product needs to be animal-free.",
+   "exampleZh": "如果你给某样东西贴上素食的标签，那么整个产品就必须不含动物成分。",
+   "mnemonic": "词源记忆：14世纪初期时，这个单词的意思是“狭长的布条或布块”，演变自古法语label、lambel、labeau（衣服上的丝带，流苏），可能来源于法兰克语labba（或其他日耳曼语词源）加上指小词后缀后的形式，再往前，可追溯至原始日…"
+  },
+  {
+   "id": "zj-1519",
+   "packId": "environment-60",
+   "lemma": "badge",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 徽章；证章；标志，象征",
+   "phonetic": {
+    "uk": "/bædʒ/",
+    "us": "/bædʒ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1519.webp",
+   "example": "She wore a badge saying 'Vote for Coates'.",
+   "exampleZh": "她戴着一枚徽章，上面写着“投科茨一票”。",
+   "mnemonic": "词源记忆：它源自出现在14世纪中期的盎格鲁法语bage，也有可能源自盎格鲁拉丁语的bagis，这一拉丁语是bagia（象征，徽章）的复数形式，再往前的词源则不详…"
+  },
+  {
+   "id": "zj-1520",
+   "packId": "environment-60",
+   "lemma": "bolt",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 螺栓；插销 v. 闩上(门、窗)",
+   "phonetic": {
+    "uk": "/bəʊlt/",
+    "us": "/boʊlt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1520.webp",
+   "example": "She leaned on the door and pushed the bolt home.",
+   "exampleZh": "她倚在门上，上好了门闩。",
+   "mnemonic": "词源记忆：作为名词时，bolt表示“螺栓”“闪电”，源自原始印欧语bheld-（击，打），经由原始日耳曼语bultas传入古英语bolt，表示“头重的短粗箭头”和“发射箭头的弓弩”…"
+  },
+  {
+   "id": "zj-1521",
+   "packId": "environment-60",
+   "lemma": "knob",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 球形把手；旋钮",
+   "phonetic": {
+    "uk": "/nɒb/",
+    "us": "/nɑːb/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1521.webp",
+   "example": "The knob is only held on by sticky tape.",
+   "exampleZh": "这个旋钮只是用胶带粘住的。",
+   "mnemonic": "词源记忆：这一单词出现于14世纪末期，曾写作knobe，可能来源于斯堪的纳维亚语或德语…"
+  },
+  {
+   "id": "zj-1522",
+   "packId": "environment-60",
+   "lemma": "handle",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 柄；把手 v. 拿；处理",
+   "phonetic": {
+    "uk": "/ˈhænd(ə)l/",
+    "us": "/ˈhændl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1522.webp",
+   "example": "She turned the handle and opened the door.",
+   "exampleZh": "她转动把手，打开了门。",
+   "mnemonic": "词源记忆：而作为动词时，这个词有“处理”“应付”的意思，源自中古英语hondlen和handlen（抚摸，触碰，宠爱，处理），往前则源自古英语handlian（用手触摸，处理）…"
+  },
+  {
+   "id": "zj-1523",
+   "packId": "environment-60",
+   "lemma": "shutter",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 百叶窗；(相机)快门 v. 停止(营业)",
+   "phonetic": {
+    "uk": "/ˈʃʌtə(r)/",
+    "us": "/ˈʃʌtər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1523.webp",
+   "example": "There are a few things you should check before pressing the shutter release.",
+   "exampleZh": "在按快门之前，有几件事情你应该检查。",
+   "mnemonic": "词根词缀：shut关,关闭 + -er名词词尾"
+  },
+  {
+   "id": "zj-1524",
+   "packId": "environment-60",
+   "lemma": "curtain",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 窗帘；帘；幕布 v. 给……装上帘子",
+   "phonetic": {
+    "uk": "/ˈkɜːt(ə)n/",
+    "us": "/ˈkɜːrt(ə)n/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1524.webp",
+   "example": "Light beamed through a hole in the curtain.",
+   "exampleZh": "光线透过窗帘上的一个孔照射进来。",
+   "mnemonic": "词源记忆：此外，这个单词还可用作动词，首见于14世纪，表示“遮蔽”“装上门帘”的意思，来源于古法语cortiner，同样可往前追溯至cortine…"
+  },
+  {
+   "id": "zj-1525",
+   "packId": "environment-60",
+   "lemma": "pane",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(一块)窗玻璃",
+   "phonetic": {
+    "uk": "/peɪn/",
+    "us": "/peɪn/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1525.webp",
+   "example": "You can use this pane to create customized graphs.",
+   "exampleZh": "您可以使用此窗格创建自定义的图表。",
+   "mnemonic": "词源记忆：它最初可能源自原始印欧语词根pan-（织物），进入拉丁语后写作pannum（一块布，一件衣服），随后在古法语中变为了pan（部分，片，嵌板）…"
+  },
+  {
+   "id": "zj-1526",
+   "packId": "environment-60",
+   "lemma": "opacity",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.不透明性",
+   "phonetic": {
+    "uk": "/əʊˈpæsəti/",
+    "us": "/oʊˈpæsəti/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1526.webp",
+   "example": "Make sure the opacity on the brush is at 100%.",
+   "exampleZh": "确认画笔的不透明度为100%。",
+   "mnemonic": "词源记忆：来自opaque的名词形式…"
+  },
+  {
+   "id": "zj-1527",
+   "packId": "environment-60",
+   "lemma": "jar",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 罐，广口瓶；猛烈震动",
+   "phonetic": {
+    "uk": "/dʒɑː(r)/",
+    "us": "/dʒɑːr/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1527.webp",
+   "example": "I can't get the lid off this jar.",
+   "exampleZh": "我打不开这广口瓶的盖子。",
+   "mnemonic": "词源记忆：这个单词的直接词源由多种可能，但最终都来源于阿拉伯语jarrah，指“液体容器”…"
+  },
+  {
+   "id": "zj-1528",
+   "packId": "environment-60",
+   "lemma": "barrel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.桶",
+   "phonetic": {
+    "uk": "/ˈbærəl/",
+    "us": "/ˈbærəl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1528.webp",
+   "example": "Oil at $100 a barrel could look like a bargain.",
+   "exampleZh": "100美元一桶的石油看来很划算。",
+   "mnemonic": "词源记忆：在1930年，受美式英语俚语的影响，barrel开始具有“迅速行动”的意思，可能来自“滚动的桶”的联想…"
+  },
+  {
+   "id": "zj-1529",
+   "packId": "environment-60",
+   "lemma": "bucket",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (有握手的)桶",
+   "phonetic": {
+    "uk": "/ˈbʌkɪt/",
+    "us": "/ˈbʌkɪt; ˈbʌkət/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1529.webp",
+   "example": "We let the bucket down by a rope.",
+   "exampleZh": "我们用绳子把吊桶放下去。",
+   "mnemonic": "词源记忆：这一词也可能是同词根的古英语词汇buc（投手，膨胀的船只）的指小词形式，并源于原始印欧语词根beu-或bheu-（膨胀，鼓起来）的变体…"
+  },
+  {
+   "id": "zj-1530",
+   "packId": "environment-60",
+   "lemma": "pail",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [ 尤美 ](通常是金属或木制的)桶，提桶",
+   "phonetic": {
+    "uk": "/peɪl/",
+    "us": "/peɪl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1530.webp",
+   "example": "The water drained out of the hole in the pail.",
+   "exampleZh": "水从桶的孔里流出来。",
+   "mnemonic": "词源记忆：单词pail出现于14世纪中期，当时写作paile，意为“桶”，可能来自古法语paele和paelle（炒锅），往前源于拉丁语patella（小盘子，小平锅），该拉丁语是patina（宽口浅平底锅，炖锅）的指小词…"
+  },
+  {
+   "id": "zj-1531",
+   "packId": "environment-60",
+   "lemma": "phone",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 电话；电话机；电话昕筒",
+   "phonetic": {
+    "uk": "/fəʊn/",
+    "us": "/foʊn/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1531.webp",
+   "example": "Might I use your phone?",
+   "exampleZh": "我可以用一下你的电话吗？",
+   "mnemonic": "词源记忆：作为名词使用时，这个单词在1866年表示“语音”“音素”，其词源可追溯到希腊语phōnē（声音），更早则源自原始印欧语词根bha-（说，讲）…"
+  },
+  {
+   "id": "zj-1532",
+   "packId": "environment-60",
+   "lemma": "bell",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 钟；铃",
+   "phonetic": {
+    "uk": "/bel/",
+    "us": "/bel/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1532.webp",
+   "example": "They skip and play catch, waiting for the bell.",
+   "exampleZh": "他们又是跳绳又是玩捉迷藏，等着铃声响。",
+   "mnemonic": "词源记忆：作为名词时，这个单词最开始表示“敲击时会发出声响的中空金属器械”，在古英语中写作belle…"
+  },
+  {
+   "id": "zj-1533",
+   "packId": "environment-60",
+   "lemma": "camera",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 照相机，摄影机",
+   "phonetic": {
+    "uk": "/ˈkæm(ə)rə/",
+    "us": "/ˈkæm(ə)rə/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1533.webp",
+   "example": "I quickly focused the camera on the children.",
+   "exampleZh": "我迅速把照相机的镜头对准孩子们。",
+   "mnemonic": "词源记忆：在小暗房也可以取得同样的成像效果，因此这种装置被称为camera obscura，字面意思就是“暗房”“暗箱”…"
+  },
+  {
+   "id": "zj-1534",
+   "packId": "environment-60",
+   "lemma": "portable",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 手提式的，便携式的",
+   "phonetic": {
+    "uk": "/ˈpɔːtəb(ə)l/",
+    "us": "/ˈpɔːrtəb(ə)l/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1534.webp",
+   "example": "This portable seat folds flat for easy storage.",
+   "exampleZh": "这张便携式座椅可折平，便于存放。",
+   "mnemonic": "词源记忆：作为形容词，源于15世纪早期，是由法语单词portable（可以被搬动的）演化而来的…"
+  },
+  {
+   "id": "zj-1535",
+   "packId": "environment-60",
+   "lemma": "spotlight",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 聚光灯；聚光灯照出的光圈",
+   "phonetic": {
+    "uk": "/ˈspɒtlaɪt/",
+    "us": "/ˈspɑːtlaɪt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1535.webp",
+   "example": "She stood alone on stage in the spotlight.",
+   "exampleZh": "她独自站在舞台的聚光灯下。",
+   "mnemonic": "场景联想：把「聚光灯」记成例句里那一幕——她独自站在舞台的聚光灯下。"
+  },
+  {
+   "id": "zj-1536",
+   "packId": "environment-60",
+   "lemma": "lantern",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 提灯，灯笼",
+   "phonetic": {
+    "uk": "/ˈlæntən/",
+    "us": "/ˈlæntərn/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1536.webp",
+   "example": "The night lantern glowed softly in the darkness.",
+   "exampleZh": "夜灯在黑暗中发出微弱的光。",
+   "mnemonic": "词源记忆：这个单词出现在13世纪中期，源于原始印欧语词根lap-（点亮，燃烧），进入希腊语后写作lampter（火炬，烽火）和lampein（发光，发亮，辉煌），后到了拉丁语写作lanterna（灯笼，灯，火炬），再演化到古法语为la…"
+  },
+  {
+   "id": "zj-1537",
+   "packId": "environment-60",
+   "lemma": "bulb",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 电灯泡；球茎；球茎状物",
+   "phonetic": {
+    "uk": "/bʌlb/",
+    "us": "/bʌlb/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1537.webp",
+   "example": "The bulb should just screw into the socket.",
+   "exampleZh": "把灯泡拧到灯口上就行。",
+   "mnemonic": "词源记忆：单词bulb源于希腊语bolbos，本意是指“具有膨胀粗壮的地下根茎的植物”，即“鳞茎植物”，进入拉丁语后演化了bulbus且引申出“球状根”“洋葱”的意思，到了中古法语则进一步演化成bulbe，后来于16世纪60年代进入英…"
+  },
+  {
+   "id": "zj-1538",
+   "packId": "environment-60",
+   "lemma": "flashlight",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(闪光灯的)闪光；手电筒",
+   "phonetic": {
+    "uk": "/ˈflæʃlaɪt/",
+    "us": "/ˈflæʃlaɪt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1538.webp",
+   "example": "Sam was flicking a flashlight on and off.",
+   "exampleZh": "萨姆正啪啪不停地开关着手电筒。",
+   "mnemonic": "同根词联想：flashing（闪烁的；闪光的）、flashy（闪光的；瞬间的；俗丽的；暴躁的）、flasher（发出闪光之物；闪光装置）"
+  },
+  {
+   "id": "zj-1539",
+   "packId": "environment-60",
+   "lemma": "refrigerator",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 冰箱",
+   "phonetic": {
+    "uk": "/rɪˈfrɪdʒəreɪtə(r)/",
+    "us": "/rɪˈfrɪdʒəreɪtər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1539.webp",
+   "example": "He foraged in the refrigerator for munchies.",
+   "exampleZh": "他在冰箱里搜找零食。",
+   "mnemonic": "词源记忆：这个单词最早出现在17世纪10年代，表示“用来冷却的东西”，是动词refrigerate（冷却，冷藏）的施动者名词…"
+  },
+  {
+   "id": "zj-1540",
+   "packId": "environment-60",
+   "lemma": "fridge",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 冰箱",
+   "phonetic": {
+    "uk": "/frɪdʒ/",
+    "us": "/frɪdʒ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1540.webp",
+   "example": "The fridge was completely bare.",
+   "exampleZh": "电冰箱里什么也没有。",
+   "mnemonic": "词源记忆：这个名字让人联想到拉丁语frigidarium（用于洗澡的冷却室），它可能曾受到过1919年出现的单词Frigidaire的影响，后者是早期一个受欢迎的自给式自动操作无冰冰箱品牌，来自美国密歇根州底特律…"
+  },
+  {
+   "id": "zj-1541",
+   "packId": "environment-60",
+   "lemma": "vacuum",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 真空；真空吸尘器 adj. 真空的",
+   "phonetic": {
+    "uk": "/ˈvækjuːm/",
+    "us": "/ˈvækjuːm/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1541.webp",
+   "example": "Exclusion of air creates a vacuum in the bottle.",
+   "exampleZh": "瓶子里的空气排除后就产生真空。",
+   "mnemonic": "词根词缀：-vacu-空 + -um名词词尾"
+  },
+  {
+   "id": "zj-1542",
+   "packId": "environment-60",
+   "lemma": "fan",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 扇子；风扇；狂热爱好者 v. 扇",
+   "phonetic": {
+    "uk": "/fæn/",
+    "us": "/fæn/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1542.webp",
+   "example": "If you're a Billy Crystal fan, you'll love this film.",
+   "exampleZh": "如果你是比利·克里斯特尔的影迷，你就会喜欢这部电影。",
+   "mnemonic": "词源记忆：作动词时，fan源自后期古英语fannian（扬去谷壳），由其表示“扇子”的名词词性衍生而来，该词表示“扇”“吹动”，之后用在棒球中还表示“击球未中”…"
+  },
+  {
+   "id": "zj-1543",
+   "packId": "environment-60",
+   "lemma": "switch",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 开关；转换 v. 转换",
+   "phonetic": {
+    "uk": "/swɪtʃ/",
+    "us": "/swɪtʃ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1543.webp",
+   "example": "He flicked a switch and all the lights went out.",
+   "exampleZh": "他啪的一声按了下开关，灯全熄了。",
+   "mnemonic": "词源记忆：该词到18世纪才引申出“用于改变方向或断开连接的装置”之意，即我们现在所说的“开关”…"
+  },
+  {
+   "id": "zj-1544",
+   "packId": "environment-60",
+   "lemma": "hurdle",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 栏架；跨栏赛跑",
+   "phonetic": {
+    "uk": "/ˈhɜːd(ə)l/",
+    "us": "/ˈhɜːrd(ə)l/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1544.webp",
+   "example": "His horse fell as it jumped the last hurdle.",
+   "exampleZh": "他的马在跨越最后一个栏时跌倒了。",
+   "mnemonic": "词根词缀：来自古英语hyrd,门，篱笆门，来自Proto-Germanic*hurdiz,柳条筐，篱笆门，来自PIE*kert,弯，转，编织，词源同crate,grate.后引申词义栏杆以及跨栏运动。"
+  },
+  {
+   "id": "zj-1545",
+   "packId": "environment-60",
+   "lemma": "fence",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 栅栏；围栏",
+   "phonetic": {
+    "uk": "/fens/",
+    "us": "/fens/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1545.webp",
+   "example": "Two birds settled on the fence.",
+   "exampleZh": "两只鸟落在篱笆上。",
+   "mnemonic": "词源记忆：1828年出现了on the fence的表达，表示“保持中立”或“持观望态度”的比喻义，可能源于打斗时看客们所处的状态，也可能是来自这样一个简单的画面：一个人坐在栅栏的高处，他无论从哪边跳下都是一样的…"
+  },
+  {
+   "id": "zj-1546",
+   "packId": "environment-60",
+   "lemma": "pedal",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 踏板 v. 踩踏板",
+   "phonetic": {
+    "uk": "/ˈped(ə)l/",
+    "us": "/ˈpedl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1546.webp",
+   "example": "The brake pedal had just snapped off.",
+   "exampleZh": "制动踏板刚才突然断裂了。",
+   "mnemonic": "词源记忆：作为名词，这个单词最早源自原始印欧语词根ped-（脚），传入拉丁语形成pedalis（脚上的），这个拉丁语词的中性词在后期拉丁语写作pedale（脚上的东西），经由意大利语pedale（踏板）和法语pédale（脚，脚上的技…"
+  },
+  {
+   "id": "zj-1547",
+   "packId": "environment-60",
+   "lemma": "shelf",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 架子，搁板",
+   "phonetic": {
+    "uk": "/ʃelf/",
+    "us": "/ʃelf/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1547.webp",
+   "example": "She accidentally knocked the glass off the shelf.",
+   "exampleZh": "她无意中把架子上的玻璃杯碰了下来。",
+   "mnemonic": "词源记忆：到了16世纪40年代，shelf的含义被引申为“沙洲”，来源不明…"
+  },
+  {
+   "id": "zj-1548",
+   "packId": "environment-60",
+   "lemma": "ladder",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 梯子；(进步、晋升等的)阶梯",
+   "phonetic": {
+    "uk": "/ˈlædə(r)/",
+    "us": "/ˈlædər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1548.webp",
+   "example": "That ladder looks a little shaky.",
+   "exampleZh": "这梯子看来不大牢靠。",
+   "mnemonic": "词源记忆：这个单词是个名词，在古英语中写作hlæder（阶梯，台阶），它来源于原始日耳曼语hlaidri，后者来自原始印欧语词根klei-（斜靠）添加后缀形式…"
+  },
+  {
+   "id": "zj-1549",
+   "packId": "environment-60",
+   "lemma": "lift",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 提，抬；提高 n. [ 英 ] 电梯(美式英语用 elevator)",
+   "phonetic": {
+    "uk": "/lɪft/",
+    "us": "/lɪft/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1549.webp",
+   "example": "He had a car and often gave me a lift home.",
+   "exampleZh": "他有一辆汽车，经常让我搭便车回家。",
+   "mnemonic": "词源记忆：作为动词，该词首见于13世纪，最早源于原始日耳曼语中的luftijan，后来进入古挪威语中演变成lypta（升起）…"
+  },
+  {
+   "id": "zj-1550",
+   "packId": "environment-60",
+   "lemma": "stool",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 凳子",
+   "phonetic": {
+    "uk": "/stuːl/",
+    "us": "/stuːl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1550.webp",
+   "example": "He hoisted himself onto a high stool.",
+   "exampleZh": "他抬身坐上了一张高凳子。",
+   "mnemonic": "词源记忆：“线人”的说法就源自美式英语的合成词stoolpigeon，用来形容“被拴在凳子上作为诱饵的鸽子”，最初的叫法是“媒鸽”…"
+  },
+  {
+   "id": "zj-1551",
+   "packId": "environment-60",
+   "lemma": "drawer",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 抽屉",
+   "phonetic": {
+    "uk": "/drɔː(r)/",
+    "us": "/drɔːr/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1551.webp",
+   "example": "He hid the letter in a drawer.",
+   "exampleZh": "他把信藏在抽屉里。",
+   "mnemonic": "词源记忆：从16世纪70年代起，它才有了我们所熟悉的“抽屉”之意，并一直沿用至今…"
+  },
+  {
+   "id": "zj-1552",
+   "packId": "environment-60",
+   "lemma": "umbrella",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 伞，雨伞",
+   "phonetic": {
+    "uk": "/ʌmˈbrelə/",
+    "us": "/ʌmˈbrelə/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1552.webp",
+   "example": "She took a swipe at him with her umbrella.",
+   "exampleZh": "她抡起雨伞朝他打去。",
+   "mnemonic": "词源记忆：单词umbrella演变自意大利语ombrello，源自晚期拉丁语umbrella，往前可追溯到拉丁语umbella（遮阳伞），后者是umbra（背阴处，影子）的指小词（即表示亲昵或某东西很小的后缀）…"
+  },
+  {
+   "id": "zj-1553",
+   "packId": "environment-60",
+   "lemma": "raincoat",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 雨衣",
+   "phonetic": {
+    "uk": "/ˈreɪnkəʊt/",
+    "us": "/ˈreɪnkoʊt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1553.webp",
+   "example": "A grey raincoat was folded over her arm.",
+   "exampleZh": "一件灰色的雨衣被折叠着搭在她的手臂上。",
+   "mnemonic": "词源记忆：而coat则源于古法语cote（大衣，外套），来自法兰克语kotta（粗制的一副），但最初来源未知…"
+  },
+  {
+   "id": "zj-1554",
+   "packId": "environment-60",
+   "lemma": "dredge",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 挖泥船，挖掘机 v. 挖掘；撒(糖、面粉等)",
+   "phonetic": {
+    "uk": "/dredʒ/",
+    "us": "/dredʒ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1554.webp",
+   "example": "They dredge the bay for gravel.",
+   "exampleZh": "他们在挖掘海湾沙砾。",
+   "mnemonic": "词源记忆：来自drag, 拉，拼写受-dge影响，见bridge, judge, knowledge. 引申义拉沙，疏通，疏浚…"
+  },
+  {
+   "id": "zj-1555",
+   "packId": "environment-60",
+   "lemma": "can",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 把(食品)装罐保存 n. 罐头，听",
+   "phonetic": {
+    "uk": "/kæn; kən/",
+    "us": "/kæn; kən/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1555.webp",
+   "example": "He's the one person I can trust.",
+   "exampleZh": "他是我唯一可以信赖的人。",
+   "mnemonic": "词源记忆：除此之外，这个单词可作名词，最初表示“一种小的圆柱形金属薄片容器”，来自古英语canne（容器），可追溯到原始日耳曼语的kanna，往前追溯还有可能来源于后期拉丁语canna（容器）…"
+  },
+  {
+   "id": "zj-1556",
+   "packId": "environment-60",
+   "lemma": "mill",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 磨粉机；磨坊 v. 碾碎；无目的地乱转",
+   "phonetic": {
+    "uk": "/mɪl/",
+    "us": "/mɪl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1556.webp",
+   "example": "His father worked shifts in a steel mill.",
+   "exampleZh": "他的父亲在一家钢铁厂轮班工作。",
+   "mnemonic": "词源记忆：该词作为名词的另一层含义表示货币单位“密尔（等于0.001美元）”“十分之一美分”，由拉丁词汇millesimum（千分之一的部分）缩略而成，还可追溯到mille（一千）…"
+  },
+  {
+   "id": "zj-1557",
+   "packId": "environment-60",
+   "lemma": "forge",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.锻铁炉 V.锻造；伪造",
+   "phonetic": {
+    "uk": "/fɔːdʒ/",
+    "us": "/fɔːrdʒ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1557.webp",
+   "example": "Work quietly on your own and you will forge ahead.",
+   "exampleZh": "自己安静工作，你会稳步前进的。",
+   "mnemonic": "词根词缀：来自古法语forge,铸造，锻造，来自拉丁语fabrica, 铁匠铺，车间，词源同fabric.引申贬义词义伪造。"
+  },
+  {
+   "id": "zj-1558",
+   "packId": "environment-60",
+   "lemma": "alloy",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 合金；(金属的)成色",
+   "phonetic": {
+    "uk": "/ˈælɔɪ/",
+    "us": "/ˈælɔɪ; əˈlɔɪ/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1558.webp",
+   "example": "The latest model features alloy wheels and an electronic alarm.",
+   "exampleZh": "最新款式的特色是合金车轮和电子报警器。",
+   "mnemonic": "词根词缀：al-加强意义 + loy(=-ly-)捆,约束 → 多种元素捆在一起 → 合金"
+  },
+  {
+   "id": "zj-1559",
+   "packId": "environment-60",
+   "lemma": "metal",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 金属",
+   "phonetic": {
+    "uk": "/ˈmet(ə)l/",
+    "us": "/ˈmetl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1559.webp",
+   "example": "I plunked down on one of the small metal chairs.",
+   "exampleZh": "我重重地坐在了其中一把金属小椅子上。",
+   "mnemonic": "词源记忆：它最早出现在13世纪中期，源于希腊语metallon（金属，矿产），metallon原本的含义是“矿井”和“采石场”，可能是metalleuein的逆构词，后演变成拉丁语metallum（金属，矿物，采石场），进入古法语后演…"
+  },
+  {
+   "id": "zj-1560",
+   "packId": "environment-60",
+   "lemma": "iron",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 铁；熨斗 v. 熨，烫",
+   "phonetic": {
+    "uk": "/ˈaɪən/",
+    "us": "/ˈaɪərn/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1560.webp",
+   "example": "We crossed a small iron bridge over a meandering stream.",
+   "exampleZh": "我们穿过了蜿蜒小溪上的一座小铁桥。",
+   "mnemonic": "词源记忆：表示“铁”的化学符号Fe来自拉丁语中表示“金属”的单词ferrum，英语俚语have many irons in the fire的字面意思是“火里有太多铁”，实际上是说“要办的事太多了”“忙得不可开交”…"
+  },
+  {
+   "id": "zj-1561",
+   "packId": "environment-60",
+   "lemma": "lead",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 铅",
+   "phonetic": {
+    "uk": "/liːd/",
+    "us": "/liːd; led/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1561.webp",
+   "example": "The team built up an impregnable 5-1 lead.",
+   "exampleZh": "这个队以5:1的绝对优势领先。",
+   "mnemonic": "词源记忆：该词还有另一层名词含义，表示“重金属”“铅”的意思，来自古英语lead（铅,铅灰色的船），可追溯到西日耳曼语lauda-…"
+  },
+  {
+   "id": "zj-1562",
+   "packId": "environment-60",
+   "lemma": "brass",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 黄铜；黄铜制品",
+   "phonetic": {
+    "uk": "/brɑːs/",
+    "us": "/bræs/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1562.webp",
+   "example": "Our door knocker is cast in solid brass.",
+   "exampleZh": "我们的门环是纯铜铸造的。",
+   "mnemonic": "词源记忆：词组brass ball的意思是“坚硬度”及“勇气”，源于20世纪60年代…"
+  },
+  {
+   "id": "zj-1563",
+   "packId": "environment-60",
+   "lemma": "bronze",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 青铜；青铜艺术品",
+   "phonetic": {
+    "uk": "/brɒnz/",
+    "us": "/brɑːnz/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1563.webp",
+   "example": "Her hair shone bronze and gold.",
+   "exampleZh": "她的头发闪耀着青铜色和金黄色的光彩。",
+   "mnemonic": "同根词联想：bronzed（（皮肤晒得）古铜色的；镀青铜的）、bronzy（青铜色的；仿青铜的；似青铜的）"
+  },
+  {
+   "id": "zj-1564",
+   "packId": "environment-60",
+   "lemma": "cement",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 水泥；胶接剂 v. 使黏结",
+   "phonetic": {
+    "uk": "/sɪˈment/",
+    "us": "/sɪˈment; səˈment/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1564.webp",
+   "example": "He had spent several hours mixing cement.",
+   "exampleZh": "他用了几个小时的时间来搅拌水泥。",
+   "mnemonic": "词源记忆：从17世纪开始它引申出比喻义“紧紧结合在一起”，比如“增强友谊”可以说cement a friendship…"
+  },
+  {
+   "id": "zj-1565",
+   "packId": "environment-60",
+   "lemma": "lime",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 石灰",
+   "phonetic": {
+    "uk": "/laɪm/",
+    "us": "/laɪm/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1565.webp",
+   "example": "These shrubs must have an acid, lime-free soil.",
+   "exampleZh": "这些灌木必须要有酸性、无石灰的土壤。",
+   "mnemonic": "词根词缀：来自波斯语limun,柠檬，桔类，词源同lemon."
+  },
+  {
+   "id": "zj-1566",
+   "packId": "environment-60",
+   "lemma": "plaster",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 灰泥；熟石膏",
+   "phonetic": {
+    "uk": "/ˈplɑːstə(r)/",
+    "us": "/ˈplæstər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1566.webp",
+   "example": "One of the kids was peeling plaster off the wall.",
+   "exampleZh": "其中一个孩子在剥墙上的灰泥。",
+   "mnemonic": "词源记忆：作为名词时，plaster来自希腊语动词plassein（用模子做，形成）…"
+  },
+  {
+   "id": "zj-1567",
+   "packId": "environment-60",
+   "lemma": "leather",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 皮革；(尤指骑摩托车者穿的)皮衣",
+   "phonetic": {
+    "uk": "/ˈleðə(r)/",
+    "us": "/ˈleðər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1567.webp",
+   "example": "Polish shoes regularly to protect the leather.",
+   "exampleZh": "要经常擦鞋，以保护皮革。",
+   "mnemonic": "词源记忆：该词最早源自原始印欧语letro-（皮革），进入原始日耳曼语后演变成了lethran，之后在古英语中又写作leðer，表示“经过处理过的动物皮革”…"
+  },
+  {
+   "id": "zj-1568",
+   "packId": "environment-60",
+   "lemma": "plastic",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 塑料 adj. 有塑性的；塑料的",
+   "phonetic": {
+    "uk": "/ˈplæstɪk/",
+    "us": "/ˈplæstɪk/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1568.webp",
+   "example": "The magazine was packaged in a fancy plastic case with attractive graphics.",
+   "exampleZh": "这本杂志装在一个带有漂亮图纹的别致塑料盒子里。",
+   "mnemonic": "词源记忆：该词在1909年引申出了“塑料的”的意思，词组plastic bag便指“塑料袋”…"
+  },
+  {
+   "id": "zj-1569",
+   "packId": "environment-60",
+   "lemma": "fibre",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "(= fiber)n. 纤维；纤维素",
+   "phonetic": {
+    "uk": "/ˈfaɪbə(r)/",
+    "us": "/ˈfaɪbər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1569.webp",
+   "example": "Dried fruits are especially high in fibre.",
+   "exampleZh": "干水果的纤维素含量尤其高。",
+   "mnemonic": "词源记忆：单词fiber在英语里的原义为“肝叶”“内脏”，到1827年，fiber用来表示“（织物或绳等的）纤维制品”…"
+  },
+  {
+   "id": "zj-1570",
+   "packId": "environment-60",
+   "lemma": "fabric",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 织物，布料",
+   "phonetic": {
+    "uk": "/ˈfæbrɪk/",
+    "us": "/ˈfæbrɪk/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1570.webp",
+   "example": "The blue fabric was interwoven with red and gold thread.",
+   "exampleZh": "蓝布中交织着红色和金色的线。",
+   "mnemonic": "词根词缀：来自PIE*dhabh, 匹配，装配，词源同deft, forge. 用来指织物，结构。"
+  },
+  {
+   "id": "zj-1571",
+   "packId": "environment-60",
+   "lemma": "knit",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 编织，针织",
+   "phonetic": {
+    "uk": "/nɪt/",
+    "us": "/nɪt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1571.webp",
+   "example": "You can even knit yourself into the wedding party.",
+   "exampleZh": "你甚至可以把自己也编织进这个婚宴中去。",
+   "mnemonic": "词源记忆：这个单词源于古英语cnyttan（打结，编织），它与古挪威语knytja（打结）、中古低地德语knütten（打结）以及古英语 cnotta（绳结）有关，更早还可追溯至原始日耳曼语knuttjan，源自词干knutt-…"
+  },
+  {
+   "id": "zj-1572",
+   "packId": "environment-60",
+   "lemma": "weave",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 编织；编造",
+   "phonetic": {
+    "uk": "/wiːv/",
+    "us": "/wiːv/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1572.webp",
+   "example": "She sat at her loom and continued to weave.",
+   "exampleZh": "她坐在织布机前，继续织布。",
+   "mnemonic": "词源记忆：到中古英语时期，这个单词的过去式也从wave变成现在的wove…"
+  },
+  {
+   "id": "zj-1573",
+   "packId": "environment-60",
+   "lemma": "canvas",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 帆布；油画布",
+   "phonetic": {
+    "uk": "/ˈkænvəs/",
+    "us": "/ˈkænvəs/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1573.webp",
+   "example": "He took out a metal flask from a canvas bag.",
+   "exampleZh": "他从帆布袋里拿出了一个金属水瓶。",
+   "mnemonic": "词源记忆：这个单词在14世纪中期意为“用大麻或亚麻制成的布料”，源自盎格鲁法语canevaz、古法国北部方言canevach和古法语chanevaz（意为“帆布”，字面含义是“由大麻纤维制成的”），后者也是通俗拉丁语形容词cannap…"
+  },
+  {
+   "id": "zj-1574",
+   "packId": "environment-60",
+   "lemma": "linen",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.亚麻布：亚麻织品",
+   "phonetic": {
+    "uk": "/ˈlɪnɪn/",
+    "us": "/ˈlɪnɪn/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1574.webp",
+   "example": "He had brown slacks and a white linen shirt.",
+   "exampleZh": "他穿着棕色裤子和白色亚麻衬衫。",
+   "mnemonic": "词根词缀：-lin-亚麻线 + -en制(质)的 同源词：align, lineage, lineal, lineament, line, liner"
+  },
+  {
+   "id": "zj-1575",
+   "packId": "environment-60",
+   "lemma": "cotton",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 棉；棉线；棉布",
+   "phonetic": {
+    "uk": "/ˈkɒtn/",
+    "us": "/ˈkɑːtn/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1575.webp",
+   "example": "She was wearing a flowered cotton dress.",
+   "exampleZh": "她身着一件印花棉布裙。",
+   "mnemonic": "词源记忆：阿拉伯人把棉花叫做qutn，随后于12世纪进入古法语写作coton，最后进入英语…"
+  },
+  {
+   "id": "zj-1576",
+   "packId": "environment-60",
+   "lemma": "nylon",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 尼龙",
+   "phonetic": {
+    "uk": "/ˈnaɪlɒn/",
+    "us": "/ˈnaɪlɑːn/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1576.webp",
+   "example": "The door had been tied shut with a length of nylon cord.",
+   "exampleZh": "这扇门已经被一段尼龙绳紧紧栓住了。",
+   "mnemonic": "场景联想：把「尼龙」记成例句里那一幕——这扇门已经被一段尼龙绳紧紧栓住了。"
+  },
+  {
+   "id": "zj-1577",
+   "packId": "environment-60",
+   "lemma": "lumber",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 木材，木料",
+   "phonetic": {
+    "uk": "/ˈlʌmbə(r)/",
+    "us": "/ˈlʌmbər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1577.webp",
+   "example": "The lumber and paper mills in Port Angeles also block access to upstream spawning beds.",
+   "exampleZh": "安吉利斯港的木材和造纸厂也封锁了通往上游产卵场的通道。",
+   "mnemonic": "词源记忆：木材义词源不详，可能来自timber,字母t,l音变，比较language,tongue,并由木材引申词义大件物品等…"
+  },
+  {
+   "id": "zj-1578",
+   "packId": "environment-60",
+   "lemma": "wooden",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 木制的；呆板的",
+   "phonetic": {
+    "uk": "/ˈwʊdn/",
+    "us": "/ˈwʊdn/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1578.webp",
+   "example": "In idle moments, he carved wooden figures.",
+   "exampleZh": "他空闲时就刻木雕。",
+   "mnemonic": "同根词联想：woodenly（呆板地；笨拙地；木然地）、wood（木材；木制品；树林）、woodenware（木制用具）"
+  },
+  {
+   "id": "zj-1579",
+   "packId": "environment-60",
+   "lemma": "mine",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 矿，矿井；地雷",
+   "phonetic": {
+    "uk": "/maɪn/",
+    "us": "/maɪn/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1579.webp",
+   "example": "Mrs. Cavendish is a dear friend of mine.",
+   "exampleZh": "凯文迪许太太是我亲爱的朋友。",
+   "mnemonic": "词源记忆：第一层含义为“矿井”，源于古法语mine（矿脉），往前词源不详，后来，该词引申出了抽象含义，指的是对“信息资料或者技巧”的挖掘和开发…"
+  },
+  {
+   "id": "zj-1580",
+   "packId": "environment-60",
+   "lemma": "pit",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 深坑；煤矿；潜在危险",
+   "phonetic": {
+    "uk": "/pɪt/",
+    "us": "/pɪt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1580.webp",
+   "example": "Eric lost his footing and began to slide into the pit.",
+   "exampleZh": "埃里克一失足，开始滑进坑里。",
+   "mnemonic": "词源记忆：除此之外，该词在20世纪早期还先后引申出“（股票）交易场所”和“（赛道旁的）检修加油站”的含义…"
+  },
+  {
+   "id": "zj-1581",
+   "packId": "environment-60",
+   "lemma": "fuel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.燃料 v.给......加燃料",
+   "phonetic": {
+    "uk": "/ˈfjuːəl/",
+    "us": "/ˈfjuːəl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1581.webp",
+   "example": "With the new boiler you can make big savings on fuel bills.",
+   "exampleZh": "用这种新锅炉，能省一大笔燃料开销。",
+   "mnemonic": "词源记忆：该词往前追溯可至古典拉丁语focalia（当柴火用的枯树枝），后者则源自拉丁语focalis（与壁炉有关的）的中性复数形式和focus（壁炉，火炉）…"
+  },
+  {
+   "id": "zj-1582",
+   "packId": "environment-60",
+   "lemma": "lubricate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 润滑，加润滑油于",
+   "phonetic": {
+    "uk": "/ˈluːbrɪkeɪt/",
+    "us": "/ˈluːbrɪkeɪt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1582.webp",
+   "example": "Mineral oils are used to lubricate machinery.",
+   "exampleZh": "矿物油被用来润滑机器。",
+   "mnemonic": "词根词缀：来自拉丁语lubricare,使光滑，来自PIE*sleubh,滑行，滑动，词源同slip,lapse,lime."
+  },
+  {
+   "id": "zj-1583",
+   "packId": "environment-60",
+   "lemma": "diamond",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 金刚石，钻石；菱形",
+   "phonetic": {
+    "uk": "/ˈdaɪmənd; ˈdaɪəmənd/",
+    "us": "/ˈdaɪmənd; ˈdaɪəmənd/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1583.webp",
+   "example": "The cut of a diamond depends on the skill of its craftsman.",
+   "exampleZh": "切割钻石的好坏取决于工匠的技艺。",
+   "mnemonic": "词源记忆：这一词源于希腊语adamas，后者指的是“不可征服的”“坚不可摧的”，希腊人用这一词来形容钻石这一类坚硬无比的物质…"
+  },
+  {
+   "id": "zj-1584",
+   "packId": "environment-60",
+   "lemma": "crystal",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 水晶；结晶，晶体",
+   "phonetic": {
+    "uk": "/ˈkrɪst(ə)l/",
+    "us": "/ˈkrɪst(ə)l/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1584.webp",
+   "example": "The cliffs, lapped by a crystal-clear sea, remind her of Capri.",
+   "exampleZh": "清澈透明的大海拍打着峭壁,让她想起卡普里岛。",
+   "mnemonic": "词源记忆：这个单词的形容词词性源于14世纪末，意为“水晶的”“透明的”…"
+  },
+  {
+   "id": "zj-1585",
+   "packId": "environment-60",
+   "lemma": "inferior",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.差的；下级的，低等的 n.级别(或地位)低的人；次品",
+   "phonetic": {
+    "uk": "/ɪnˈfɪəriə(r)/",
+    "us": "/ɪnˈfɪriər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1585.webp",
+   "example": "Modern music is often considered inferior to that of the past.",
+   "exampleZh": "现代音乐常被认为不如过去的。",
+   "mnemonic": "词根词缀：infer低的 + -ior形容词词尾"
+  },
+  {
+   "id": "zj-1586",
+   "packId": "environment-60",
+   "lemma": "counterfeit",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 假冒的 v. 伪造",
+   "phonetic": {
+    "uk": "/ˈkaʊntəfɪt/",
+    "us": "/ˈkaʊntərfɪt/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1586.webp",
+   "example": "Are you aware these notes are counterfeit?",
+   "exampleZh": "你觉察到这些钞票是伪造的吗？",
+   "mnemonic": "词根词缀：counter-相反,相对 + feit(= -fac- )做,作"
+  },
+  {
+   "id": "zj-1587",
+   "packId": "environment-60",
+   "lemma": "fake",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 假冒的 n. 冒充者；假货",
+   "phonetic": {
+    "uk": "/feɪk/",
+    "us": "/feɪk/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1587.webp",
+   "example": "A sharp-eyed shop clerk spotted the fake.",
+   "exampleZh": "一名眼尖的售货员发现了假货。",
+   "mnemonic": "词源记忆：该词原始的词义有可能来源于航海术语“线圈中的电缆或船上的缆绳”，“假冒（某人）”的表达是fake someone out，该用法则是源于20世纪40年代的体育领域…"
+  },
+  {
+   "id": "zj-1588",
+   "packId": "environment-60",
+   "lemma": "miniature",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 微型的，很小的 n. 缩微模型；微型画",
+   "phonetic": {
+    "uk": "/ˈmɪnɪtʃə(r)/",
+    "us": "/ˈmɪnətʃər/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1588.webp",
+   "example": "Through play, children act out in miniature the dramas of adult life.",
+   "exampleZh": "通过游戏，孩子们演出了成年人生活的缩影。",
+   "mnemonic": "词根词缀：-mini-小 + -ature"
+  },
+  {
+   "id": "zj-1589",
+   "packId": "environment-60",
+   "lemma": "fragile",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.易碎的；脆弱的",
+   "phonetic": {
+    "uk": "/ˈfrædʒaɪl/",
+    "us": "/ˈfrædʒ(ə)l/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1589.webp",
+   "example": "Oil pollution could damage the fragile ecology of the coral reefs.",
+   "exampleZh": "石油污染可能破坏珊瑚礁脆弱的生态环境。",
+   "mnemonic": "词源记忆：该词由fragility通过逆生构词法得来，也有可能源于中古法语单词fragile，往前可追溯至拉丁语fragilis（易碎的），更早可追溯至单词frangere（打破，打碎）的词根，而frangere又来自原始印欧语词根b…"
+  },
+  {
+   "id": "zj-1590",
+   "packId": "environment-60",
+   "lemma": "durable",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 耐用的，持久的",
+   "phonetic": {
+    "uk": "/ˈdjʊərəb(ə)l/",
+    "us": "/ˈdʊrəbl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1590.webp",
+   "example": "People often complain that plastics are too durable.",
+   "exampleZh": "人们经常抱怨塑料过于持久耐用。",
+   "mnemonic": "词根词缀：-dur-持久 + -able形容词词尾"
+  },
+  {
+   "id": "zj-1591",
+   "packId": "environment-60",
+   "lemma": "available",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.可获得的",
+   "phonetic": {
+    "uk": "/əˈveɪləb(ə)l/",
+    "us": "/əˈveɪləbl/"
+   },
+   "groupId": "g10",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1591.webp",
+   "example": "Plants burgeon from every available space.",
+   "exampleZh": "植物能从任何可获得的空间中迅速生长。",
+   "mnemonic": "词源记忆：自1827年起，这个单词也指“可被（某人）支配的”或“有利用价值的”…"
+  }
+ ]
+}

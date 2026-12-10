@@ -4,6 +4,7 @@
 // 由用户在设置页“孤立卡片”列表中处理——不静默丢弃复习历史。
 import { database } from '@/db/database'
 import { getPack } from '@/packs/environment-60'
+import { allEntries } from '@/services/entryCatalog'
 import { settingsService } from '@/services/settingsService'
 
 export interface PackVersionChange {
@@ -30,10 +31,9 @@ export async function bootstrapPack(): Promise<PackVersionChange | null> {
   }
 }
 
-/** 校验所有卡片引用的词条是否仍存在，失效卡片标记 suspended，返回被标记的 ID 列表。 */
+/** 校验所有卡片引用的词条是否仍存在（词包 ∪ 已导入词书目录），失效卡片标记 suspended。 */
 export async function syncPackData(): Promise<string[]> {
-  const pack = getPack()
-  const validEntryIds = new Set(pack.entries.map((entry) => entry.id))
+  const validEntryIds = new Set(allEntries().map((entry) => entry.id))
   const cards = await database.cards.toArray()
   const orphaned = cards.filter((card) => card.state !== 'suspended' && !validEntryIds.has(card.entryId))
   if (orphaned.length > 0) {

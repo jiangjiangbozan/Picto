@@ -49,109 +49,133 @@ watch(
 </script>
 
 <template>
-  <section class="rounded-xl border border-border bg-surface p-6 min-h-96 flex flex-col">
-    <!-- 正面：先回忆再翻面 -->
-    <div v-if="!flipped" class="flex flex-1 flex-col items-center justify-center gap-6">
-      <div class="text-center space-y-2">
-        <h2 class="text-4xl font-bold break-words">{{ entry.lemma }}</h2>
-        <p v-if="entry.phonetic" class="text-muted">{{ entry.phonetic.uk ?? entry.phonetic.us }}</p>
-      </div>
+  <!-- 无翻转展示：正反面直接切换内容，不做 rotateY 3D 变换，减少眩晕感。 -->
+  <section>
+    <div class="min-h-96">
+      <!-- 正面：先回忆再揭示答案 -->
+      <div v-if="!flipped" class="flex min-h-96 flex-col rounded-3xl border border-border bg-surface p-6 shadow-pop">
+        <div class="flex flex-1 flex-col items-center justify-center gap-6">
+          <div class="text-center space-y-2">
+            <h2 class="text-5xl font-bold break-words text-text">{{ entry.lemma }}</h2>
+            <p v-if="entry.phonetic" class="font-mono text-muted">{{ entry.phonetic.uk ?? entry.phonetic.us }}</p>
+          </div>
 
-      <el-button :icon="Headset" aria-label="播放发音" @click="emit('replay')">播放发音</el-button>
+          <el-button :icon="Headset" round aria-label="播放发音" @click="emit('replay')">播放发音</el-button>
 
-      <p class="text-sm text-muted">先在脑中回忆它的意思</p>
+          <p class="text-sm text-muted">先在脑中回忆它的意思</p>
 
-      <el-button type="primary" size="large" class="px-10" @click="emit('flip')">显示答案</el-button>
+          <el-button type="primary" size="large" round class="px-10 shadow-card" @click="emit('flip')">显示答案</el-button>
 
-      <!-- 上一张（只读回顾）/ 稍后（移到队尾），PRD 4.3 线框 -->
-      <div class="flex w-full max-w-sm gap-2">
-        <el-button class="flex-1" :disabled="!canGoBack" @click="emit('previous')">上一张</el-button>
-        <el-button class="flex-1" :disabled="!canPostpone" @click="emit('postpone')">稍后</el-button>
-      </div>
-    </div>
-
-    <!-- 背面：揭示答案并评分 -->
-    <div v-else class="flex flex-1 flex-col gap-4">
-      <div class="flex items-baseline gap-3 flex-wrap">
-        <h2 class="text-3xl font-bold">{{ entry.lemma }}</h2>
-        <span v-if="entry.phonetic" class="text-muted">{{ entry.phonetic.uk ?? entry.phonetic.us }}</span>
-        <span class="text-muted">{{ entry.pos }}</span>
-      </div>
-
-      <p class="text-xl font-semibold">{{ entry.meaningZh }}</p>
-
-      <el-tag v-if="entry.qualityStatus !== 'accepted'" type="warning" effect="light" class="self-start">
-        内容待人工审核
-      </el-tag>
-
-      <!-- 场景图与帮助度反馈（PRD 7.1）：只有 A 组词条有图；用户可关图；反馈后显示已记录状态。 -->
-      <div v-if="entry.imageFile && showImage" class="rounded-lg border border-border overflow-hidden">
-        <img
-          v-if="!imageFailed"
-          :src="`/assets/images/${entry.imageFile}`"
-          :alt="`${entry.lemma} 的场景记忆图`"
-          class="w-full h-48 object-cover"
-          loading="lazy"
-          @error="imageFailed = true"
-        />
-        <p v-else class="flex h-48 items-center justify-center text-sm text-muted">
-          图片加载失败，不影响学习
-        </p>
-        <div class="flex items-center gap-2 p-2 text-xs">
-          <span class="text-muted">这张图对你有帮助吗？</span>
-          <el-button
-            size="small"
-            :type="feedback === 'helpful' ? 'primary' : 'default'"
-            :disabled="feedback === 'mismatched'"
-            @click="emit('feedback', 'helpful')"
-          >
-            有帮助
-          </el-button>
-          <el-button
-            size="small"
-            :type="feedback === 'mismatched' ? 'danger' : 'default'"
-            :disabled="feedback === 'helpful'"
-            @click="emit('feedback', 'mismatched')"
-          >
-            不贴切
-          </el-button>
-          <span v-if="feedback" class="text-muted">已记录</span>
+          <!-- 上一张（只读回顾）/ 稍后（移到队尾），PRD 4.3 线框 -->
+          <div class="flex w-full max-w-sm gap-2">
+            <el-button class="flex-1" round :disabled="!canGoBack" @click="emit('previous')">上一张</el-button>
+            <el-button class="flex-1" round :disabled="!canPostpone" @click="emit('postpone')">稍后</el-button>
+          </div>
         </div>
       </div>
 
-      <div v-if="entry.mnemonic" class="rounded-lg bg-primary-soft px-4 py-3 text-sm">
-        {{ entry.mnemonic }}
-      </div>
+      <!-- 背面：揭示答案并评分（普通文档流，可直接滚动） -->
+      <div v-else class="flex flex-col gap-4 rounded-3xl border border-border bg-surface p-6 shadow-pop">
+        <div class="flex items-baseline gap-3 flex-wrap">
+          <h2 class="text-4xl font-bold text-text">{{ entry.lemma }}</h2>
+          <span v-if="entry.phonetic" class="font-mono text-muted">{{ entry.phonetic.uk ?? entry.phonetic.us }}</span>
+          <span class="text-sm text-muted">{{ entry.pos }}</span>
+        </div>
 
-      <div v-if="entry.example" class="space-y-1">
-        <p class="italic text-text">{{ entry.example }}</p>
-        <p v-if="entry.exampleZh" class="text-sm text-muted">{{ entry.exampleZh }}</p>
-      </div>
+        <p class="text-2xl font-semibold text-primary">{{ entry.meaningZh }}</p>
 
-      <el-button
-        class="self-start"
-        size="small"
-        :disabled="inNotebook"
-        @click="emit('addToNotebook')"
-      >
-        {{ inNotebook ? '已在生词本' : '加入生词本' }}
-      </el-button>
+        <el-tag v-if="entry.qualityStatus !== 'accepted'" type="warning" effect="light" round class="self-start">
+          内容待人工审核
+        </el-tag>
 
-      <div v-if="reviewing" class="mt-auto flex flex-col gap-2 pt-4">
-        <p class="rounded-lg bg-surface-muted px-3 py-2 text-xs text-muted">
-          正在回顾上一张，不重复评分。
-        </p>
-        <el-button type="primary" class="self-start" @click="emit('backToCurrent')">回到当前题</el-button>
-      </div>
+        <!-- 场景图与帮助度反馈（PRD 7.1）：只有 A 组词条有图；用户可关图；反馈后显示已记录状态。 -->
+        <div v-if="entry.imageFile && showImage" class="overflow-hidden rounded-2xl border border-border">
+          <img
+            v-if="!imageFailed"
+            :src="`/assets/images/${entry.imageFile}`"
+            :alt="`${entry.lemma} 的场景记忆图`"
+            class="h-48 w-full object-cover"
+            loading="lazy"
+            @error="imageFailed = true"
+          />
+          <p v-else class="flex h-48 items-center justify-center text-sm text-muted">
+            图片加载失败，不影响学习
+          </p>
+          <div class="flex items-center gap-2 p-2 text-xs">
+            <span class="text-muted">这张图对你有帮助吗？</span>
+            <el-button
+              size="small"
+              round
+              :type="feedback === 'helpful' ? 'primary' : 'default'"
+              :disabled="feedback === 'mismatched'"
+              @click="emit('feedback', 'helpful')"
+            >
+              有帮助
+            </el-button>
+            <el-button
+              size="small"
+              round
+              :type="feedback === 'mismatched' ? 'danger' : 'default'"
+              :disabled="feedback === 'helpful'"
+              @click="emit('feedback', 'mismatched')"
+            >
+              不贴切
+            </el-button>
+            <span v-if="feedback" class="text-muted">已记录</span>
+          </div>
+        </div>
 
-      <div v-else class="mt-auto flex gap-2 pt-4">
-        <el-button class="flex-1" type="danger" plain size="large" @click="onGrade(1)">
-          忘记
+        <div v-if="entry.mnemonic" class="rounded-2xl bg-primary-soft px-4 py-3 text-sm leading-relaxed text-text">
+          {{ entry.mnemonic }}
+        </div>
+
+        <div v-if="entry.example" class="space-y-1 rounded-2xl bg-surface-muted px-4 py-3">
+          <p class="italic text-text">{{ entry.example }}</p>
+          <p v-if="entry.exampleZh" class="text-sm text-muted">{{ entry.exampleZh }}</p>
+        </div>
+
+        <el-button
+          class="self-start"
+          size="small"
+          round
+          :disabled="inNotebook"
+          @click="emit('addToNotebook')"
+        >
+          {{ inNotebook ? '已在生词本' : '加入生词本' }}
         </el-button>
-        <el-button class="flex-1" size="large" @click="onGrade(2)">认识</el-button>
-        <el-button class="flex-1" type="primary" plain size="large" @click="onGrade(3)">秒懂</el-button>
+
+        <div v-if="reviewing" class="mt-auto flex flex-col gap-2 pt-4">
+          <p class="rounded-xl bg-surface-muted px-3 py-2 text-xs text-muted">
+            正在回顾上一张，不重复评分。
+          </p>
+          <el-button type="primary" round class="self-start" @click="emit('backToCurrent')">回到当前题</el-button>
+        </div>
+
+        <div v-else class="mt-auto grid grid-cols-3 gap-2 pt-4">
+          <button
+            type="button"
+            class="rounded-2xl border border-danger/50 bg-danger-soft py-3 text-sm font-semibold text-danger transition-all duration-150 hover:-translate-y-0.5 hover:shadow-card"
+            @click="onGrade(1)"
+          >
+            忘记 <span class="ml-1 text-xs opacity-60">1</span>
+          </button>
+          <button
+            type="button"
+            class="rounded-2xl border border-border bg-surface-muted py-3 text-sm font-semibold text-text transition-all duration-150 hover:-translate-y-0.5 hover:shadow-card"
+            @click="onGrade(2)"
+          >
+            认识 <span class="ml-1 text-xs opacity-60">2</span>
+          </button>
+          <button
+            type="button"
+            class="rounded-2xl border border-primary bg-primary-soft py-3 text-sm font-semibold text-primary transition-all duration-150 hover:-translate-y-0.5 hover:shadow-card"
+            @click="onGrade(3)"
+          >
+            秒懂 <span class="ml-1 text-xs opacity-60">3</span>
+          </button>
+        </div>
+        <p class="text-center text-xs text-muted">快捷键：1 忘记 · 2 认识 · 3 秒懂 · R 重播发音</p>
       </div>
-      <p class="text-center text-xs text-muted">快捷键：1 忘记 · 2 认识 · 3 秒懂 · R 重播发音</p>
     </div>
   </section>
 </template>

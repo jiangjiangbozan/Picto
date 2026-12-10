@@ -9,6 +9,7 @@ import { ElButton, ElEmpty, ElProgress, ElResult } from 'element-plus'
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { recallService, type RecallCheck, type RecallStageStats } from '@/services/recallService'
+import { playWordPronunciation } from '@/utils/pronunciation'
 import { speakEnglish } from '@/utils/speech'
 
 const checks = ref<RecallCheck[]>([])
@@ -39,8 +40,10 @@ async function submit(recalled: boolean): Promise<void> {
   cursor.value += 1
 }
 
-function onReplay(): void {
-  if (current.value) speakEnglish(current.value.entry.lemma)
+async function onReplay(): Promise<void> {
+  if (!current.value) return
+  if (await playWordPronunciation(current.value.entry.lemma)) return
+  speakEnglish(current.value.entry.lemma)
 }
 
 function stageLabel(stage: '24h' | '7d'): string {

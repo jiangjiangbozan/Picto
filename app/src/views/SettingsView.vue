@@ -1,20 +1,17 @@
 <script setup lang="ts">
-// 设置页（PRD 9.x）：每日新词目标、暂停新词、计划休息日、数据导出/导入/清空。
+// 设置页（PRD 9.x）：每日新词目标、暂停新词、计划休息日、数据导出/导入/清空、存储用量。
 // 危险操作遵循 general-agents 10.9：导入覆盖前自动备份下载 + 二次确认；清空需二次确认。
 // 交互控件统一用 Element Plus（general-agents 17 章），布局与语义色仍走 UnoCSS。
-import { Download, Link, Upload } from '@element-plus/icons-vue'
+// 文件夹备份、媒体备份、孤立卡片已拆成独立组件：本页只保留「计划 / 数据 / 存储」三类设置。
+import { Download, Upload } from '@element-plus/icons-vue'
 import {
   ElAlert,
   ElButton,
-  ElCollapse,
-  ElCollapseItem,
   ElDatePicker,
   ElInputNumber,
   ElMessage,
   ElMessageBox,
-  ElOption,
   ElProgress,
-  ElSelect,
   ElSwitch,
   ElTag,
   ElUpload,
@@ -22,22 +19,21 @@ import {
 } from 'element-plus'
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import FolderBackupSection from '@/components/settings/FolderBackupSection.vue'
+import MediaBackupSection from '@/components/settings/MediaBackupSection.vue'
+import SuspendedCardsSection from '@/components/settings/SuspendedCardsSection.vue'
+import BackupHealthCard from '@/components/settings/BackupHealthCard.vue'
 import { todayInBusinessZone } from '@/core/dayStats'
-import type { Card } from '@/models/learning'
-import type { Entry } from '@/models/word-pack'
 import { getPack } from '@/packs/environment-60'
 import { backupService, type BackupTableName, type RestoreResult } from '@/services/backupService'
+import { reminderService } from '@/services/reminderService'
 import { settingsService } from '@/services/settingsService'
-import { studyService } from '@/services/studyService'
-import {
-  folderSyncService,
-  type BackupFileInfo,
-  type FolderBindingInfo,
-  type SaveResult,
-} from '@/services/folderSyncService'
-import { formatClock, formatMonthDay } from '@/utils/datetime'
+import { storageService } from '@/services/storageService'
+import { runWhenIdle } from '@/utils/idle'
 
 const pack = getPack()
+const suspendedSection = ref<InstanceType<typeof SuspendedCardsSection> | null>(null)
+const backupHealthCard = ref<InstanceType<typeof BackupHealthCard> | null>(null)
 
 const TABLE_LABELS: Record<BackupTableName, string> = {
   cards: '卡片',
@@ -50,36 +46,28 @@ const TABLE_LABELS: Record<BackupTableName, string> = {
   recallLogs: '回忆检查',
   wordReviews: '词包审核决定',
   typingLogs: '打字练习记录',
+  examAttempts: '机考作答记录',
+  examPapers: '导入的机考套题',
+  vocabBooks: '词书元数据',
+  vocabEntries: '词书词条',
+  synonymLogs: '同义替换练习',
+  weeklySnapshots: '历史周报',
+  synonymCustomGroups: '自制同义替换组',
 }
 
 const dailyNewGoal = ref(10)
 const newCardsPaused = ref(false)
 const imagesEnabled = ref(true)
+const autoPlayAudio = ref(true)
+// 到期提醒：开关状态与权限反馈独立于 savePlan（开启需要用户手势请求通知权限）。
+const reminderEnabled = ref(false)
+const reminderGranted = ref(true)
+const reminderPermissionText = ref('')
 const restDays = ref<string[]>([])
 const restDayInput = ref('')
 const saving = ref(false)
 const importError = ref('')
 const importResult = ref<RestoreResult | null>(null)
-
-// 本地文件夹自动备份（第八阶段）：File System Access API 绑定文件夹，
-// 定时把全部数据写成时间戳 JSON + latest 汇总；仅应用打开时生效（D35）。
-const folderSupported = folderSyncService.isSupported()
-const folderBinding = ref<FolderBindingInfo | null>(null)
-const folderSaveResult = ref<SaveResult | null>(null)
-const folderLastAutoSave = ref<{ at: number; status: 'ok' | 'error' | 'permission'; detail?: string } | undefined>(undefined)
-const folderError = ref('')
-const folderRestoreResult = ref<RestoreResult | null>(null)
-const folderBusy = ref(false)
-const autoSaveMinutes = ref(0)
-const folderBackups = ref<BackupFileInfo[]>([])
-
-// 孤立卡片（PRD 5.3）：词包升级或导入后失效的挂起卡片，由用户选择删除或重新关联。
-const suspendedCards = ref<Array<{ card: Card; entry: Entry | undefined }>>([])
-const reassignTargets = ref<Record<string, string>>({})
-const suspendedError = ref('')
-
-/** 已有卡片（非挂起）占用的词条不可作为重新关联目标（主键冲突）。 */
-const activeEntryIds = ref(new Set<string>())
 
 // 存储用量（PRD 7.3/7.4）：navigator.storage.estimate 估算 IndexedDB 等站点存储；
 // 达到约 500MB 产品阈值时提醒检查缓存。用量为估算值，不代表浏览器统一配额。
@@ -87,6 +75,8 @@ const STORAGE_WARN_BYTES = 500 * 1024 * 1024
 const storageUsageBytes = ref(0)
 const storageQuotaBytes = ref(0)
 const storageSupported = ref(true)
+// 持久化授权状态（null=浏览器不支持 persist/persisted 探测）。
+const storagePersisted = ref<boolean | null>(null)
 
 /** 存储用量占配额的百分比（el-progress 展示）。 */
 const storagePercent = computed(() => {
@@ -98,202 +88,66 @@ onMounted(async () => {
   dailyNewGoal.value = await settingsService.getDailyNewGoal()
   newCardsPaused.value = await settingsService.getNewCardsPaused()
   imagesEnabled.value = await settingsService.getImagesEnabled()
-  restDays.value = [...(await settingsService.getRestDays())]
-  await loadSuspendedCards()
-  await loadStorageUsage()
-  await loadFolderBackup()
-})
-
-async function loadFolderBackup(): Promise<void> {
-  if (!folderSupported) return
-  const [binding, minutes, last] = await Promise.all([
-    folderSyncService.getBinding(),
-    settingsService.getAutoSaveMinutes(),
-    settingsService.getLastAutoSave(),
-  ])
-  folderBinding.value = binding ?? null
-  autoSaveMinutes.value = minutes
-  folderLastAutoSave.value = last
-  folderBackups.value = binding ? await folderSyncService.listBackups() : []
-}
-
-async function onBindFolder(): Promise<void> {
-  folderError.value = ''
-  try {
-    folderBinding.value = await folderSyncService.bindFolder()
-    folderBackups.value = await folderSyncService.listBackups()
-    ElMessage.success('已绑定本地文件夹')
-  } catch (error) {
-    folderError.value = error instanceof Error ? error.message : '绑定文件夹失败'
-  }
-}
-
-async function onReauthorize(): Promise<void> {
-  folderError.value = ''
-  try {
-    await folderSyncService.requestPermission()
-    folderBinding.value = (await folderSyncService.getBinding()) ?? null
-  } catch (error) {
-    folderError.value = error instanceof Error ? error.message : '重新授权失败'
-  }
-}
-
-async function onUnbindFolder(): Promise<void> {
-  try {
-    await ElMessageBox.confirm('解除文件夹绑定？已写入文件夹的备份文件不会被删除。', '解除绑定', {
-      type: 'warning',
-      confirmButtonText: '解除绑定',
-      cancelButtonText: '取消',
-    })
-  } catch {
-    return
-  }
-  await folderSyncService.unbind()
-  folderBinding.value = null
-  folderBackups.value = []
-  folderSaveResult.value = null
-  ElMessage.success('已解除绑定')
-}
-
-async function onSaveToFolder(): Promise<void> {
-  folderError.value = ''
-  folderBusy.value = true
-  try {
-    folderSaveResult.value = await folderSyncService.saveNow()
-    folderLastAutoSave.value = await settingsService.getLastAutoSave()
-    folderBackups.value = await folderSyncService.listBackups()
-    ElMessage.success('已保存到绑定文件夹')
-  } catch (error) {
-    folderError.value = error instanceof Error ? error.message : '保存到文件夹失败'
-  } finally {
-    folderBusy.value = false
-  }
-}
-
-async function onAutoSaveMinutesChange(): Promise<void> {
-  const parsed = Number.parseInt(String(autoSaveMinutes.value), 10)
-  const bounded = Number.isFinite(parsed) ? Math.min(1440, Math.max(0, parsed)) : 0
-  autoSaveMinutes.value = bounded
-  await settingsService.setAutoSaveMinutes(bounded)
-  ElMessage.success(bounded > 0 ? `已开启自动保存（每 ${bounded} 分钟）` : '已关闭自动保存')
-}
-
-async function onRestoreFromFolder(): Promise<void> {
-  folderError.value = ''
-  folderRestoreResult.value = null
-  try {
-    await ElMessageBox.confirm(
-      '从绑定文件夹恢复最近一次自动备份？恢复按“更新时间”逐条合并，导入前会先下载一份当前数据备份。',
-      '从文件夹恢复',
-      { type: 'warning', confirmButtonText: '恢复', cancelButtonText: '取消' },
-    )
-  } catch {
-    return
-  }
-  folderBusy.value = true
-  try {
-    backupService.downloadBackup(await backupService.exportAll())
-    folderRestoreResult.value = await folderSyncService.restoreLatest()
-    await loadSuspendedCards()
-    ElMessage.success('已从文件夹恢复最近备份')
-  } catch (error) {
-    folderError.value = error instanceof Error ? error.message : '从文件夹恢复失败'
-  } finally {
-    folderBusy.value = false
-  }
-}
-
-function lastAutoSaveText(): string {
-  const last = folderLastAutoSave.value
-  if (!last) return '尚未自动保存'
-  const time = `${formatMonthDay(last.at)} ${formatClock(last.at)}`
-  if (last.status === 'ok') return `上次保存：${time}`
-  if (last.status === 'permission') return `上次尝试：${time}（权限未授权，未写入）`
-  return `上次尝试：${time}（失败：${last.detail ?? '未知原因'}）`
-}
+  autoPlayAudio.value = await settingsService.getAutoPlayAudio()
+    restDays.value = [...(await settingsService.getRestDays())]
+    reminderEnabled.value = await settingsService.getReminderEnabled()
+    updateReminderPermissionText()
+    // 存储用量不影响页面可用性，放到浏览器空闲时再估算（D45）。
+    runWhenIdle(() => void loadStorageUsage())
+  })
 
 async function loadStorageUsage(): Promise<void> {
-  if (!navigator.storage?.estimate) {
-    storageSupported.value = false
-    return
-  }
-  const estimate = await navigator.storage.estimate()
-  storageUsageBytes.value = estimate.usage ?? 0
-  storageQuotaBytes.value = estimate.quota ?? 0
+  // 统一走 storageService：同时取持久化授权与用量，避免视图直接摸 navigator API。
+  const status = await storageService.getStatus()
+  storageSupported.value = status.supported
+  storagePersisted.value = status.supported ? status.persisted : null
+  storageUsageBytes.value = status.usage
+  storageQuotaBytes.value = status.quota
 }
 
 function formatMegabytes(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / 1024 / 1024))} MB`
 }
 
-async function loadSuspendedCards(): Promise<void> {
-  suspendedCards.value = await studyService.listSuspendedCards()
-  const cardsByEntry = await studyService.getCardsByEntryIds(pack.entries.map((entry) => entry.id))
-  activeEntryIds.value = new Set(cardsByEntry.keys())
-  reassignTargets.value = {}
-}
-
-async function onResumeSuspended(entryId: string): Promise<void> {
-  suspendedError.value = ''
-  try {
-    await studyService.resumeSuspendedCard(entryId)
-    await loadSuspendedCards()
-    ElMessage.success('已恢复学习')
-  } catch (error) {
-    suspendedError.value = error instanceof Error ? error.message : String(error)
-  }
-}
-
-async function onDeleteSuspended(card: Card): Promise<void> {
-  suspendedError.value = ''
-  try {
-    await ElMessageBox.confirm(`删除该挂起卡片（${card.entryId}）？其复习日志会作为历史保留。`, '删除挂起卡片', {
-      type: 'warning',
-      confirmButtonText: '删除',
-      cancelButtonText: '取消',
-    })
-  } catch {
+/** 到期提醒开关切换：开启时请求通知权限（用户手势内），失败回弹开关并给可见原因。 */
+async function onReminderToggle(enabled: boolean | string | number): Promise<void> {
+  if (enabled !== true) {
+    await reminderService.disable()
+    reminderPermissionText.value = ''
     return
   }
-  try {
-    await studyService.deleteSuspendedCard(card.entryId)
-    await loadSuspendedCards()
-    ElMessage.success('已删除挂起卡片')
-  } catch (error) {
-    suspendedError.value = error instanceof Error ? error.message : String(error)
+  const granted = await reminderService.enable()
+  reminderEnabled.value = granted
+  reminderGranted.value = granted
+  if (granted) {
+    reminderPermissionText.value = '已开启：应用打开期间，有到期卡片时会收到系统通知。'
+  } else {
+    reminderPermissionText.value = reminderService.isSupported()
+      ? '通知权限未获浏览器授予，请检查浏览器通知设置后重试。'
+      : '当前环境不支持系统通知。'
   }
 }
 
-async function onReassignSuspended(oldEntryId: string): Promise<void> {
-  suspendedError.value = ''
-  const newEntryId = reassignTargets.value[oldEntryId]
-  if (!newEntryId) return
-  try {
-    await ElMessageBox.confirm(
-      `把挂起卡片 ${oldEntryId} 重新关联到 ${newEntryId}？旧卡片的 SRS 进度不迁移。`,
-      '重新关联',
-      { type: 'warning', confirmButtonText: '确认关联', cancelButtonText: '取消' },
-    )
-  } catch {
+function updateReminderPermissionText(): void {
+  if (!reminderEnabled.value) {
+    reminderPermissionText.value = ''
     return
   }
-  try {
-    await studyService.reassociateSuspendedCard(oldEntryId, newEntryId)
-    await loadSuspendedCards()
-    ElMessage.success('已重新关联')
-  } catch (error) {
-    suspendedError.value = error instanceof Error ? error.message : String(error)
-  }
+  reminderGranted.value = reminderService.permission() === 'granted'
+  reminderPermissionText.value = reminderGranted.value
+    ? '已开启：应用打开期间，有到期卡片时会收到系统通知。'
+    : '通知权限未获浏览器授予，请检查浏览器通知设置后重试。'
 }
 
 async function savePlan(): Promise<void> {
   saving.value = true
   try {
-    const goal = Math.min(30, Math.max(1, Math.round(dailyNewGoal.value)))
+    const goal = Math.min(200, Math.max(1, Math.round(dailyNewGoal.value)))
     dailyNewGoal.value = goal
     await settingsService.setDailyNewGoal(goal)
     await settingsService.setNewCardsPaused(newCardsPaused.value)
     await settingsService.setImagesEnabled(imagesEnabled.value)
+    await settingsService.setAutoPlayAudio(autoPlayAudio.value)
     ElMessage.success('学习计划已保存')
   } finally {
     saving.value = false
@@ -316,6 +170,9 @@ async function removeRestDay(date: string): Promise<void> {
 async function exportData(): Promise<void> {
   const payload = await backupService.exportAll()
   backupService.downloadBackup(payload)
+  // 记录手动导出时刻：备份健康仪表据此判定「最近一次成功备份」。
+  await settingsService.setLastManualExport(Date.now())
+  backupHealthCard.value?.reload()
   ElMessage.success('已导出 JSON 备份文件')
 }
 
@@ -338,7 +195,7 @@ async function onImportFileChange(uploadFile: UploadFile): Promise<void> {
     // 合并前自动备份（PRD 9.2）：先导出并下载当前数据，再执行合并恢复。
     backupService.downloadBackup(await backupService.exportAll())
     importResult.value = await backupService.restoreAll(payload)
-    await loadSuspendedCards()
+    await suspendedSection.value?.reload()
     ElMessage.success('导入合并完成')
   } catch (error) {
     importError.value = error instanceof Error ? error.message : '导入失败：文件无法解析'
@@ -370,7 +227,7 @@ async function clearData(): Promise<void> {
     return
   }
   await backupService.clearAll()
-  await loadSuspendedCards()
+  await suspendedSection.value?.reload()
   ElMessage.success('本地数据已清空')
 }
 </script>
@@ -388,8 +245,8 @@ async function clearData(): Promise<void> {
       <h2 class="mb-1 text-base font-semibold">学习计划</h2>
       <p class="mb-4 text-sm text-muted">每日目标影响新词量；到期复习不受影响。</p>
       <div class="mb-4 flex items-center gap-3">
-        <span class="text-sm text-text">每日新词目标（1–30）</span>
-        <el-input-number v-model="dailyNewGoal" :min="1" :max="30" />
+        <span class="text-sm text-text">每日新词目标（1–200）</span>
+        <el-input-number v-model="dailyNewGoal" :min="1" :max="200" />
       </div>
       <div class="mb-4 flex items-center gap-3 text-sm text-text">
         <el-switch v-model="newCardsPaused" />
@@ -398,6 +255,19 @@ async function clearData(): Promise<void> {
       <div class="mb-4 flex items-center gap-3 text-sm text-text">
         <el-switch v-model="imagesEnabled" />
         显示场景图片（关闭可节省流量，不影响学习）
+      </div>
+      <div class="mb-4 flex items-center gap-3 text-sm text-text">
+        <el-switch v-model="autoPlayAudio" />
+        学习卡片自动播放发音（新卡出现时自动朗读）
+      </div>
+      <div class="mb-4 text-sm text-text">
+        <div class="flex items-center gap-3">
+          <el-switch v-model="reminderEnabled" @change="onReminderToggle" />
+          到期提醒（应用打开期间经系统通知，每 4 小时至多一次）
+        </div>
+        <p v-if="reminderPermissionText" class="mt-1 text-xs" :class="reminderGranted ? 'text-muted' : 'text-danger'">
+          {{ reminderPermissionText }}
+        </p>
       </div>
       <el-button type="primary" :loading="saving" @click="savePlan">保存计划</el-button>
     </section>
@@ -423,82 +293,24 @@ async function clearData(): Promise<void> {
       <p v-else class="text-sm text-muted">尚未设置休息日</p>
     </section>
 
-    <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
-      <h2 class="mb-1 text-base font-semibold">本地文件夹自动备份</h2>
-      <p v-if="!folderSupported" class="mb-3 text-warn">
-        当前浏览器不支持绑定本地文件夹（需要 Chromium 系浏览器）。你仍可用下方「数据管理」手动导出/导入 JSON。
-      </p>
-      <template v-else>
-        <p class="mb-4 text-muted">
-          绑定一个本地文件夹后，全部用户数据会定期自动写入其中（时间戳 JSON + 最近备份汇总文件），
-          出现意外时可直接从该文件夹恢复。注意：自动保存只在应用打开期间执行。
-        </p>
+    <FolderBackupSection @restored="suspendedSection?.reload()" />
 
-        <div v-if="folderBinding" class="mb-4 space-y-3">
-          <div class="flex items-center gap-2">
-            <span class="text-text">
-              已绑定文件夹：<strong>{{ folderBinding.name }}</strong>
-            </span>
-            <el-tag v-if="folderBinding.permission === 'granted'" type="success" size="small">已授权</el-tag>
-            <el-tag v-else-if="folderBinding.permission === 'prompt'" type="warning" size="small">需要重新授权</el-tag>
-            <el-tag v-else type="danger" size="small">已拒绝，需重新授权</el-tag>
-          </div>
-          <p class="text-muted">{{ lastAutoSaveText() }}</p>
-          <div class="flex flex-wrap items-center gap-2">
-            <el-button :disabled="folderBusy" @click="onSaveToFolder">立即保存</el-button>
-            <el-button v-if="folderBinding.permission !== 'granted'" type="primary" @click="onReauthorize">
-              重新授权
-            </el-button>
-            <el-button @click="onBindFolder">更换文件夹</el-button>
-            <el-button type="danger" plain @click="onUnbindFolder">解除绑定</el-button>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <span class="text-text">自动保存间隔</span>
-            <el-input-number v-model="autoSaveMinutes" :min="0" :max="1440" @change="onAutoSaveMinutesChange" />
-            <span class="text-muted">分钟（0 = 关闭）</span>
-          </div>
-
-          <el-button type="primary" :disabled="folderBusy" @click="onRestoreFromFolder">
-            从文件夹恢复最近备份
-          </el-button>
-
-          <p v-if="folderSaveResult" class="text-success">
-            已保存：{{ folderSaveResult.fileName }}
-            <span v-if="folderSaveResult.deletedOld > 0">（清理 {{ folderSaveResult.deletedOld }} 份旧备份）</span>
-          </p>
-          <p v-if="folderRestoreResult" class="text-success">
-            恢复完成：新增 {{ mergeTotals(folderRestoreResult).added }} 条 ·
-            覆盖 {{ mergeTotals(folderRestoreResult).updated }} 条 ·
-            保留本地 {{ mergeTotals(folderRestoreResult).skipped }} 条
-          </p>
-
-          <el-collapse v-if="folderBackups.length > 0" class="border-0">
-            <el-collapse-item :title="`文件夹内备份文件（${folderBackups.length} 个）`">
-              <ul class="space-y-1 text-xs text-muted">
-                <li v-for="item in folderBackups.slice(0, 10)" :key="item.name">
-                  {{ item.name }}<span v-if="item.isLatest" class="ml-1 text-primary">（恢复用汇总）</span>
-                </li>
-              </ul>
-            </el-collapse-item>
-          </el-collapse>
-        </div>
-
-        <el-button v-else type="primary" :icon="Link" @click="onBindFolder">绑定本地文件夹</el-button>
-        <p v-if="folderError" class="mt-3 text-sm text-danger">{{ folderError }}</p>
-      </template>
-    </section>
+    <BackupHealthCard ref="backupHealthCard" />
 
     <section class="rounded-2xl border border-border bg-surface p-5">
       <h2 class="mb-1 text-base font-semibold">数据管理</h2>
       <p class="mb-4 text-sm text-muted">
         全部数据仅存储在本机浏览器中。建议每周导出一次 JSON 备份。
+        资料库 PDF/音频与口语录音体积大，不进入 JSON 备份：资料可重新导入，录音换机或清空后需重新录制。
       </p>
       <div class="mb-4 flex flex-wrap gap-2">
         <el-button :icon="Download" @click="exportData">导出数据</el-button>
         <el-upload :auto-upload="false" :show-file-list="false" accept=".json,application/json" :on-change="onImportFileChange">
           <el-button :icon="Upload">导入数据</el-button>
         </el-upload>
+        <RouterLink to="/migrate" class="no-underline">
+          <el-button>换设备迁移</el-button>
+        </RouterLink>
       </div>
       <p v-if="importError" class="mb-3 text-sm text-danger">{{ importError }}</p>
       <div v-if="importResult" class="mb-3 space-y-2 text-sm text-text">
@@ -524,52 +336,9 @@ async function clearData(): Promise<void> {
       </div>
     </section>
 
-    <section v-if="suspendedCards.length" class="rounded-2xl border border-border bg-surface p-5">
-      <h2 class="mb-1 text-base font-semibold">孤立卡片</h2>
-      <p class="mb-4 text-sm text-muted">
-        这些卡片引用的词条已不在当前词包中。删除或重新关联由你决定，复习日志不会被静默丢弃。
-      </p>
-      <ul class="space-y-3">
-        <li
-          v-for="item in suspendedCards"
-          :key="item.card.entryId"
-          class="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-surface-muted p-3 text-sm"
-        >
-          <span class="font-semibold text-text">
-            {{ item.entry ? item.entry.lemma : item.card.entryId }}
-            <span v-if="!item.entry" class="ml-1 font-normal text-warn">词条已失效</span>
-          </span>
-          <span v-if="item.entry" class="text-muted">{{ item.entry.meaningZh }}</span>
+    <MediaBackupSection @exported="backupHealthCard?.reload()" />
 
-          <span class="ml-auto flex flex-wrap items-center gap-2">
-            <el-button v-if="item.entry" size="small" @click="onResumeSuspended(item.card.entryId)">
-              恢复学习
-            </el-button>
-
-            <el-select
-              v-model="reassignTargets[item.card.entryId]"
-              placeholder="重新关联到…"
-              size="small"
-              filterable
-              class="max-w-56"
-              aria-label="选择要重新关联的词条"
-            >
-              <el-option
-                v-for="entry in pack.entries.filter((candidate) => !activeEntryIds.has(candidate.id))"
-                :key="entry.id"
-                :value="entry.id"
-                :label="`${entry.lemma}（${entry.meaningZh}）`"
-              />
-            </el-select>
-            <el-button size="small" :disabled="!reassignTargets[item.card.entryId]" @click="onReassignSuspended(item.card.entryId)">
-              确认关联
-            </el-button>
-            <el-button size="small" type="danger" plain @click="onDeleteSuspended(item.card)">删除</el-button>
-          </span>
-        </li>
-      </ul>
-      <p v-if="suspendedError" class="mt-3 text-sm text-danger">{{ suspendedError }}</p>
-    </section>
+    <SuspendedCardsSection ref="suspendedSection" />
 
     <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
       <h2 class="mb-1 text-base font-semibold">存储与缓存</h2>
@@ -577,6 +346,13 @@ async function clearData(): Promise<void> {
         当前浏览器不支持存储用量估算。全部学习数据仍保存在本机 IndexedDB 中。
       </p>
       <template v-else>
+        <p class="mb-3 flex flex-wrap items-center gap-2 text-text">
+          持久化存储：
+          <el-tag v-if="storagePersisted === true" type="success" size="small">已授予</el-tag>
+          <el-tag v-else-if="storagePersisted === false" type="warning" size="small">未授予</el-tag>
+          <el-tag v-else type="info" size="small">不支持</el-tag>
+          <span class="text-muted">未授予时磁盘紧张，浏览器可能自动回收本站数据；已安装到桌面或常用站点通常自动授予。</span>
+        </p>
         <p class="mb-3 text-text">
           本应用已使用 <strong>{{ formatMegabytes(storageUsageBytes) }}</strong>
           <span class="text-muted">（浏览器配额 {{ formatMegabytes(storageQuotaBytes) }}）</span>

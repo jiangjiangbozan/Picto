@@ -1,109 +1,1510 @@
 {
-  "group": {
-    "id": "g07",
-    "title": "教育",
-    "description": "学校教育、学术研究与个人素养"
+ "group": {
+  "id": "g07",
+  "title": "Chapter 7 文化历史",
+  "description": "共 79 词"
+ },
+ "entries": [
+  {
+   "id": "zj-1123",
+   "packId": "environment-60",
+   "lemma": "culture",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 文化，文明；教养",
+   "phonetic": {
+    "uk": "/ˈkʌltʃə(r)/",
+    "us": "/ˈkʌltʃər/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1123.webp",
+   "example": "Venice is a beautiful city full of culture and history.",
+   "exampleZh": "威尼斯是一座具有深厚文化和历史底蕴的美丽城市。",
+   "mnemonic": "词源记忆：它来自拉丁语cultura（耕作，农业，比喻义为照顾，文化），是colere（照料，保护，耕种）的过去分词形式…"
   },
-  "entries": [
-    { "id": "ie-0001", "packId": "environment-60", "lemma": "curriculum", "variants": [], "pos": "n.", "meaningZh": "课程体系", "phonetic": { "uk": "/kəˈrɪkjələm/" }, "example": "The new curriculum includes a course on digital literacy.", "exampleZh": "新课程体系包含一门数字素养课程。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0002", "packId": "environment-60", "lemma": "tuition", "variants": [], "pos": "n.", "meaningZh": "学费", "phonetic": { "uk": "/tjuˈɪʃən/" }, "example": "Tuition fees have risen sharply over the past decade.", "exampleZh": "过去十年学费大幅上涨。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0003", "packId": "environment-60", "lemma": "scholarship", "variants": [], "pos": "n.", "meaningZh": "奖学金", "phonetic": { "uk": "/ˈskɒləʃɪp/" }, "example": "She won a full scholarship to study abroad.", "exampleZh": "她获得了出国留学的全额奖学金。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0004", "packId": "environment-60", "lemma": "enrollment", "variants": [], "pos": "n.", "meaningZh": "入学；注册", "phonetic": { "uk": "/ɪnˈrəʊlmənt/" }, "example": "University enrollment has doubled in twenty years.", "exampleZh": "二十年间大学入学人数翻了一番。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0005", "packId": "environment-60", "lemma": "campus", "variants": [], "pos": "n.", "meaningZh": "校园", "phonetic": { "uk": "/ˈkæmpəs/" }, "example": "The campus has several modern libraries.", "exampleZh": "校园里有几座现代化图书馆。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0006", "packId": "environment-60", "lemma": "faculty", "variants": [], "pos": "n.", "meaningZh": "全体教员；院系", "phonetic": { "uk": "/ˈfækəlti/" }, "example": "The faculty voted to extend library hours.", "exampleZh": "全体教员投票延长图书馆开放时间。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0007", "packId": "environment-60", "lemma": "semester", "variants": [], "pos": "n.", "meaningZh": "学期", "phonetic": { "uk": "/sɪˈmestə/" }, "example": "The spring semester starts in February.", "exampleZh": "春季学期在二月开学。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0008", "packId": "environment-60", "lemma": "assignment", "variants": [], "pos": "n.", "meaningZh": "作业；任务", "phonetic": { "uk": "/əˈsaɪnmənt/" }, "example": "The assignment is due next Monday.", "exampleZh": "作业下周一截止。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0009", "packId": "environment-60", "lemma": "deadline", "variants": [], "pos": "n.", "meaningZh": "截止日期", "phonetic": { "uk": "/ˈdedlaɪn/" }, "example": "Students often work late to meet deadlines.", "exampleZh": "学生常为赶上截止日期而熬夜。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0010", "packId": "environment-60", "lemma": "seminar", "variants": [], "pos": "n.", "meaningZh": "研讨课", "phonetic": { "uk": "/ˈsemɪnɑː/" }, "example": "We discussed climate policy in the seminar.", "exampleZh": "我们在研讨课上讨论了气候政策。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0011", "packId": "environment-60", "lemma": "lecture", "variants": [], "pos": "n.", "meaningZh": "讲座；讲课", "phonetic": { "uk": "/ˈlektʃə/" }, "example": "The lecture on economics lasted two hours.", "exampleZh": "经济学讲座持续了两个小时。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0012", "packId": "environment-60", "lemma": "tutorial", "variants": [], "pos": "n.", "meaningZh": "辅导课", "phonetic": { "uk": "/tjuːˈtɔːriəl/" }, "example": "Small tutorial groups encourage discussion.", "exampleZh": "小班辅导课鼓励讨论。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0013", "packId": "environment-60", "lemma": "dissertation", "variants": [], "pos": "n.", "meaningZh": "学位论文", "phonetic": { "uk": "/ˌdɪsəˈteɪʃən/" }, "example": "He spent a year writing his dissertation.", "exampleZh": "他花了一年时间写学位论文。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0014", "packId": "environment-60", "lemma": "thesis", "variants": [], "pos": "n.", "meaningZh": "论文；论点", "phonetic": { "uk": "/ˈθiːsɪs/" }, "example": "Her thesis challenges the traditional view.", "exampleZh": "她的论文挑战了传统观点。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0015", "packId": "environment-60", "lemma": "academic", "variants": [], "pos": "adj.", "meaningZh": "学术的", "phonetic": { "uk": "/ˌækəˈdemɪk/" }, "example": "Academic success requires steady effort.", "exampleZh": "学业成功需要持续的努力。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0016", "packId": "environment-60", "lemma": "literacy", "variants": [], "pos": "n.", "meaningZh": "读写能力", "phonetic": { "uk": "/ˈlɪtərəsi/" }, "example": "Adult literacy programs change many lives.", "exampleZh": "成人扫盲项目改变了许多人的生活。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0017", "packId": "environment-60", "lemma": "compulsory", "variants": [], "pos": "adj.", "meaningZh": "义务的；必修的", "phonetic": { "uk": "/kəmˈpʌlsəri/" }, "example": "Education is compulsory until the age of sixteen.", "exampleZh": "十六岁之前教育是义务的。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0018", "packId": "environment-60", "lemma": "vocational", "variants": [], "pos": "adj.", "meaningZh": "职业的", "phonetic": { "uk": "/vəʊˈkeɪʃənəl/" }, "example": "Vocational training prepares students for skilled jobs.", "exampleZh": "职业培训让学生胜任技术性工作。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0019", "packId": "environment-60", "lemma": "undergraduate", "variants": [], "pos": "n.", "meaningZh": "本科生", "phonetic": { "uk": "/ˌʌndəˈɡrædʒuət/" }, "example": "Undergraduates can join research projects.", "exampleZh": "本科生可以参加研究项目。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0020", "packId": "environment-60", "lemma": "postgraduate", "variants": [], "pos": "n.", "meaningZh": "研究生", "phonetic": { "uk": "/ˌpəʊstˈɡrædʒuət/" }, "example": "Postgraduate study requires independent research.", "exampleZh": "研究生学习需要独立研究。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0021", "packId": "environment-60", "lemma": "discipline", "variants": [], "pos": "n.", "meaningZh": "学科；纪律", "phonetic": { "uk": "/ˈdɪsəplɪn/" }, "example": "Physics is a demanding discipline.", "exampleZh": "物理学是一门要求很高的学科。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0022", "packId": "environment-60", "lemma": "syllabus", "variants": [], "pos": "n.", "meaningZh": "教学大纲", "phonetic": { "uk": "/ˈsɪləbəs/" }, "example": "The syllabus lists all required readings.", "exampleZh": "教学大纲列出了全部必读书目。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0023", "packId": "environment-60", "lemma": "assessment", "variants": [], "pos": "n.", "meaningZh": "评估；考核", "phonetic": { "uk": "/əˈsesmənt/" }, "example": "Continuous assessment reduces exam pressure.", "exampleZh": "持续评估减轻了考试压力。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0024", "packId": "environment-60", "lemma": "plagiarism", "variants": [], "pos": "n.", "meaningZh": "剽窃", "phonetic": { "uk": "/ˈpleɪdʒərɪzəm/" }, "example": "Universities punish plagiarism severely.", "exampleZh": "大学对剽窃行为处罚严厉。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0025", "packId": "environment-60", "lemma": "qualification", "variants": [], "pos": "n.", "meaningZh": "资格；学历", "phonetic": { "uk": "/ˌkwɒlɪfɪˈkeɪʃən/" }, "example": "This job requires a professional qualification.", "exampleZh": "这份工作需要专业资格证书。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0026", "packId": "environment-60", "lemma": "diploma", "variants": [], "pos": "n.", "meaningZh": "文凭", "phonetic": { "uk": "/dɪˈpləʊmə/" }, "example": "She received her diploma at the ceremony.", "exampleZh": "她在典礼上拿到了文凭。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0027", "packId": "environment-60", "lemma": "certificate", "variants": [], "pos": "n.", "meaningZh": "证书", "phonetic": { "uk": "/səˈtɪfɪkət/" }, "example": "He earned a certificate in web design.", "exampleZh": "他获得了网页设计证书。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0028", "packId": "environment-60", "lemma": "graduate", "variants": [], "pos": "n.", "meaningZh": "毕业生", "phonetic": { "uk": "/ˈɡrædʒuət/" }, "example": "Recent graduates face a competitive job market.", "exampleZh": "应届毕业生面临竞争激烈的就业市场。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0029", "packId": "environment-60", "lemma": "kindergarten", "variants": [], "pos": "n.", "meaningZh": "幼儿园", "phonetic": { "uk": "/ˈkɪndəɡɑːtn/" }, "example": "Children learn through play in kindergarten.", "exampleZh": "孩子们在幼儿园通过游戏学习。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0030", "packId": "environment-60", "lemma": "tertiary", "variants": [], "pos": "adj.", "meaningZh": "高等的；第三的", "phonetic": { "uk": "/ˈtɜːʃəri/" }, "example": "Tertiary education is expensive in some countries.", "exampleZh": "在一些国家高等教育费用高昂。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0031", "packId": "environment-60", "lemma": "alumni", "variants": [], "pos": "n.", "meaningZh": "校友", "phonetic": { "uk": "/əˈlʌmnaɪ/" }, "example": "The university keeps in touch with its alumni.", "exampleZh": "大学与校友保持联系。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0032", "packId": "environment-60", "lemma": "mentor", "variants": [], "pos": "n.", "meaningZh": "导师", "phonetic": { "uk": "/ˈmentɔː/" }, "example": "A good mentor offers honest advice.", "exampleZh": "好导师会给出坦诚的建议。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0033", "packId": "environment-60", "lemma": "peer", "variants": [], "pos": "n.", "meaningZh": "同龄人；同辈", "phonetic": { "uk": "/pɪə/" }, "example": "Peer pressure affects teenagers strongly.", "exampleZh": "同伴压力对青少年影响很大。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0034", "packId": "environment-60", "lemma": "cognitive", "variants": [], "pos": "adj.", "meaningZh": "认知的", "phonetic": { "uk": "/ˈkɒɡnətɪv/" }, "example": "Sleep is vital for cognitive development.", "exampleZh": "睡眠对认知发展至关重要。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0035", "packId": "environment-60", "lemma": "intelligence", "variants": [], "pos": "n.", "meaningZh": "智力", "phonetic": { "uk": "/ɪnˈtelɪdʒəns/" }, "example": "Intelligence alone does not guarantee success.", "exampleZh": "仅靠智力并不能保证成功。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0036", "packId": "environment-60", "lemma": "aptitude", "variants": [], "pos": "n.", "meaningZh": "天资", "phonetic": { "uk": "/ˈæptɪtjuːd/" }, "example": "She shows a natural aptitude for languages.", "exampleZh": "她展现出语言方面的天赋。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0037", "packId": "environment-60", "lemma": "motivation", "variants": [], "pos": "n.", "meaningZh": "动力", "phonetic": { "uk": "/ˌməʊtɪˈveɪʃən/" }, "example": "Clear goals boost students' motivation.", "exampleZh": "明确的目标能提升学生的动力。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0038", "packId": "environment-60", "lemma": "concentration", "variants": [], "pos": "n.", "meaningZh": "专注", "phonetic": { "uk": "/ˌkɒnsənˈtreɪʃən/" }, "example": "Noise makes concentration difficult.", "exampleZh": "噪音让人难以集中注意力。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0039", "packId": "environment-60", "lemma": "comprehension", "variants": [], "pos": "n.", "meaningZh": "理解力", "phonetic": { "uk": "/ˌkɒmprɪˈhenʃən/" }, "example": "Reading improves vocabulary and comprehension.", "exampleZh": "阅读能提升词汇量与理解力。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0040", "packId": "environment-60", "lemma": "retention", "variants": [], "pos": "n.", "meaningZh": "保持；记忆力", "phonetic": { "uk": "/rɪˈtenʃən/" }, "example": "Regular review improves long-term retention.", "exampleZh": "定期复习能改善长期记忆。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0041", "packId": "environment-60", "lemma": "pedagogy", "variants": [], "pos": "n.", "meaningZh": "教学法", "phonetic": { "uk": "/ˈpedəɡɒdʒi/" }, "example": "Modern pedagogy values active learning.", "exampleZh": "现代教学法重视主动学习。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0042", "packId": "environment-60", "lemma": "extracurricular", "variants": [], "pos": "adj.", "meaningZh": "课外的", "phonetic": { "uk": "/ˌekstrəkəˈrɪkjələ/" }, "example": "Extracurricular activities build social skills.", "exampleZh": "课外活动培养社交技能。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0043", "packId": "environment-60", "lemma": "laboratory", "variants": [], "pos": "n.", "meaningZh": "实验室", "phonetic": { "uk": "/ləˈbɒrətri/" }, "example": "The laboratory is open to researchers all day.", "exampleZh": "实验室全天向研究人员开放。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0044", "packId": "environment-60", "lemma": "hypothesis", "variants": [], "pos": "n.", "meaningZh": "假设", "phonetic": { "uk": "/haɪˈpɒθəsɪs/" }, "example": "The data supports the original hypothesis.", "exampleZh": "数据支持最初的假设。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0045", "packId": "environment-60", "lemma": "methodology", "variants": [], "pos": "n.", "meaningZh": "方法论", "phonetic": { "uk": "/ˌmeθəˈdɒlədʒi/" }, "example": "The methodology section explains the design.", "exampleZh": "方法论部分解释了研究设计。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0046", "packId": "environment-60", "lemma": "questionnaire", "variants": [], "pos": "n.", "meaningZh": "问卷", "phonetic": { "uk": "/ˌkwestʃəˈneə/" }, "example": "Participants filled out a short questionnaire.", "exampleZh": "参与者填写了一份简短问卷。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0047", "packId": "environment-60", "lemma": "survey", "variants": [], "pos": "n.", "meaningZh": "调查", "phonetic": { "uk": "/ˈsɜːveɪ/" }, "example": "The survey covered five hundred students.", "exampleZh": "这项调查覆盖了五百名学生。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0048", "packId": "environment-60", "lemma": "statistics", "variants": [], "pos": "n.", "meaningZh": "统计（数据）", "phonetic": { "uk": "/stəˈtɪstɪks/" }, "example": "Statistics show a rise in female enrollment.", "exampleZh": "统计数据显示女性入学率上升。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0049", "packId": "environment-60", "lemma": "theory", "variants": [], "pos": "n.", "meaningZh": "理论", "phonetic": { "uk": "/ˈθɪəri/" }, "example": "The theory was later confirmed by experiments.", "exampleZh": "该理论后来被实验证实。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0050", "packId": "environment-60", "lemma": "concept", "variants": [], "pos": "n.", "meaningZh": "概念", "phonetic": { "uk": "/ˈkɒnsept/" }, "example": "The concept is easier to understand with examples.", "exampleZh": "借助例子这个概念更容易理解。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0051", "packId": "environment-60", "lemma": "knowledge", "variants": [], "pos": "n.", "meaningZh": "知识", "phonetic": { "uk": "/ˈnɒlɪdʒ/" }, "example": "Knowledge grows when it is shared.", "exampleZh": "知识在分享中增长。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0052", "packId": "environment-60", "lemma": "competence", "variants": [], "pos": "n.", "meaningZh": "胜任力", "phonetic": { "uk": "/ˈkɒmpɪtəns/" }, "example": "The test measures practical competence.", "exampleZh": "这项测试衡量实际胜任力。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0053", "packId": "environment-60", "lemma": "expertise", "variants": [], "pos": "n.", "meaningZh": "专长", "phonetic": { "uk": "/ˌekspɜːˈtiːz/" }, "example": "Her expertise lies in renewable energy.", "exampleZh": "她的专长在可再生能源领域。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0054", "packId": "environment-60", "lemma": "numeracy", "variants": [], "pos": "n.", "meaningZh": "计算能力", "phonetic": { "uk": "/ˈnjuːmərəsi/" }, "example": "Basic numeracy is essential in daily life.", "exampleZh": "基本计算能力在日常生活中必不可少。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0055", "packId": "environment-60", "lemma": "illiterate", "variants": [], "pos": "adj.", "meaningZh": "文盲的", "phonetic": { "uk": "/ɪˈlɪtərət/" }, "example": "Many adults remain illiterate in rural areas.", "exampleZh": "农村地区许多成年人仍是文盲。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0056", "packId": "environment-60", "lemma": "dropout", "variants": [], "pos": "n.", "meaningZh": "辍学者", "phonetic": { "uk": "/ˈdrɒpaʊt/" }, "example": "The program helps school dropouts return.", "exampleZh": "该项目帮助辍学者重返校园。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0057", "packId": "environment-60", "lemma": "remedial", "variants": [], "pos": "adj.", "meaningZh": "补习的", "phonetic": { "uk": "/rɪˈmiːdiəl/" }, "example": "Remedial classes help students catch up.", "exampleZh": "补习班帮助学生赶上进度。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0058", "packId": "environment-60", "lemma": "gifted", "variants": [], "pos": "adj.", "meaningZh": "有天赋的", "phonetic": { "uk": "/ˈɡɪftɪd/" }, "example": "Gifted children need suitable challenges.", "exampleZh": "有天赋的孩子需要合适的挑战。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0059", "packId": "environment-60", "lemma": "textbook", "variants": [], "pos": "n.", "meaningZh": "教科书", "phonetic": { "uk": "/ˈtekstbʊk/" }, "example": "The textbook explains each rule clearly.", "exampleZh": "教科书清楚地解释了每一条规则。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0060", "packId": "environment-60", "lemma": "reference", "variants": [], "pos": "n.", "meaningZh": "参考文献；参考", "phonetic": { "uk": "/ˈrefərəns/" }, "example": "Include full references in your essay.", "exampleZh": "论文中要列出完整的参考文献。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0061", "packId": "environment-60", "lemma": "citation", "variants": [], "pos": "n.", "meaningZh": "引用", "phonetic": { "uk": "/saɪˈteɪʃən/" }, "example": "Each citation must match a source.", "exampleZh": "每条引用都必须对应来源。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0062", "packId": "environment-60", "lemma": "bibliography", "variants": [], "pos": "n.", "meaningZh": "参考书目", "phonetic": { "uk": "/ˌbɪbliˈɒɡrəfi/" }, "example": "The bibliography lists thirty sources.", "exampleZh": "参考书目列出了三十个来源。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0063", "packId": "environment-60", "lemma": "publication", "variants": [], "pos": "n.", "meaningZh": "出版物；发表", "phonetic": { "uk": "/ˌpʌblɪˈkeɪʃən/" }, "example": "The article was rejected by three publications.", "exampleZh": "这篇文章被三家出版物拒稿。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0064", "packId": "environment-60", "lemma": "journal", "variants": [], "pos": "n.", "meaningZh": "期刊；日志", "phonetic": { "uk": "/ˈdʒɜːnl/" }, "example": "The study appeared in a medical journal.", "exampleZh": "这项研究发表在一本医学期刊上。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0065", "packId": "environment-60", "lemma": "scholar", "variants": [], "pos": "n.", "meaningZh": "学者", "phonetic": { "uk": "/ˈskɒlə/" }, "example": "Scholars debate the origin of the text.", "exampleZh": "学者们就文本的起源展开辩论。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0066", "packId": "environment-60", "lemma": "intellectual", "variants": [], "pos": "adj.", "meaningZh": "智力的；知识的", "phonetic": { "uk": "/ˌɪntəˈlektʃuəl/" }, "example": "Reading broadens intellectual horizons.", "exampleZh": "阅读开阔知识视野。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0067", "packId": "environment-60", "lemma": "grant", "variants": [], "pos": "n.", "meaningZh": "助学金；拨款", "phonetic": { "uk": "/ɡrɑːnt/" }, "example": "The lab received a research grant.", "exampleZh": "实验室获得了一笔研究拨款。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0068", "packId": "environment-60", "lemma": "loan", "variants": [], "pos": "n.", "meaningZh": "贷款", "phonetic": { "uk": "/ləʊn/" }, "example": "Many students repay loans for years.", "exampleZh": "许多学生多年偿还贷款。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0069", "packId": "environment-60", "lemma": "stipend", "variants": [], "pos": "n.", "meaningZh": "助学金；定期津贴", "phonetic": { "uk": "/ˈstaɪpend/" }, "example": "The stipend covers living costs for researchers.", "exampleZh": "这笔助学金覆盖研究者的生活开支。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0070", "packId": "environment-60", "lemma": "expenditure", "variants": [], "pos": "n.", "meaningZh": "支出", "phonetic": { "uk": "/ɪkˈspendɪtʃə/" }, "example": "Education expenditure keeps growing.", "exampleZh": "教育支出持续增长。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0071", "packId": "environment-60", "lemma": "budget", "variants": [], "pos": "n.", "meaningZh": "预算", "phonetic": { "uk": "/ˈbʌdʒɪt/" }, "example": "The school balanced its annual budget.", "exampleZh": "学校平衡了年度预算。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0072", "packId": "environment-60", "lemma": "facility", "variants": [], "pos": "n.", "meaningZh": "设施", "phonetic": { "uk": "/fəˈsɪləti/" }, "example": "The gym is a popular campus facility.", "exampleZh": "健身房是校园里受欢迎的设施。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0073", "packId": "environment-60", "lemma": "dormitory", "variants": [], "pos": "n.", "meaningZh": "宿舍", "phonetic": { "uk": "/ˈdɔːmɪtri/" }, "example": "First-year students live in the dormitory.", "exampleZh": "一年级学生住在宿舍。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0074", "packId": "environment-60", "lemma": "accommodation", "variants": [], "pos": "n.", "meaningZh": "住宿", "phonetic": { "uk": "/əˌkɒməˈdeɪʃən/" }, "example": "Student accommodation is scarce in big cities.", "exampleZh": "大城市学生住宿资源紧张。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0075", "packId": "environment-60", "lemma": "attendance", "variants": [], "pos": "n.", "meaningZh": "出勤", "phonetic": { "uk": "/əˈtendəns/" }, "example": "Regular attendance is required for the course.", "exampleZh": "这门课要求按时出勤。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0076", "packId": "environment-60", "lemma": "absence", "variants": [], "pos": "n.", "meaningZh": "缺席", "phonetic": { "uk": "/ˈæbsəns/" }, "example": "Frequent absence affects final grades.", "exampleZh": "频繁缺勤会影响期末成绩。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0077", "packId": "environment-60", "lemma": "punctuality", "variants": [], "pos": "n.", "meaningZh": "守时", "phonetic": { "uk": "/ˌpʌŋktʃuˈæləti/" }, "example": "Punctuality is valued in the workplace.", "exampleZh": "职场重视守时。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0078", "packId": "environment-60", "lemma": "ethics", "variants": [], "pos": "n.", "meaningZh": "伦理", "phonetic": { "uk": "/ˈeθɪks/" }, "example": "The course covers research ethics.", "exampleZh": "这门课涵盖研究伦理。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0079", "packId": "environment-60", "lemma": "integrity", "variants": [], "pos": "n.", "meaningZh": "诚信；正直", "phonetic": { "uk": "/ɪnˈteɡrəti/" }, "example": "Academic integrity means citing sources honestly.", "exampleZh": "学术诚信意味着如实注明来源。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0080", "packId": "environment-60", "lemma": "diligence", "variants": [], "pos": "n.", "meaningZh": "勤奋", "phonetic": { "uk": "/ˈdɪlɪdʒəns/" }, "example": "Diligence often matters more than talent.", "exampleZh": "勤奋往往比天赋更重要。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0081", "packId": "environment-60", "lemma": "perseverance", "variants": [], "pos": "n.", "meaningZh": "毅力", "phonetic": { "uk": "/ˌpɜːsɪˈvɪərəns/" }, "example": "Learning a language takes perseverance.", "exampleZh": "学习一门语言需要毅力。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0082", "packId": "environment-60", "lemma": "curiosity", "variants": [], "pos": "n.", "meaningZh": "好奇心", "phonetic": { "uk": "/ˌkjʊəriˈɒsəti/" }, "example": "Curiosity drives scientific discovery.", "exampleZh": "好奇心推动科学发现。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0083", "packId": "environment-60", "lemma": "creativity", "variants": [], "pos": "n.", "meaningZh": "创造力", "phonetic": { "uk": "/ˌkriːeɪˈtɪvəti/" }, "example": "Art classes develop children's creativity.", "exampleZh": "美术课培养孩子的创造力。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0084", "packId": "environment-60", "lemma": "reasoning", "variants": [], "pos": "n.", "meaningZh": "推理", "phonetic": { "uk": "/ˈriːzənɪŋ/" }, "example": "Logic tests measure abstract reasoning.", "exampleZh": "逻辑测试衡量抽象推理能力。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0085", "packId": "environment-60", "lemma": "insight", "variants": [], "pos": "n.", "meaningZh": "洞察力", "phonetic": { "uk": "/ˈɪnsaɪt/" }, "example": "The book offers deep insights into learning.", "exampleZh": "这本书对学习提出了深刻见解。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0086", "packId": "environment-60", "lemma": "wisdom", "variants": [], "pos": "n.", "meaningZh": "智慧", "phonetic": { "uk": "/ˈwɪzdəm/" }, "example": "Experience does not always bring wisdom.", "exampleZh": "经验并不总能带来智慧。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0087", "packId": "environment-60", "lemma": "maturity", "variants": [], "pos": "n.", "meaningZh": "成熟", "phonetic": { "uk": "/məˈtʃʊərəti/" }, "example": "University life encourages emotional maturity.", "exampleZh": "大学生活促进情感成熟。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0088", "packId": "environment-60", "lemma": "independence", "variants": [], "pos": "n.", "meaningZh": "独立", "phonetic": { "uk": "/ˌɪndɪˈpendəns/" }, "example": "Living away from home builds independence.", "exampleZh": "离家生活能培养独立性。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0089", "packId": "environment-60", "lemma": "autonomy", "variants": [], "pos": "n.", "meaningZh": "自主", "phonetic": { "uk": "/ɔːˈtɒnəmi/" }, "example": "Students enjoy more autonomy at university.", "exampleZh": "学生在大学享有更多自主权。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0090", "packId": "environment-60", "lemma": "collaboration", "variants": [], "pos": "n.", "meaningZh": "合作", "phonetic": { "uk": "/kəˌlæbəˈreɪʃən/" }, "example": "The project was a true collaboration.", "exampleZh": "这个项目是一次真正的合作。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0091", "packId": "environment-60", "lemma": "teamwork", "variants": [], "pos": "n.", "meaningZh": "团队合作", "phonetic": { "uk": "/ˈtiːmwɜːk/" }, "example": "Teamwork is central to the course design.", "exampleZh": "团队合作是这门课程设计的核心。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0092", "packId": "environment-60", "lemma": "leadership", "variants": [], "pos": "n.", "meaningZh": "领导力", "phonetic": { "uk": "/ˈliːdəʃɪp/" }, "example": "Clubs give students leadership practice.", "exampleZh": "社团让学生锻炼领导力。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0093", "packId": "environment-60", "lemma": "responsibility", "variants": [], "pos": "n.", "meaningZh": "责任", "phonetic": { "uk": "/rɪˌspɒnsəˈbɪləti/" }, "example": "Learners must take responsibility for progress.", "exampleZh": "学习者必须对自己的进步负责。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0094", "packId": "environment-60", "lemma": "accountability", "variants": [], "pos": "n.", "meaningZh": "问责；负责", "phonetic": { "uk": "/əˌkaʊntəˈbɪləti/" }, "example": "Schools face growing accountability demands.", "exampleZh": "学校面临越来越高的问责要求。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0095", "packId": "environment-60", "lemma": "equality", "variants": [], "pos": "n.", "meaningZh": "平等", "phonetic": { "uk": "/ɪˈkwɒləti/" }, "example": "Education should promote equality of opportunity.", "exampleZh": "教育应促进机会平等。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0096", "packId": "environment-60", "lemma": "equity", "variants": [], "pos": "n.", "meaningZh": "公平", "phonetic": { "uk": "/ˈekwəti/" }, "example": "Equity means giving learners what they need.", "exampleZh": "公平意味着给予学习者所需支持。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0097", "packId": "environment-60", "lemma": "diversity", "variants": [], "pos": "n.", "meaningZh": "多样性", "phonetic": { "uk": "/daɪˈvɜːsəti/" }, "example": "Campus diversity enriches classroom discussion.", "exampleZh": "校园多样性丰富了课堂讨论。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0098", "packId": "environment-60", "lemma": "inclusion", "variants": [], "pos": "n.", "meaningZh": "包容", "phonetic": { "uk": "/ɪnˈkluːʒən/" }, "example": "Inclusion policies support all learners.", "exampleZh": "包容政策支持所有学习者。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0099", "packId": "environment-60", "lemma": "accessibility", "variants": [], "pos": "n.", "meaningZh": "可及性", "phonetic": { "uk": "/əkˌsesəˈbɪləti/" }, "example": "Online courses improve accessibility.", "exampleZh": "在线课程提高了教育的可及性。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0100", "packId": "environment-60", "lemma": "lifelong", "variants": [], "pos": "adj.", "meaningZh": "终身的", "phonetic": { "uk": "/ˈlaɪflɒŋ/" }, "example": "Lifelong learning is key in a fast-changing world.", "exampleZh": "在快速变化的世界里，终身学习是关键。", "groupId": "g07", "source": "ai", "qualityStatus": "unreviewed" }
-  ]
+  {
+   "id": "zj-1124",
+   "packId": "environment-60",
+   "lemma": "civilisation",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "(= civilization)n. 文明",
+   "phonetic": {
+    "uk": "/ˌsɪvəlaɪˈzeɪʃ(ə)n/",
+    "us": "/ˌsɪvələˈzeɪʃ(ə)n/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1124.webp",
+   "example": "It would be vital to the progress of human civilisation.",
+   "exampleZh": "它对人类文明的进步至关重要。",
+   "mnemonic": "同根词联想：civil（公民的；民间的；文职的；有礼貌的；根据民法的）、civilized（文明的；有礼貌的）、civilised（文明的）"
+  },
+  {
+   "id": "zj-1125",
+   "packId": "environment-60",
+   "lemma": "renaissance",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [the R~] 文艺复兴时期",
+   "phonetic": {
+    "uk": "/rɪˈneɪs(ə)ns/",
+    "us": "/ˈrenəsɑːns/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1125.webp",
+   "example": "Popular art is experiencing a renaissance.",
+   "exampleZh": "通俗艺术正在复兴。",
+   "mnemonic": "词源记忆：来自古法语 renaissance,重生，再生，来自拉丁语 renasci,重生，再生，来自 re-,再，重新，nasci, 生育，出生，来自 PIE*gene,生育，词源同 natal,nascent,gene.引申词义文…"
+  },
+  {
+   "id": "zj-1126",
+   "packId": "environment-60",
+   "lemma": "epic",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 史诗 adj. 宏大的",
+   "phonetic": {
+    "uk": "/ˈepɪk/",
+    "us": "/ˈepɪk/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1126.webp",
+   "example": "Their four-hour match on Centre Court was an epic.",
+   "exampleZh": "他们在中心球场历时四个小时的比赛是一个壮举。",
+   "mnemonic": "词根词缀：来自PIE*wekw, 说，叙述，词源同voice, invoke."
+  },
+  {
+   "id": "zj-1127",
+   "packId": "environment-60",
+   "lemma": "ideology",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 意识形态，思想体系",
+   "phonetic": {
+    "uk": "/ˌaɪdiˈɒlədʒi/",
+    "us": "/ˌaɪdiˈɑːlədʒi/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1127.webp",
+   "example": "Jerome McCann, for example, insists that Austen does not espouse the Romantic ideology.",
+   "exampleZh": "例如，杰罗姆·麦肯坚持认为奥斯汀并不拥护浪漫主义意识形态。",
+   "mnemonic": "词根词缀：idea思想(a略) + -o- + -logy…学(科)"
+  },
+  {
+   "id": "zj-1128",
+   "packId": "environment-60",
+   "lemma": "tradition",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 传统",
+   "phonetic": {
+    "uk": "/trəˈdɪʃ(ə)n/",
+    "us": "/trəˈdɪʃn/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1128.webp",
+   "example": "We are the inheritors of a great cultural tradition.",
+   "exampleZh": "我们是一个伟大文化传统的继承者。",
+   "mnemonic": "词源记忆：这个单词在14世纪后期意为“代代相传的陈述、信仰或实践”，特别是“基于摩西律法的信仰或实践”，源自古法语tradicion（传播，陈述，移交），直接源于拉丁语traditionem（交付，投降，传递，放弃），后者是由trad…"
+  },
+  {
+   "id": "zj-1129",
+   "packId": "environment-60",
+   "lemma": "convention",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 惯例；大型会议",
+   "phonetic": {
+    "uk": "/kənˈvenʃ(ə)n/",
+    "us": "/kənˈvenʃ(ə)n/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1129.webp",
+   "example": "By convention the deputy leader was always a woman.",
+   "exampleZh": "按惯例，这一领导职务的副职总是由女性担任。",
+   "mnemonic": "词根词缀：con-共同 + -vent-来 + -ion名词词尾"
+  },
+  {
+   "id": "zj-1130",
+   "packId": "environment-60",
+   "lemma": "custom",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 习俗；(个人的)习惯",
+   "phonetic": {
+    "uk": "/ˈkʌstəm/",
+    "us": "/ˈkʌstəm/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1130.webp",
+   "example": "Furniture can also be custom-made to suit your own requirements.",
+   "exampleZh": "家具也可以定做来满足你个人的要求。",
+   "mnemonic": "词源记忆：作为形容词时，该词表示“定做的”“定制的”，由其名词词性以及含义引申而来…"
+  },
+  {
+   "id": "zj-1131",
+   "packId": "environment-60",
+   "lemma": "feudalism",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 封建主义；封建制度",
+   "phonetic": {
+    "uk": "/ˈfjuːdəlɪzəm/",
+    "us": "/ˈfjuːdəlɪzəm/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1131.webp",
+   "example": "As feudalism decayed in the West it gave rise to a mercantile class.",
+   "exampleZh": "随着西方封建制度解体，商业阶层应运而生。",
+   "mnemonic": "词源记忆：来自feudal, 封建的…"
+  },
+  {
+   "id": "zj-1132",
+   "packId": "environment-60",
+   "lemma": "slavery",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 奴隶制",
+   "phonetic": {
+    "uk": "/ˈsleɪvəri/",
+    "us": "/ˈsleɪvəri/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1132.webp",
+   "example": "He took the first step to abolish slavery in America.",
+   "exampleZh": "他迈出了在美国废除奴隶制的第一步。",
+   "mnemonic": "词源记忆：slave,贩卖奴隶，-ery,名词后缀…"
+  },
+  {
+   "id": "zj-1133",
+   "packId": "environment-60",
+   "lemma": "ethical",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 伦理的，道德的",
+   "phonetic": {
+    "uk": "/ˈeθɪk(ə)l/",
+    "us": "/ˈeθɪkl/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1133.webp",
+   "example": "Is it ethical to promote cigarettes through advertising?",
+   "exampleZh": "通过广告推销香烟合乎道德吗？",
+   "mnemonic": "同根词联想：ethic（伦理的；道德的（等于ethical））、ethically（伦理上）、ethics（伦理学；伦理观；道德标准）"
+  },
+  {
+   "id": "zj-1134",
+   "packId": "environment-60",
+   "lemma": "moral",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 道德上的；有道德的 n. [~s] 道德",
+   "phonetic": {
+    "uk": "/ˈmɒrəl/",
+    "us": "/ˈmɔːrəl/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1134.webp",
+   "example": "My father has always had high moral standards.",
+   "exampleZh": "我父亲一直有着很高的道德水准。",
+   "mnemonic": "词根词缀：-mor-习惯 + -al形容词词尾"
+  },
+  {
+   "id": "zj-1135",
+   "packId": "environment-60",
+   "lemma": "tribe",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 部落",
+   "phonetic": {
+    "uk": "/traɪb/",
+    "us": "/traɪb/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1135.webp",
+   "example": "The valley is inhabited by the Dani tribe.",
+   "exampleZh": "这个山谷里居住着丹尼部落。",
+   "mnemonic": "词源记忆：该词在圣经里的含义，是它在英语中的原始意义，之后拉丁语把希腊语phyle解释成“人类的种族或部落”“一个氏族”之义…"
+  },
+  {
+   "id": "zj-1136",
+   "packId": "environment-60",
+   "lemma": "aboriginal",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [A~] 澳大利亚土著人 adj. 本土原有的；土著的",
+   "phonetic": {
+    "uk": "/ˌæbəˈrɪdʒən(ə)l/",
+    "us": "/ˌæbəˈrɪdʒənl/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1136.webp",
+   "example": "Uluru?is?the?center?of?aboriginal?culture.",
+   "exampleZh": "乌鲁鲁是土著文化的中心。",
+   "mnemonic": "同根词联想：aborigine（土著；土著居民）"
+  },
+  {
+   "id": "zj-1137",
+   "packId": "environment-60",
+   "lemma": "inhabitant",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 居民",
+   "phonetic": {
+    "uk": "/ɪnˈhæbɪtənt/",
+    "us": "/ɪnˈhæbɪtənt; ɪnˈhæbətənt/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1137.webp",
+   "example": "The Manchurian Tiger is the typical forest inhabitant.",
+   "exampleZh": "东北虎是典型的林栖动物。",
+   "mnemonic": "词根词缀：in-入,向内 + -habit-居住 + -ant名词词尾"
+  },
+  {
+   "id": "zj-1138",
+   "packId": "environment-60",
+   "lemma": "native",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 本土的 n. 本地人",
+   "phonetic": {
+    "uk": "/ˈneɪtɪv/",
+    "us": "/ˈneɪtɪv/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1138.webp",
+   "example": "Australians are justly proud of their native wildlife.",
+   "exampleZh": "澳大利亚人理应为他们本土的野生动植物而自豪。",
+   "mnemonic": "词根词缀：-nat-生 + -ive形容词词尾"
+  },
+  {
+   "id": "zj-1139",
+   "packId": "environment-60",
+   "lemma": "local",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 当地的 n. 当地人",
+   "phonetic": {
+    "uk": "/ˈləʊk(ə)l/",
+    "us": "/ˈloʊk(ə)l/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1139.webp",
+   "example": "The shop sells only fresh local produce.",
+   "exampleZh": "这家商店专售当地的新鲜农产品。",
+   "mnemonic": "词源记忆：作为形容词，该词出现在14世纪后期，源自古法语local（当地的，地方性的），直接来自后期拉丁语localis（有关地方的），更早还可追溯到拉丁语locus（地方，地点）…"
+  },
+  {
+   "id": "zj-1140",
+   "packId": "environment-60",
+   "lemma": "exotic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 外来的；异国情调的",
+   "phonetic": {
+    "uk": "/ɪɡˈzɒtɪk/",
+    "us": "/ɪɡˈzɑːtɪk/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1140.webp",
+   "example": "She has a partiality for exotic flowers.",
+   "exampleZh": "她特别喜爱异国花卉。",
+   "mnemonic": "词源记忆：exot-, 外面，来自ex-. 即外来的，异国的…"
+  },
+  {
+   "id": "zj-1141",
+   "packId": "environment-60",
+   "lemma": "foreigner",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 外国人",
+   "phonetic": {
+    "uk": "/ˈfɒrənə(r)/",
+    "us": "/ˈfɔːrənər/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1141.webp",
+   "example": "I have always been regarded as a foreigner by the local folk.",
+   "exampleZh": "当地人总把我视为外地人。",
+   "mnemonic": "同根词联想：foreign（外国的；外交的；异质的；不相关的）、foreignness（外国（人）的特性）"
+  },
+  {
+   "id": "zj-1142",
+   "packId": "environment-60",
+   "lemma": "alien",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 外侨；外星生物 adj. 外国的；陌生的",
+   "phonetic": {
+    "uk": "/ˈeɪliən/",
+    "us": "/ˈeɪliən/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1142.webp",
+   "example": "Look! An alien is running after the man.",
+   "exampleZh": "看！一个外星人正在追赶那个人。",
+   "mnemonic": "词源记忆：15世纪中期，该词表示“异族的”“外来的”，1920年，该词引申出“外星的”这一含义…"
+  },
+  {
+   "id": "zj-1143",
+   "packId": "environment-60",
+   "lemma": "anthropologist",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 人类学家",
+   "phonetic": {
+    "uk": "/ˌænθrəˈpɒlədʒɪst/",
+    "us": "/ˌænθrəˈpɑːlədʒɪst/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1143.webp",
+   "example": "Look at your work environment like an anthropologist.",
+   "exampleZh": "像人类学家一样观察你的工作环境。",
+   "mnemonic": "词根词缀：-anthrop-人类 + -o- + -logist名词词尾,…学家"
+  },
+  {
+   "id": "zj-1144",
+   "packId": "environment-60",
+   "lemma": "humanitarian",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 人道主义者 adj. 人道主义的，博爱的",
+   "phonetic": {
+    "uk": "/hjuːˌmænɪˈteəriən/",
+    "us": "/hjuːˌmænɪˈteriən; hjuːˌmænəˈterɪən/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1144.webp",
+   "example": "Developed countries have a humanitarian responsibility too.",
+   "exampleZh": "发达国家也有人道主义责任。",
+   "mnemonic": "词根词缀：-hum-人类 + -an名词词尾 + -it + -arian名词或形容词词尾"
+  },
+  {
+   "id": "zj-1145",
+   "packId": "environment-60",
+   "lemma": "heritage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(国家的)遗产",
+   "phonetic": {
+    "uk": "/ˈherɪtɪdʒ/",
+    "us": "/ˈherɪtɪdʒ; ˈherətɪdʒ/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1145.webp",
+   "example": "They take great pride in their heritage.",
+   "exampleZh": "他们为自己的传统感到十分自豪。",
+   "mnemonic": "词根词缀：-herit-继承 + -age"
+  },
+  {
+   "id": "zj-1146",
+   "packId": "environment-60",
+   "lemma": "inherit",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 继承(财产等)；经遗传获得",
+   "phonetic": {
+    "uk": "/ɪnˈherɪt/",
+    "us": "/ɪnˈherɪt/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1146.webp",
+   "example": "Sheila will inherit everything in the event of his death.",
+   "exampleZh": "他一旦故去，所有财产都由希拉继承。",
+   "mnemonic": "词根词缀：in-加强意义 + -herit-继承,遗传"
+  },
+  {
+   "id": "zj-1147",
+   "packId": "environment-60",
+   "lemma": "antique",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 古董 adj. 古董的",
+   "phonetic": {
+    "uk": "/ænˈtiːk/",
+    "us": "/ænˈtiːk/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1147.webp",
+   "example": "They were trying to palm the table off as a genuine antique.",
+   "exampleZh": "他们在设法把那张普通桌子当真正的古董推销出去。",
+   "mnemonic": "词源记忆：作为形容词，16世纪30年代时，这个单词的意思是“年长的”“值得尊敬的”，到了16世纪40年代，意思转变为“古代就已存在的”，演变自中古法语antique（老旧的，年老的），来源于拉丁语antiquus（古老的，昔日的，古代…"
+  },
+  {
+   "id": "zj-1148",
+   "packId": "environment-60",
+   "lemma": "archaeology",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 考古学",
+   "phonetic": {
+    "uk": "/ˌɑːkiˈɒlədʒi/",
+    "us": "/ˌɑːrkiˈɑːlədʒi/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1148.webp",
+   "example": "Listen to part of a lecture in an archaeology class.",
+   "exampleZh": "请听考古学课上的部分内容。",
+   "mnemonic": "同根词联想：archaeological（[古] 考古学的；[古] 考古学上的）、archaeologist（考古学家）"
+  },
+  {
+   "id": "zj-1149",
+   "packId": "environment-60",
+   "lemma": "excavate",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "挖掘，发掘",
+   "phonetic": {
+    "uk": "/ˈekskəveɪt/",
+    "us": "/ˈekskəveɪt/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1149.webp",
+   "example": "Once there's a dam and a lake on top, when is anyone ever going to see it or excavate it again?",
+   "exampleZh": "一旦顶上有了一座水坝和一个湖，大家什么时候还能再次看到或者挖掘它呢？",
+   "mnemonic": "词根词缀：ex-出 + cav(e) + -ate 动词词尾 同源词：cave, cavern, cavity, concave, excavatev"
+  },
+  {
+   "id": "zj-1150",
+   "packId": "environment-60",
+   "lemma": "museum",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 博物馆",
+   "phonetic": {
+    "uk": "/mjuˈziːəm/",
+    "us": "/mjuˈziːəm/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1150.webp",
+   "example": "He loaned the museum his entire collection.",
+   "exampleZh": "他把自己的全部收藏品都借给了博物馆。",
+   "mnemonic": "词源记忆：缪斯是希腊神话中掌管艺术与科学的九位女神的总称，她们既是艺术的代表，也是艺术的本身…"
+  },
+  {
+   "id": "zj-1151",
+   "packId": "environment-60",
+   "lemma": "pottery",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 陶器",
+   "phonetic": {
+    "uk": "/ˈpɒtəri/",
+    "us": "/ˈpɑːtəri/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1151.webp",
+   "example": "Some bowls were made of pottery and wood.",
+   "exampleZh": "一些碗是用陶土和木头做的。",
+   "mnemonic": "词源记忆：其实也可以把pottery看成是pot的名词派生词，-ery是常见的后缀词根，在这里表示“……类事物”…"
+  },
+  {
+   "id": "zj-1152",
+   "packId": "environment-60",
+   "lemma": "engrave",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 在……上雕刻",
+   "phonetic": {
+    "uk": "/ɪnˈɡreɪv/",
+    "us": "/ɪnˈɡreɪv/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1152.webp",
+   "example": "He had the jeweler engrave his name on the back of the watch.",
+   "exampleZh": "他让钟表匠把他的名字刻在手表的背面。",
+   "mnemonic": "词根词缀：en-向内 + -grav-挖,刻 + -e"
+  },
+  {
+   "id": "zj-1153",
+   "packId": "environment-60",
+   "lemma": "decorate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 装饰",
+   "phonetic": {
+    "uk": "/ˈdekəreɪt/",
+    "us": "/ˈdekəreɪt/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1153.webp",
+   "example": "Images of deer and hunters decorate the cave walls.",
+   "exampleZh": "洞穴壁上装饰着鹿和猎人的画像。",
+   "mnemonic": "词源记忆：16世纪20年代时，decorate的意思是“用好看的事物装饰、装点、美化”，来源于拉丁语decoratus，后者是动词decorare（装饰，美化）的过去分词…"
+  },
+  {
+   "id": "zj-1154",
+   "packId": "environment-60",
+   "lemma": "religion",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 宗教，宗教信仰",
+   "phonetic": {
+    "uk": "/rɪˈlɪdʒən/",
+    "us": "/rɪˈlɪdʒən/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1154.webp",
+   "example": "She objects to the ritual of organized religion.",
+   "exampleZh": "她反对有组织宗教的仪规。",
+   "mnemonic": "词源记忆：它来自11世纪的盎格鲁法语religiun，更早的词源是古法语religion（虔诚，宗教群体），还可追溯至拉丁语religionem（对神的尊敬，责任心，道德义务，宗教仪式），而后者在晚期拉丁语时期还可以指“僧侣般的生活”…"
+  },
+  {
+   "id": "zj-1155",
+   "packId": "environment-60",
+   "lemma": "ritual",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 仪式",
+   "phonetic": {
+    "uk": "/ˈrɪtʃuəl/",
+    "us": "/ˈrɪtʃuəl/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1155.webp",
+   "example": "It is a familiar, and quintessentially Japanese ritual.",
+   "exampleZh": "它是个熟悉而又典型的日式仪式。",
+   "mnemonic": "同根词联想：ritualistic（仪式的；固守仪式的；惯例的）、ritually（仪式上地；依据仪式上地）、rite（仪式；惯例，习俗；典礼）"
+  },
+  {
+   "id": "zj-1156",
+   "packId": "environment-60",
+   "lemma": "etiquette",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 礼仪，礼节",
+   "phonetic": {
+    "uk": "/ˈetɪkət/",
+    "us": "/ˈetɪkət/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1156.webp",
+   "example": "This presented a ticklish etiquette problem.",
+   "exampleZh": "这提出了一个棘手的礼节问题。",
+   "mnemonic": "词根词缀：词源同stick, 小木棍，粘，连。原义为粘贴的小卡片，来自法国路易十四时期，给大臣发一张写上注意事项的小卡片，以提醒需要注意的行为和举止。参照同源词ticket."
+  },
+  {
+   "id": "zj-1157",
+   "packId": "environment-60",
+   "lemma": "belief",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 信念；信仰",
+   "phonetic": {
+    "uk": "/bɪˈliːf/",
+    "us": "/bɪˈliːf/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1157.webp",
+   "example": "Throughout the trial she had clung to the belief that he was innocent.",
+   "exampleZh": "在整个审判中，她都坚持相信他是清白的。",
+   "mnemonic": "词源记忆：该词在13世纪晚期曾写作bileave（宗教信仰，信念），可追溯到西日耳曼语中的ga-laubon（尊重，信任）以及galaub-（亲爱的，尊重的），后者是由用于加强语气的前缀ga-和原始印欧语词根leubh-（关心，渴望…"
+  },
+  {
+   "id": "zj-1158",
+   "packId": "environment-60",
+   "lemma": "soul",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 灵魂；心灵；精神",
+   "phonetic": {
+    "uk": "/səʊl/",
+    "us": "/soʊl/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1158.webp",
+   "example": "A little body often harbours a great soul.",
+   "exampleZh": "伟大的灵魂常寓于矮小的身躯。",
+   "mnemonic": "词源记忆：来自古英语 sawol,灵魂，生命，精气神，来自 Proto-Germanic*saiwalo,灵魂，可能衍生自 Proto-Germanic*saiwaz,湖，海，词源同 sea.日耳曼传说中灵魂来自于湖和海，最终也归宿于…"
+  },
+  {
+   "id": "zj-1159",
+   "packId": "environment-60",
+   "lemma": "spirit",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 精神，心灵",
+   "phonetic": {
+    "uk": "/ˈspɪrɪt/",
+    "us": "/ˈspɪrɪt/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1159.webp",
+   "example": "The human spirit is virtually indestructible.",
+   "exampleZh": "人的精神实际上是不可摧毁的。",
+   "mnemonic": "词根词缀：-spir-呼吸 + -it名词词尾呼吸是生命的表现,spirit就是“生命的气息”,这个词相对肉体而言,指精神、灵魂。"
+  },
+  {
+   "id": "zj-1160",
+   "packId": "environment-60",
+   "lemma": "sacred",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 神圣的；宗教的",
+   "phonetic": {
+    "uk": "/ˈseɪkrɪd/",
+    "us": "/ˈseɪkrɪd/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1160.webp",
+   "example": "The eagle is the animal most sacred to the Native Americans.",
+   "exampleZh": "鹰是印第安人眼中最为神圣的动物。",
+   "mnemonic": "词根词缀：-sacr-神圣的 + -ed"
+  },
+  {
+   "id": "zj-1161",
+   "packId": "environment-60",
+   "lemma": "hallowed",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 神圣的；受尊崇的",
+   "phonetic": {
+    "uk": "/ˈhæləʊd/",
+    "us": "/ˈhæloʊd/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1161.webp",
+   "example": "“Our Father in heaven, hallowed by your name ….",
+   "exampleZh": "“我们在天上的父，愿人都尊你的名为圣...”",
+   "mnemonic": "词根词缀：来自古英语halig,神圣的，词源同holy."
+  },
+  {
+   "id": "zj-1162",
+   "packId": "environment-60",
+   "lemma": "holy",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 神圣的；圣洁的，虔诚的",
+   "phonetic": {
+    "uk": "/ˈhəʊli/",
+    "us": "/ˈhoʊli/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1162.webp",
+   "example": "In him our hearts rejoice, for we trust in his holy name.",
+   "exampleZh": "我们的心必靠他欢喜，因为我们倚靠他的圣名。",
+   "mnemonic": "词源记忆：该词源于古英语中的halig（神圣的），可追溯到原始日耳曼语中的hailaga-，后者来源于原始印欧语中的kailo-（完整的，安然无恙的）…"
+  },
+  {
+   "id": "zj-1163",
+   "packId": "environment-60",
+   "lemma": "Pope",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 教皇",
+   "phonetic": {
+    "uk": "/pəʊp/",
+    "us": "/poʊp/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1163.webp",
+   "example": "There is but one pope at a time in Christendom.",
+   "exampleZh": "在基督教世界里，只有一个教皇。",
+   "mnemonic": "词根词缀：来自古英语papa,来自拉丁语papa,教皇，来自希腊语papas,父亲，家长，主教，词源同papa,father."
+  },
+  {
+   "id": "zj-1164",
+   "packId": "environment-60",
+   "lemma": "bishop",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 主教",
+   "phonetic": {
+    "uk": "/ˈbɪʃəp/",
+    "us": "/ˈbɪʃəp/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1164.webp",
+   "example": "The bishop preached to a crowd of several hundred local people.",
+   "exampleZh": "主教向一群几百名当地人布道。",
+   "mnemonic": "词根词缀：来自拉丁词episcopus. 前缀epi-, 在...上，词根scope, 看，同spect, 字母p,c置换。指宗教的监督者，监管者。"
+  },
+  {
+   "id": "zj-1165",
+   "packId": "environment-60",
+   "lemma": "missionary",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 传教士",
+   "phonetic": {
+    "uk": "/ˈmɪʃən(ə)ri/",
+    "us": "/ˈmɪʃəneri/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1165.webp",
+   "example": "My mother would still like me to be a missionary in Africa.",
+   "exampleZh": "我母亲还是想让我在非洲做一名传教士。",
+   "mnemonic": "词根词缀：-miss-送,派 + -ion名词词尾 + -ary名词词尾"
+  },
+  {
+   "id": "zj-1166",
+   "packId": "environment-60",
+   "lemma": "priest",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 牧师；神父；教士",
+   "phonetic": {
+    "uk": "/priːst/",
+    "us": "/priːst/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1166.webp",
+   "example": "The priest anointed her with oil.",
+   "exampleZh": "神父为她傅油。",
+   "mnemonic": "词根词缀：来自古英语preost,祭司，神父，来自拉丁语presbyter,长者，老人，词源同presbytery."
+  },
+  {
+   "id": "zj-1167",
+   "packId": "environment-60",
+   "lemma": "Bible",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 基督教的《圣经》",
+   "phonetic": {
+    "uk": "/ˈbaɪb(ə)l/",
+    "us": "/ˈbaɪb(ə)l/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1167.webp",
+   "example": "The Bible is one of the most widely read books in the world.",
+   "exampleZh": "《圣经》是世界上读者最多的书之一。",
+   "mnemonic": "词根词缀：词源同paper, 纸，书。"
+  },
+  {
+   "id": "zj-1168",
+   "packId": "environment-60",
+   "lemma": "church",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 教堂",
+   "phonetic": {
+    "uk": "/tʃɜːtʃ/",
+    "us": "/tʃɜːrtʃ/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1168.webp",
+   "example": "The village church dominates the skyline.",
+   "exampleZh": "那座乡村教堂独绝天际。",
+   "mnemonic": "词源记忆：作名词时，该词意为“教堂”“礼拜堂”，最初源自原始印欧语词根keue-（膨胀），进入希腊语后演变成了kyrios（统治者）和kyriake (oikia)、 kyriakon doma（地主的），在原始日耳曼语中又变成了ki…"
+  },
+  {
+   "id": "zj-1169",
+   "packId": "environment-60",
+   "lemma": "cathedral",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 大教堂",
+   "phonetic": {
+    "uk": "/kəˈθiːdrəl/",
+    "us": "/kəˈθiːdrəl/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1169.webp",
+   "example": "The cathedral is the crowning glory of the city.",
+   "exampleZh": "大教堂是这座城市至高无上的骄傲。",
+   "mnemonic": "词源记忆：最初，这个单词是个形容词，之后又进一步形容词化，衍生出各种各样的形式，比如17世纪70年代的cathedraical、17世纪60年代的cathedratic和17世纪60年代的cathedratical，但在之后的演变中形…"
+  },
+  {
+   "id": "zj-1170",
+   "packId": "environment-60",
+   "lemma": "choir",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 唱诗班",
+   "phonetic": {
+    "uk": "/ˈkwaɪə(r)/",
+    "us": "/ˈkwaɪər/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1170.webp",
+   "example": "She sings in the school choir.",
+   "exampleZh": "她是校合唱队的成员。",
+   "mnemonic": "词源记忆：该词在14世纪时写作queor，意为“教堂里唱诗班唱歌的地方”，来自古法语cuer和quer（教堂里的唱经楼，唱诗班），最早可追溯至拉丁语单词chorus（合唱队）…"
+  },
+  {
+   "id": "zj-1171",
+   "packId": "environment-60",
+   "lemma": "monk",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 僧侣",
+   "phonetic": {
+    "uk": "/mʌŋk/",
+    "us": "/mʌŋk/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1171.webp",
+   "example": "Purity is an idea for the yogi or the monk.",
+   "exampleZh": "纯洁是瑜伽士或修道士的观念。",
+   "mnemonic": "词根词缀：来自希腊语monas,单个的，词源同monad,monastery.即单独生活的人，用于指僧侣，修道者，苦修者等。"
+  },
+  {
+   "id": "zj-1172",
+   "packId": "environment-60",
+   "lemma": "temple",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 寺院，庙宇",
+   "phonetic": {
+    "uk": "/ˈtemp(ə)l/",
+    "us": "/ˈtemp(ə)l/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1172.webp",
+   "example": "The temple is one of the glories of ancient Greece.",
+   "exampleZh": "这座庙宇是古希腊的一大骄傲。",
+   "mnemonic": "词源记忆：它源自古法语temple（前额侧面），往前可追溯到通俗拉丁语tempula和拉丁语tempus（前额侧面）的复数形式tempora，更早还可追溯到原始印欧语temp-（伸展）…"
+  },
+  {
+   "id": "zj-1173",
+   "packId": "environment-60",
+   "lemma": "pagoda",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 佛塔",
+   "phonetic": {
+    "uk": "/pəˈɡəʊdə/",
+    "us": "/pəˈɡoʊdə/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1173.webp",
+   "example": "The ancient pagoda is undergoing repairs.",
+   "exampleZh": "那座古塔正在修缮中。",
+   "mnemonic": "词源记忆：可能来自中国古代的八角塔音译，后由欧洲人将该词引入欧洲，或来自波斯语butkada,来自but,神，kada,庙…"
+  },
+  {
+   "id": "zj-1174",
+   "packId": "environment-60",
+   "lemma": "empire",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 帝国",
+   "phonetic": {
+    "uk": "/ˈempaɪə(r)/",
+    "us": "/ˈempaɪər/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1174.webp",
+   "example": "She once ruled over a vast empire.",
+   "exampleZh": "她曾统治过一个幅员辽阔的帝国。",
+   "mnemonic": "词根词缀：em-向内 + pir(-par-)准备 + -e 同源词：prepare, emperor, imperial, imperious, imperative"
+  },
+  {
+   "id": "zj-1175",
+   "packId": "environment-60",
+   "lemma": "imperial",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 帝国的",
+   "phonetic": {
+    "uk": "/ɪmˈpɪəriəl/",
+    "us": "/ɪmˈpɪriəl/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1175.webp",
+   "example": "Imperial Nectar, a hundred-eighty a shot.",
+   "exampleZh": "宫廷玉液酒，一百八一杯~。",
+   "mnemonic": "词根词缀：词源同empire,帝国，帝权。"
+  },
+  {
+   "id": "zj-1176",
+   "packId": "environment-60",
+   "lemma": "royal",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 皇家的；高贵的",
+   "phonetic": {
+    "uk": "/ˈrɔɪəl/",
+    "us": "/ˈrɔɪəl/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1176.webp",
+   "example": "He set a royal crown on her head and made her queen.",
+   "exampleZh": "他将一顶皇冠佩戴在她的头上并让她做了王后。",
+   "mnemonic": "词源记忆：作为形容词时，该词在13世纪中期意为“适合国王的”，来自古法语roial（皇室的，豪华的），再往前可追溯到拉丁语regalis（国王的，豪华的），后者源于rex（国王）一词，最早源自原始印欧语词根reg-（直行，带领，统治）…"
+  },
+  {
+   "id": "zj-1177",
+   "packId": "environment-60",
+   "lemma": "dynasty",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 朝代",
+   "phonetic": {
+    "uk": "/ˈdɪnəsti/",
+    "us": "/ˈdaɪnəsti/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1177.webp",
+   "example": "Zheng He was a Ming dynasty explorer that we Chinese people are proud of.",
+   "exampleZh": "郑和是我们中国人引以为傲的明朝探险家。",
+   "mnemonic": "词根词缀：-dyn-力 + -ast名词词尾,人 + -y名词词尾"
+  },
+  {
+   "id": "zj-1178",
+   "packId": "environment-60",
+   "lemma": "chronology",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 年表，事件发生顺序表；年代学",
+   "phonetic": {
+    "uk": "/krəˈnɒlədʒi/",
+    "us": "/krəˈnɑːlədʒi/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1178.webp",
+   "example": "Historians seem to have confused the chronology of these events.",
+   "exampleZh": "历史学家好像把这些事件发生的年代顺序搞混了。",
+   "mnemonic": "词根词缀：-chron-时间 + -o- + -logy…学科"
+  },
+  {
+   "id": "zj-1179",
+   "packId": "environment-60",
+   "lemma": "emperor",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 皇帝",
+   "phonetic": {
+    "uk": "/ˈempərə(r)/",
+    "us": "/ˈempərər/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1179.webp",
+   "example": "He proclaimed himself emperor.",
+   "exampleZh": "他自封为皇帝。",
+   "mnemonic": "词根词缀：em-, 进入，使。-per, 命令，使准备，词源同prepare. 即使所有人听候命令，听候差遣的人。参照king, 词源同kin, 原指一个家庭或一个氏族的首领。"
+  },
+  {
+   "id": "zj-1180",
+   "packId": "environment-60",
+   "lemma": "king",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 国王",
+   "phonetic": {
+    "uk": "/kɪŋ/",
+    "us": "/kɪŋ/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1180.webp",
+   "example": "It was a title bestowed upon him by the king.",
+   "exampleZh": "那是国王赐给他的头衔。",
+   "mnemonic": "词源记忆：该词具体词源不详，可能与古英语cynn（家族，种族）有关，所以它原指“一族之长”…"
+  },
+  {
+   "id": "zj-1181",
+   "packId": "environment-60",
+   "lemma": "queen",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 王后；女王",
+   "phonetic": {
+    "uk": "/kwiːn/",
+    "us": "/kwiːn/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1181.webp",
+   "example": "Most people think the queen has done a good job over the last 50 years.",
+   "exampleZh": "大多数人认为女王在过去的50年中尽职尽责。",
+   "mnemonic": "词源记忆：这个单词最初的意思是“妻子”，后来在古英语中才被用来特指“国王的妻子”…"
+  },
+  {
+   "id": "zj-1182",
+   "packId": "environment-60",
+   "lemma": "prince",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 王子；亲王",
+   "phonetic": {
+    "uk": "/prɪns/",
+    "us": "/prɪns/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1182.webp",
+   "example": "A prince turns into a frog in this cartoon fairytale.",
+   "exampleZh": "在这部卡通童话片里，一位王子变成了一只青蛙。",
+   "mnemonic": "词源记忆：它在德语里的同源词是fürst，源自古高地德语furist（第一，首要的），这个构词方法很明显是从拉丁语中学习而来…"
+  },
+  {
+   "id": "zj-1183",
+   "packId": "environment-60",
+   "lemma": "princess",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 公主；王妃",
+   "phonetic": {
+    "uk": "/ˌprɪnˈses/",
+    "us": "/ˈprɪnses; ˈprɪnsəs/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1183.webp",
+   "example": "She was like a princess in a fairy tale.",
+   "exampleZh": "她像童话故事里的一位公主。",
+   "mnemonic": "词源记忆：这个词最早出现于14世纪末期，它是英语本源词，或是源自古法语prince（王子，国军）的阴性形式princesse…"
+  },
+  {
+   "id": "zj-1184",
+   "packId": "environment-60",
+   "lemma": "majesty",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 威严，壮观；陛下",
+   "phonetic": {
+    "uk": "/ˈmædʒəsti/",
+    "us": "/ˈmædʒəsti; ˈmædʒɪsti/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1184.webp",
+   "example": "Splendor and majesty are before him; strength and glory are in his sanctuary.",
+   "exampleZh": "尊荣和威严在他前面；力量与荣耀在他圣所里。",
+   "mnemonic": "词根词缀：-magn- → maj大的 + esty"
+  },
+  {
+   "id": "zj-1185",
+   "packId": "environment-60",
+   "lemma": "nobility",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 高尚的品质；贵族",
+   "phonetic": {
+    "uk": "/nəʊˈbɪləti/",
+    "us": "/noʊˈbɪləti/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1185.webp",
+   "example": "She seemed to personify goodness and nobility.",
+   "exampleZh": "她似乎是善良和高贵的化身。",
+   "mnemonic": "词源记忆：来自noble,高贵的…"
+  },
+  {
+   "id": "zj-1186",
+   "packId": "environment-60",
+   "lemma": "lord",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(英国)贵族；[L~] 阁下，大人；[the L~] 上帝",
+   "phonetic": {
+    "uk": "/lɔːd/",
+    "us": "/lɔːrd/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1186.webp",
+   "example": "Give me thy hand, give me thy cheek—lord, I am like to die of very joy!",
+   "exampleZh": "把你的手给我，把你的脸给我——天啊，我简直要乐死了！",
+   "mnemonic": "词根词缀：来自古英语hlafweard,即管面包的人，一家之主，来自hlaf,面包，词源同loaf,weard,看管，词源同ward,guard.对应拉丁语Dominus,主，上帝。后用于敬称。"
+  },
+  {
+   "id": "zj-1187",
+   "packId": "environment-60",
+   "lemma": "knight",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 骑士 v. 封(某人)为爵士",
+   "phonetic": {
+    "uk": "/naɪt/",
+    "us": "/naɪt/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1187.webp",
+   "example": "Father, for my sake, knight him this day.",
+   "exampleZh": "父王，看我的薄面上，今日册封他为骑士吧。",
+   "mnemonic": "词源记忆：作为名词，knight在古英语中写作cniht（男孩，青年人，随从），这个词在日耳曼语种中有许多形近的词，但它的具体来源不详，在中古英语中，该词的复数形式写作knighten…"
+  },
+  {
+   "id": "zj-1188",
+   "packId": "environment-60",
+   "lemma": "guardian",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 保卫者；监护人 adj. 守护的",
+   "phonetic": {
+    "uk": "/ˈɡɑːdiən/",
+    "us": "/ˈɡɑːrdiən/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1188.webp",
+   "example": "A delightful guide was my guardian angel for the first week of the tour.",
+   "exampleZh": "令人愉快的导游是我第一周旅行的守护神。",
+   "mnemonic": "同根词联想：guardedly（被保护着地；防护着地）、guardianship（监护；监护人的责任）"
+  },
+  {
+   "id": "zj-1189",
+   "packId": "environment-60",
+   "lemma": "nostalgia",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 思乡之情；怀旧之情",
+   "phonetic": {
+    "uk": "/nɒˈstældʒə/",
+    "us": "/nəˈstældʒə/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1189.webp",
+   "example": "She is filled with nostalgia for her own college days.",
+   "exampleZh": "她对自己的大学时代充满了怀念之情。",
+   "mnemonic": "词根词缀：来自希腊语nostos,回家，家乡，来自PIE*nes,我们，词源同nostrum,our,us.引申词义我们的家，家园，-algia,疾痛，痛苦，词源同neuralgia,myalgia.引申词义思乡，怀旧。"
+  },
+  {
+   "id": "zj-1190",
+   "packId": "environment-60",
+   "lemma": "homesick",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 思乡的",
+   "phonetic": {
+    "uk": "/ˈhəʊmsɪk/",
+    "us": "/ˈhoʊmsɪk/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1190.webp",
+   "example": "Believe it or not, I am feeling very homesick.",
+   "exampleZh": "信不信由你，我现在非常想家。",
+   "mnemonic": "词源记忆：比喻用法，home,家，sick,病的…"
+  },
+  {
+   "id": "zj-1191",
+   "packId": "environment-60",
+   "lemma": "celebrity",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 名人；名誉",
+   "phonetic": {
+    "uk": "/səˈlebrəti/",
+    "us": "/səˈlebrəti/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1191.webp",
+   "example": "She achieved celebrity status overnight.",
+   "exampleZh": "她一夜之间成为名流。",
+   "mnemonic": "词源记忆：单词celebrity直接源自拉丁语celeber（经常的，人口密集的）的派生名词celibritatem（名气），或经由古法语celebrité（庆祝，庆典）在14世纪末期进入英语…"
+  },
+  {
+   "id": "zj-1192",
+   "packId": "environment-60",
+   "lemma": "status",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 地位，身份",
+   "phonetic": {
+    "uk": "/ˈsteɪtəs/",
+    "us": "/ˈsteɪtəs; ˈstætəs/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1192.webp",
+   "example": "The job brings with it status and a high income.",
+   "exampleZh": "担任这一职务既有显贵的地位又有丰厚的收入。",
+   "mnemonic": "词根词缀：-stat-站立,放置 + us"
+  },
+  {
+   "id": "zj-1193",
+   "packId": "environment-60",
+   "lemma": "background",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 背景；(个人出身、受教育)经历",
+   "phonetic": {
+    "uk": "/ˈbækɡraʊnd/",
+    "us": "/ˈbækɡraʊnd/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1193.webp",
+   "example": "A piano tinkled gently in the background.",
+   "exampleZh": "背景是悠扬的钢琴声。",
+   "mnemonic": "词源记忆：起初，这个单词被应用于戏剧中，意思是“背景”（即放在舞台的后面、用来代表远处的景色）…"
+  },
+  {
+   "id": "zj-1194",
+   "packId": "environment-60",
+   "lemma": "experience",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 经验；(一次)经历，体验",
+   "phonetic": {
+    "uk": "/ɪkˈspɪəriəns/",
+    "us": "/ɪkˈspɪriəns/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1194.webp",
+   "example": "The experience made an indelible impression on me.",
+   "exampleZh": "那次经历使我难以忘怀。",
+   "mnemonic": "词源记忆：作动词使用时，它源自其名词词性，在16世纪30年代意为“试验”“尝试”“通过试验学习”…"
+  },
+  {
+   "id": "zj-1195",
+   "packId": "environment-60",
+   "lemma": "anecdote",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 轶事，奇闻",
+   "phonetic": {
+    "uk": "/ˈænɪkdəʊt/",
+    "us": "/ˈænɪkdoʊt/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1195.webp",
+   "example": "Pete was telling them an anecdote about their mother.",
+   "exampleZh": "皮特正告诉他们一个关于他们母亲的趣闻轶事。",
+   "mnemonic": "词根词缀：前缀an-, 没有。前缀ec-,同ex-, 向外。词根don，给予，见donate, 捐赠，过去分词dot."
+  },
+  {
+   "id": "zj-1196",
+   "packId": "environment-60",
+   "lemma": "accident",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 事故；意外，偶然的事",
+   "phonetic": {
+    "uk": "/ˈæksɪdənt/",
+    "us": "/ˈæksɪdənt; ˈæksədənt/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1196.webp",
+   "example": "I was sorry to hear about your accident.",
+   "exampleZh": "获悉你遇到意外，我很难过。",
+   "mnemonic": "词源记忆：从拉丁语开始，该词的意义便有从“发生的事情”到“意外遭遇”“不测事件”转变的趋势…"
+  },
+  {
+   "id": "zj-1197",
+   "packId": "environment-60",
+   "lemma": "incident",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(尤指不寻常的、重要的或暴力的)事件；(两国间的)冲突",
+   "phonetic": {
+    "uk": "/ˈɪnsɪdənt/",
+    "us": "/ˈɪnsɪdənt; ˈɪnsədənt/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1197.webp",
+   "example": "That incident changed their lives.",
+   "exampleZh": "那次事件改变了他们的生活。",
+   "mnemonic": "词根词缀：in-加强意义 + -cid-降临 + -ent名词词尾"
+  },
+  {
+   "id": "zj-1198",
+   "packId": "environment-60",
+   "lemma": "thrive",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 繁荣，兴旺发达；茁壮生长",
+   "phonetic": {
+    "uk": "/θraɪv/",
+    "us": "/θraɪv/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1198.webp",
+   "example": "They thrive through creative strategies.",
+   "exampleZh": "他们通过创造性策略蓬勃发展。",
+   "mnemonic": "词源记忆：来自中古英语 thriven,繁荣，兴旺，来自 Proto-Germanic*thribana,抓住，使繁盛，来自 PIE*trep, 使满意，使享受，词源同 Terpsichore,古希腊神话中的歌舞女神，字面意思为享受舞…"
+  },
+  {
+   "id": "zj-1199",
+   "packId": "environment-60",
+   "lemma": "prosperity",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 繁荣，兴旺",
+   "phonetic": {
+    "uk": "/prɒˈsperəti/",
+    "us": "/prɑːˈsperəti/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1199.webp",
+   "example": "Our future prosperity depends on economic growth.",
+   "exampleZh": "我们未来的繁荣昌盛依赖经济的发展。",
+   "mnemonic": "词根词缀：pro-前 + -sper-希望 + -ity名词词尾"
+  },
+  {
+   "id": "zj-1200",
+   "packId": "environment-60",
+   "lemma": "setback",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 挫折，阻碍",
+   "phonetic": {
+    "uk": "/ˈsetbæk/",
+    "us": "/ˈsetbæk/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1200.webp",
+   "example": "It is an unexpected setback in her fortunes.",
+   "exampleZh": "这是她好运中的一次意外的挫折。",
+   "mnemonic": "词根词缀：set安置 + back向后"
+  },
+  {
+   "id": "zj-1201",
+   "packId": "environment-60",
+   "lemma": "adversity",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 逆境",
+   "phonetic": {
+    "uk": "/ədˈvɜːsəti/",
+    "us": "/ədˈvɜːrsəti/"
+   },
+   "groupId": "g07",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1201.webp",
+   "example": "Overcome adversity and celebrate success.",
+   "exampleZh": "克服逆境，庆祝成功。",
+   "mnemonic": "词根词缀：ad-朝,向 + -vers-转 + -ity名词词尾 → 转向反面"
+  }
+ ]
 }

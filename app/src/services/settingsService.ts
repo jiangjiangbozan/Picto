@@ -7,6 +7,13 @@ export const DEFAULT_DAILY_NEW_GOAL = 10
 export const DEFAULT_TYPING_GOAL_WPM = 30
 /** 本地文件夹自动备份默认间隔（分钟）；仅在已绑定文件夹且应用打开时生效。 */
 export const DEFAULT_AUTO_SAVE_MINUTES = 5
+/** 打字练习单轮时长上限默认值（分钟），最大 60。 */
+export const DEFAULT_TYPING_DURATION_MINUTES = 30
+export const MAX_TYPING_DURATION_MINUTES = 60
+/** 机考模拟正文默认字号（px），用户可在作答页自由调节。 */
+export const DEFAULT_EXAM_FONT_SIZE = 16
+export const MIN_EXAM_FONT_SIZE = 12
+export const MAX_EXAM_FONT_SIZE = 24
 
 const KEYS = {
   dailyNewGoal: 'dailyNewGoal',
@@ -15,10 +22,28 @@ const KEYS = {
   newCardsPaused: 'newCardsPaused',
   imagesEnabled: 'imagesEnabled',
   typingGoalWpm: 'typingGoalWpm',
+  typingDurationMinutes: 'typingDurationMinutes',
+  typingRacerEnabled: 'typingRacerEnabled',
+  examFontSize: 'examFontSize',
+  autoPlayAudio: 'autoPlayAudio',
+  libraryFolderBinding: 'libraryFolderBinding',
   folderBinding: 'folderBinding',
   autoSaveMinutes: 'autoSaveMinutes',
+  autoMediaSaveMinutes: 'autoMediaSaveMinutes',
   lastAutoSave: 'lastAutoSave',
+  lastAutoMediaSave: 'lastAutoMediaSave',
+  lastManualExport: 'lastManualExport',
+  lastMediaExportAt: 'lastMediaExportAt',
+  onboarded: 'onboarded',
+  reminderEnabled: 'reminderEnabled',
+  examDate: 'examDate',
+  targetBand: 'targetBand',
 } as const
+
+/** 目标 band 默认 7：六级 441 的底子按 6.5–7 设目标更现实，用户可改。 */
+export const DEFAULT_TARGET_BAND = 7
+export const MIN_TARGET_BAND = 4
+export const MAX_TARGET_BAND = 9
 
 function isString(value: unknown): value is string {
   return typeof value === 'string'
@@ -85,6 +110,65 @@ export const settingsService = {
     await database.settings.put({ key: KEYS.typingGoalWpm, value })
   },
 
+  /** 打字练习单轮时长上限（分钟，1-60）；0/非法值回落默认 30 分钟。 */
+  async getTypingDurationMinutes(): Promise<number> {
+    const row = await database.settings.get(KEYS.typingDurationMinutes)
+    return typeof row?.value === 'number' && row.value > 0 && row.value <= MAX_TYPING_DURATION_MINUTES
+      ? row.value
+      : DEFAULT_TYPING_DURATION_MINUTES
+  },
+
+  async setTypingDurationMinutes(value: number): Promise<void> {
+    await database.settings.put({ key: KEYS.typingDurationMinutes, value })
+  },
+
+  /** 打字竞速模式（配速员在后方实时追赶）；默认开启。 */
+  async getTypingRacerEnabled(): Promise<boolean> {
+    const row = await database.settings.get(KEYS.typingRacerEnabled)
+    return row?.value !== false
+  },
+
+  async setTypingRacerEnabled(enabled: boolean): Promise<void> {
+    await database.settings.put({ key: KEYS.typingRacerEnabled, value: enabled })
+  },
+
+  /** 机考正文号（12–24px）；非法值回落默认 16px。 */
+  async getExamFontSize(): Promise<number> {
+    const row = await database.settings.get(KEYS.examFontSize)
+    return typeof row?.value === 'number' && row.value >= MIN_EXAM_FONT_SIZE && row.value <= MAX_EXAM_FONT_SIZE
+      ? row.value
+      : DEFAULT_EXAM_FONT_SIZE
+  },
+
+  async setExamFontSize(value: number): Promise<void> {
+    const bounded = Math.min(MAX_EXAM_FONT_SIZE, Math.max(MIN_EXAM_FONT_SIZE, Math.round(value)))
+    await database.settings.put({ key: KEYS.examFontSize, value: bounded })
+  },
+
+  /** 学习卡片自动播放发音；默认开启，可在设置页关闭。 */
+  async getAutoPlayAudio(): Promise<boolean> {
+    const row = await database.settings.get(KEYS.autoPlayAudio)
+    return row?.value !== false
+  },
+
+  async setAutoPlayAudio(enabled: boolean): Promise<void> {
+    await database.settings.put({ key: KEYS.autoPlayAudio, value: enabled })
+  },
+
+  /** 绑定的资料文件夹句柄（资料库自动同步用，与备份文件夹分开存放）。 */
+  async getLibraryFolderBinding(): Promise<FileSystemDirectoryHandle | undefined> {
+    const row = await database.settings.get(KEYS.libraryFolderBinding)
+    return row?.value instanceof FileSystemDirectoryHandle ? row.value : undefined
+  },
+
+  async setLibraryFolderBinding(handle: FileSystemDirectoryHandle): Promise<void> {
+    await database.settings.put({ key: KEYS.libraryFolderBinding, value: handle })
+  },
+
+  async clearLibraryFolderBinding(): Promise<void> {
+    await database.settings.delete(KEYS.libraryFolderBinding)
+  },
+
   /** 自动备份间隔（分钟）；0 = 关闭。负值或非法值回落默认值。 */
   async getAutoSaveMinutes(): Promise<number> {
     const row = await database.settings.get(KEYS.autoSaveMinutes)
@@ -93,6 +177,16 @@ export const settingsService = {
 
   async setAutoSaveMinutes(value: number): Promise<void> {
     await database.settings.put({ key: KEYS.autoSaveMinutes, value })
+  },
+
+  /** 媒体自动备份间隔（分钟）；默认 0 = 关闭，避免大包悄悄写满磁盘。 */
+  async getAutoMediaSaveMinutes(): Promise<number> {
+    const row = await database.settings.get(KEYS.autoMediaSaveMinutes)
+    return typeof row?.value === 'number' && row.value >= 0 ? row.value : 0
+  },
+
+  async setAutoMediaSaveMinutes(value: number): Promise<void> {
+    await database.settings.put({ key: KEYS.autoMediaSaveMinutes, value })
   },
 
   /** 绑定的本地文件夹句柄（File System Access API）；句柄可结构化克隆进 IndexedDB。 */
@@ -120,5 +214,85 @@ export const settingsService = {
 
   async setLastAutoSave(result: { at: number; status: 'ok' | 'error' | 'permission'; detail?: string }): Promise<void> {
     await database.settings.put({ key: KEYS.lastAutoSave, value: result })
+  },
+
+  async getLastAutoMediaSave(): Promise<{ at: number; status: 'ok' | 'error' | 'permission'; detail?: string } | undefined> {
+    const row = await database.settings.get(KEYS.lastAutoMediaSave)
+    if (typeof row?.value !== 'object' || row.value === null) return undefined
+    const value = row.value as { at?: unknown; status?: unknown; detail?: unknown }
+    if (typeof value.at !== 'number') return undefined
+    if (value.status !== 'ok' && value.status !== 'error' && value.status !== 'permission') return undefined
+    return { at: value.at, status: value.status, detail: typeof value.detail === 'string' ? value.detail : undefined }
+  },
+
+  async setLastAutoMediaSave(result: { at: number; status: 'ok' | 'error' | 'permission'; detail?: string }): Promise<void> {
+    await database.settings.put({ key: KEYS.lastAutoMediaSave, value: result })
+  },
+
+  /** 最近一次手动导出 JSON 备份的时刻；用于备份健康判定（与自动保存取较新者）。 */
+  async getLastManualExport(): Promise<number | undefined> {
+    const row = await database.settings.get(KEYS.lastManualExport)
+    return typeof row?.value === 'number' && row.value > 0 ? row.value : undefined
+  },
+
+  async setLastManualExport(at: number): Promise<void> {
+    await database.settings.put({ key: KEYS.lastManualExport, value: at })
+  },
+
+  /** 最近一次媒体备份包导出时刻；备份健康据此提示「录音换机不可恢复」风险。 */
+  async getLastMediaExport(): Promise<number | undefined> {
+    const row = await database.settings.get(KEYS.lastMediaExportAt)
+    return typeof row?.value === 'number' && row.value > 0 ? row.value : undefined
+  },
+
+  async setLastMediaExport(at: number): Promise<void> {
+    await database.settings.put({ key: KEYS.lastMediaExportAt, value: at })
+  },
+
+  /** 新手引导是否已展示过（P2）：展示过（含跳过）就不再打扰。 */
+  async getOnboarded(): Promise<boolean> {
+    const row = await database.settings.get(KEYS.onboarded)
+    return row?.value === true
+  },
+
+  /** 到期提醒开关（本地 Notification，默认关）。 */
+  async getReminderEnabled(): Promise<boolean> {
+    const row = await database.settings.get(KEYS.reminderEnabled)
+    return row?.value === true
+  },
+
+  async setReminderEnabled(enabled: boolean): Promise<void> {
+    await database.settings.put({ key: KEYS.reminderEnabled, value: enabled })
+  },
+
+  async setOnboarded(): Promise<void> {
+    await database.settings.put({ key: KEYS.onboarded, value: true })
+  },
+
+  /** 考试日期（'YYYY-MM-DD'，业务时区）；未设置返回 undefined，首页据此决定是否展示倒计时。 */
+  async getExamDate(): Promise<string | undefined> {
+    const row = await database.settings.get(KEYS.examDate)
+    return isString(row?.value) && /^\d{4}-\d{2}-\d{2}$/.test(row.value) ? row.value : undefined
+  },
+
+  async setExamDate(date: string | undefined): Promise<void> {
+    if (date === undefined) {
+      await database.settings.delete(KEYS.examDate)
+      return
+    }
+    await database.settings.put({ key: KEYS.examDate, value: date })
+  },
+
+  /** 目标 band：超出 4–9 或非 0.5 倍数视为非法，回落默认值。 */
+  async getTargetBand(): Promise<number> {
+    const row = await database.settings.get(KEYS.targetBand)
+    const value = row?.value
+    if (typeof value !== 'number') return DEFAULT_TARGET_BAND
+    if (value < MIN_TARGET_BAND || value > MAX_TARGET_BAND) return DEFAULT_TARGET_BAND
+    return Math.round(value * 2) / 2
+  },
+
+  async setTargetBand(value: number): Promise<void> {
+    await database.settings.put({ key: KEYS.targetBand, value: Math.round(value * 2) / 2 })
   },
 }

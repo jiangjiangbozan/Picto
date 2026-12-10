@@ -2,16 +2,19 @@
 // 用 fake-indexeddb 提供真实 IndexedDB 实现，验证索引命中、事务原子性与防重；
 // 这不是 mock 边界冒充覆盖：Dexie 本身是真实依赖，仅替换底层 IndexedDB 运行时。
 import 'fake-indexeddb/auto'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import Dexie from 'dexie'
 import { DAY_MS, createNewCard } from '@/core/srs'
 import { database } from '@/db/database'
-import { getPack } from '@/packs/environment-60'
+import { ensurePack, getPack } from '@/packs/environment-60'
 import { bootstrapPack } from '@/services/packService'
 import { settingsService } from '@/services/settingsService'
 import { studyService } from '@/services/studyService'
 
 const NOW = 1_700_000_000_000
+
+// 词包按需加载（D44）：涉及词包查询的用例统一先加载词包（不碰 IndexedDB，与数据库夹具互不影响）。
+beforeAll(() => ensurePack())
 
 beforeEach(async () => {
   await database.delete()
@@ -108,6 +111,12 @@ describe('评分事务', () => {
 })
 
 describe('挂起卡片人工处理（PRD 5.3 孤立卡片）', () => {
+  // 词库替换后旧词条（es-*）已不存在，重新关联的目标必须取自当前词包，才能被服务端 getEntry 校验放行。
+  let REAL_ENTRY_ID = ''
+  beforeAll(() => {
+    REAL_ENTRY_ID = getPack().entries[0]!.id
+  })
+
   async function seedSuspended(): Promise<void> {
     await database.cards.put({ ...createNewCard('es-001', NOW), state: 'suspended' })
     await database.cards.put({ ...createNewCard('not-in-pack', NOW), state: 'suspended' })
@@ -115,10 +124,10 @@ describe('挂起卡片人工处理（PRD 5.3 孤立卡片）', () => {
 
   it('重新关联：旧卡删除、为新词条建新卡，SRS 历史不迁移', async () => {
     await seedSuspended()
-    await studyService.reassociateSuspendedCard('not-in-pack', 'es-002')
+    await studyService.reassociateSuspendedCard('not-in-pack', REAL_ENTRY_ID)
 
     expect(await database.cards.get('not-in-pack')).toBeUndefined()
-    const card = await database.cards.get('es-002')
+    const card = await database.cards.get(REAL_ENTRY_ID)
     expect(card?.state).toBe('new')
     expect(card?.reps).toBe(0)
     expect(card?.dueAt).toBe(0)

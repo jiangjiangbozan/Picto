@@ -1,12 +1,16 @@
 // 备份导出/校验/恢复/清空的往返测试（PRD 9.2）。
 // fake-indexeddb 提供真实 IndexedDB 运行时，Dexie 为真实依赖。
 import 'fake-indexeddb/auto'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { createNewCard } from '@/core/srs'
 import { database } from '@/db/database'
-import { backupService, CURRENT_SCHEMA_VERSION } from '@/services/backupService'
+import { ensurePack } from '@/packs/environment-60'
+import { backupService, BACKUP_TABLE_COUNT, CURRENT_SCHEMA_VERSION } from '@/services/backupService'
 
 const NOW = 1_700_000_000_000
+
+// 词包按需加载（D44）：导出会读取词包版本号，用例前先加载词包（不碰 IndexedDB）。
+beforeAll(() => ensurePack())
 
 beforeEach(async () => {
   await database.delete()
@@ -51,12 +55,13 @@ async function seed(): Promise<void> {
 }
 
 describe('备份导出', () => {
-  it('导出包含八张表、schema 版本与导出时间戳', async () => {
+  it('导出包含全部非媒体表、schema 版本与导出时间戳', async () => {
     await seed()
     const payload = await backupService.exportAll()
     expect(payload.format).toBe('picto-backup')
     expect(payload.schemaVersion).toBe(CURRENT_SCHEMA_VERSION)
     expect(payload.exportedAt).toBeGreaterThan(0)
+    expect(Object.keys(payload.data)).toHaveLength(BACKUP_TABLE_COUNT)
     expect(payload.data.cards).toHaveLength(2)
     expect(payload.data.sessions).toHaveLength(1)
     expect(payload.data.settings).toHaveLength(1)

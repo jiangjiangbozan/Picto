@@ -1,109 +1,1282 @@
 {
-  "group": {
-    "id": "g08",
-    "title": "科技与信息",
-    "description": "创新、计算、网络与数据安全"
+ "group": {
+  "id": "g08",
+  "title": "Chapter 8 语言演化",
+  "description": "共 67 词"
+ },
+ "entries": [
+  {
+   "id": "zj-1202",
+   "packId": "environment-60",
+   "lemma": "language",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.语言",
+   "phonetic": {
+    "uk": "/ˈlæŋɡwɪdʒ/",
+    "us": "/ˈlæŋɡwɪdʒ/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1202.webp",
+   "example": "Few writers approach his richness of language.",
+   "exampleZh": "他语言之丰富很少有作家能望其项背。",
+   "mnemonic": "词源记忆：语言的产生离不开舌头，英语和拉丁语表示“舌头”的单词分别是tongue和lingua，它们的比喻义也都可以表示“语言”…"
   },
-  "entries": [
-    { "id": "ie-0101", "packId": "environment-60", "lemma": "innovation", "variants": [], "pos": "n.", "meaningZh": "创新", "phonetic": { "uk": "/ˌɪnəˈveɪʃən/" }, "example": "Innovation drives economic growth.", "exampleZh": "创新推动经济增长。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0102", "packId": "environment-60", "lemma": "technology", "variants": [], "pos": "n.", "meaningZh": "技术", "phonetic": { "uk": "/tekˈnɒlədʒi/" }, "example": "Technology has transformed how we work.", "exampleZh": "技术改变了我们的工作方式。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0103", "packId": "environment-60", "lemma": "digital", "variants": [], "pos": "adj.", "meaningZh": "数字的", "phonetic": { "uk": "/ˈdɪdʒɪtl/" }, "example": "Digital tools make learning more flexible.", "exampleZh": "数字工具让学习更灵活。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0104", "packId": "environment-60", "lemma": "artificial", "variants": [], "pos": "adj.", "meaningZh": "人工的", "phonetic": { "uk": "/ˌɑːtɪˈfɪʃəl/" }, "example": "Artificial intelligence is reshaping industries.", "exampleZh": "人工智能正在重塑各个行业。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0105", "packId": "environment-60", "lemma": "algorithm", "variants": [], "pos": "n.", "meaningZh": "算法", "phonetic": { "uk": "/ˈælɡərɪðəm/" }, "example": "The algorithm recommends videos you may like.", "exampleZh": "算法推荐你可能喜欢的视频。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0106", "packId": "environment-60", "lemma": "automation", "variants": [], "pos": "n.", "meaningZh": "自动化", "phonetic": { "uk": "/ˌɔːtəˈmeɪʃən/" }, "example": "Automation reduces repetitive manual work.", "exampleZh": "自动化减少了重复性手工劳动。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0107", "packId": "environment-60", "lemma": "device", "variants": [], "pos": "n.", "meaningZh": "设备", "phonetic": { "uk": "/dɪˈvaɪs/" }, "example": "The device tracks your daily activity.", "exampleZh": "这款设备记录你的日常活动。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0108", "packId": "environment-60", "lemma": "gadget", "variants": [], "pos": "n.", "meaningZh": "小装置", "phonetic": { "uk": "/ˈɡædʒɪt/" }, "example": "The store sells clever kitchen gadgets.", "exampleZh": "这家店出售精巧的厨房小工具。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0109", "packId": "environment-60", "lemma": "breakthrough", "variants": [], "pos": "n.", "meaningZh": "突破", "phonetic": { "uk": "/ˈbreɪkθruː/" }, "example": "The team announced a major breakthrough.", "exampleZh": "团队宣布了一项重大突破。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0110", "packId": "environment-60", "lemma": "cutting-edge", "variants": [], "pos": "adj.", "meaningZh": "前沿的", "phonetic": { "uk": "/ˌkʌtɪŋˈedʒ/" }, "example": "The lab uses cutting-edge equipment.", "exampleZh": "实验室使用前沿设备。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0111", "packId": "environment-60", "lemma": "obsolete", "variants": [], "pos": "adj.", "meaningZh": "过时的", "phonetic": { "uk": "/ˈɒbsəliːt/" }, "example": "Old phones quickly become obsolete.", "exampleZh": "旧手机很快就会过时。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0112", "packId": "environment-60", "lemma": "upgrade", "variants": [], "pos": "v.", "meaningZh": "升级", "phonetic": { "uk": "/ʌpˈɡreɪd/" }, "example": "You should upgrade the software regularly.", "exampleZh": "你应该定期升级软件。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0113", "packId": "environment-60", "lemma": "software", "variants": [], "pos": "n.", "meaningZh": "软件", "phonetic": { "uk": "/ˈsɒftweə/" }, "example": "The software runs on any modern computer.", "exampleZh": "该软件可在任何现代电脑上运行。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0114", "packId": "environment-60", "lemma": "hardware", "variants": [], "pos": "n.", "meaningZh": "硬件", "phonetic": { "uk": "/ˈhɑːdweə/" }, "example": "Hardware failures are hard to predict.", "exampleZh": "硬件故障难以预测。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0115", "packId": "environment-60", "lemma": "network", "variants": [], "pos": "n.", "meaningZh": "网络", "phonetic": { "uk": "/ˈnetwɜːk/" }, "example": "The network connects offices worldwide.", "exampleZh": "该网络连接着全球的办公室。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0116", "packId": "environment-60", "lemma": "database", "variants": [], "pos": "n.", "meaningZh": "数据库", "phonetic": { "uk": "/ˈdeɪtəbeɪs/" }, "example": "The database stores millions of records.", "exampleZh": "数据库存储了数百万条记录。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0117", "packId": "environment-60", "lemma": "encryption", "variants": [], "pos": "n.", "meaningZh": "加密", "phonetic": { "uk": "/ɪnˈkrɪpʃən/" }, "example": "Encryption protects sensitive information.", "exampleZh": "加密保护敏感信息。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0118", "packId": "environment-60", "lemma": "cyber", "variants": [], "pos": "adj.", "meaningZh": "网络的", "phonetic": { "uk": "/ˈsaɪbə/" }, "example": "Cyber attacks target both firms and users.", "exampleZh": "网络攻击同时针对企业和用户。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0119", "packId": "environment-60", "lemma": "surveillance", "variants": [], "pos": "n.", "meaningZh": "监控", "phonetic": { "uk": "/səˈveɪləns/" }, "example": "Public surveillance raises privacy concerns.", "exampleZh": "公共监控引发隐私担忧。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0120", "packId": "environment-60", "lemma": "virtual", "variants": [], "pos": "adj.", "meaningZh": "虚拟的", "phonetic": { "uk": "/ˈvɜːtʃuəl/" }, "example": "Students attended a virtual classroom.", "exampleZh": "学生们进入了虚拟课堂。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0121", "packId": "environment-60", "lemma": "robotics", "variants": [], "pos": "n.", "meaningZh": "机器人技术", "phonetic": { "uk": "/rəʊˈbɒtɪks/" }, "example": "Robotics is used in modern manufacturing.", "exampleZh": "机器人技术应用于现代制造业。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0122", "packId": "environment-60", "lemma": "satellite", "variants": [], "pos": "n.", "meaningZh": "卫星", "phonetic": { "uk": "/ˈsætəlaɪt/" }, "example": "The satellite monitors weather patterns.", "exampleZh": "这颗卫星监测天气模式。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0123", "packId": "environment-60", "lemma": "telecommunications", "variants": [], "pos": "n.", "meaningZh": "电信", "phonetic": { "uk": "/ˌtelikəˌmjuːnɪˈkeɪʃənz/" }, "example": "Telecommunications keep remote teams connected.", "exampleZh": "电信让远程团队保持联络。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0124", "packId": "environment-60", "lemma": "wireless", "variants": [], "pos": "adj.", "meaningZh": "无线的", "phonetic": { "uk": "/ˈwaɪələs/" }, "example": "Wireless charging is increasingly common.", "exampleZh": "无线充电越来越普及。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0125", "packId": "environment-60", "lemma": "broadband", "variants": [], "pos": "n.", "meaningZh": "宽带", "phonetic": { "uk": "/ˈbrɔːdbænd/" }, "example": "Rural areas still lack fast broadband.", "exampleZh": "农村地区仍然缺少高速宽带。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0126", "packId": "environment-60", "lemma": "browsing", "variants": [], "pos": "n.", "meaningZh": "浏览", "phonetic": { "uk": "/ˈbraʊzɪŋ/" }, "example": "Browsing news online saves paper.", "exampleZh": "在线阅读新闻节省纸张。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0127", "packId": "environment-60", "lemma": "download", "variants": [], "pos": "v.", "meaningZh": "下载", "phonetic": { "uk": "/ˌdaʊnˈləʊd/" }, "example": "You can download the report as a PDF.", "exampleZh": "你可以把报告下载为 PDF。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0128", "packId": "environment-60", "lemma": "upload", "variants": [], "pos": "v.", "meaningZh": "上传", "phonetic": { "uk": "/ˌʌpˈləʊd/" }, "example": "Upload your essay before midnight.", "exampleZh": "午夜前上传你的论文。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0129", "packId": "environment-60", "lemma": "interface", "variants": [], "pos": "n.", "meaningZh": "界面；接口", "phonetic": { "uk": "/ˈɪntəfeɪs/" }, "example": "The new interface is simple to use.", "exampleZh": "新界面使用简单。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0130", "packId": "environment-60", "lemma": "prototype", "variants": [], "pos": "n.", "meaningZh": "原型", "phonetic": { "uk": "/ˈprəʊtətaɪp/" }, "example": "The prototype was tested by real users.", "exampleZh": "原型经过了真实用户测试。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0131", "packId": "environment-60", "lemma": "patent", "variants": [], "pos": "n.", "meaningZh": "专利", "phonetic": { "uk": "/ˈpætnt/" }, "example": "The company filed a patent for the design.", "exampleZh": "公司为该设计申请了专利。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0132", "packId": "environment-60", "lemma": "invention", "variants": [], "pos": "n.", "meaningZh": "发明", "phonetic": { "uk": "/ɪnˈvenʃən/" }, "example": "The printing press was a world-changing invention.", "exampleZh": "印刷机是改变世界的发明。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0133", "packId": "environment-60", "lemma": "discovery", "variants": [], "pos": "n.", "meaningZh": "发现", "phonetic": { "uk": "/dɪˈskʌvəri/" }, "example": "The discovery changed scientific thinking.", "exampleZh": "这一发现改变了科学思维。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0134", "packId": "environment-60", "lemma": "experiment", "variants": [], "pos": "n.", "meaningZh": "实验", "phonetic": { "uk": "/ɪkˈsperɪmənt/" }, "example": "The experiment was repeated three times.", "exampleZh": "实验重复了三次。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0135", "packId": "environment-60", "lemma": "research", "variants": [], "pos": "n.", "meaningZh": "研究", "phonetic": { "uk": "/rɪˈsɜːtʃ/" }, "example": "The research involved a long survey.", "exampleZh": "这项研究包含一次长期调查。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0136", "packId": "environment-60", "lemma": "analysis", "variants": [], "pos": "n.", "meaningZh": "分析", "phonetic": { "uk": "/əˈnæləsɪs/" }, "example": "Data analysis revealed a clear pattern.", "exampleZh": "数据分析揭示了一个清晰的规律。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0137", "packId": "environment-60", "lemma": "mechanism", "variants": [], "pos": "n.", "meaningZh": "机制", "phonetic": { "uk": "/ˈmekənɪzəm/" }, "example": "Scientists studied the mechanism of memory.", "exampleZh": "科学家研究了记忆的机制。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0138", "packId": "environment-60", "lemma": "efficiency", "variants": [], "pos": "n.", "meaningZh": "效率", "phonetic": { "uk": "/ɪˈfɪʃənsi/" }, "example": "New machines improve factory efficiency.", "exampleZh": "新机器提高了工厂效率。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0139", "packId": "environment-60", "lemma": "productivity", "variants": [], "pos": "n.", "meaningZh": "生产力", "phonetic": { "uk": "/ˌprɒdʌkˈtɪvəti/" }, "example": "Remote work can raise productivity.", "exampleZh": "远程工作可以提升生产力。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0140", "packId": "environment-60", "lemma": "application", "variants": [], "pos": "n.", "meaningZh": "应用；申请", "phonetic": { "uk": "/ˌæplɪˈkeɪʃən/" }, "example": "The application works offline.", "exampleZh": "这个应用可以离线使用。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0141", "packId": "environment-60", "lemma": "platform", "variants": [], "pos": "n.", "meaningZh": "平台", "phonetic": { "uk": "/ˈplætfɔːm/" }, "example": "The platform hosts thousands of courses.", "exampleZh": "该平台承载了数千门课程。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0142", "packId": "environment-60", "lemma": "system", "variants": [], "pos": "n.", "meaningZh": "系统", "phonetic": { "uk": "/ˈsɪstəm/" }, "example": "The system alerts users to unusual activity.", "exampleZh": "系统会提醒用户异常活动。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0143", "packId": "environment-60", "lemma": "component", "variants": [], "pos": "n.", "meaningZh": "部件；组成部分", "phonetic": { "uk": "/kəmˈpəʊnənt/" }, "example": "Every component must pass quality checks.", "exampleZh": "每个部件都必须通过质量检验。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0144", "packId": "environment-60", "lemma": "module", "variants": [], "pos": "n.", "meaningZh": "模块", "phonetic": { "uk": "/ˈmɒdjuːl/" }, "example": "The course is divided into ten modules.", "exampleZh": "课程分为十个模块。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0145", "packId": "environment-60", "lemma": "function", "variants": [], "pos": "n.", "meaningZh": "功能", "phonetic": { "uk": "/ˈfʌŋkʃən/" }, "example": "Each button has a specific function.", "exampleZh": "每个按钮都有特定功能。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0146", "packId": "environment-60", "lemma": "performance", "variants": [], "pos": "n.", "meaningZh": "性能；表现", "phonetic": { "uk": "/pəˈfɔːməns/" }, "example": "The update greatly improved performance.", "exampleZh": "这次更新大幅提升了性能。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0147", "packId": "environment-60", "lemma": "capacity", "variants": [], "pos": "n.", "meaningZh": "容量；能力", "phonetic": { "uk": "/kəˈpæsəti/" }, "example": "The drive has one terabyte of capacity.", "exampleZh": "这个硬盘有一太字节容量。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0148", "packId": "environment-60", "lemma": "storage", "variants": [], "pos": "n.", "meaningZh": "存储", "phonetic": { "uk": "/ˈstɔːrɪdʒ/" }, "example": "Cloud storage keeps files accessible anywhere.", "exampleZh": "云存储让文件随处可访问。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0149", "packId": "environment-60", "lemma": "processor", "variants": [], "pos": "n.", "meaningZh": "处理器", "phonetic": { "uk": "/ˈprəʊsesə/" }, "example": "A faster processor shortens waiting time.", "exampleZh": "更快的处理器缩短等待时间。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0150", "packId": "environment-60", "lemma": "chip", "variants": [], "pos": "n.", "meaningZh": "芯片", "phonetic": { "uk": "/tʃɪp/" }, "example": "The chip is used in millions of phones.", "exampleZh": "这款芯片被用于数百万部手机。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0151", "packId": "environment-60", "lemma": "battery", "variants": [], "pos": "n.", "meaningZh": "电池", "phonetic": { "uk": "/ˈbætəri/" }, "example": "The battery lasts a full day.", "exampleZh": "电池续航一整天。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0152", "packId": "environment-60", "lemma": "screen", "variants": [], "pos": "n.", "meaningZh": "屏幕", "phonetic": { "uk": "/skriːn/" }, "example": "Staring at screens can strain the eyes.", "exampleZh": "长时间盯着屏幕会眼疲劳。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0153", "packId": "environment-60", "lemma": "sensor", "variants": [], "pos": "n.", "meaningZh": "传感器", "phonetic": { "uk": "/ˈsensə/" }, "example": "The sensor detects motion automatically.", "exampleZh": "传感器自动检测运动。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0154", "packId": "environment-60", "lemma": "camera", "variants": [], "pos": "n.", "meaningZh": "摄像头；相机", "phonetic": { "uk": "/ˈkæmərə/" }, "example": "The camera captures sharp images at night.", "exampleZh": "这款相机在夜间也能拍出清晰照片。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0155", "packId": "environment-60", "lemma": "signal", "variants": [], "pos": "n.", "meaningZh": "信号", "phonetic": { "uk": "/ˈsɪɡnəl/" }, "example": "The phone lost its signal in the tunnel.", "exampleZh": "手机在隧道里失去了信号。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0156", "packId": "environment-60", "lemma": "transmission", "variants": [], "pos": "n.", "meaningZh": "传输", "phonetic": { "uk": "/trænzˈmɪʃən/" }, "example": "The system allows instant data transmission.", "exampleZh": "该系统支持即时数据传输。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0157", "packId": "environment-60", "lemma": "bandwidth", "variants": [], "pos": "n.", "meaningZh": "带宽", "phonetic": { "uk": "/ˈbændwɪdθ/" }, "example": "Video calls consume a lot of bandwidth.", "exampleZh": "视频通话消耗大量带宽。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0158", "packId": "environment-60", "lemma": "server", "variants": [], "pos": "n.", "meaningZh": "服务器", "phonetic": { "uk": "/ˈsɜːvə/" }, "example": "The server went down during the sale.", "exampleZh": "促销期间服务器宕机了。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0159", "packId": "environment-60", "lemma": "cloud", "variants": [], "pos": "n.", "meaningZh": "云（计算）", "phonetic": { "uk": "/klaʊd/" }, "example": "The company moved its data to the cloud.", "exampleZh": "公司把数据迁移到了云端。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0160", "packId": "environment-60", "lemma": "security", "variants": [], "pos": "n.", "meaningZh": "安全（性）", "phonetic": { "uk": "/sɪˈkjʊərəti/" }, "example": "Security updates are released every month.", "exampleZh": "每月都会发布安全更新。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0161", "packId": "environment-60", "lemma": "privacy", "variants": [], "pos": "n.", "meaningZh": "隐私", "phonetic": { "uk": "/ˈprɪvəsi/" }, "example": "Users worry about online privacy.", "exampleZh": "用户担心网络隐私。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0162", "packId": "environment-60", "lemma": "authentication", "variants": [], "pos": "n.", "meaningZh": "认证", "phonetic": { "uk": "/ɔːˌθentɪˈkeɪʃən/" }, "example": "Two-factor authentication adds protection.", "exampleZh": "双重认证增加了保护。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0163", "packId": "environment-60", "lemma": "password", "variants": [], "pos": "n.", "meaningZh": "密码", "phonetic": { "uk": "/ˈpɑːswɜːd/" }, "example": "Use a strong password for each account.", "exampleZh": "每个账户都要用强密码。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0164", "packId": "environment-60", "lemma": "hacker", "variants": [], "pos": "n.", "meaningZh": "黑客", "phonetic": { "uk": "/ˈhækə/" }, "example": "Hackers stole millions of passwords.", "exampleZh": "黑客盗取了数百万个密码。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0165", "packId": "environment-60", "lemma": "malware", "variants": [], "pos": "n.", "meaningZh": "恶意软件", "phonetic": { "uk": "/ˈmælweə/" }, "example": "Malware can hide in email attachments.", "exampleZh": "恶意软件可能藏在邮件附件中。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0166", "packId": "environment-60", "lemma": "virus", "variants": [], "pos": "n.", "meaningZh": "病毒", "phonetic": { "uk": "/ˈvaɪərəs/" }, "example": "The virus spread across the office network.", "exampleZh": "病毒在办公室网络中传播。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0167", "packId": "environment-60", "lemma": "firewall", "variants": [], "pos": "n.", "meaningZh": "防火墙", "phonetic": { "uk": "/ˈfaɪəwɔːl/" }, "example": "A firewall blocks suspicious connections.", "exampleZh": "防火墙拦截可疑连接。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0168", "packId": "environment-60", "lemma": "backup", "variants": [], "pos": "n.", "meaningZh": "备份", "phonetic": { "uk": "/ˈbækʌp/" }, "example": "Keep a backup of important files.", "exampleZh": "重要文件要保留备份。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0169", "packId": "environment-60", "lemma": "crash", "variants": [], "pos": "v.", "meaningZh": "崩溃", "phonetic": { "uk": "/kræʃ/" }, "example": "The app crashed during the update.", "exampleZh": "应用在更新过程中崩溃了。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0170", "packId": "environment-60", "lemma": "bug", "variants": [], "pos": "n.", "meaningZh": "缺陷；漏洞", "phonetic": { "uk": "/bʌɡ/" }, "example": "Testers found a bug in the payment page.", "exampleZh": "测试人员在支付页面发现了一个缺陷。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0171", "packId": "environment-60", "lemma": "debugging", "variants": [], "pos": "n.", "meaningZh": "调试", "phonetic": { "uk": "/ˌdiːˈbʌɡɪŋ/" }, "example": "Debugging takes time but prevents errors.", "exampleZh": "调试耗时，但能防止错误。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0172", "packId": "environment-60", "lemma": "programming", "variants": [], "pos": "n.", "meaningZh": "编程", "phonetic": { "uk": "/ˈprəʊɡræmɪŋ/" }, "example": "Programming teaches logical thinking.", "exampleZh": "编程培养逻辑思维。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0173", "packId": "environment-60", "lemma": "code", "variants": [], "pos": "n.", "meaningZh": "代码", "phonetic": { "uk": "/kəʊd/" }, "example": "Good code is easy to read.", "exampleZh": "好的代码易于阅读。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0174", "packId": "environment-60", "lemma": "compiler", "variants": [], "pos": "n.", "meaningZh": "编译器", "phonetic": { "uk": "/kəmˈpaɪlə/" }, "example": "The compiler converts code into instructions.", "exampleZh": "编译器把代码转换为指令。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0175", "packId": "environment-60", "lemma": "runtime", "variants": [], "pos": "n.", "meaningZh": "运行时", "phonetic": { "uk": "/ˈrʌntaɪm/" }, "example": "A runtime error stopped the program.", "exampleZh": "一个运行时错误停止了程序。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0176", "packId": "environment-60", "lemma": "framework", "variants": [], "pos": "n.", "meaningZh": "框架", "phonetic": { "uk": "/ˈfreɪmwɜːk/" }, "example": "The framework speeds up web development.", "exampleZh": "这个框架加快网页开发。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0177", "packId": "environment-60", "lemma": "library", "variants": [], "pos": "n.", "meaningZh": "（代码）库；图书馆", "phonetic": { "uk": "/ˈlaɪbrəri/" }, "example": "The library provides ready-made functions.", "exampleZh": "这个代码库提供了现成的函数。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0178", "packId": "environment-60", "lemma": "open-source", "variants": [], "pos": "adj.", "meaningZh": "开源的", "phonetic": { "uk": "/ˌəʊpənˈsɔːs/" }, "example": "Open-source software is free to modify.", "exampleZh": "开源软件可以自由修改。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0179", "packId": "environment-60", "lemma": "license", "variants": [], "pos": "n.", "meaningZh": "许可（证）", "phonetic": { "uk": "/ˈlaɪsəns/" }, "example": "You need a license to use this tool.", "exampleZh": "使用这个工具需要许可证。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0180", "packId": "environment-60", "lemma": "version", "variants": [], "pos": "n.", "meaningZh": "版本", "phonetic": { "uk": "/ˈvɜːʃən/" }, "example": "The latest version fixes several bugs.", "exampleZh": "最新版本修复了多个缺陷。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0181", "packId": "environment-60", "lemma": "update", "variants": [], "pos": "v.", "meaningZh": "更新", "phonetic": { "uk": "/ˌʌpˈdeɪt/" }, "example": "Update the app to get new features.", "exampleZh": "更新应用以获取新功能。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0182", "packId": "environment-60", "lemma": "install", "variants": [], "pos": "v.", "meaningZh": "安装", "phonetic": { "uk": "/ɪnˈstɔːl/" }, "example": "Install the driver before connecting.", "exampleZh": "连接之前先安装驱动程序。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0183", "packId": "environment-60", "lemma": "configure", "variants": [], "pos": "v.", "meaningZh": "配置", "phonetic": { "uk": "/kənˈfɪɡə/" }, "example": "Configure the settings to your needs.", "exampleZh": "按你的需求配置设置。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0184", "packId": "environment-60", "lemma": "optimize", "variants": [], "pos": "v.", "meaningZh": "优化", "phonetic": { "uk": "/ˈɒptɪmaɪz/" }, "example": "The team optimized the page load time.", "exampleZh": "团队优化了页面加载时间。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0185", "packId": "environment-60", "lemma": "compatible", "variants": [], "pos": "adj.", "meaningZh": "兼容的", "phonetic": { "uk": "/kəmˈpætəbl/" }, "example": "The file is compatible with older versions.", "exampleZh": "该文件与旧版本兼容。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0186", "packId": "environment-60", "lemma": "reliability", "variants": [], "pos": "n.", "meaningZh": "可靠性", "phonetic": { "uk": "/rɪˌlaɪəˈbɪləti/" }, "example": "Reliability matters most in medical devices.", "exampleZh": "医疗设备最看重可靠性。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0187", "packId": "environment-60", "lemma": "durability", "variants": [], "pos": "n.", "meaningZh": "耐用性", "phonetic": { "uk": "/ˌdjʊərəˈbɪləti/" }, "example": "The phone is praised for its durability.", "exampleZh": "这款手机以耐用性著称。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0188", "packId": "environment-60", "lemma": "accuracy", "variants": [], "pos": "n.", "meaningZh": "准确性", "phonetic": { "uk": "/ˈækjərəsi/" }, "example": "The tool measures with high accuracy.", "exampleZh": "这个工具测量准确度很高。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0189", "packId": "environment-60", "lemma": "precision", "variants": [], "pos": "n.", "meaningZh": "精确度", "phonetic": { "uk": "/prɪˈsɪʒən/" }, "example": "The surgery requires great precision.", "exampleZh": "这台手术需要极高的精确度。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0190", "packId": "environment-60", "lemma": "measurement", "variants": [], "pos": "n.", "meaningZh": "测量", "phonetic": { "uk": "/ˈmeʒəmənt/" }, "example": "Accurate measurement is essential in labs.", "exampleZh": "实验室里精确测量必不可少。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0191", "packId": "environment-60", "lemma": "calibration", "variants": [], "pos": "n.", "meaningZh": "校准", "phonetic": { "uk": "/ˌkælɪˈbreɪʃən/" }, "example": "The sensors need regular calibration.", "exampleZh": "传感器需要定期校准。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0192", "packId": "environment-60", "lemma": "simulation", "variants": [], "pos": "n.", "meaningZh": "模拟", "phonetic": { "uk": "/ˌsɪmjuˈleɪʃən/" }, "example": "Pilots train in flight simulations.", "exampleZh": "飞行员在飞行模拟中训练。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0193", "packId": "environment-60", "lemma": "model", "variants": [], "pos": "n.", "meaningZh": "模型", "phonetic": { "uk": "/ˈmɒdl/" }, "example": "The model predicts traffic patterns.", "exampleZh": "这个模型能预测交通模式。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0194", "packId": "environment-60", "lemma": "prediction", "variants": [], "pos": "n.", "meaningZh": "预测", "phonetic": { "uk": "/prɪˈdɪkʃən/" }, "example": "Weather predictions are more accurate now.", "exampleZh": "如今天气预报更加准确。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0195", "packId": "environment-60", "lemma": "forecast", "variants": [], "pos": "n.", "meaningZh": "预报", "phonetic": { "uk": "/ˈfɔːkɑːst/" }, "example": "The forecast warns of heavy rain.", "exampleZh": "预报提醒有大雨。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0196", "packId": "environment-60", "lemma": "trend", "variants": [], "pos": "n.", "meaningZh": "趋势", "phonetic": { "uk": "/trend/" }, "example": "The data shows a rising trend.", "exampleZh": "数据显示出上升趋势。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0197", "packId": "environment-60", "lemma": "progress", "variants": [], "pos": "n.", "meaningZh": "进步；进展", "phonetic": { "uk": "/ˈprəʊɡres/" }, "example": "The project is making steady progress.", "exampleZh": "项目正在稳步推进。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0198", "packId": "environment-60", "lemma": "development", "variants": [], "pos": "n.", "meaningZh": "发展；开发", "phonetic": { "uk": "/dɪˈveləpmənt/" }, "example": "Software development moves in quick cycles.", "exampleZh": "软件开发以短周期迭代。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0199", "packId": "environment-60", "lemma": "advancement", "variants": [], "pos": "n.", "meaningZh": "推进；进步", "phonetic": { "uk": "/ədˈvɑːnsmənt/" }, "example": "Technological advancement benefits medicine.", "exampleZh": "技术进步让医学受益。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" },
-    { "id": "ie-0200", "packId": "environment-60", "lemma": "transistor", "variants": [], "pos": "n.", "meaningZh": "晶体管", "phonetic": { "uk": "/trænˈzɪstə/" }, "example": "Transistors made computers far smaller.", "exampleZh": "晶体管让计算机变得小得多。", "groupId": "g08", "source": "ai", "qualityStatus": "unreviewed" }
-  ]
+  {
+   "id": "zj-1203",
+   "packId": "environment-60",
+   "lemma": "symbol",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.象征；符号，记号",
+   "phonetic": {
+    "uk": "/ˈsɪmb(ə)l/",
+    "us": "/ˈsɪmbl/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1203.webp",
+   "example": "The dove is a universal symbol of peace.",
+   "exampleZh": "鸽子是和平的共同象征。",
+   "mnemonic": "词源记忆：此外，symbolon这个希腊语单词原是由syn-（一起，一块儿）的同化形式和bole（投球，射门）组合而成…"
+  },
+  {
+   "id": "zj-1204",
+   "packId": "environment-60",
+   "lemma": "sign",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.符号；征兆，迹象；手势v.签(名)",
+   "phonetic": {
+    "uk": "/saɪn/",
+    "us": "/saɪn/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1204.webp",
+   "example": "Visitors are kindly requested to sign the book.",
+   "exampleZh": "敬请参观者在这本册子上签名。",
+   "mnemonic": "词源记忆：作动词时，它最早出现于14世纪初，它的意思是“示意”“打手势”，演变自古法语signier（向某人示意），更早来源于拉丁语signare（做标记，标记，签署，分辨，装饰），后来，sign也具有了“签署”“签约”“标记”等含义…"
+  },
+  {
+   "id": "zj-1205",
+   "packId": "environment-60",
+   "lemma": "gesture",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.手势，姿势",
+   "phonetic": {
+    "uk": "/ˈdʒestʃə(r)/",
+    "us": "/ˈdʒestʃər/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1205.webp",
+   "example": "He struck his breast in a dramatic gesture.",
+   "exampleZh": "他以戏剧性的姿态捶他的胸。",
+   "mnemonic": "词根词缀：-gest-携带,运输 + -ure名词词尾 → 手势用来运输(传递)信息以达到交流的目的。"
+  },
+  {
+   "id": "zj-1206",
+   "packId": "environment-60",
+   "lemma": "handwriting",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.笔迹;书写",
+   "phonetic": {
+    "uk": "/ˈhændraɪtɪŋ/",
+    "us": "/ˈhændraɪtɪŋ/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1206.webp",
+   "example": "The handwriting belongs to a male.",
+   "exampleZh": "这笔迹出自一名男子之手。",
+   "mnemonic": "词源记忆：很明显这是一个复合词，15世纪早期它由hand和writing组成，它翻译自拉丁语中的manuscriptum（manuscript的词源），在希腊语里的对等词是kheirographia（calligraphy的词源）…"
+  },
+  {
+   "id": "zj-1207",
+   "packId": "environment-60",
+   "lemma": "pictograph",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 象形文字",
+   "phonetic": {
+    "uk": "/ˈpɪktəɡrɑːf/",
+    "us": "/ˈpɪktəɡræf/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1207.webp",
+   "example": "The pictograph a mountain was originally three peaks together.",
+   "exampleZh": "“山”的象形字原来是三座山峰堆在一起的。",
+   "mnemonic": "同根词联想：pictographic（象形文字的，绘画文字的）"
+  },
+  {
+   "id": "zj-1208",
+   "packId": "environment-60",
+   "lemma": "wedge",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.楔子；楔形物；楔形文字",
+   "phonetic": {
+    "uk": "/wedʒ/",
+    "us": "/wedʒ/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1208.webp",
+   "example": "He hammered the wedge into the crack in the stone.",
+   "exampleZh": "他用锤子把楔子砸入石缝里。",
+   "mnemonic": "词根词缀：来自 Proto-Germanic*wagjaz,楔子，来自 PIE*wegh,移动，运送，词源同 way,vehicle.用于指 楔子，拼写受 dge 影响，比较 bridge,judge,knowledge."
+  },
+  {
+   "id": "zj-1209",
+   "packId": "environment-60",
+   "lemma": "knot",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(绳、线等的)结；(树枝上的)节子",
+   "phonetic": {
+    "uk": "/nɒt/",
+    "us": "/nɑːt/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1209.webp",
+   "example": "His clumsy fingers couldn't untie the knot.",
+   "exampleZh": "他的手很笨拙，无法解开这个结。",
+   "mnemonic": "词源记忆：作为名词时，它在古英语中写作cnotta（绳索、线绳等交织在一起），由原始日耳曼语knuttan-演化而来…"
+  },
+  {
+   "id": "zj-1210",
+   "packId": "environment-60",
+   "lemma": "linguistics",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.语言学",
+   "phonetic": {
+    "uk": "/lɪŋˈɡwɪstɪks/",
+    "us": "/lɪŋˈɡwɪstɪks/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1210.webp",
+   "example": "These ideas rapidly became the new orthodoxy in linguistics.",
+   "exampleZh": "这些观点很快就成了语言学中新的正统观念。",
+   "mnemonic": "词根词缀：-lingu-语言,舌 + -ist从事某项工作的人 + -ics…学"
+  },
+  {
+   "id": "zj-1211",
+   "packId": "environment-60",
+   "lemma": "semantic",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.语义的",
+   "phonetic": {
+    "uk": "/sɪˈmæntɪk/",
+    "us": "/sɪˈmæntɪk; səˈmæntɪk/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1211.webp",
+   "example": "He did not want to enter into a semantic debate.",
+   "exampleZh": "他不想卷入一场关于语义的争论。",
+   "mnemonic": "拆词记忆：se-（分开）+ man（手）"
+  },
+  {
+   "id": "zj-1212",
+   "packId": "environment-60",
+   "lemma": "syntax",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.句法",
+   "phonetic": {
+    "uk": "/ˈsɪntæks/",
+    "us": "/ˈsɪntæks/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1212.webp",
+   "example": "This is a strategy called double syntax.",
+   "exampleZh": "这是一种称为双重语法的策略。",
+   "mnemonic": "词根词缀：syn-,一起，-tax,接触，安排，词源同 tactics,tax,taxidermy.用于语法格指句法，句法规则。"
+  },
+  {
+   "id": "zj-1213",
+   "packId": "environment-60",
+   "lemma": "grammar",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.语法；语法书",
+   "phonetic": {
+    "uk": "/ˈɡræmə(r)/",
+    "us": "/ˈɡræmər/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1213.webp",
+   "example": "The book explains grammar simply and clearly.",
+   "exampleZh": "这本书对语法解释得简明扼要。",
+   "mnemonic": "词源记忆：单词grammar和拉丁语、希腊语有千丝万缕的联系，在16世纪之前仅限于指称“拉丁语的语法规则”，到了16世纪后期才开始有“说英语和用英文书写的人必须遵守的语言规则”之意…"
+  },
+  {
+   "id": "zj-1214",
+   "packId": "environment-60",
+   "lemma": "phonetics",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.语音学",
+   "phonetic": {
+    "uk": "/fəˈnetɪks/",
+    "us": "/fəˈnetɪks/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1214.webp",
+   "example": "Every day the teacher would teach him letters and phonetics as well as one sentence.",
+   "exampleZh": "老师每天除了从字母和音标教起，还会教他一句口语。",
+   "mnemonic": "词源记忆：phono-,声音，语音，-ics,学说…"
+  },
+  {
+   "id": "zj-1215",
+   "packId": "environment-60",
+   "lemma": "pronounce",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.发……的音；宣布",
+   "phonetic": {
+    "uk": "/prəˈnaʊns/",
+    "us": "/prəˈnaʊns/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1215.webp",
+   "example": "The judge will pronounce sentence today.",
+   "exampleZh": "法官将于今天宣判。",
+   "mnemonic": "词源记忆：14世纪后期它有了“说”“讲话”的含义，源于古法语中的prononcier（宣布，说出来），可追溯到后期拉丁语中的pronunciare，演化自拉丁语中的pronuntiare（宣布），pronuntiare一词是由pro（…"
+  },
+  {
+   "id": "zj-1216",
+   "packId": "environment-60",
+   "lemma": "intonation",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.语调",
+   "phonetic": {
+    "uk": "/ˌɪntəˈneɪʃ(ə)n/",
+    "us": "/ˌɪntəˈneɪʃn/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1216.webp",
+   "example": "English intonation is not hard to learn.",
+   "exampleZh": "英语语调不难学。",
+   "mnemonic": "词根词缀：in-入,向内 + -ton-声音 + -ation名词词尾"
+  },
+  {
+   "id": "zj-1217",
+   "packId": "environment-60",
+   "lemma": "inflection",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.语调的抑扬变化",
+   "phonetic": {
+    "uk": "/ɪnˈflekʃn/",
+    "us": "/ɪnˈflekʃn/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1217.webp",
+   "example": "Again, she heard the English inflection.",
+   "exampleZh": "她又一次听到英国口音。",
+   "mnemonic": "词源记忆：来自inflect,屈折…"
+  },
+  {
+   "id": "zj-1218",
+   "packId": "environment-60",
+   "lemma": "dialect",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.方言，地方话",
+   "phonetic": {
+    "uk": "/ˈdaɪəlekt/",
+    "us": "/ˈdaɪəlekt/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1218.webp",
+   "example": "It was difficult to understand the local dialect.",
+   "exampleZh": "这种方言很难懂。",
+   "mnemonic": "词根词缀：dia-相对,之间 + -lect-诵读"
+  },
+  {
+   "id": "zj-1219",
+   "packId": "environment-60",
+   "lemma": "accent",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.重音；口音；读音符号",
+   "phonetic": {
+    "uk": "/ˈæksent/",
+    "us": "/ˈæksent/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1219.webp",
+   "example": "He mimicked her southern accent.",
+   "exampleZh": "他滑稽地模仿她的南方口音。",
+   "mnemonic": "词根词缀：ac-来,临近 + cent歌曲 同源词：cant, cantata, canticle, chant"
+  },
+  {
+   "id": "zj-1220",
+   "packId": "environment-60",
+   "lemma": "utterance",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.说话；话语",
+   "phonetic": {
+    "uk": "/ˈʌtərəns/",
+    "us": "/ˈʌtərəns/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1220.webp",
+   "example": "They lack the kind of structure that enables us to divide a human utterance into words.",
+   "exampleZh": "它们缺乏那种能让我们把人类的话语分解成词语的结构。",
+   "mnemonic": "词源记忆：来自utter,说，发出声音…"
+  },
+  {
+   "id": "zj-1221",
+   "packId": "environment-60",
+   "lemma": "oral",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 口头的",
+   "phonetic": {
+    "uk": "/ˈɔːrəl/",
+    "us": "/ˈɔːrəl/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1221.webp",
+   "example": "I spoke privately to the candidate after the oral.",
+   "exampleZh": "口试结束后，我私下和那个考生说了几句话。",
+   "mnemonic": "词根词缀：-or-口,说 + -al形容词词尾"
+  },
+  {
+   "id": "zj-1222",
+   "packId": "environment-60",
+   "lemma": "verbal",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 口头的；言语的",
+   "phonetic": {
+    "uk": "/ˈvɜːb(ə)l/",
+    "us": "/ˈvɜːrbl/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1222.webp",
+   "example": "It has seen a decline in verbal agreements.",
+   "exampleZh": "口头协议有所减少。",
+   "mnemonic": "词根词缀：-verb-言,词 + -al形容词词尾"
+  },
+  {
+   "id": "zj-1223",
+   "packId": "environment-60",
+   "lemma": "syllable",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.音节",
+   "phonetic": {
+    "uk": "/ˈsɪləb(ə)l/",
+    "us": "/ˈsɪləbl/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1223.webp",
+   "example": "'Potato' is stressed on the second syllable.",
+   "exampleZh": "potato一词的重音在第二个音节上。",
+   "mnemonic": "词源记忆：这是一个名词，该词源于14世纪晚期的盎格鲁法语单词sillable，后者由古法语单词silabe（音节）演化而来…"
+  },
+  {
+   "id": "zj-1224",
+   "packId": "environment-60",
+   "lemma": "phoneme",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.音位",
+   "phonetic": {
+    "uk": "/ˈfəʊniːm/",
+    "us": "/ˈfoʊniːm/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1224.webp",
+   "example": "Early on, children are sensitive to every phoneme there is.",
+   "exampleZh": "儿童早期对听到的所有音位都非常敏感。",
+   "mnemonic": "词根词缀：来自希腊语phonema,声音，单音节，来自phonein,发声，说话，来自PIE*bha,说话，告知，词源同fame,fate,phone.由该词衍生后缀-eme,单位，单体，词源同morpheme."
+  },
+  {
+   "id": "zj-1225",
+   "packId": "environment-60",
+   "lemma": "vowel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.元音",
+   "phonetic": {
+    "uk": "/ˈvaʊəl/",
+    "us": "/ˈvaʊəl/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1225.webp",
+   "example": "Each language has a different vowel system.",
+   "exampleZh": "每种语言都有不同的元音系统。",
+   "mnemonic": "词源记忆：短语vowel shift（元音转变）指的是在1909年证实的中古英语和近代英语在发音上的转变…"
+  },
+  {
+   "id": "zj-1226",
+   "packId": "environment-60",
+   "lemma": "consonant",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.辅音",
+   "phonetic": {
+    "uk": "/ˈkɒnsənənt/",
+    "us": "/ˈkɑːnsənənt/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1226.webp",
+   "example": "Alliteration is the repetition of the initial consonant sounds in poetry.",
+   "exampleZh": "押头韵指的是诗歌中开头同样语音的重复。",
+   "mnemonic": "拆词记忆：con-（共同）+ son（声音）"
+  },
+  {
+   "id": "zj-1227",
+   "packId": "environment-60",
+   "lemma": "alphabet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.字母表，(一种语言的)全部字母",
+   "phonetic": {
+    "uk": "/ˈælfəbet/",
+    "us": "/ˈælfəbet/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1227.webp",
+   "example": "The modern Russian alphabet has 31 letters.",
+   "exampleZh": "现代俄语字母表有31个字母。",
+   "mnemonic": "词源记忆：古英语中表达相似含义的词有stæfræw、stæfrof以及ABC…"
+  },
+  {
+   "id": "zj-1228",
+   "packId": "environment-60",
+   "lemma": "logogram",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.词符，缩记符",
+   "phonetic": {
+    "uk": "/ˈlɒɡəɡræm/",
+    "us": "/ˈlɔːɡəɡræm/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1228.webp",
+   "example": "A character conveying the lexical meaning of a logogram.",
+   "exampleZh": "表达语标词汇意义的字符。",
+   "mnemonic": "词根词缀：logo-,字，词，词源同logos,-gram,写。引申词义标识符，词符。"
+  },
+  {
+   "id": "zj-1229",
+   "packId": "environment-60",
+   "lemma": "vocabulary",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.词汇",
+   "phonetic": {
+    "uk": "/vəˈkæbjələri; vəʊˈkæbjələri/",
+    "us": "/vəˈkæbjəleri/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1229.webp",
+   "example": "A child's vocabulary expands through reading.",
+   "exampleZh": "孩子的词汇量通过阅读得到扩大。",
+   "mnemonic": "词源记忆：该词首见于16世纪30年代，意为“附有释义的单词列表”，来自中古拉丁语vocabularium（单词列表），源于拉丁语vocabulum（单词，名字，名词）和vocare（给……命名，称呼），与单词vox（声音）相关，最早可…"
+  },
+  {
+   "id": "zj-1230",
+   "packId": "environment-60",
+   "lemma": "dictionary",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.词典，字典，辞典",
+   "phonetic": {
+    "uk": "/ˈdɪkʃən(ə)ri/",
+    "us": "/ˈdɪkʃəneri/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1230.webp",
+   "example": "This man was as humourless as a dictionary.",
+   "exampleZh": "这个男人像本字典一样一本正经。",
+   "mnemonic": "词源记忆：至于它在英语中的“首秀”，则可能是在1538年托马斯·埃利奥特爵士（Sir Thomas Elyot）的《拉丁词典》（Latin Dictionary）的标题当中…"
+  },
+  {
+   "id": "zj-1231",
+   "packId": "environment-60",
+   "lemma": "idiom",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.习语",
+   "phonetic": {
+    "uk": "/ˈɪdiəm/",
+    "us": "/ˈɪdiəm/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1231.webp",
+   "example": "It's just the first half of an idiom.",
+   "exampleZh": "它只是一个习语的前半部分。",
+   "mnemonic": "词根词缀：来自希腊语idios,个人的，自己的，来自PIE*swe,个人，自己，词源同self,swain,custom.引申词义个人的生活习惯，个人的说话方式，后抽象化为习语，习惯。"
+  },
+  {
+   "id": "zj-1232",
+   "packId": "environment-60",
+   "lemma": "phrase",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.短语；习语",
+   "phonetic": {
+    "uk": "/freɪz/",
+    "us": "/freɪz/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1232.webp",
+   "example": "Fifty local musicians have, to coin a phrase, banded together to form the Jazz Umbrella.",
+   "exampleZh": "套用一句老话，５０位当地的音乐家们联合在一起组成了爵士伞乐队。",
+   "mnemonic": "词源记忆：作为名词时，phrase出现于16世纪20年代，意为“表达方式或风格”“表达单个概念的一组单词”，它由后期拉丁语phrasis（用语，措辞）演变而来，更早可追溯至希腊语phrasis（说话，说话方式，阐述，措辞）以及phra…"
+  },
+  {
+   "id": "zj-1233",
+   "packId": "environment-60",
+   "lemma": "clause",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.分句，从句；条款",
+   "phonetic": {
+    "uk": "/klɔːz/",
+    "us": "/klɔːz/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1233.webp",
+   "example": "The final clause in the contract will be left untouched.",
+   "exampleZh": "合同的最后一项条款将不作改动。",
+   "mnemonic": "词根词缀：词源同close,关闭。此处用于语法，即构成一个独立语法结构的句子。"
+  },
+  {
+   "id": "zj-1234",
+   "packId": "environment-60",
+   "lemma": "expression",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.词语；表达；表情",
+   "phonetic": {
+    "uk": "/ɪkˈspreʃ(ə)n/",
+    "us": "/ɪkˈspreʃn; ɪkˈspreʃən/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1234.webp",
+   "example": "His expression changed from amazement to joy.",
+   "exampleZh": "他的表情由惊变喜。",
+   "mnemonic": "词源记忆：这个单词源自晚期拉丁语expressionem（表达，生动），在古典拉丁语中，这个单词的含义是“挤出来”“体现”“投射”，是源自动词exprimere（表现，描绘）过去分词词干的动作名词…"
+  },
+  {
+   "id": "zj-1235",
+   "packId": "environment-60",
+   "lemma": "tense",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.时态adj.紧张的",
+   "phonetic": {
+    "uk": "/tens/",
+    "us": "/tens/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1235.webp",
+   "example": "A massage will relax those tense muscles.",
+   "exampleZh": "按摩会使紧张的肌肉松弛。",
+   "mnemonic": "词源记忆：这个单词曾写作tens（时间，动词时态），源自古法语单词tens（时间，时期，场合，机会，天气），再往前可追溯至拉丁语单词tempus（一段时间）…"
+  },
+  {
+   "id": "zj-1236",
+   "packId": "environment-60",
+   "lemma": "prefix",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.词首，前缀；前置代号",
+   "phonetic": {
+    "uk": "/ˈpriːfɪks/",
+    "us": "/ˈpriːfɪks/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1236.webp",
+   "example": "The class names begin with a dot prefix.",
+   "exampleZh": "这些类名称以一个点前缀开始。",
+   "mnemonic": "词根词缀：pre-前,先 + -fix-固定,安装"
+  },
+  {
+   "id": "zj-1237",
+   "packId": "environment-60",
+   "lemma": "suffix",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.后缀，词尾；尾标",
+   "phonetic": {
+    "uk": "/ˈsʌfɪks/",
+    "us": "/ˈsʌfɪks/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1237.webp",
+   "example": "The flat charge can apply to either claim as a whole or each suffix of the claim separately.",
+   "exampleZh": "统一收费标准既可以适用于整个权利要求，也可以分别适用于权利要求的每一项后缀。",
+   "mnemonic": "词根词缀：suf-下 + -fix-固定,安装"
+  },
+  {
+   "id": "zj-1238",
+   "packId": "environment-60",
+   "lemma": "abbreviation",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.缩写形式",
+   "phonetic": {
+    "uk": "/əˌbriːviˈeɪʃn/",
+    "us": "/əˌbriːviˈeɪʃn; əˌbriːvɪˈeɪʃən/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1238.webp",
+   "example": "The attribute defines a short abbreviation for the detector.",
+   "exampleZh": "这个属性定义了检测器的缩写。",
+   "mnemonic": "词源记忆：15世纪早期时，这个单词写作abbreviacioun（简略，缩减，缩短的事物），演变自古法语abréviation，还直接来源于后期拉丁语abbreviationem，这一拉丁语是动词abbreviare过去分词词干的动作…"
+  },
+  {
+   "id": "zj-1239",
+   "packId": "environment-60",
+   "lemma": "synonym",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.同义词",
+   "phonetic": {
+    "uk": "/ˈsɪnənɪm/",
+    "us": "/ˈsɪnənɪm/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1239.webp",
+   "example": "Give the synonym and antonym of this word.",
+   "exampleZh": "给出这个词的同义词和反义词。",
+   "mnemonic": "词源记忆：最后于15世纪早期，该词通过古法语和拉丁语进入英语，且作“同义词”意思沿用至今…"
+  },
+  {
+   "id": "zj-1240",
+   "packId": "environment-60",
+   "lemma": "antonym",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.反义词",
+   "phonetic": {
+    "uk": "/ˈæntənɪm/",
+    "us": "/ˈæntənɪm/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1240.webp",
+   "example": "What is the antonym of \"cheap\"?",
+   "exampleZh": "“便宜的”的反义词是什么？",
+   "mnemonic": "词源记忆：这个单词由希腊语anti（相对，相反）和onym（名字）组合及演化而来…"
+  },
+  {
+   "id": "zj-1241",
+   "packId": "environment-60",
+   "lemma": "noun",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 名词",
+   "phonetic": {
+    "uk": "/naʊn/",
+    "us": "/naʊn/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1241.webp",
+   "example": "In French the adjective must agree with the noun in number and gender.",
+   "exampleZh": "法语中形容词必须在数和性上与名词一致。",
+   "mnemonic": "词源记忆：该词源于拉丁语nomen（名字，名词），进入古法语后演化成了nom和non（名词），到了盎格鲁法语时期则定型为noun（名字，名词），最终进入英语在14世纪晚期定型为noun（名词）…"
+  },
+  {
+   "id": "zj-1242",
+   "packId": "environment-60",
+   "lemma": "singular",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.单数adj.单数的；非凡的",
+   "phonetic": {
+    "uk": "/ˈsɪŋɡjələ(r)/",
+    "us": "/ˈsɪŋɡjələr/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1242.webp",
+   "example": "The singular of 'bacteria' is 'bacterium'.",
+   "exampleZh": "bacteria的单数形式是bacterium。",
+   "mnemonic": "词源记忆：该词由“单一的”引申出的词义包括“非凡的”“突出的”，暗含不同于一般的深层含义…"
+  },
+  {
+   "id": "zj-1243",
+   "packId": "environment-60",
+   "lemma": "plural",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.复数adj.复数的；多元的",
+   "phonetic": {
+    "uk": "/ˈplʊərəl/",
+    "us": "/ˈplʊrəl/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1243.webp",
+   "example": "The verb should be in the plural.",
+   "exampleZh": "这个动词应该用复数形式。",
+   "mnemonic": "词源记忆：作为形容词，它出现在14世纪后期，源自古法语plurel（意为“不止一个的”，在现代法语中写作pluriel），往前追溯则源自拉丁语pluralis（属于不止一个的），而pluralis则是由plus（更多的）演化而来…"
+  },
+  {
+   "id": "zj-1244",
+   "packId": "environment-60",
+   "lemma": "pronoun",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.代词",
+   "phonetic": {
+    "uk": "/ˈprəʊnaʊn/",
+    "us": "/ˈproʊnaʊn/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1244.webp",
+   "example": "We could figure out the pronoun problem.",
+   "exampleZh": "我们可以解决这个代词问题。",
+   "mnemonic": "词源记忆：该单词模仿中古法语词pronom的构词方式，往前还可追溯到拉丁语pronomen，后者由pro（取代）和nomen（名字，名词）组合而成，其中nomen源于原始印欧语词根no-men-（名字）…"
+  },
+  {
+   "id": "zj-1245",
+   "packId": "environment-60",
+   "lemma": "verb",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.动词",
+   "phonetic": {
+    "uk": "/vɜːb/",
+    "us": "/vɜːrb/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1245.webp",
+   "example": "The verb is in the subjunctive.",
+   "exampleZh": "这个动词是虚拟语气。",
+   "mnemonic": "词源记忆：这个拉丁语词verbum（动词）最早表示“单词”之义，原始印欧语词根were-（说话）同时也是古英语单词word（单词）的词源…"
+  },
+  {
+   "id": "zj-1246",
+   "packId": "environment-60",
+   "lemma": "adjective",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.形容词",
+   "phonetic": {
+    "uk": "/ˈædʒɪktɪv/",
+    "us": "/ˈædʒɪktɪv/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1246.webp",
+   "example": "In a sentence, a possessive adjective is always used before a noun.",
+   "exampleZh": "在一个句子里，所有格形容词总在名词之前被使用。",
+   "mnemonic": "拆词记忆：ad-（朝向）+ ject（投掷）"
+  },
+  {
+   "id": "zj-1247",
+   "packId": "environment-60",
+   "lemma": "adverb",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.副词",
+   "phonetic": {
+    "uk": "/ˈædvɜːb/",
+    "us": "/ˈædvɜːrb/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1247.webp",
+   "example": "In 'run fast', the adverb 'fast' is a postmodifier.",
+   "exampleZh": "在run fast中，副词fast是后置修饰词。",
+   "mnemonic": "拆词记忆：ad-（朝向）+ ver（真实）"
+  },
+  {
+   "id": "zj-1248",
+   "packId": "environment-60",
+   "lemma": "preposition",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.介词",
+   "phonetic": {
+    "uk": "/ˌprepəˈzɪʃ(ə)n/",
+    "us": "/ˌprepəˈzɪʃn/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1248.webp",
+   "example": "The word is a compound of a preposition and a verb.",
+   "exampleZh": "这个词是由一个介词和一个动词复合而成的。",
+   "mnemonic": "词源记忆：这个单词是个名词，来源于拉丁语praepositionem（前缀），后者源自单词praeponere（放在前面）的过去分词词干的动作名词形式，而单词praeponere则是由prae（在……之前）与ponere（放置）构成…"
+  },
+  {
+   "id": "zj-1249",
+   "packId": "environment-60",
+   "lemma": "conjunction",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.连词；结合",
+   "phonetic": {
+    "uk": "/kənˈdʒʌŋkʃ(ə)n/",
+    "us": "/kənˈdʒʌŋkʃn; kənˈdʒʌŋkʃən/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1249.webp",
+   "example": "Textbooks are designed to be used in conjunction with classroom teaching.",
+   "exampleZh": "教科书被设计成与课堂教学配合使用。",
+   "mnemonic": "词源记忆：14世纪末期时，这个单词的意思是“不同事物或个体的连接或结合”，而其初始的含义则来源于星体在天空“相合”的情景…"
+  },
+  {
+   "id": "zj-1250",
+   "packId": "environment-60",
+   "lemma": "consistent",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. —致的；(观点或看法)连贯的",
+   "phonetic": {
+    "uk": "/kənˈsɪstənt/",
+    "us": "/kənˈsɪstənt/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1250.webp",
+   "example": "If children are turning to athletes as role models, it's in their best interest if their idols are consistent.",
+   "exampleZh": "如果孩子们将运动员当作榜样，那么如果他们的偶像始终如一，那对儿童来说最有利。",
+   "mnemonic": "拆词记忆：con-（共同）+ sist（站立）"
+  },
+  {
+   "id": "zj-1251",
+   "packId": "environment-60",
+   "lemma": "complicated",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.复杂的",
+   "phonetic": {
+    "uk": "/ˈkɒmplɪkeɪtɪd/",
+    "us": "/ˈkɑːmplɪkeɪtɪd/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1251.webp",
+   "example": "Facing the complicated situation, he took everything coolly.",
+   "exampleZh": "面对复杂的形势，他却淡然处之。",
+   "mnemonic": "拆词记忆：com-（共同）+ plic（折叠）"
+  },
+  {
+   "id": "zj-1252",
+   "packId": "environment-60",
+   "lemma": "complex",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.复杂的",
+   "phonetic": {
+    "uk": "/ˈkɒmpleks/",
+    "us": "/kəmˈpleks; ˈkɑːmpleks/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1252.webp",
+   "example": "Douglas was a complex man, thoughtful, gallant, and generous.",
+   "exampleZh": "道格拉斯是个复杂的男人，他体贴、殷勤而且慷慨。",
+   "mnemonic": "词根词缀：com-一起 + -plex-重叠,编织"
+  },
+  {
+   "id": "zj-1253",
+   "packId": "environment-60",
+   "lemma": "compile",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.编纂",
+   "phonetic": {
+    "uk": "/kəmˈpaɪl/",
+    "us": "/kəmˈpaɪl/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1253.webp",
+   "example": "We are trying to compile a list of suitable people for the job.",
+   "exampleZh": "我们在努力编制一份适合做这项工作的人员名单。",
+   "mnemonic": "词根词缀：com-共同 + pil堆积 + -e"
+  },
+  {
+   "id": "zj-1254",
+   "packId": "environment-60",
+   "lemma": "version",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.译本；版本",
+   "phonetic": {
+    "uk": "/ˈvɜːʃ(ə)n/",
+    "us": "/ˈvɜːrʒn; ˈvɜːrʒən/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1254.webp",
+   "example": "It makes sense to buy the most up-to-date version.",
+   "exampleZh": "买最新的版本是明智的。",
+   "mnemonic": "词源记忆：这个单词是个名词，最早来源于拉丁语vertere（改变，转换，翻译，掩盖）的过去分词词干，进入中世纪拉丁语后写作versionem(翻转，翻译)，在中古法语中演变成version（转换，翻译）…"
+  },
+  {
+   "id": "zj-1255",
+   "packId": "environment-60",
+   "lemma": "translate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.翻译；(使)转变",
+   "phonetic": {
+    "uk": "/trænzˈleɪt/",
+    "us": "/trænzˈleɪt/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1255.webp",
+   "example": "I translate for my daughter, your daughter and every kid and for the coming generations.",
+   "exampleZh": "我为我的女儿，你的女儿以及未来所有的孩子翻译。",
+   "mnemonic": "词源记忆：它代替了古英语中与它含义相近的词awendan，后者则源自wendan（翻转，指挥）…"
+  },
+  {
+   "id": "zj-1256",
+   "packId": "environment-60",
+   "lemma": "paraphrase",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 意译，改述 n.意译，改述",
+   "phonetic": {
+    "uk": "/ˈpærəfreɪz/",
+    "us": "/ˈpærəfreɪz/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1256.webp",
+   "example": "Try to paraphrase the question before you answer it.",
+   "exampleZh": "先试解释一下问题再作回答。",
+   "mnemonic": "词根词缀：para-,在旁，在周围，-phrase,说，告知，词源同phrase,phrasebook.引申词义解释，音译。"
+  },
+  {
+   "id": "zj-1257",
+   "packId": "environment-60",
+   "lemma": "interpret",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 口译；解释，说明；领会，理解",
+   "phonetic": {
+    "uk": "/ɪnˈtɜːprət/",
+    "us": "/ɪnˈtɜːrprət; ɪnˈtɜːrprɪt/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1257.webp",
+   "example": "The students were asked to interpret the poem.",
+   "exampleZh": "学生们被要求诠释那首诗的意义。",
+   "mnemonic": "词根词缀：inter-,在内，在中间，相互，-pret,词义不确定，可能来自PIE*买卖，价值交换，词源同price,prize.引申词义中介，协商者，谈判者，后词义通用化为解释，理解，领会，及口译等。"
+  },
+  {
+   "id": "zj-1258",
+   "packId": "environment-60",
+   "lemma": "narrate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.讲(故事)，叙述",
+   "phonetic": {
+    "uk": "/nəˈreɪt/",
+    "us": "/ˈnæreɪt/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1258.webp",
+   "example": "The three of them narrate the same events from three perspectives.",
+   "exampleZh": "他们3个人从3个角度叙述同样那些事件。",
+   "mnemonic": "词根词缀：来自拉丁语narrare,告知，解释，来自PIE*gno,去知道，了解，词源同can,know.引申词义叙述，告知。字母g脱落，-r,拉丁语现在不定式格，比较affair,fact."
+  },
+  {
+   "id": "zj-1259",
+   "packId": "environment-60",
+   "lemma": "illuminate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.阐释，说明；照亮",
+   "phonetic": {
+    "uk": "/ɪˈluːmɪneɪt/",
+    "us": "/ɪˈluːmɪneɪt; ɪˈluːməˌneɪt/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1259.webp",
+   "example": "We may be able to illuminate large public places with one light, but not the streets of a city.",
+   "exampleZh": "我们也许可以用一盏灯照亮大型公共场所，但却不能照亮一个城市的街道。",
+   "mnemonic": "词根词缀：il-向内 + -lumin-光,照 + -ate动词词尾"
+  },
+  {
+   "id": "zj-1260",
+   "packId": "environment-60",
+   "lemma": "decipher",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.译解；辨认",
+   "phonetic": {
+    "uk": "/dɪˈsaɪfə(r)/",
+    "us": "/dɪˈsaɪfər/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1260.webp",
+   "example": "The Coast Guard needs to decipher garbled messages in a few minutes.",
+   "exampleZh": "海岸警卫队需要在几分钟内破译含混不清的讯息。",
+   "mnemonic": "词源记忆：cipher, 密码，de-, 不，非，使相反…"
+  },
+  {
+   "id": "zj-1261",
+   "packId": "environment-60",
+   "lemma": "eloquence",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.雄辩；流利的口才",
+   "phonetic": {
+    "uk": "/ˈeləkwəns/",
+    "us": "/ˈeləkwəns/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1261.webp",
+   "example": "She was struck by his simple, spellbinding eloquence.",
+   "exampleZh": "她被他简洁、富有鼓动性的口才迷住了。",
+   "mnemonic": "词源记忆：来自古法语eloquence, 来自拉丁语eloquentia."
+  },
+  {
+   "id": "zj-1262",
+   "packId": "environment-60",
+   "lemma": "communicate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.沟通，交流；传达",
+   "phonetic": {
+    "uk": "/kəˈmjuːnɪkeɪt/",
+    "us": "/kəˈmjuːnɪkeɪt/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1262.webp",
+   "example": "Dolphins use sound to communicate with each other.",
+   "exampleZh": "海豚用声音相互沟通。",
+   "mnemonic": "词源记忆：该词源自拉丁语communicatus，后者是communicare（告知，通知）的过去分词形式…"
+  },
+  {
+   "id": "zj-1263",
+   "packId": "environment-60",
+   "lemma": "discussion",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.讨论，谈论",
+   "phonetic": {
+    "uk": "/dɪˈskʌʃ(ə)n/",
+    "us": "/dɪˈskʌʃ(ə)n/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1263.webp",
+   "example": "We hope everyone will contribute to the discussion.",
+   "exampleZh": "我们希望大家都能参与讨论。",
+   "mnemonic": "词源记忆：来自古法语discussion, 来自后期拉丁语discussiō, 来自拉丁语discutiō."
+  },
+  {
+   "id": "zj-1264",
+   "packId": "environment-60",
+   "lemma": "brainstorm",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.集体自由讨论，头脑风暴v.集思广益，进行头脑风暴",
+   "phonetic": {
+    "uk": "/ˈbreɪnstɔːm/",
+    "us": "/ˈbreɪnstɔːrm/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1264.webp",
+   "example": "It can be really helpful to work with a group to brainstorm.",
+   "exampleZh": "和一群人一起进行头脑风暴真的很有帮助。",
+   "mnemonic": "拆词记忆：brain（大脑）+ storm（暴风）"
+  },
+  {
+   "id": "zj-1265",
+   "packId": "environment-60",
+   "lemma": "debate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.辩论；争论，讨论 n.讨论，辩论",
+   "phonetic": {
+    "uk": "/dɪˈbeɪt/",
+    "us": "/dɪˈbeɪt/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1265.webp",
+   "example": "I thought they came off very well in the debate.",
+   "exampleZh": "我认为他们在辩论中表现非常出色。",
+   "mnemonic": "词根词缀：de-加强意义 + -bat-战 + -e → 唇枪舌战"
+  },
+  {
+   "id": "zj-1266",
+   "packId": "environment-60",
+   "lemma": "commentary",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.评论，评注；批评；实况报道",
+   "phonetic": {
+    "uk": "/ˈkɒmənt(ə)ri/",
+    "us": "/ˈkɑːmənteri/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1266.webp",
+   "example": "You can hear commentary on the game at halftime.",
+   "exampleZh": "你可在中场休息时听到对比赛的评论。",
+   "mnemonic": "词根词缀：com-一起 + -ment-记忆,智力 + -ary名词词尾"
+  },
+  {
+   "id": "zj-1267",
+   "packId": "environment-60",
+   "lemma": "negotiate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.协商，谈判",
+   "phonetic": {
+    "uk": "/nɪˈɡəʊʃieɪt/",
+    "us": "/nɪˈɡoʊʃieɪt/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1267.webp",
+   "example": "Opposition grew and the government agreed to negotiate.",
+   "exampleZh": "反对势力日益强烈，政府同意进行谈判。",
+   "mnemonic": "词源记忆：来自negotiation的回构词…"
+  },
+  {
+   "id": "zj-1268",
+   "packId": "environment-60",
+   "lemma": "contention",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.争论，争辩；观点",
+   "phonetic": {
+    "uk": "/kənˈtenʃ(ə)n/",
+    "us": "/kənˈtenʃ(ə)n/"
+   },
+   "groupId": "g08",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1268.webp",
+   "example": "His case has become a source of contention between civil liberties activists and the government.",
+   "exampleZh": "他的案子已变成了公民自由活动家们和政府之间的争论缘由。",
+   "mnemonic": "词根词缀：con-一起 + -tent-延伸 + -ion名词词尾 → 伸向,追求"
+  }
+ ]
 }

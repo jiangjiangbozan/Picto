@@ -1,0 +1,2441 @@
+{
+ "group": {
+  "id": "g13",
+  "title": "Chapter 13 建筑场所",
+  "description": "共 128 词"
+ },
+ "entries": [
+  {
+   "id": "zj-1873",
+   "packId": "environment-60",
+   "lemma": "shed",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 简易房，棚  v. 流，洒；摆脱",
+   "phonetic": {
+    "uk": "/ʃed/",
+    "us": "/ʃed/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1873.webp",
+   "example": "Vegetarianism has shed its cranky image.",
+   "exampleZh": "素食主义已经摆脱了其古怪的形象。",
+   "mnemonic": "词源记忆：作为动词时它表示“脱落”，来自原始日耳曼语skaithan，后者是原始印欧语词根skei-（切开，分开）的拓展形式，进入古英语变为sceadan以及scadan（分开，分离）…"
+  },
+  {
+   "id": "zj-1874",
+   "packId": "environment-60",
+   "lemma": "architecture",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.建筑风格；建筑学",
+   "phonetic": {
+    "uk": "/ˈɑːkɪtektʃə(r)/",
+    "us": "/ˈɑːrkɪtektʃər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1874.webp",
+   "example": "He began a new magazine on post-war architecture.",
+   "exampleZh": "他创办了一份专论战后建筑的新杂志。",
+   "mnemonic": "同根词联想：architectural（建筑学的；建筑上的；符合建筑法的）、architectonic（建筑术的；组织的；知识体系的）、architecturally（建筑上地；关于建筑地）"
+  },
+  {
+   "id": "zj-1875",
+   "packId": "environment-60",
+   "lemma": "erection",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.建筑，建造",
+   "phonetic": {
+    "uk": "/ɪˈrekʃn/",
+    "us": "/ɪˈrekʃn/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1875.webp",
+   "example": "The city council has now approved the scheme for the erection of a new public library.",
+   "exampleZh": "市议会业已核准建造一座新的公共图书馆的计划。",
+   "mnemonic": "同根词联想：erect（竖立的；笔直的；因性刺激而勃起的）、erectile（勃起的；[昆] 可使直立的）、erectly（直立地）"
+  },
+  {
+   "id": "zj-1876",
+   "packId": "environment-60",
+   "lemma": "structure",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.建筑物；结构",
+   "phonetic": {
+    "uk": "/ˈstrʌktʃə(r)/",
+    "us": "/ˈstrʌktʃər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1876.webp",
+   "example": "The Zhaozhou Bridge features a novel structure and graceful shape.",
+   "exampleZh": "赵州桥结构新颖、造型优美。",
+   "mnemonic": "词源记忆：这个单词源于拉丁语structura（调整，建筑，建筑模式），后者比喻义为“安排”“命令”，往前还可追溯到struere（堆积，装配，制造，建造，安排）的过去分词形式structus，与strues（堆积）相关，最早可能源于…"
+  },
+  {
+   "id": "zj-1877",
+   "packId": "environment-60",
+   "lemma": "construct",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.建造",
+   "phonetic": {
+    "uk": "/kənˈstrʌkt/",
+    "us": "/kənˈstrʌkt; ˈkɑːnstrʌkt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1877.webp",
+   "example": "My next work was to construct a nest and anchor it in a tree.",
+   "exampleZh": "我下一个工作是建造一个巢并把它固定在树上。",
+   "mnemonic": "拆词记忆：con（共同）+ struct（建造）"
+  },
+  {
+   "id": "zj-1878",
+   "packId": "environment-60",
+   "lemma": "obstruct",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.阻塞；妨碍",
+   "phonetic": {
+    "uk": "/əbˈstrʌkt/",
+    "us": "/əbˈstrʌkt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1878.webp",
+   "example": "They were accused of attempting to obstruct justice.",
+   "exampleZh": "他们被控企图妨碍司法公正。",
+   "mnemonic": "词根词缀：ob-相反对面 + -struct-建设,结构"
+  },
+  {
+   "id": "zj-1879",
+   "packId": "environment-60",
+   "lemma": "establish",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.建立，设立",
+   "phonetic": {
+    "uk": "/ɪˈstæblɪʃ/",
+    "us": "/ɪˈstæblɪʃ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1879.webp",
+   "example": "We love to establish a routine and stick with it.",
+   "exampleZh": "我们喜欢建立一种常规并坚守它。",
+   "mnemonic": "词根词缀：e-向上 + -st-站立 + -able(e略) + -ish动词词尾"
+  },
+  {
+   "id": "zj-1880",
+   "packId": "environment-60",
+   "lemma": "build",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.建造；开发",
+   "phonetic": {
+    "uk": "/bɪld/",
+    "us": "/bɪld/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1880.webp",
+   "example": "I hear they are going to build a new school there.",
+   "exampleZh": "我听说他们要在那里建一所新学校。",
+   "mnemonic": "词源记忆：这个单词的名词词性源于17世纪60年代，意思是“建筑的风格”，由其动词词性衍生而来…"
+  },
+  {
+   "id": "zj-1881",
+   "packId": "environment-60",
+   "lemma": "found",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.创建，创办",
+   "phonetic": {
+    "uk": "/faʊnd/",
+    "us": "/faʊnd/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1881.webp",
+   "example": "She found peace through yoga and meditation.",
+   "exampleZh": "她通过瑜伽和冥想找到了宁静。",
+   "mnemonic": "词源记忆：它来自古法语fonder（建造、建立、制造），可追溯到拉丁语fundare（打基础），往前还可追溯到fundus（基础）…"
+  },
+  {
+   "id": "zj-1882",
+   "packId": "environment-60",
+   "lemma": "concrete",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.混凝土 adj.具体的混凝土制的",
+   "phonetic": {
+    "uk": "/ˈkɒŋkriːt/",
+    "us": "/ˈkɑːnkriːt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1882.webp",
+   "example": "This strange characteristic of concrete made a significant contribution to the success of the Roman Empire.",
+   "exampleZh": "混凝土的这种奇特特性为罗马帝国的成功作出了重大贡献。",
+   "mnemonic": "词源记忆：其“由凝结物组成的一大块”之意始于17世纪中期，源自拉丁语concretus的字面含义“一起生长”…"
+  },
+  {
+   "id": "zj-1883",
+   "packId": "environment-60",
+   "lemma": "steel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.钢铁",
+   "phonetic": {
+    "uk": "/stiːl/",
+    "us": "/stiːl/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1883.webp",
+   "example": "Tests showed the graphene layers were stretchy, as strong as steel, and almost completely transparent.",
+   "exampleZh": "试验表明，石墨烯层具有延展性，如同钢一样坚韧，几乎完全透明。",
+   "mnemonic": "词源记忆：13世纪初，该词作为形容词，在古英语中的对应词为stylen，意为“钢制的”…"
+  },
+  {
+   "id": "zj-1884",
+   "packId": "environment-60",
+   "lemma": "stability",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.稳定(性)",
+   "phonetic": {
+    "uk": "/stəˈbɪləti/",
+    "us": "/stəˈbɪləti/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1884.webp",
+   "example": "Wisdom and knowledge shall be the stability of the times.",
+   "exampleZh": "智慧和知识将是未来时代的稳定之基。",
+   "mnemonic": "词根词缀：-st-站立,放置 + -ability名词词尾"
+  },
+  {
+   "id": "zj-1885",
+   "packId": "environment-60",
+   "lemma": "site",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.地点",
+   "phonetic": {
+    "uk": "/saɪt/",
+    "us": "/saɪt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1885.webp",
+   "example": "The site gives neophytes the chance to learn from experts.",
+   "exampleZh": "这个网站给新手提供了向专家学习的机会。",
+   "mnemonic": "词源记忆：该词源于古法语和盎格鲁法语site（地方，地点，位置），往前还可追溯到拉丁语situs（地点，地理位置…"
+  },
+  {
+   "id": "zj-1886",
+   "packId": "environment-60",
+   "lemma": "venue",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.发生地点，举行场所",
+   "phonetic": {
+    "uk": "/ˈvenjuː/",
+    "us": "/ˈvenjuː/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1886.webp",
+   "example": "The venue was packed with 3 000 clubbers.",
+   "exampleZh": "会场被3 000名俱乐部会员挤得满满的。",
+   "mnemonic": "词根词缀：来自拉丁语 venire,来，来自 PIE*gwa,来，往，词源同 come,acrobat,advent."
+  },
+  {
+   "id": "zj-1887",
+   "packId": "environment-60",
+   "lemma": "landmark",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.地标；里程碑",
+   "phonetic": {
+    "uk": "/ˈlændmɑːk/",
+    "us": "/ˈlændmɑːrk/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1887.webp",
+   "example": "Marble Arch is a famous London landmark.",
+   "exampleZh": "大理石拱门是伦敦著名的标志性建筑。",
+   "mnemonic": "词根词缀：land土地 + mark记号"
+  },
+  {
+   "id": "zj-1888",
+   "packId": "environment-60",
+   "lemma": "situated",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.位于......的",
+   "phonetic": {
+    "uk": "/ˈsɪtʃueɪtɪd/",
+    "us": "/ˈsɪtʃueɪtɪd/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1888.webp",
+   "example": "The hotel is conveniently situated close to the beach.",
+   "exampleZh": "那家旅馆坐落在海滩附近，非常方便。",
+   "mnemonic": "同根词联想：situate（位于…的）、sit（坐；位于）"
+  },
+  {
+   "id": "zj-1889",
+   "packId": "environment-60",
+   "lemma": "locate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.放置，建立找到",
+   "phonetic": {
+    "uk": "/ləʊˈkeɪt/",
+    "us": "/ˈloʊkeɪt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1889.webp",
+   "example": "Now we need a way to locate this anchor.",
+   "exampleZh": "现在我们需要一种方法来定位这个锚点。",
+   "mnemonic": "词根词缀：-loc-地方,位置 + -ate动词词尾"
+  },
+  {
+   "id": "zj-1890",
+   "packId": "environment-60",
+   "lemma": "reside",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.居住",
+   "phonetic": {
+    "uk": "/rɪˈzaɪd/",
+    "us": "/rɪˈzaɪd/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1890.webp",
+   "example": "I reside at the mission at St. Michael's.",
+   "exampleZh": "我住在圣迈克尔教堂的布道所。",
+   "mnemonic": "词根词缀：re-回,向后 + -sid-坐 + -e"
+  },
+  {
+   "id": "zj-1891",
+   "packId": "environment-60",
+   "lemma": "inhabit",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.居住于",
+   "phonetic": {
+    "uk": "/ɪnˈhæbɪt/",
+    "us": "/ɪnˈhæbɪt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1891.webp",
+   "example": "They inhabit reed huts built on stilts above the water.",
+   "exampleZh": "他们居住在建在水中木桩上的芦苇草屋里。",
+   "mnemonic": "拆词记忆：in-（向内/不）+ hab（持有）"
+  },
+  {
+   "id": "zj-1892",
+   "packId": "environment-60",
+   "lemma": "migrate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.迁徙；移居",
+   "phonetic": {
+    "uk": "/maɪˈɡreɪt/",
+    "us": "/ˈmaɪɡreɪt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1892.webp",
+   "example": "Most birds have to fly long distances to migrate.",
+   "exampleZh": "大多数的鸟类不得不飞行很长的距离进行迁徙。",
+   "mnemonic": "词源记忆：这个单词出现于17世纪90年代，意思是“从某地迁移到另一地”，来源于拉丁语migratus，migratus是动词migrare（从某地移动到另一地）的过去分词形式，再往前追溯为migwros，源于原始印欧语(e)meigw…"
+  },
+  {
+   "id": "zj-1893",
+   "packId": "environment-60",
+   "lemma": "settle",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.解决在……定居，使定居",
+   "phonetic": {
+    "uk": "/ˈset(ə)l/",
+    "us": "/ˈset(ə)l/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1893.webp",
+   "example": "A bit more effort, I think, and you will settle the problem.",
+   "exampleZh": "我觉得你再努力一点就可以解决问题。",
+   "mnemonic": "词源记忆：作为动词时，它在古英语中的对应词为setlan（让……坐下，放置），后者来自setl（座位）…"
+  },
+  {
+   "id": "zj-1894",
+   "packId": "environment-60",
+   "lemma": "dwelling",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.住所",
+   "phonetic": {
+    "uk": "/ˈdwelɪŋ/",
+    "us": "/ˈdwelɪŋ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1894.webp",
+   "example": "After dwelling in Rio for ten years, she moved to Lisbon.",
+   "exampleZh": "她在里约居住了10年之后迁居到里斯本去了。",
+   "mnemonic": "同根词联想：dweller（居民，居住者）"
+  },
+  {
+   "id": "zj-1895",
+   "packId": "environment-60",
+   "lemma": "skyscraper",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n摩天大楼",
+   "phonetic": {
+    "uk": "/ˈskaɪskreɪpə(r)/",
+    "us": "/ˈskaɪskreɪpər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1895.webp",
+   "example": "Without the elevator, there could be no downtown skyscraper or tall buildings.",
+   "exampleZh": "没有电梯，就不会有市中心的摩天大楼或高楼。",
+   "mnemonic": "词源记忆：起初该词用来表示“飞得很高的鸟”“长得高的人”，后来表示“建筑物的装饰”，1888年出现了现通行含义，即“摩天楼”“超高层大楼”…"
+  },
+  {
+   "id": "zj-1896",
+   "packId": "environment-60",
+   "lemma": "villa",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.乡间别墅；［英］度假别墅",
+   "phonetic": {
+    "uk": "/ˈvɪlə/",
+    "us": "/ˈvɪlə/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1896.webp",
+   "example": "The villa is cleaned twice a week.",
+   "exampleZh": "这栋别墅一周打扫两次。",
+   "mnemonic": "词源记忆：来源于拉丁语villa(别墅,田庄,农场)，同源词village, villain."
+  },
+  {
+   "id": "zj-1897",
+   "packId": "environment-60",
+   "lemma": "mansion",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.宅第，公馆",
+   "phonetic": {
+    "uk": "/ˈmænʃ(ə)n/",
+    "us": "/ˈmænʃn; ˈmænʃən/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1897.webp",
+   "example": "His new luxury mansion was a world away from the tiny house where he was born.",
+   "exampleZh": "他那座新的豪宅与他出生的小屋完全不能相比。",
+   "mnemonic": "词根词缀：-man-居住,留 + -sion名词词尾"
+  },
+  {
+   "id": "zj-1898",
+   "packId": "environment-60",
+   "lemma": "apartment",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [美］公寓套房",
+   "phonetic": {
+    "uk": "/əˈpɑːtmənt/",
+    "us": "/əˈpɑːrtmənt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1898.webp",
+   "example": "Fran decided to spring-clean the apartment.",
+   "exampleZh": "弗兰决定把房间彻底打扫一下。",
+   "mnemonic": "场景联想：把「[美］公寓套房」记成例句里那一幕——弗兰决定把房间彻底打扫一下。"
+  },
+  {
+   "id": "zj-1899",
+   "packId": "environment-60",
+   "lemma": "hostel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.廉价招待所",
+   "phonetic": {
+    "uk": "/ˈhɒst(ə)l/",
+    "us": "/ˈhɑːstl/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1899.webp",
+   "example": "Someone told me there's another hostel called Gum Tree something.",
+   "exampleZh": "有人告诉我那儿还有家招待所，叫“桉树”什么的。",
+   "mnemonic": "词根词缀：-host-客人 + -el名词词尾"
+  },
+  {
+   "id": "zj-1900",
+   "packId": "environment-60",
+   "lemma": "lodge",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.租住 n.小屋；度假屋",
+   "phonetic": {
+    "uk": "/lɒdʒ/",
+    "us": "/lɑːdʒ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1900.webp",
+   "example": "He has four weeks in which to lodge an appeal.",
+   "exampleZh": "他有4周时间来正式提出上诉。",
+   "mnemonic": "词根词缀：来自古法语loge,小屋，凉亭，来自Proto-Germanic*laubja,避难所，用树枝树叶临时搭建的小屋，词源同leaf,lobby,插入字母d.引申词义安顿，寄宿。"
+  },
+  {
+   "id": "zj-1901",
+   "packId": "environment-60",
+   "lemma": "hut",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.小屋，棚屋",
+   "phonetic": {
+    "uk": "/hʌt/",
+    "us": "/hʌt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1901.webp",
+   "example": "The hut had no cooking or sanitary facilities.",
+   "exampleZh": "这间茅屋里没有厨具和卫生设施。",
+   "mnemonic": "词源记忆：所以，从词源上看，hut的原意是“用于藏身的地方”，最初在英语中是军事用语…"
+  },
+  {
+   "id": "zj-1902",
+   "packId": "environment-60",
+   "lemma": "cabin",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.小木屋；(船上的)小舱",
+   "phonetic": {
+    "uk": "/ˈkæbɪn/",
+    "us": "/ˈkæbɪn/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1902.webp",
+   "example": "He paid for and was assigned a cabin in first class.",
+   "exampleZh": "他付了钱，被安排到了头等舱。",
+   "mnemonic": "词源记忆：它来自后期拉丁语capanna（小屋），后经古普罗旺斯语cabana和古法语cabane（小屋，村舍，小房子）进入英语…"
+  },
+  {
+   "id": "zj-1903",
+   "packId": "environment-60",
+   "lemma": "cellar",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.地窑，地下室",
+   "phonetic": {
+    "uk": "/ˈselə(r)/",
+    "us": "/ˈselər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1903.webp",
+   "example": "He shone the flashlight around the cellar.",
+   "exampleZh": "他用手电筒往地窖各处照了照。",
+   "mnemonic": "词源记忆：渐渐地，“地窖”和“地下储藏室”的意思开始在中古英语的末期和近代英语中出现…"
+  },
+  {
+   "id": "zj-1904",
+   "packId": "environment-60",
+   "lemma": "cottage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.村舍,小屋",
+   "phonetic": {
+    "uk": "/ˈkɒtɪdʒ/",
+    "us": "/ˈkɑːtɪdʒ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1904.webp",
+   "example": "The cottage was cold and damp.",
+   "exampleZh": "这小屋又冷又湿。",
+   "mnemonic": "词源记忆：古法语cot可能来自古挪威语kot（小屋），更早则来自原始日耳曼语kutan…"
+  },
+  {
+   "id": "zj-1905",
+   "packId": "environment-60",
+   "lemma": "nursery",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.托儿所adj.托儿所的",
+   "phonetic": {
+    "uk": "/ˈnɜːsərɪ/",
+    "us": "/ˈnɜːrsəri/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1905.webp",
+   "example": "The nursery is bright and cheerful, with plenty of toys.",
+   "exampleZh": "该托儿所明亮宜人，有许多玩具。",
+   "mnemonic": "词源记忆：它来自古法语中的norture和norreture（食物，营养，教育，训练），往前追溯来自后期拉丁语中的nutritia（乳儿），再往前追溯则来自拉丁语中的nutrire（滋养，哺乳）…"
+  },
+  {
+   "id": "zj-1906",
+   "packId": "environment-60",
+   "lemma": "cradle",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.摇篮发源地",
+   "phonetic": {
+    "uk": "/ˈkreɪd(ə)l/",
+    "us": "/ˈkreɪd(ə)l/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1906.webp",
+   "example": "The baby was rocked to sleep in a cradle.",
+   "exampleZh": "婴儿在摇篮里被摇得睡着了。",
+   "mnemonic": "词源记忆：自16世纪80年代起，这个单词有了比喻义，意思是“某人或某物最初被孕育的地方”…"
+  },
+  {
+   "id": "zj-1907",
+   "packId": "environment-60",
+   "lemma": "shelter",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 庇护处；掩蔽 v. 庇护；遮蔽",
+   "phonetic": {
+    "uk": "/ˈʃeltə(r)/",
+    "us": "/ˈʃeltər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1907.webp",
+   "example": "They provided food and shelter for the poor.",
+   "exampleZh": "他们为贫困者提供食物和住所。",
+   "mnemonic": "词源记忆：作为名词，该词在16世纪80年代意为“提供庇护的结构”，可能是中古英语单词sheltron以及sheldtrume（上锁的挡板构成的墙或房顶）的变体…"
+  },
+  {
+   "id": "zj-1908",
+   "packId": "environment-60",
+   "lemma": "block",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.街区；障碍；一块",
+   "phonetic": {
+    "uk": "/blɒk/",
+    "us": "/blɑːk/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1908.webp",
+   "example": "She took the dog for a walk around the block.",
+   "exampleZh": "她带着狗绕街区散步。",
+   "mnemonic": "词源记忆：后来，该词也由此产生了新的含义，泛指“大楼”，紧接着在1796年，其引申出“城区”“街道”的意思…"
+  },
+  {
+   "id": "zj-1909",
+   "packId": "environment-60",
+   "lemma": "grid",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.栅栏；网格；输电网",
+   "phonetic": {
+    "uk": "/ɡrɪd/",
+    "us": "/ɡrɪd/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1909.webp",
+   "example": "Although the system would consume energy, it would return energy to the grid via methane generation from composting nonedible parts of plants.",
+   "exampleZh": "尽管该系统会消耗能源，但它会通过从植物不可食用的部分堆肥产生的沼气将能源回馈给电网。",
+   "mnemonic": "词源记忆：如今随着科技的不断发展，该词还可以用来表示“（利用互联网的）联网”，作为名词，它出现于1839年，是gridiron或griddle的缩写形式…"
+  },
+  {
+   "id": "zj-1910",
+   "packId": "environment-60",
+   "lemma": "aisle",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.走廊，过道",
+   "phonetic": {
+    "uk": "/aɪl/",
+    "us": "/aɪl/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1910.webp",
+   "example": "The aisle was floored with ancient bricks.",
+   "exampleZh": "过道由古旧的砖块铺就。",
+   "mnemonic": "词根词缀：来自词根ala-, 翼，借指走廊，过道等。拼写受单词isle影响，最终拼写俗化为aisle."
+  },
+  {
+   "id": "zj-1911",
+   "packId": "environment-60",
+   "lemma": "porch",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.门廊",
+   "phonetic": {
+    "uk": "/pɔːtʃ/",
+    "us": "/pɔːrtʃ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1911.webp",
+   "example": "She huddled inside the porch as she rang the bell.",
+   "exampleZh": "她一边按门铃一边蜷缩进门廊里。",
+   "mnemonic": "词源记忆：该词主要源于原始印欧语词根per-（引导，通过），而后进入拉丁语形成了porta（城门，大门，入口）一词，后演化成了porticus（上有遮盖物的走廊，拱廊，柱廊，门廊），在古法语中演变成porche（走廊，门厅），最后进入…"
+  },
+  {
+   "id": "zj-1912",
+   "packId": "environment-60",
+   "lemma": "corridor",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.走廊，通道",
+   "phonetic": {
+    "uk": "/ˈkɒrɪdɔː(r)/",
+    "us": "/ˈkɔːrɪdɔːr/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1912.webp",
+   "example": "She ran out into the corridor.",
+   "exampleZh": "她跑出来，冲进走廊。",
+   "mnemonic": "词源记忆：再往前该词可追溯至拉丁语currere（跑），后者来源于原始印欧语词根kers-（跑）…"
+  },
+  {
+   "id": "zj-1913",
+   "packId": "environment-60",
+   "lemma": "stair",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.楼梯",
+   "phonetic": {
+    "uk": "/steə(r)/",
+    "us": "/ster/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1913.webp",
+   "example": "I often do stair climbing with my friends.",
+   "exampleZh": "我经常和朋友一起爬楼梯。",
+   "mnemonic": "词源记忆：到了古英语时期，该词则进一步演化为stæger，意思为“楼梯”，最初，单词stair是一个集合名词（形式上为单数，但意义为复数的名词），14世纪后期才出现了stairs的表达…"
+  },
+  {
+   "id": "zj-1914",
+   "packId": "environment-60",
+   "lemma": "staircase",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (建筑内的)楼梯",
+   "phonetic": {
+    "uk": "/ˈsteəkeɪs/",
+    "us": "/ˈsterkeɪs/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1914.webp",
+   "example": "They walked down the staircase together.",
+   "exampleZh": "他们一起沿楼梯通道往下走。",
+   "mnemonic": "词源记忆：这是一个名词，也写作stair-case，出现在17世纪20年代，最初指“楼梯的围栏”，现在指“楼梯”…"
+  },
+  {
+   "id": "zj-1915",
+   "packId": "environment-60",
+   "lemma": "storey",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "(=story) n.楼层",
+   "phonetic": {
+    "uk": "/ˈstɔːri/",
+    "us": "/ˈstɔːri/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1915.webp",
+   "example": "The suspect took a leap out of a third-storey window.",
+   "exampleZh": "那个犯罪嫌疑人从三楼的窗口跳了出去。",
+   "mnemonic": "词源记忆：单词story出现在15世纪，来自拉丁语historia（历史，故事），进入盎格鲁拉丁语演变为historia（楼层，图画）…"
+  },
+  {
+   "id": "zj-1916",
+   "packId": "environment-60",
+   "lemma": "layer",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.层",
+   "phonetic": {
+    "uk": "/ˈleɪə(r)/",
+    "us": "/ˈleɪər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1916.webp",
+   "example": "The ozone layer screens out dangerous rays from the sun.",
+   "exampleZh": "臭氧层能遮挡住来自太阳的有害射线。",
+   "mnemonic": "词源记忆：它的含义“材料铺放在一个平面上的厚度”首见于17世纪初，但因为它在英语中最早是被用于描述烹饪的，所以也可能源自法语liue（意为“粘合物”，用于形容一种很粘稠的酱汁）…"
+  },
+  {
+   "id": "zj-1917",
+   "packId": "environment-60",
+   "lemma": "elevator",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.【美】电梯",
+   "phonetic": {
+    "uk": "/ˈelɪveɪtə(r)/",
+    "us": "/ˈelɪveɪtər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1917.webp",
+   "example": "I punched the button to summon the elevator.",
+   "exampleZh": "我按电钮叫电梯。",
+   "mnemonic": "词根词缀：e-出 + -lev-举,升 + -ator物"
+  },
+  {
+   "id": "zj-1918",
+   "packId": "environment-60",
+   "lemma": "escalator",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.自动扶梯，滚梯",
+   "phonetic": {
+    "uk": "/ˈeskəleɪtə(r)/",
+    "us": "/ˈeskəleɪtər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1918.webp",
+   "example": "The escalator wafts us up and down every day.",
+   "exampleZh": "自动扶梯天天送我们上上下下。",
+   "mnemonic": "词根词缀：e-向上 + scal(-scend-)攀爬 + -ator名词词尾,物"
+  },
+  {
+   "id": "zj-1919",
+   "packId": "environment-60",
+   "lemma": "handrail",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.扶手，栏杆",
+   "phonetic": {
+    "uk": "/ˈhændreɪl/",
+    "us": "/ˈhændreɪl/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1919.webp",
+   "example": "A metal mesh handrail wraps the stair, which leads to each of the apartment landings.",
+   "exampleZh": "金属网扶手包裹着楼梯，楼梯通向公寓的每个楼层。",
+   "mnemonic": "场景联想：把「扶手，栏杆」记成例句里那一幕——金属网扶手包裹着楼梯，楼梯通向公寓的每个楼层。"
+  },
+  {
+   "id": "zj-1920",
+   "packId": "environment-60",
+   "lemma": "pillar",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.柱子；中坚，栋梁",
+   "phonetic": {
+    "uk": "/ˈpɪlə(r)/",
+    "us": "/ˈpɪlər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1920.webp",
+   "example": "The pillar obstructed our view of the stage.",
+   "exampleZh": "柱子挡着，我们看不见舞台。",
+   "mnemonic": "词源记忆：到了14世纪，pillar引申出比喻义“（机构或团体的）支柱”…"
+  },
+  {
+   "id": "zj-1921",
+   "packId": "environment-60",
+   "lemma": "column",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.柱；(书、报纸等印刷页的)栏；(报刊的)专栏",
+   "phonetic": {
+    "uk": "/ˈkɒləm/",
+    "us": "/ˈkɑːləm/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1921.webp",
+   "example": "I always read her column in the local paper.",
+   "exampleZh": "我一直读她在当地报纸上的专栏文章。",
+   "mnemonic": "词源记忆：罗马的建筑风格来源于希腊，建筑一般由多根大石柱支撑，顶部为三角形或者圆形，代表建筑有斗兽场、万神殿等…"
+  },
+  {
+   "id": "zj-1922",
+   "packId": "environment-60",
+   "lemma": "beam",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (能量、放射线或粒子的)束，柱",
+   "phonetic": {
+    "uk": "/biːm/",
+    "us": "/biːm/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1922.webp",
+   "example": "Be careful not to bump your head on the beam when you stand up.",
+   "exampleZh": "当心站起来时头别撞了横梁。",
+   "mnemonic": "词源记忆：俚语broad in the beam原指船的“宽度大”，后指人“臀部肥大”…"
+  },
+  {
+   "id": "zj-1923",
+   "packId": "environment-60",
+   "lemma": "vault",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.拱顶；金库，保险库",
+   "phonetic": {
+    "uk": "/vɔːlt/",
+    "us": "/vɔːlt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1923.webp",
+   "example": "I hastened up the steps of the vault and out into the street.",
+   "exampleZh": "我急忙走上保险库的台阶，走到街上。",
+   "mnemonic": "词根词缀：来自拉丁语 volutus,弯，拱，来自 PIE*wel,弯，转，词源同 wall,evolve.引申词义保险库，撑 杆跳。"
+  },
+  {
+   "id": "zj-1924",
+   "packId": "environment-60",
+   "lemma": "arch",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.拱门 v.(使)弯成弓形",
+   "phonetic": {
+    "uk": "/ɑːtʃ/",
+    "us": "/ɑːrtʃ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1924.webp",
+   "example": "The arch once stood alone at the entrance to the castle.",
+   "exampleZh": "拱门曾经孤零零地矗立在城堡的入口处。",
+   "mnemonic": "词源记忆：其实一开始在后期古英语中，arch-这个前缀常常用来表达贬义，它源自古法语arche（大桥的拱形结构），更早的词源为拉丁语arcus（弓，弧状物）…"
+  },
+  {
+   "id": "zj-1925",
+   "packId": "environment-60",
+   "lemma": "ceiling",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.天花板，顶棚",
+   "phonetic": {
+    "uk": "/ˈsiːlɪŋ/",
+    "us": "/ˈsiːlɪŋ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1925.webp",
+   "example": "The ceiling was grey and cracked.",
+   "exampleZh": "该天花板是灰色并有裂缝的。",
+   "mnemonic": "词源记忆：短语hit the ceiling最初在美国大学校园中作为俚语意味着“失败”，而后在口语中意为“发脾气”“勃然大怒”…"
+  },
+  {
+   "id": "zj-1926",
+   "packId": "environment-60",
+   "lemma": "eaves",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.屋檐",
+   "phonetic": {
+    "uk": "/iːvz/",
+    "us": "/iːvz/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1926.webp",
+   "example": "There were icicles hanging from the eaves.",
+   "exampleZh": "屋檐下挂着冰柱。",
+   "mnemonic": "词根词缀：来自PIE*upo, 在下，从下往上，在上，词源同sub-, up, over. 即在上面遮盖的，屋檐。"
+  },
+  {
+   "id": "zj-1927",
+   "packId": "environment-60",
+   "lemma": "chimney",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.烟囱",
+   "phonetic": {
+    "uk": "/ˈtʃɪmni/",
+    "us": "/ˈtʃɪmni/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1927.webp",
+   "example": "Smoke was curling up the chimney.",
+   "exampleZh": "烟顺着烟囱缭绕升起。",
+   "mnemonic": "词源记忆：它源自古法语cheminee（意为“壁炉”“带壁炉的房间”“炉膛”“烟囱”，在现代法语中写作cheminée），在此之前源自中世纪拉丁语caminata（壁炉）、后期拉丁语caminata（壁炉，带壁炉的房间）和拉丁语cam…"
+  },
+  {
+   "id": "zj-1928",
+   "packId": "environment-60",
+   "lemma": "reception",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.接待处",
+   "phonetic": {
+    "uk": "/rɪˈsepʃ(ə)n/",
+    "us": "/rɪˈsepʃn/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1928.webp",
+   "example": "Mr. Mandela was given a warm reception in Washington.",
+   "exampleZh": "曼德拉先生在华盛顿受到了热情接待。",
+   "mnemonic": "词根词缀：re-回,向后 + -cept-拿,取 + -ion名词词尾"
+  },
+  {
+   "id": "zj-1929",
+   "packId": "environment-60",
+   "lemma": "lobby",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.大厅，前厅；游说 v.游说",
+   "phonetic": {
+    "uk": "/ˈlɒbi/",
+    "us": "/ˈlɑːbi/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1929.webp",
+   "example": "We were requested to assemble in the lobby.",
+   "exampleZh": "要求我们在大厅集合。",
+   "mnemonic": "词根词缀：来自拉丁语lobia,修道院的前厅，门廊，词源同leaf,lodge.后词义通用化，用来指大厅，前厅，以及政治术语游说。"
+  },
+  {
+   "id": "zj-1930",
+   "packId": "environment-60",
+   "lemma": "bench",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.长凳；【the~】法官职位",
+   "phonetic": {
+    "uk": "/bentʃ/",
+    "us": "/bentʃ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1930.webp",
+   "example": "We sat primly at either end of a long bench.",
+   "exampleZh": "我们古板地坐在一张长凳的两端。",
+   "mnemonic": "词源记忆：作为名词，单词bench在古英语中原作benc，尤指“（没有靠背的）长椅”，它来源于原始日耳曼语bankon…"
+  },
+  {
+   "id": "zj-1931",
+   "packId": "environment-60",
+   "lemma": "parlour",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "(=parlor)n.客厅",
+   "phonetic": {
+    "uk": "/ˈpɑːlə(r)/",
+    "us": "/ˈpɑːrlər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1931.webp",
+   "example": "I wandered through the front room, the dining room, the parlour, hand on the wall for balance.",
+   "exampleZh": "我漫步穿过前屋、餐厅、客厅，手放在墙上保持平衡。",
+   "mnemonic": "场景联想：把「(=parlor)n.客厅」记成例句里那一幕——我漫步穿过前屋、餐厅、客厅，手放在墙上保持平衡。"
+  },
+  {
+   "id": "zj-1932",
+   "packId": "environment-60",
+   "lemma": "fireplace",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.壁炉",
+   "phonetic": {
+    "uk": "/ˈfaɪəpleɪs/",
+    "us": "/ˈfaɪərpleɪs/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1932.webp",
+   "example": "A huge fire was blazing in the fireplace.",
+   "exampleZh": "壁炉中火烧得正旺。",
+   "mnemonic": "场景联想：把「壁炉」记成例句里那一幕——壁炉中火烧得正旺。"
+  },
+  {
+   "id": "zj-1933",
+   "packId": "environment-60",
+   "lemma": "radiator",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.暖气设备",
+   "phonetic": {
+    "uk": "/ˈreɪdɪeɪtə(r)/",
+    "us": "/ˈreɪdieɪtər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1933.webp",
+   "example": "Wade placed his chilled hands on the radiator and warmed them.",
+   "exampleZh": "韦德把他冰冷的双手放到散热器上取暖。",
+   "mnemonic": "词源记忆：该词出现在1836年，意为“任何发光、辐射的东西”，是动词radiate的施动者名词的拉丁语形式…"
+  },
+  {
+   "id": "zj-1934",
+   "packId": "environment-60",
+   "lemma": "living room",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.客厅，起居室",
+   "phonetic": {
+    "uk": "/'lɪvɪŋ ru:m/",
+    "us": "/ˈlɪvɪŋ ruːm/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1934.webp",
+   "example": "I vacuumed and dusted and polished the living room.",
+   "exampleZh": "我把起居室吸了尘、掸了灰并且擦亮了。",
+   "mnemonic": "词源记忆：而名词room则源自原始印欧语词根reue-（空间），之后在原始日耳曼语中写作ruman，进入古英语后演变成了run（空间）…"
+  },
+  {
+   "id": "zj-1935",
+   "packId": "environment-60",
+   "lemma": "cabinet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.储藏柜；内阁",
+   "phonetic": {
+    "uk": "/ˈkæbɪnət/",
+    "us": "/ˈkæbɪnət/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1935.webp",
+   "example": "The china was displayed in a glass cabinet.",
+   "exampleZh": "瓷器陈列在玻璃柜里。",
+   "mnemonic": "词源记忆：引申义在小屋子里开会，内阁，cabin, 小屋…"
+  },
+  {
+   "id": "zj-1936",
+   "packId": "environment-60",
+   "lemma": "balcony",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.阳台；(剧院的)楼座",
+   "phonetic": {
+    "uk": "/ˈbælkəni/",
+    "us": "/ˈbælkəni/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1936.webp",
+   "example": "All rooms have a balcony or terrace.",
+   "exampleZh": "所有的房间都有阳台或露台。",
+   "mnemonic": "词源记忆：该词源自意大利语balcone，可追溯到单词balco（脚手架，断头台），再往前追溯可能来自伦巴第语balko-（束，梁，光线），最初则是由原始日耳曼语balkon-演化而来…"
+  },
+  {
+   "id": "zj-1937",
+   "packId": "environment-60",
+   "lemma": "kitchen",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.厨房，灶间",
+   "phonetic": {
+    "uk": "/ˈkɪtʃɪn/",
+    "us": "/ˈkɪtʃɪn/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1937.webp",
+   "example": "Her kitchen was kept immaculate.",
+   "exampleZh": "她的厨房保持得一尘不染。",
+   "mnemonic": "词源记忆：它来自古英语cycene（厨房），还可追溯到原始日耳曼语kokina（做饭的地方），往前追溯则可能是从通俗拉丁语cocina演化而来的…"
+  },
+  {
+   "id": "zj-1938",
+   "packId": "environment-60",
+   "lemma": "internal",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.内部的；自身的；国内的",
+   "phonetic": {
+    "uk": "/ɪnˈtɜːn(ə)l/",
+    "us": "/ɪnˈtɜːrnl/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1938.webp",
+   "example": "He does not want to interfere in the internal affairs of another country.",
+   "exampleZh": "他不想干涉他国的内部事务。",
+   "mnemonic": "拆词记忆：in-（向内/不）+ ter（土地）"
+  },
+  {
+   "id": "zj-1939",
+   "packId": "environment-60",
+   "lemma": "lavatory",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.盥洗室，厕所",
+   "phonetic": {
+    "uk": "/ˈlævətri/",
+    "us": "/ˈlævətɔːri/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1939.webp",
+   "example": "The nearest public lavatory is at the station.",
+   "exampleZh": "最近的公共厕所在车站。",
+   "mnemonic": "词根词缀：-lav-洗 + -atory名词词尾"
+  },
+  {
+   "id": "zj-1940",
+   "packId": "environment-60",
+   "lemma": "toilet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.抽水马桶；［英］厕所",
+   "phonetic": {
+    "uk": "/ˈtɔɪlət/",
+    "us": "/ˈtɔɪlət/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1940.webp",
+   "example": "He heard the flush of a toilet.",
+   "exampleZh": "他听到马桶的冲水声。",
+   "mnemonic": "词源记忆：该词来自中古法语toilette（布，装衣服的袋子），后者是toile（布，网）的指小词…"
+  },
+  {
+   "id": "zj-1941",
+   "packId": "environment-60",
+   "lemma": "bath",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.洗澡【英】浴缸",
+   "phonetic": {
+    "uk": "/bɑːθ/",
+    "us": "/bæθ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1941.webp",
+   "example": "A bath can relax tense muscles.",
+   "exampleZh": "泡个澡能放松紧绷的肌肉。",
+   "mnemonic": "词源记忆：这个单词源于古英语bæð，意为“将身体浸泡在水中、泥浆等”“用于洗浴的水”，往前追溯则源于原始日耳曼语badan，更早则是由原始印欧语词根bhē-（使……变暖）和日耳曼语后缀-thuz（行动，过程）复合构成…"
+  },
+  {
+   "id": "zj-1942",
+   "packId": "environment-60",
+   "lemma": "basin",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.盆；盆地",
+   "phonetic": {
+    "uk": "/ˈbeɪs(ə)n/",
+    "us": "/ˈbeɪs(ə)n/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1942.webp",
+   "example": "Water dripped into a basin at the back of the room.",
+   "exampleZh": "水滴入房间后面的一个盆里。",
+   "mnemonic": "词源记忆：这个单词出现在13世纪初期，意思是“用来装液体的浅口的大器皿”，演变自11世纪的古法语单词bacin…"
+  },
+  {
+   "id": "zj-1943",
+   "packId": "environment-60",
+   "lemma": "reserve",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.储备(量)；自然保护区 v.预订",
+   "phonetic": {
+    "uk": "/rɪˈzɜːv/",
+    "us": "/rɪˈzɜːrv/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1943.webp",
+   "example": "I'd like to reserve a table for three for eight o'clock.",
+   "exampleZh": "我想预订八点钟供三人用餐的桌位。",
+   "mnemonic": "拆词记忆：re-（再/回）+ serv（服务/保存）"
+  },
+  {
+   "id": "zj-1944",
+   "packId": "environment-60",
+   "lemma": "store",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.商店；贮存物  v.贮存",
+   "phonetic": {
+    "uk": "/stɔː(r)/",
+    "us": "/stɔːr/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1944.webp",
+   "example": "The staff in this store is very helpful.",
+   "exampleZh": "这家店的员工非常乐意帮忙。",
+   "mnemonic": "词源记忆：当该词作名词使用的时候，源于其本身的动词释义及词性，或者来自古法语estore（供给，舰队，海军，陆军），往前追溯可能源自单词estorer或中古拉丁语staurum, instaurum（贮存物）…"
+  },
+  {
+   "id": "zj-1945",
+   "packId": "environment-60",
+   "lemma": "mall",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. ［尤美］购物中心",
+   "phonetic": {
+    "uk": "/mɔːl; mæl/",
+    "us": "/mɔːl/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1945.webp",
+   "example": "Some teenagers were hanging out at the mall.",
+   "exampleZh": "有些青少年在购物广场里闲逛。",
+   "mnemonic": "场景联想：把「［尤美］购物中心」记成例句里那一幕——有些青少年在购物广场里闲逛。"
+  },
+  {
+   "id": "zj-1946",
+   "packId": "environment-60",
+   "lemma": "supermarket",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.超市",
+   "phonetic": {
+    "uk": "/ˈsuːpəmɑːkɪt/",
+    "us": "/ˈsuːpərmɑːrkɪt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1946.webp",
+   "example": "My mom works as a cashier in a supermarket.",
+   "exampleZh": "我妈妈在一家超市做收银员。",
+   "mnemonic": "词源记忆：和store（商店）、grocery store（杂货店）相比，supermarket规模较大，卖的东西较多…"
+  },
+  {
+   "id": "zj-1947",
+   "packId": "environment-60",
+   "lemma": "booth",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.售货摊；电话亭；小隔间",
+   "phonetic": {
+    "uk": "/buːð/",
+    "us": "/buːθ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1947.webp",
+   "example": "He came barreling down the hill and smashed into a phone booth.",
+   "exampleZh": "他沿山坡飞驰下来，撞在了一个电话亭上。",
+   "mnemonic": "词源记忆：来自PIE *bheue, 存在，生长，居住，同boor, 原指简陋的居住之所…"
+  },
+  {
+   "id": "zj-1948",
+   "packId": "environment-60",
+   "lemma": "casino",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.赌场",
+   "phonetic": {
+    "uk": "/kəˈsiːnəʊ/",
+    "us": "/kəˈsiːnoʊ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1948.webp",
+   "example": "Evening dress is de rigueur at the casino.",
+   "exampleZh": "按照习俗在赌场要穿晚礼服。",
+   "mnemonic": "词根词缀：来自拉丁词casa, 小屋子，词源同chalet。"
+  },
+  {
+   "id": "zj-1949",
+   "packId": "environment-60",
+   "lemma": "studio",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.演播室；工作室；单间公寓",
+   "phonetic": {
+    "uk": "/ˈstjuːdiəʊ/",
+    "us": "/ˈstuːdioʊ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1949.webp",
+   "example": "She was in her studio again, painting onto a large canvas.",
+   "exampleZh": "她又在她的工作室里了，在一块大帆布上画画。",
+   "mnemonic": "词源记忆：1911年，studio引申出“电影摄影棚”“电影制片厂”的含义，这个单词是个名词，来源于意大利语studio（书房），再往前可追溯到拉丁语studium…"
+  },
+  {
+   "id": "zj-1950",
+   "packId": "environment-60",
+   "lemma": "downtown",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.市中心adj.市中心的",
+   "phonetic": {
+    "uk": "/ˌdaʊnˈtaʊn/",
+    "us": "/ˌdaʊnˈtaʊn/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1950.webp",
+   "example": "By day he worked downtown for American Standard.",
+   "exampleZh": "白天，他在市中心为美国标准公司工作。",
+   "mnemonic": "拆词记忆：down（向下）+ town（城镇）"
+  },
+  {
+   "id": "zj-1951",
+   "packId": "environment-60",
+   "lemma": "urban",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.城市的",
+   "phonetic": {
+    "uk": "/ˈɜːbən/",
+    "us": "/ˈɜːrbən/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1951.webp",
+   "example": "Those wishing to study urban development have a ready-made example on their doorstep.",
+   "exampleZh": "那些想研究城市开发的人眼前有一个极其方便的例子。",
+   "mnemonic": "词根词缀：urb城市 + -an形容词词尾 同源词：suburb, urbane"
+  },
+  {
+   "id": "zj-1952",
+   "packId": "environment-60",
+   "lemma": "peripheral",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.外围的  n.外围设备",
+   "phonetic": {
+    "uk": "/pəˈrɪfərəl/",
+    "us": "/pəˈrɪfərəl/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1952.webp",
+   "example": "Fund-raising is peripheral to their main activities.",
+   "exampleZh": "对他们的主要活动而言，筹集资金是次要的。",
+   "mnemonic": "词源记忆：引申词义外围的，不重要的，来自periphery,外围，边缘…"
+  },
+  {
+   "id": "zj-1953",
+   "packId": "environment-60",
+   "lemma": "vicinity",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.附近，邻近地区",
+   "phonetic": {
+    "uk": "/vəˈsɪnəti/",
+    "us": "/vəˈsɪnəti/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1953.webp",
+   "example": "There is no hospital in the immediate vicinity.",
+   "exampleZh": "附近没有医院。",
+   "mnemonic": "词根词缀：来自 PIE*weik,宗族，村落，家庭，社会单位，词源同 village,economy,Greenwick.引申词义 临近地区，附近。"
+  },
+  {
+   "id": "zj-1954",
+   "packId": "environment-60",
+   "lemma": "room",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.房间；空间",
+   "phonetic": {
+    "uk": "/ruːm/",
+    "us": "/ruːm/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1954.webp",
+   "example": "She wants a room all to herself.",
+   "exampleZh": "她想要一个完全属于自己的房间。",
+   "mnemonic": "词源记忆：此外，rum在古英语中也是一个常用的形容词，意思是“宽敞的”“宽阔的”和“长的”…"
+  },
+  {
+   "id": "zj-1955",
+   "packId": "environment-60",
+   "lemma": "void",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.空间；空白；空虚adj.空的",
+   "phonetic": {
+    "uk": "/vɔɪd/",
+    "us": "/vɔɪd/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1955.webp",
+   "example": "The contract was declared null and void.",
+   "exampleZh": "合同被宣布无效。",
+   "mnemonic": "词根词缀：来自古法语 voide,空的，来自 PIE*wa-,空出，遗弃，词源同 vain,vacuum.引申词义空白，空 虚。"
+  },
+  {
+   "id": "zj-1956",
+   "packId": "environment-60",
+   "lemma": "spacious",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.宽敞的",
+   "phonetic": {
+    "uk": "/ˈspeɪʃəs/",
+    "us": "/ˈspeɪʃəs/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1956.webp",
+   "example": "They specified a spacious entrance hall.",
+   "exampleZh": "他们明确要求门厅要宽敞。",
+   "mnemonic": "词根词缀：space空间(e略) + -i- + -ous形容词词尾"
+  },
+  {
+   "id": "zj-1957",
+   "packId": "environment-60",
+   "lemma": "airtight",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.密封的，不透气的",
+   "phonetic": {
+    "uk": "/ˈeətaɪt/",
+    "us": "/ˈertaɪt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1957.webp",
+   "example": "Food will last longer if kept in an airtight container.",
+   "exampleZh": "如果贮藏在密封的容器里，食物能保持比较久的时间。",
+   "mnemonic": "场景联想：把「密封的，不透气的」记成例句里那一幕——如果贮藏在密封的容器里，食物能保持比较久的时间。"
+  },
+  {
+   "id": "zj-1958",
+   "packId": "environment-60",
+   "lemma": "expanse",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.广阔，辽阔",
+   "phonetic": {
+    "uk": "/ɪkˈspæns/",
+    "us": "/ɪkˈspæns/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1958.webp",
+   "example": "Its expanse of red Indian sandstone and wavy ribbons of glass is beautiful.",
+   "exampleZh": "它广阔的红色印度砂岩和波浪状的玻璃带是美丽的。",
+   "mnemonic": "词根词缀：ex-出 + -pans-延伸,扩展 + -e"
+  },
+  {
+   "id": "zj-1959",
+   "packId": "environment-60",
+   "lemma": "plaza",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.广场；购物中心",
+   "phonetic": {
+    "uk": "/ˈplɑːzə/",
+    "us": "/ˈplɑːzə/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1959.webp",
+   "example": "Across the busy plaza, vendors sell hot dogs and croissant sandwiches.",
+   "exampleZh": "忙碌的露天广场对面，小贩们在卖热狗和新月形面包三明治。",
+   "mnemonic": "词根词缀：来自西班牙语plaza,广场，来自拉丁语platea,庭院，开阔地，词源同place,plate."
+  },
+  {
+   "id": "zj-1960",
+   "packId": "environment-60",
+   "lemma": "castle",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.城堡",
+   "phonetic": {
+    "uk": "/ˈkɑːs(ə)l/",
+    "us": "/ˈkæs(ə)l/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1960.webp",
+   "example": "The castle is well worth a visit.",
+   "exampleZh": "这座城堡很值得参观。",
+   "mnemonic": "词源记忆：它的动词词性则源自其名词词性，而它的动词含义为“（国际象棋中）使王与车易位”…"
+  },
+  {
+   "id": "zj-1961",
+   "packId": "environment-60",
+   "lemma": "carpenter",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.木匠",
+   "phonetic": {
+    "uk": "/ˈkɑːpəntə(r)/",
+    "us": "/ˈkɑːrpəntər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1961.webp",
+   "example": "She was in the second year of her apprenticeship as a carpenter.",
+   "exampleZh": "她当木工学徒已是第二年了。",
+   "mnemonic": "词源记忆：该词最早源自拉丁语carpentum（两轮马车），之后在后期拉丁语中写作(artifex) carpentarius（马车制造者），进入古法国北部方言之后又演变成了carpentier，最后经由盎格鲁法语carpenter进…"
+  },
+  {
+   "id": "zj-1962",
+   "packId": "environment-60",
+   "lemma": "mason",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.石匠，泥瓦匠",
+   "phonetic": {
+    "uk": "/ˈmeɪs(ə)n/",
+    "us": "/ˈmeɪs(ə)n/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1962.webp",
+   "example": "What is he that builds stronger than either the mason, the shipwright, or the carpenter?",
+   "exampleZh": "能比石匠、船匠和木匠建造出更坚固的建筑的人，他是谁？",
+   "mnemonic": "词源记忆：来自古法语masson,石匠，可能来自Proto-Germanic*mait,砍，劈，来自PIE*mai,砍，词源同smith,maim.或来自PIE*mag,揉，捏，形成，词源同make,massage.词义共济会缩写自F…"
+  },
+  {
+   "id": "zj-1963",
+   "packId": "environment-60",
+   "lemma": "tile",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.瓦；瓷砖",
+   "phonetic": {
+    "uk": "/taɪl/",
+    "us": "/taɪl/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1963.webp",
+   "example": "Fields of flowers, tile roofed villages and tasty meals enrich this wonderful experience.",
+   "exampleZh": "花田、瓦屋顶村庄和可口的饭菜丰富了这一美好的体验。",
+   "mnemonic": "词源记忆：它来自古英语tigele（屋顶上的瓦片），还可追溯到原始日耳曼语tegala（瓦片），而tegala借自拉丁语tegula（屋顶瓦片），后者来自单词tegere（盖上屋顶），最早可追溯到原始印欧语词根(s)teg-（覆盖）…"
+  },
+  {
+   "id": "zj-1964",
+   "packId": "environment-60",
+   "lemma": "brickwork",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 砖结构",
+   "phonetic": {
+    "uk": "/ˈbrɪkwɜːk/",
+    "us": "/ˈbrɪkwɜːrk/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1964.webp",
+   "example": "Plaster had fallen away in places, exposing the brickwork.",
+   "exampleZh": "有些地方的灰泥脱落了，露出了砖。",
+   "mnemonic": "同根词联想：bricklaying（砌砖；砌砖工作）"
+  },
+  {
+   "id": "zj-1965",
+   "packId": "environment-60",
+   "lemma": "hook",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.钩，钩状物；勾拳",
+   "phonetic": {
+    "uk": "/hʊk/",
+    "us": "/hʊk/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1965.webp",
+   "example": "He disconnected the IV bottle from the overhead hook and carried it beside the moving cart.",
+   "exampleZh": "他从头顶的钩子上取下输液瓶，并在移动的手推车旁提着它。",
+   "mnemonic": "词源记忆：它来自原始印欧语词根keg-（齿，钩子），传入原始日耳曼语变为hokaz以及hakan，后来又进入古英语变为hoc（钩子）…"
+  },
+  {
+   "id": "zj-1966",
+   "packId": "environment-60",
+   "lemma": "lever",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.杠杆；操纵杆",
+   "phonetic": {
+    "uk": "/ˈliːvə(r)/",
+    "us": "/ˈlevər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1966.webp",
+   "example": "He pulled the lever and set the machine in motion.",
+   "exampleZh": "他扳动操纵杆，启动了机器。",
+   "mnemonic": "词源记忆：比喻义为“微不足道的”“不一致的”“惩罚不严重的”），再往前追溯来自原始印欧语词根legwh-（轻的，不重的）…"
+  },
+  {
+   "id": "zj-1967",
+   "packId": "environment-60",
+   "lemma": "scaffold",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.脚手架；绞刑架",
+   "phonetic": {
+    "uk": "/ˈskæfəʊld/",
+    "us": "/ˈskæfoʊld/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1967.webp",
+   "example": "They were standing on top of a giant scaffold.",
+   "exampleZh": "他们站在一个巨大的脚手架顶上。",
+   "mnemonic": "词源记忆：来自中古英语 scaffold,脚手架，临时搭的平台，来自古法语 eschaffaut,高台，来自拉丁语 scadafaltum,来自 ex-,向外，catafalcum,高台，高的看台，可能来自 cata-,向下，falc…"
+  },
+  {
+   "id": "zj-1968",
+   "packId": "environment-60",
+   "lemma": "infrastructure",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.基础设施",
+   "phonetic": {
+    "uk": "/ˈɪnfrəstrʌktʃə(r)/",
+    "us": "/ˈɪnfrəstrʌktʃər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1968.webp",
+   "example": "The Guangdong-Hong Kong-Macao Greater Bay Area boasts an advantageous geographical location, with advanced transportation infrastructure and abundant industrial resources.",
+   "exampleZh": "粤港澳大湾区具有得天独厚的地理位置，拥有完善的交通基础设施和丰富的产业资源。",
+   "mnemonic": "词根词缀：infra-下,在下 + -struct-建设,结构 + -ure"
+  },
+  {
+   "id": "zj-1969",
+   "packId": "environment-60",
+   "lemma": "apparatus",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.器械，装置",
+   "phonetic": {
+    "uk": "/ˌæpəˈreɪtəs/",
+    "us": "/ˌæpəˈrætəs/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1969.webp",
+   "example": "One of the boys had to be rescued by firemen wearing breathing apparatus.",
+   "exampleZh": "其中的一个男孩得由戴着呼吸设备的消防队员们营救。",
+   "mnemonic": "词源记忆：该词来源于拉丁语apparatus（工具，器具，设备），apparatus是apparare（准备）的过去分词词干的状态名词，后者apparare则是由ad-（向）和parare（准备）组合形成的，parare源自原始印欧语…"
+  },
+  {
+   "id": "zj-1970",
+   "packId": "environment-60",
+   "lemma": "crane",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.起重机；鹤",
+   "phonetic": {
+    "uk": "/kreɪn/",
+    "us": "/kreɪn/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1970.webp",
+   "example": "The load was lifted by means of a crane.",
+   "exampleZh": "重物是用起重机吊起来的。",
+   "mnemonic": "词源记忆：作为名词时，这个单词最初指的是“腿、喙和脖子都很长的涉水类禽鸟”，即“鹤”…"
+  },
+  {
+   "id": "zj-1971",
+   "packId": "environment-60",
+   "lemma": "malfunction",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.发生故障",
+   "phonetic": {
+    "uk": "/ˌmælˈfʌŋkʃ(ə)n/",
+    "us": "/ˌmælˈfʌŋkʃ(ə)n/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1971.webp",
+   "example": "There must have been a computer malfunction.",
+   "exampleZh": "肯定出了电脑故障。",
+   "mnemonic": "词源记忆：mal-,坏的，不良的，function,功能…"
+  },
+  {
+   "id": "zj-1972",
+   "packId": "environment-60",
+   "lemma": "maintain",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.维持；维修；坚称",
+   "phonetic": {
+    "uk": "/meɪnˈteɪn/",
+    "us": "/meɪnˈteɪn/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1972.webp",
+   "example": "Even if we cannot agree, we should maintain our contact.",
+   "exampleZh": "即使我们不能达成一致，我们也要保持联系。",
+   "mnemonic": "词根词缀：main(-man-)手 + -tain-握,持有"
+  },
+  {
+   "id": "zj-1973",
+   "packId": "environment-60",
+   "lemma": "fix",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.修理；使固定",
+   "phonetic": {
+    "uk": "/fɪks/",
+    "us": "/fɪks/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1973.webp",
+   "example": "Both are blessed with an uncommon ability to fix things.",
+   "exampleZh": "俩人都有幸具有不寻常的修理东西的能力。",
+   "mnemonic": "词源记忆：到了14世纪晚期，fix一词引申出把“目光、思想或者注意力集中于某处”的意思…"
+  },
+  {
+   "id": "zj-1974",
+   "packId": "environment-60",
+   "lemma": "mend",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.修理(使) 康复",
+   "phonetic": {
+    "uk": "/mend/",
+    "us": "/mend/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1974.webp",
+   "example": "Could you mend my bike for me?",
+   "exampleZh": "你能帮我修一下自行车吗？",
+   "mnemonic": "词源记忆：作为动词时，该词出现在13世纪，原意为“修复（衣服，工具，建筑等）”，由古法语amender（纠正，改善）的某种缩写形式演化而来…"
+  },
+  {
+   "id": "zj-1975",
+   "packId": "environment-60",
+   "lemma": "modify",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.稍作修改",
+   "phonetic": {
+    "uk": "/ˈmɒdɪfaɪ/",
+    "us": "/ˈmɑːdɪfaɪ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1975.webp",
+   "example": "Once you modify this file, upload it via RAM.",
+   "exampleZh": "一旦您修改了这个文件，通过 RAM 来上传它。",
+   "mnemonic": "词根词缀：-mod-量器 + -i- + -fy动词词尾"
+  },
+  {
+   "id": "zj-1976",
+   "packId": "environment-60",
+   "lemma": "trim",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.修剪；装饰adj.整齐的，整洁的",
+   "phonetic": {
+    "uk": "/trɪm/",
+    "us": "/trɪm/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1976.webp",
+   "example": "American companies looked at ways they could trim these costs.",
+   "exampleZh": "美国公司研究了他们可能削减成本的方案。",
+   "mnemonic": "词源记忆：作为形容词，trim也是从动词词性及含义衍生而来，或可能来自古英语中相关的词trum（坚固的，完好的，活跃的），出现在16世纪，表示“整齐的”…"
+  },
+  {
+   "id": "zj-1977",
+   "packId": "environment-60",
+   "lemma": "weld",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.焊接；使紧密结合",
+   "phonetic": {
+    "uk": "/weld/",
+    "us": "/weld/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1977.webp",
+   "example": "It's possible to weld stainless steel to ordinary steel.",
+   "exampleZh": "将不锈钢和普通钢焊接在一起是可能的。",
+   "mnemonic": "词源记忆：来自well拼写变体，泉水，涌出，沸腾，该词用于指焊接…"
+  },
+  {
+   "id": "zj-1978",
+   "packId": "environment-60",
+   "lemma": "saw",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.锯",
+   "phonetic": {
+    "uk": "/sɔː/",
+    "us": "/sɔː/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1978.webp",
+   "example": "His heart missed a beat when he saw her.",
+   "exampleZh": "在见到她的一刹那，他的心跳顿了一下。",
+   "mnemonic": "词源记忆：此外，作为动词它的另外一层含义是动词see（看见）的过去式，来源于于古英语复数sawon…"
+  },
+  {
+   "id": "zj-1979",
+   "packId": "environment-60",
+   "lemma": "screw",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.螺丝钉；螺旋桨",
+   "phonetic": {
+    "uk": "/skruː/",
+    "us": "/skruː/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1979.webp",
+   "example": "There should be no exposed screw heads.",
+   "exampleZh": "螺钉头不应暴露在外。",
+   "mnemonic": "词源记忆：作为名词时，screw最早出现在15世纪，它的词源可以追溯到通俗拉丁语中表示“螺丝头槽”的scrobis（该词在古典拉丁语中表示“沟渠”），可能经由高卢罗曼语scroba或者西日耳曼语scruva进入中古法语，最后通过中古法…"
+  },
+  {
+   "id": "zj-1980",
+   "packId": "environment-60",
+   "lemma": "drill",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.钻机；反复练习v.钻(孔)；训练",
+   "phonetic": {
+    "uk": "/drɪl/",
+    "us": "/drɪl/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1980.webp",
+   "example": "A plug had been inserted in the drill hole.",
+   "exampleZh": "那个钻孔里已经塞上了塞子。",
+   "mnemonic": "词源记忆：该词在17世纪40年代还能指称“西非的狒狒”，可能源自当地语言中的某个词汇…"
+  },
+  {
+   "id": "zj-1981",
+   "packId": "environment-60",
+   "lemma": "plumb",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(表示垂直度等的)铅锤v.用铅垂线校正",
+   "phonetic": {
+    "uk": "/plʌm/",
+    "us": "/plʌm/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1981.webp",
+   "example": "He was standing plumb in the middle of the road.",
+   "exampleZh": "他站在路正中间。",
+   "mnemonic": "词根词缀：来自拉丁语plumbum,铅，铅球，可能借自希腊语molybdos,铅，词源同molybdenum.后用于 指测量垂直度的铅球，铅锤，引申词义探索，钻研，以及副词词义恰好，正好等。"
+  },
+  {
+   "id": "zj-1982",
+   "packId": "environment-60",
+   "lemma": "viaduct",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.高架桥",
+   "phonetic": {
+    "uk": "/ˈvaɪədʌkt/",
+    "us": "/ˈvaɪədʌkt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1982.webp",
+   "example": "They recommended that the viaduct be replaced rather than quake-proofed.",
+   "exampleZh": "他们建议更换这座高架桥，而不要对其做抗震处理。",
+   "mnemonic": "词源记忆：引申词义高架桥，via,路，duct,管道…"
+  },
+  {
+   "id": "zj-1983",
+   "packId": "environment-60",
+   "lemma": "span",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.跨距，跨度；持续时间",
+   "phonetic": {
+    "uk": "/spæn/",
+    "us": "/spæn/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1983.webp",
+   "example": "Small children have a short attention span.",
+   "exampleZh": "幼儿注意力持续时间短。",
+   "mnemonic": "词源记忆：来自古英语 span,拃，张开大拇指和小拇指的距离，来自动词 spannan,张开，展开，绑定， 连接，来自 Proto-Germanic*spannan,张开，拉开，来自 PIE*spen,张开，拉开，悬挂，词源同 pen…"
+  },
+  {
+   "id": "zj-1984",
+   "packId": "environment-60",
+   "lemma": "dam",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.水坝 v.控制，抑制",
+   "phonetic": {
+    "uk": "/dæm/",
+    "us": "/dæm/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1984.webp",
+   "example": "A dam burst and flooded their villages.",
+   "exampleZh": "一个大坝决堤，淹没了他们的村子。",
+   "mnemonic": "词源记忆：此外它也与古英语动词fordemman（封住，堵住，阻塞）有关，在中古英语中，dam和dame的含义在某种程度上是相通的，但到了16世纪，这两个词随着它们拼写方式的变化则分化出了不同的含义…"
+  },
+  {
+   "id": "zj-1985",
+   "packId": "environment-60",
+   "lemma": "install",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.安装",
+   "phonetic": {
+    "uk": "/ɪnˈstɔːl/",
+    "us": "/ɪnˈstɔːl/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1985.webp",
+   "example": "Unlike most systems, this one is very easy to install.",
+   "exampleZh": "本系统与多数系统不同，极易安装。",
+   "mnemonic": "词根词缀：in-入,向内 + -sta-放置 + ll"
+  },
+  {
+   "id": "zj-1986",
+   "packId": "environment-60",
+   "lemma": "furnish",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.为……配备家具陈设",
+   "phonetic": {
+    "uk": "/ˈfɜːnɪʃ/",
+    "us": "/ˈfɜːrnɪʃ/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1986.webp",
+   "example": "Because it is small, a tiny house costs less to build and less to furnish, insure, and maintain.",
+   "exampleZh": "因为体量小，微型住宅的建造成本更低，装修、保险和维护费用也更少。",
+   "mnemonic": "词根词缀：来自PIE*pro, 向前，准备，词源同forth, from, frame. 引申词义供应，提供。"
+  },
+  {
+   "id": "zj-1987",
+   "packId": "environment-60",
+   "lemma": "placement",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.放置，布置",
+   "phonetic": {
+    "uk": "/ˈpleɪsmənt/",
+    "us": "/ˈpleɪsmənt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1987.webp",
+   "example": "This procedure ensures correct placement of the catheter.",
+   "exampleZh": "这个程序可保证导液管的正确置入。",
+   "mnemonic": "词源记忆：来自place,放置，安置…"
+  },
+  {
+   "id": "zj-1988",
+   "packId": "environment-60",
+   "lemma": "layout",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.设计，布置",
+   "phonetic": {
+    "uk": "/ˈleɪaʊt/",
+    "us": "/ˈleɪaʊt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1988.webp",
+   "example": "The layout is hard to fault ergonomically.",
+   "exampleZh": "这一设计从工效学方面看几乎无懈可击。",
+   "mnemonic": "场景联想：把「设计，布置」记成例句里那一幕——这一设计从工效学方面看几乎无懈可击。"
+  },
+  {
+   "id": "zj-1989",
+   "packId": "environment-60",
+   "lemma": "design",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.设计；计划n.设计",
+   "phonetic": {
+    "uk": "/dɪˈzaɪn/",
+    "us": "/dɪˈzaɪn/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1989.webp",
+   "example": "The interior design is pleasingly simple.",
+   "exampleZh": "这种室内设计简约宜人。",
+   "mnemonic": "词源记忆：作为名词时，该词出现在16世纪80年代，原意为“心中的谋划或计划”，源自中古法语desseign和desseing（目的，项目，设计）…"
+  },
+  {
+   "id": "zj-1990",
+   "packId": "environment-60",
+   "lemma": "entrance",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.入口；进入权",
+   "phonetic": {
+    "uk": "/ˈentrəns/",
+    "us": "/ˈentrəns; ɪnˈtræns/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1990.webp",
+   "example": "A lighthouse marks the entrance to the harbour.",
+   "exampleZh": "灯塔是进入海港航道的标志。",
+   "mnemonic": "词源记忆：单词entrance的本义为“进入”，后来引申出“入口”的意思，指有门或者栏的入口处…"
+  },
+  {
+   "id": "zj-1991",
+   "packId": "environment-60",
+   "lemma": "entry",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.进入；进入权",
+   "phonetic": {
+    "uk": "/ˈentri/",
+    "us": "/ˈentri/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1991.webp",
+   "example": "He made a triumphal entry into the city.",
+   "exampleZh": "他作为胜利者进入那座城市。",
+   "mnemonic": "词源记忆：来自enter, 进入…"
+  },
+  {
+   "id": "zj-1992",
+   "packId": "environment-60",
+   "lemma": "enter",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.进入",
+   "phonetic": {
+    "uk": "/ˈentə(r)/",
+    "us": "/ˈentər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1992.webp",
+   "example": "Imagine what the boys said when they saw a Marionette enter the classroom!",
+   "exampleZh": "想象一下，当孩子们看到一个木偶走进教室时，他们会说些什么！",
+   "mnemonic": "词源记忆：14世纪早期它有了不及物动词的用法，意为“进场”“进入”，源于古法语中的entrer（进入，开始），可追溯到拉丁语中的intrare（进入），intrare来源于intra（在……之中），与inter（在……之中，介于……之…"
+  },
+  {
+   "id": "zj-1993",
+   "packId": "environment-60",
+   "lemma": "exit",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.出口；退场；离去v.离去",
+   "phonetic": {
+    "uk": "/ˈeksɪt/",
+    "us": "/ˈeksɪt; ˈeɡzɪt/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1993.webp",
+   "example": "He made a quick exit to avoid meeting her.",
+   "exampleZh": "他迅速离去以避免见到她。",
+   "mnemonic": "词源记忆：作为名词时，这个单词首见于16世纪30年代，最初用在舞台上表示方位…"
+  },
+  {
+   "id": "zj-1994",
+   "packId": "environment-60",
+   "lemma": "outside",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.外部的 n.外表",
+   "phonetic": {
+    "uk": "/ˌaʊtˈsaɪd/",
+    "us": "/ˌaʊtˈsaɪd; ˈaʊtsaɪd/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1994.webp",
+   "example": "Train your muscles and bones outside, and train your gomoku inside.",
+   "exampleZh": "外练筋骨皮，内练五子棋。",
+   "mnemonic": "拆词记忆：out（向外/超过）+ side（边）"
+  },
+  {
+   "id": "zj-1995",
+   "packId": "environment-60",
+   "lemma": "outward",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.向外的adv.向外",
+   "phonetic": {
+    "uk": "/ˈaʊtwəd/",
+    "us": "/ˈaʊtwərd/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1995.webp",
+   "example": "Mark showed no outward signs of distress.",
+   "exampleZh": "马克在外表上没有现出沮丧的神色来。",
+   "mnemonic": "词根词缀：out-外 + -ward方向"
+  },
+  {
+   "id": "zj-1996",
+   "packId": "environment-60",
+   "lemma": "exterior",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.外部，外观adj.外部的",
+   "phonetic": {
+    "uk": "/ɪkˈstɪəriə(r)/",
+    "us": "/ɪkˈstɪriər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1996.webp",
+   "example": "The exterior of the house needs painting.",
+   "exampleZh": "房子外墙需要油漆。",
+   "mnemonic": "拆词记忆：ex-（向外）+ ter（土地）"
+  },
+  {
+   "id": "zj-1997",
+   "packId": "environment-60",
+   "lemma": "external",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.外来的；外面的；对外的",
+   "phonetic": {
+    "uk": "/ɪkˈstɜːn(ə)l/",
+    "us": "/ɪkˈstɜːrnl/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1997.webp",
+   "example": "The state has a duty to protect its citizens against external enemies.",
+   "exampleZh": "国家有义务保护本国公民不受外敌侵犯。",
+   "mnemonic": "词根词缀：词源同exterior, 外在的。"
+  },
+  {
+   "id": "zj-1998",
+   "packId": "environment-60",
+   "lemma": "inner",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.内部的；内心的",
+   "phonetic": {
+    "uk": "/ˈɪnə(r)/",
+    "us": "/ˈɪnər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1998.webp",
+   "example": "I want to explore and get in touch with my inner self.",
+   "exampleZh": "我想认真探索，了解我内在的个性。",
+   "mnemonic": "同根词联想：in（在里面的；时髦的）、inward（向内的；内部的；精神的；本质上的；熟悉的）、innermost（内心的；最里面的，最深处的；秘密的）"
+  },
+  {
+   "id": "zj-1999",
+   "packId": "environment-60",
+   "lemma": "interior",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.内部adj.内部的",
+   "phonetic": {
+    "uk": "/ɪnˈtɪəriə(r)/",
+    "us": "/ɪnˈtɪriər/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-1999.webp",
+   "example": "The interior design is pleasingly simple.",
+   "exampleZh": "这种室内设计简约宜人。",
+   "mnemonic": "拆词记忆：in-（向内/不）+ ter（土地）"
+  },
+  {
+   "id": "zj-2000",
+   "packId": "environment-60",
+   "lemma": "inward",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.向内的；内心的adv.向内",
+   "phonetic": {
+    "uk": "/ˈɪnwəd/",
+    "us": "/ˈɪnwərd/"
+   },
+   "groupId": "g13",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2000.webp",
+   "example": "Her calm expression hid her inward panic.",
+   "exampleZh": "她平静的外表掩盖了内心的恐慌。",
+   "mnemonic": "词根词缀：in-向里 + -ward方向"
+  }
+ ]
+}

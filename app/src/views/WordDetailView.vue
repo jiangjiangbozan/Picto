@@ -15,11 +15,13 @@ import {
 import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import type { Card, Grade, ReviewLog } from '@/models/learning'
-import { getEntry, getExperimentGroup } from '@/packs/environment-60'
+import { getExperimentGroup } from '@/packs/environment-60'
+import { findEntry } from '@/services/entryCatalog'
 import { notebookService } from '@/services/notebookService'
 import { settingsService } from '@/services/settingsService'
 import { studyService } from '@/services/studyService'
 import { formatClock, formatMonthDay } from '@/utils/datetime'
+import { playWordPronunciation } from '@/utils/pronunciation'
 import { speakEnglish } from '@/utils/speech'
 
 const route = useRoute()
@@ -27,7 +29,8 @@ const route = useRoute()
 const GRADE_LABELS: Record<Grade, string> = { 1: '忘记', 2: '认识', 3: '秒懂' }
 
 const entryId = computed(() => String(route.params.id))
-const entry = computed(() => getEntry(entryId.value))
+// 词条详情支持词包与导入词书两类词条（findEntry = 词包 ∪ 词书目录）。
+const entry = computed(() => findEntry(entryId.value))
 const card = ref<Card | undefined>(undefined)
 const imagesEnabled = ref(true)
 const inNotebook = ref(false)
@@ -73,8 +76,10 @@ async function onAddToPlan(): Promise<void> {
   ElMessage.success('已加入复习计划')
 }
 
-function onReplay(): void {
-  if (entry.value) speakEnglish(entry.value.lemma)
+async function onReplay(): Promise<void> {
+  if (!entry.value) return
+  if (await playWordPronunciation(entry.value.lemma)) return
+  speakEnglish(entry.value.lemma)
 }
 
 function cardStateLabel(): string {

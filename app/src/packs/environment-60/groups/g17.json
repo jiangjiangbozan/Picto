@@ -1,0 +1,2175 @@
+{
+ "group": {
+  "id": "g17",
+  "title": "Chapter 17 法律法规",
+  "description": "共 114 词"
+ },
+ "entries": [
+  {
+   "id": "zj-2451",
+   "packId": "environment-60",
+   "lemma": "law",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 法律；规律；定理",
+   "phonetic": {
+    "uk": "/lɔː/",
+    "us": "/lɔː/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2451.webp",
+   "example": "She wrote a textbook on international law.",
+   "exampleZh": "她写了一本国际法的教科书。",
+   "mnemonic": "词源记忆：除此之外，这个单词还可用作动词，表示“起诉”“控告”的意思，源于17世纪40年代，衍生自其名词词性…"
+  },
+  {
+   "id": "zj-2452",
+   "packId": "environment-60",
+   "lemma": "legal",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 法律的；合法的",
+   "phonetic": {
+    "uk": "/ˈliːɡ(ə)l/",
+    "us": "/ˈliːɡl/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2452.webp",
+   "example": "We need to establish a legal framework for the protection of the environment.",
+   "exampleZh": "我们需要建立一个法律体制来保护环境。",
+   "mnemonic": "词根词缀：-leg-法(规) + -al"
+  },
+  {
+   "id": "zj-2453",
+   "packId": "environment-60",
+   "lemma": "rule",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 规则 v. 统治",
+   "phonetic": {
+    "uk": "/ruːl/",
+    "us": "/ruːl/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2453.webp",
+   "example": "Tunisia achieved independence from French colonial rule in 1956.",
+   "exampleZh": "突尼斯于1956年从法国的殖民统治下获得独立。",
+   "mnemonic": "词源记忆：作为动词，该词的意思是“统治”“支配”，源自古法语riuler（施行规则）、拉丁语regulare（用规则来控制，指导）和拉丁语regula（尺子，笔直的木头），更早的词源为原始印欧语词根reg-（沿直线移动），这个词根的衍…"
+  },
+  {
+   "id": "zj-2454",
+   "packId": "environment-60",
+   "lemma": "regulation",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 规则，规定；管理",
+   "phonetic": {
+    "uk": "/ˌreɡjuˈleɪʃ(ə)n/",
+    "us": "/ˌreɡjuˈleɪʃn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2454.webp",
+   "example": "This includes creating a new \"responsibility deal\" with business, built on social responsibility, not state regulation.",
+   "exampleZh": "这包括与企业达成一项新的“责任协议”，而这份协议是建立在社会责任而非国家监管的基础上。",
+   "mnemonic": "词根词缀：-reg-统治,规则 + ul(-ular) + -ation名词词尾"
+  },
+  {
+   "id": "zj-2455",
+   "packId": "environment-60",
+   "lemma": "treaty",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 条约；协议",
+   "phonetic": {
+    "uk": "/ˈtriːti/",
+    "us": "/ˈtriːti/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2455.webp",
+   "example": "The new treaty establishes a free trade zone.",
+   "exampleZh": "新条约设立了自由贸易区。",
+   "mnemonic": "词根词缀：treat(-tract-)拉,引 + -y名词词尾"
+  },
+  {
+   "id": "zj-2456",
+   "packId": "environment-60",
+   "lemma": "agreement",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 协定；同意",
+   "phonetic": {
+    "uk": "/əˈɡriːmənt/",
+    "us": "/əˈɡriːmənt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2456.webp",
+   "example": "The agreement is a major step toward peace.",
+   "exampleZh": "这项协议是走向和平的一大步。",
+   "mnemonic": "词根词缀：a-来,临近 + gree(= -grat- )高兴,恩惠 + -ment名词词尾"
+  },
+  {
+   "id": "zj-2457",
+   "packId": "environment-60",
+   "lemma": "charter",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 宪章 v. 租，包(船、军、飞机等)",
+   "phonetic": {
+    "uk": "/ˈtʃɑːtə(r)/",
+    "us": "/ˈtʃɑːrtər/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2457.webp",
+   "example": "The Royal College received its charter as a university in 1967.",
+   "exampleZh": "皇家学院于1967年获得升格为大学的特许状。",
+   "mnemonic": "词根词缀：来自拉丁词charta, 卡片，纸，词源同card,cartel。指在纸上签订的协议和条款。"
+  },
+  {
+   "id": "zj-2458",
+   "packId": "environment-60",
+   "lemma": "protocol",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 议定书，协议；礼仪",
+   "phonetic": {
+    "uk": "/ˈprəʊtəkɒl/",
+    "us": "/ˈproʊtəkɑːl/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2458.webp",
+   "example": "The nodes function according to the protocol.",
+   "exampleZh": "这些节点依照协议运转。",
+   "mnemonic": "词根词缀：proto-,原始的，最早的，-col,胶，词源同glue,collagen.即最早粘上去的，引申词义协议，草案，后引申词义官方文件，特别用于指政府外交部的官方文件，外交礼仪，后词义通俗化。"
+  },
+  {
+   "id": "zj-2459",
+   "packId": "environment-60",
+   "lemma": "norm",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 标准；［～s］行为准则，规范",
+   "phonetic": {
+    "uk": "/nɔːm/",
+    "us": "/nɔːrm/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2459.webp",
+   "example": "How did smiling in photographs become a post-Victorian norm?",
+   "exampleZh": "照片中的笑容是如何成为后维多利亚时代的行为准则的？",
+   "mnemonic": "词根词缀：来自拉丁语norma,木工的方尺，准则，可能来自希腊语gnome,裁决，判断的基准，来自PIE*gne,知道，了解，词源同know,gnome,notice."
+  },
+  {
+   "id": "zj-2460",
+   "packId": "environment-60",
+   "lemma": "benchmark",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 基准，水准点",
+   "phonetic": {
+    "uk": "/ˈbentʃmɑːk/",
+    "us": "/ˈbentʃmɑːrk/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2460.webp",
+   "example": "The truck industry is a benchmark for the economy.",
+   "exampleZh": "卡车产业是衡量经济发展的基准。",
+   "mnemonic": "词源记忆：mark, 记号，bench, 堤岸…"
+  },
+  {
+   "id": "zj-2461",
+   "packId": "environment-60",
+   "lemma": "criteria",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [criterion 的复数形式］标准，准则",
+   "phonetic": {
+    "uk": "/kraɪˈtɪəriə/",
+    "us": "/kraɪˈtɪriə/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2461.webp",
+   "example": "Make your recognition criteria unique but flexible.",
+   "exampleZh": "使您的识别条件兼具唯一性和灵活性。",
+   "mnemonic": "场景联想：把「[criterion 的复数形式］标准，准则」记成例句里那一幕——使您的识别条件兼具唯一性和灵活性。"
+  },
+  {
+   "id": "zj-2462",
+   "packId": "environment-60",
+   "lemma": "standard",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 标准",
+   "phonetic": {
+    "uk": "/ˈstændəd/",
+    "us": "/ˈstændərd/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2462.webp",
+   "example": "Her work has been of a consistently high standard.",
+   "exampleZh": "她的工作一直是高水准的。",
+   "mnemonic": "词源记忆：该词由“军旗”和“军用标准”又引申出另一层名词含义，为“用以确定准确度的度量衡”…"
+  },
+  {
+   "id": "zj-2463",
+   "packId": "environment-60",
+   "lemma": "allow",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 允许，准许",
+   "phonetic": {
+    "uk": "/əˈlaʊ/",
+    "us": "/əˈlaʊ/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2463.webp",
+   "example": "I asked her if she would allow me to interview her, and she readily agreed.",
+   "exampleZh": "我问她是否允许我采访她，她欣然同意了。",
+   "mnemonic": "词源记忆：它们来自拉丁语allaudare（亦作adlaudare），后者由ad（到）和动词laudare（称赞）复合而成…"
+  },
+  {
+   "id": "zj-2464",
+   "packId": "environment-60",
+   "lemma": "admission",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 承认；入场费；准许进入",
+   "phonetic": {
+    "uk": "/ədˈmɪʃ(ə)n/",
+    "us": "/ədˈmɪʃn; ədˈmɪʃən/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2464.webp",
+   "example": "We have knocked 10% off admission prices.",
+   "exampleZh": "我们已将入场票的价格降低了10%。",
+   "mnemonic": "拆词记忆：ad-（朝向）+ miss（送）"
+  },
+  {
+   "id": "zj-2465",
+   "packId": "environment-60",
+   "lemma": "enforce",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 强制执行，强行实施；迫使",
+   "phonetic": {
+    "uk": "/ɪnˈfɔːs/",
+    "us": "/ɪnˈfɔːrs/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2465.webp",
+   "example": "The legislation will be difficult to enforce.",
+   "exampleZh": "这一法规将难以实施。",
+   "mnemonic": "词根词缀：en-向内;使... + -forc-力量 + -e"
+  },
+  {
+   "id": "zj-2466",
+   "packId": "environment-60",
+   "lemma": "default",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 不支付，不履行 n. 违约；默认值",
+   "phonetic": {
+    "uk": "/dɪˈfɔːlt/",
+    "us": "/dɪˈfɔːlt; ˈdiːfɔːlt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2466.webp",
+   "example": "Human nature being what it is, most people stick with default settings.",
+   "exampleZh": "大多数人都坚持着默认设定，这是人的本性使然。",
+   "mnemonic": "词根词缀：de-加强意义 + fault过失"
+  },
+  {
+   "id": "zj-2467",
+   "packId": "environment-60",
+   "lemma": "reject",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.拒绝接受；摒弃",
+   "phonetic": {
+    "uk": "/rɪˈdʒekt/",
+    "us": "/rɪˈdʒekt; ˈriːdʒekt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2467.webp",
+   "example": "Patients often reject transplanted organs.",
+   "exampleZh": "患者经常排斥移植的器官。",
+   "mnemonic": "词根词缀：re-回,向后 + -ject-投,射"
+  },
+  {
+   "id": "zj-2468",
+   "packId": "environment-60",
+   "lemma": "constraint",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 约束，限制；克制",
+   "phonetic": {
+    "uk": "/kənˈstreɪnt/",
+    "us": "/kənˈstreɪnt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2468.webp",
+   "example": "Journalists were given the freedom to visit, investigate, and report without constraint.",
+   "exampleZh": "新闻记者被赋予在没有约束下参观、调查和报道的自由。",
+   "mnemonic": "同根词联想：constrained（拘泥的；被强迫的；不舒服的）、constrainedly（勉强地；强迫地；不自然地）、constrain（驱使；强迫；束缚）"
+  },
+  {
+   "id": "zj-2469",
+   "packId": "environment-60",
+   "lemma": "official",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 正式的，官方的",
+   "phonetic": {
+    "uk": "/əˈfɪʃ(ə)l/",
+    "us": "/əˈfɪʃ(ə)l/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2469.webp",
+   "example": "The mayor presented him with a gold medal at an official city reception.",
+   "exampleZh": "市长在一次正式的市招待会上给他颁发了一枚金质奖章。",
+   "mnemonic": "词源记忆：该词来自古法语中的oficial（法律公务员，主教代表）或者直接来源于后期拉丁语officialis（承担某项职责的，属于某单位的），后者officialis是形容词officialis（职责之内的，工作之内的）的名词化用法…"
+  },
+  {
+   "id": "zj-2470",
+   "packId": "environment-60",
+   "lemma": "mandatory",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 法定的，强制的",
+   "phonetic": {
+    "uk": "/ˈmændətəri/",
+    "us": "/ˈmændətɔːri/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2470.webp",
+   "example": "Some specialized securities possess mandatory redemption features.",
+   "exampleZh": "一些专业证券具有强制赎回的特征。",
+   "mnemonic": "词根词缀：-mand-命令 + -atory形容词词尾"
+  },
+  {
+   "id": "zj-2471",
+   "packId": "environment-60",
+   "lemma": "potent",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 很有效的，强有力的",
+   "phonetic": {
+    "uk": "/ˈpəʊt(ə)nt/",
+    "us": "/ˈpoʊtnt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2471.webp",
+   "example": "It may just be better used sparingly—like a potent spice in cooking.",
+   "exampleZh": "它只是最好少用，就像烹饪中味道浓烈的香料。",
+   "mnemonic": "词根词缀：-pot-能够 + -ent形容词词尾"
+  },
+  {
+   "id": "zj-2472",
+   "packId": "environment-60",
+   "lemma": "bound",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. [be ~ to］一定会，很可能会，有义务",
+   "phonetic": {
+    "uk": "/baʊnd/",
+    "us": "/baʊnd/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2472.webp",
+   "example": "It is bound to help us achieve greater success.",
+   "exampleZh": "它必定会帮助我们取得更大的成功。",
+   "mnemonic": "词源记忆：作形容词使用时，其在14世纪中期引申出“受……限制的”“受……约束的”的含义…"
+  },
+  {
+   "id": "zj-2473",
+   "packId": "environment-60",
+   "lemma": "obligation",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 义务，责任",
+   "phonetic": {
+    "uk": "/ˌɒblɪˈɡeɪʃ(ə)n/",
+    "us": "/ˌɑːblɪˈɡeɪʃn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2473.webp",
+   "example": "We have a moral obligation to protect the environment.",
+   "exampleZh": "我们有道义责任保护环境。",
+   "mnemonic": "词根词缀：ob-加强意义 + -lig-捆,约束 + -ation"
+  },
+  {
+   "id": "zj-2474",
+   "packId": "environment-60",
+   "lemma": "court",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.法院；庭院",
+   "phonetic": {
+    "uk": "/kɔːt/",
+    "us": "/kɔːrt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2474.webp",
+   "example": "He walked from the court house a free man.",
+   "exampleZh": "他走出法庭，重获自由。",
+   "mnemonic": "词源记忆：单词court最初表示“宫殿”“朝廷”，之后引申出了“宅第”“球场”以及“全体法官”“法庭”等含义…"
+  },
+  {
+   "id": "zj-2475",
+   "packId": "environment-60",
+   "lemma": "supreme",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 最高的；最大的",
+   "phonetic": {
+    "uk": "/suːˈpriːm; sjuːˈpriːm/",
+    "us": "/suˈpriːm/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2475.webp",
+   "example": "The ability to write is a supreme test of linguistic competence.",
+   "exampleZh": "写作能力是对语言能力的最高形式的测试。",
+   "mnemonic": "词源记忆：来自中古法语 supreme,来自拉丁语 supremus,最高的，最高级形式于 superus,高的，位于上方"
+  },
+  {
+   "id": "zj-2476",
+   "packId": "environment-60",
+   "lemma": "enact",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 通过(法律)；表演",
+   "phonetic": {
+    "uk": "/ɪˈnækt/",
+    "us": "/ɪˈnækt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2476.webp",
+   "example": "Using the tools to enact processes can help the teams to learn how to work more effectively.",
+   "exampleZh": "利用工具来制定过程能帮助团队学习如何提高工作效率。",
+   "mnemonic": "词根词缀：en-使… + -act-做,行动"
+  },
+  {
+   "id": "zj-2477",
+   "packId": "environment-60",
+   "lemma": "legislate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 立法，制定(或通过)法律",
+   "phonetic": {
+    "uk": "/ˈledʒɪsleɪt/",
+    "us": "/ˈledʒɪsleɪt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2477.webp",
+   "example": "You cannot legislate to change attitudes.",
+   "exampleZh": "你不能靠立法来让人们改变态度。",
+   "mnemonic": "词根词缀：-legis-法(规) + -lat-携带,拿取 + -e"
+  },
+  {
+   "id": "zj-2478",
+   "packId": "environment-60",
+   "lemma": "equity",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 公平",
+   "phonetic": {
+    "uk": "/ˈekwəti/",
+    "us": "/ˈekwəti/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2478.webp",
+   "example": "The battle for equity is at the heart of these vital conversations.",
+   "exampleZh": "争取公平的斗争是这些重要对话的核心。",
+   "mnemonic": "词根词缀：-equ-均,等 + -ity名词词尾"
+  },
+  {
+   "id": "zj-2479",
+   "packId": "environment-60",
+   "lemma": "fair",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 公平的，公正的",
+   "phonetic": {
+    "uk": "/feə(r)/",
+    "us": "/fer/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2479.webp",
+   "example": "We tried to ensure that everyone got a fair deal.",
+   "exampleZh": "我们曾尽力保证每个人都受到公平待遇。",
+   "mnemonic": "词源记忆：作为副词，它表示“公平合理地”“公正地”，来自古英语中的faegere（漂亮地）和fæger（美丽的）…"
+  },
+  {
+   "id": "zj-2480",
+   "packId": "environment-60",
+   "lemma": "just",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 公正的；正义的 adv. 刚刚；仅仅",
+   "phonetic": {
+    "uk": "/dʒʌst/",
+    "us": "/dʒʌst/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2480.webp",
+   "example": "My wife has just had a baby boy.",
+   "exampleZh": "我妻子刚生了个男孩。",
+   "mnemonic": "词源记忆：左手提着象征公平的秤，右手举着严厉制裁的剑，just一词正是源于她的名字，也因此有了“公正”这一与法律相关的含义…"
+  },
+  {
+   "id": "zj-2481",
+   "packId": "environment-60",
+   "lemma": "prejudice",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 偏见，成见",
+   "phonetic": {
+    "uk": "/ˈpredʒədɪs/",
+    "us": "/ˈpredʒədɪs/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2481.webp",
+   "example": "There is widespread prejudice against workers over 45.",
+   "exampleZh": "对年龄超过45岁的工人有普遍的偏见。",
+   "mnemonic": "词根词缀：pre-前,先 + -judic-法律,公正 + -e"
+  },
+  {
+   "id": "zj-2482",
+   "packId": "environment-60",
+   "lemma": "discrimination",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 歧视",
+   "phonetic": {
+    "uk": "/dɪˌskrɪmɪˈneɪʃn/",
+    "us": "/dɪˌskrɪmɪˈneɪʃ(ə)n/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2482.webp",
+   "example": "Eventually, he came face to face with discrimination again.",
+   "exampleZh": "最后，他再次直面歧视。",
+   "mnemonic": "词根词缀：dis-分开 + crimin(-cern-)区分 + -ation"
+  },
+  {
+   "id": "zj-2483",
+   "packId": "environment-60",
+   "lemma": "accuse",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.控告，指责",
+   "phonetic": {
+    "uk": "/əˈkjuːz/",
+    "us": "/əˈkjuːz/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2483.webp",
+   "example": "He laughs loudly when I accuse him of fibbing.",
+   "exampleZh": "我指控他撒谎时，他笑得很大声。",
+   "mnemonic": "同根词联想：accused（被控告的）、accusatory（非难的，指责的；控诉的，控告的）、accusing（指责的；非难的；归咎的）"
+  },
+  {
+   "id": "zj-2484",
+   "packId": "environment-60",
+   "lemma": "sue",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 控告，提起诉讼；提出请求",
+   "phonetic": {
+    "uk": "/suː/",
+    "us": "/suː/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2484.webp",
+   "example": "The matter cannot rest there—I intend to sue.",
+   "exampleZh": "事情不能就此了结—我想上告。",
+   "mnemonic": "词根词缀：来自古法语 suir,追踪，跟随，起诉，来自通俗拉丁语*sequere,跟随，来自拉丁语 sequi,跟随， 词源同 suit,sequence,pursue.后词义限定为控告，起诉。"
+  },
+  {
+   "id": "zj-2485",
+   "packId": "environment-60",
+   "lemma": "prosecute",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.检举，起诉",
+   "phonetic": {
+    "uk": "/ˈprɒsɪkjuːt/",
+    "us": "/ˈprɑːsɪkjuːt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2485.webp",
+   "example": "In extreme cases, insurance companies can prosecute for fraud.",
+   "exampleZh": "在极个别情况下，保险公司会起诉骗保行为。",
+   "mnemonic": "词根词缀：pro-前 + -secut-跟随 + -e → 追踪 → 告发"
+  },
+  {
+   "id": "zj-2486",
+   "packId": "environment-60",
+   "lemma": "condemn",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.  谴责，指责",
+   "phonetic": {
+    "uk": "/kənˈdem/",
+    "us": "/kənˈdem/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2486.webp",
+   "example": "The Church has a duty to condemn violence.",
+   "exampleZh": "基督教会有义务谴责暴力。",
+   "mnemonic": "词根词缀：con-加强意义 + -demn-伤害,惩罚"
+  },
+  {
+   "id": "zj-2487",
+   "packId": "environment-60",
+   "lemma": "complain",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.抱怨；投诉",
+   "phonetic": {
+    "uk": "/kəmˈpleɪn/",
+    "us": "/kəmˈpleɪn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2487.webp",
+   "example": "I was sorely tempted to complain, but I didn't.",
+   "exampleZh": "我极想发牢骚，但还是没开口。",
+   "mnemonic": "词源记忆：从结构上看，complangere由前缀com和plangere（击打胸口）组成，其中，plangere来源自原始印欧语词根plak-（击打）…"
+  },
+  {
+   "id": "zj-2488",
+   "packId": "environment-60",
+   "lemma": "boycott",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 抵制，拒绝购买  n.抵制行动",
+   "phonetic": {
+    "uk": "/ˈbɔɪkɒt/",
+    "us": "/ˈbɔɪkɑːt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2488.webp",
+   "example": "Some people even said they would boycott the airline.",
+   "exampleZh": "有些人甚至说他们要抵制这家航空公司。",
+   "mnemonic": "词源记忆：来自19世纪爱尔兰土地代理Charles Boycott的名字，因在1880年这一庄稼欠收年，拒绝答应佃农降租的请求而激起众怒，并遭到所有人的联合抵制，以致于有钱甚至买不到面包，几近于饿死…"
+  },
+  {
+   "id": "zj-2489",
+   "packId": "environment-60",
+   "lemma": "session",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 会议；会期",
+   "phonetic": {
+    "uk": "/ˈseʃ(ə)n/",
+    "us": "/ˈseʃn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2489.webp",
+   "example": "Each and every trainer should give you a complimentary session.",
+   "exampleZh": "每一位教练都应该为你提供一节免费体验课。",
+   "mnemonic": "词根词缀：来自拉丁语 sedere,坐，坐下，词源同 sit.-ss,过去分词格，-ion,名词后缀。引申诸相关词义。"
+  },
+  {
+   "id": "zj-2490",
+   "packId": "environment-60",
+   "lemma": "mediate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 斡旋，调解",
+   "phonetic": {
+    "uk": "/ˈmiːdieɪt/",
+    "us": "/ˈmiːdieɪt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2490.webp",
+   "example": "The Secretary-General was asked to mediate in the dispute.",
+   "exampleZh": "有人请秘书长来调解这次纷争。",
+   "mnemonic": "词根词缀：-medi-中间 + -ate动词词尾"
+  },
+  {
+   "id": "zj-2491",
+   "packId": "environment-60",
+   "lemma": "plea",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 辩解理由，借口；请求",
+   "phonetic": {
+    "uk": "/pliː/",
+    "us": "/pliː/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2491.webp",
+   "example": "He reached a plea bargain with the authorities.",
+   "exampleZh": "他和当局达成了辩诉交易。",
+   "mnemonic": "词根词缀：来自盎格鲁法语plai,恳求，请求，来自古法语plait,诉讼，决定，法令，来自拉丁语placitum,诉讼，法令，来自placere,抚慰，安抚，使平静，词源同please,placate.引申诸相关词义。"
+  },
+  {
+   "id": "zj-2492",
+   "packId": "environment-60",
+   "lemma": "appeal",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.呼吁；申诉  n. 呼吁；申诉",
+   "phonetic": {
+    "uk": "/əˈpiːl/",
+    "us": "/əˈpiːl/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2492.webp",
+   "example": "I relied on an appeal to his finer feelings.",
+   "exampleZh": "我寄望能打动他的爱心。",
+   "mnemonic": "词根词缀：ap-来,临近 + peal(-pel-)推动"
+  },
+  {
+   "id": "zj-2493",
+   "packId": "environment-60",
+   "lemma": "contradict",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.反驳；与......矛盾",
+   "phonetic": {
+    "uk": "/ˌkɒntrəˈdɪkt/",
+    "us": "/ˌkɑːntrəˈdɪkt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2493.webp",
+   "example": "The two stories contradict each other.",
+   "exampleZh": "这两种说法相互抵触。",
+   "mnemonic": "词源记忆：它来自拉丁语中的contradictus，后者是动词contradicere的过去分词形式，而contradicere在古典拉丁语中写作contra dicere（反对），由contra（反对）与dicere（说，发言）组合…"
+  },
+  {
+   "id": "zj-2494",
+   "packId": "environment-60",
+   "lemma": "persuade",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 说服；使相信",
+   "phonetic": {
+    "uk": "/pəˈsweɪd/",
+    "us": "/pərˈsweɪd/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2494.webp",
+   "example": "I tried to persuade her to see a doctor.",
+   "exampleZh": "我极力劝她去看医生。",
+   "mnemonic": "词源记忆：这个单词出现在16世纪初期，由中古法语persuader演化而来，往前追溯是拉丁语persuadere（通过谈话说服某人改变主意），现在的含义是“劝说”“说服”和“使相信”…"
+  },
+  {
+   "id": "zj-2495",
+   "packId": "environment-60",
+   "lemma": "controversy",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 争议；辩论",
+   "phonetic": {
+    "uk": "/ˈkɒntrəvɜːsi/",
+    "us": "/ˈkɑːntrəvɜːrsi/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2495.webp",
+   "example": "The issue engendered controversy.",
+   "exampleZh": "这个问题引起了争论。",
+   "mnemonic": "词根词缀：contro-反对,相反 + -vers-转 + -y名词词尾 → 观点对立,你来我往"
+  },
+  {
+   "id": "zj-2496",
+   "packId": "environment-60",
+   "lemma": "whisper",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 低声说；私下谈论",
+   "phonetic": {
+    "uk": "/ˈwɪspə(r)/",
+    "us": "/ˈwɪspər/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2496.webp",
+   "example": "She spoke in a fierce whisper.",
+   "exampleZh": "她恶狠狠地低声说话。",
+   "mnemonic": "词源记忆：其名词词性出现于16世纪90年代，源自其动词词性，意为“低语”…"
+  },
+  {
+   "id": "zj-2497",
+   "packId": "environment-60",
+   "lemma": "mutter",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.轻声低语；小声抱怨",
+   "phonetic": {
+    "uk": "/ˈmʌtə(r)/",
+    "us": "/ˈmʌtər/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2497.webp",
+   "example": "The old man, still pacing back and forth, ceased to speak aloud, and began to mutter.",
+   "exampleZh": "老人仍在来回踱步，不再大声说话，开始喃喃自语起来。",
+   "mnemonic": "词源记忆：拟声词，模仿嘀咕的声音，-er,表反复…"
+  },
+  {
+   "id": "zj-2498",
+   "packId": "environment-60",
+   "lemma": "murmur",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 低声说 n. 咕哝，低语",
+   "phonetic": {
+    "uk": "/ˈmɜːmə(r)/",
+    "us": "/ˈmɜːrmər/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2498.webp",
+   "example": "The doctor said James had now developed a heart murmur.",
+   "exampleZh": "医生说詹姆斯心脏现在出现了杂音。",
+   "mnemonic": "词源记忆：作为动词时，它出现在14世纪晚期，意为“低语”“（私下）抱怨”，源自古法语murmurer（低语，埋怨，嘟囔）和murmur（隆隆声）…"
+  },
+  {
+   "id": "zj-2499",
+   "packId": "environment-60",
+   "lemma": "silent",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 沉默的；寂静无声的",
+   "phonetic": {
+    "uk": "/ˈsaɪlənt/",
+    "us": "/ˈsaɪlənt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2499.webp",
+   "example": "At a single motion of his hand, the room fell silent.",
+   "exampleZh": "他手一挥，屋子里便安静了下来。",
+   "mnemonic": "词源记忆：该词来自拉丁语silentem（silens的名词形式，意思是“沉静的”或“冷静的”），更早还可追溯至silere（安静的）…"
+  },
+  {
+   "id": "zj-2500",
+   "packId": "environment-60",
+   "lemma": "mute",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 缄默的；哑的；无声的 n. 哑巴",
+   "phonetic": {
+    "uk": "/mjuːt/",
+    "us": "/mjuːt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2500.webp",
+   "example": "The only buttons on the S5 speaker console itself are volume and mute.",
+   "exampleZh": "S5扬声器本身的控制面板上唯一的按钮是音量和静音。",
+   "mnemonic": "词源记忆：来自拉丁语mutus,安静的，来自希腊语myein,合上，合嘴，来自PIE*meue,发嘘声，拟声词…"
+  },
+  {
+   "id": "zj-2501",
+   "packId": "environment-60",
+   "lemma": "investigate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 调查",
+   "phonetic": {
+    "uk": "/ɪnˈvestɪɡeɪt/",
+    "us": "/ɪnˈvestɪɡeɪt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2501.webp",
+   "example": "He felt impelled to investigate further.",
+   "exampleZh": "他觉得有必要作进一步调查。",
+   "mnemonic": "词源记忆：它也有可能是源于拉丁语investigatus（探寻，搜寻），后者是一个过去分词形式，它的原形是investigare，由前缀in-（进入）和vestigare（跟踪）复合构成…"
+  },
+  {
+   "id": "zj-2502",
+   "packId": "environment-60",
+   "lemma": "witness",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 目击者，见证人 v. 目击",
+   "phonetic": {
+    "uk": "/ˈwɪtnəs/",
+    "us": "/ˈwɪtnəs; ˈwɪtnɪs/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2502.webp",
+   "example": "The witness was clearly lying through his teeth.",
+   "exampleZh": "那证人分明是在睁着眼睛说瞎话。",
+   "mnemonic": "词源记忆：作为名词，它源于古英语单词witnes （基于个人认知的作证，证人）…"
+  },
+  {
+   "id": "zj-2503",
+   "packId": "environment-60",
+   "lemma": "justify",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 为......辩护，证明……正当",
+   "phonetic": {
+    "uk": "/ˈdʒʌstɪfaɪ/",
+    "us": "/ˈdʒʌstɪfaɪ/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2503.webp",
+   "example": "How can they justify paying such huge salaries?",
+   "exampleZh": "他们怎能证明付这么大笔薪金是正当的呢？",
+   "mnemonic": "词根词缀：-just-法律,公正 + -ify动词词尾,使成为…"
+  },
+  {
+   "id": "zj-2504",
+   "packId": "environment-60",
+   "lemma": "reasonable",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 合理的；理智的",
+   "phonetic": {
+    "uk": "/ˈriːznəbl/",
+    "us": "/ˈriːz(ə)nəb(ə)l/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2504.webp",
+   "example": "He made us a reasonable offer for the car.",
+   "exampleZh": "他给我们出的车价公平合理。",
+   "mnemonic": "词源记忆：单词reasonable表示“合理的”或“理智的”，到了17世纪60年代，则引申出了“（价格）公道的”的含义…"
+  },
+  {
+   "id": "zj-2505",
+   "packId": "environment-60",
+   "lemma": "suitable",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 合适的，适宜的",
+   "phonetic": {
+    "uk": "/ˈsuːtəb(ə)l/",
+    "us": "/ˈsuːtəb(ə)l/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2505.webp",
+   "example": "She seems eminently suitable for the job.",
+   "exampleZh": "她看来非常适合这个工作。",
+   "mnemonic": "词源记忆：而名词suit源自盎格鲁法语suit和siwete，在此之前源于古法语suite和sieute（追求，追随，追捕，随行，集会），往前还可追溯至通俗拉丁语sequitus的阴性形式sequita，最初则是由拉丁语sequi（参…"
+  },
+  {
+   "id": "zj-2506",
+   "packId": "environment-60",
+   "lemma": "FALSE",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 不正确的；虚假的；伪造的",
+   "phonetic": {
+    "uk": "/fɔːls/",
+    "us": "/fɔːls/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2506.webp",
+   "example": "She flashed him a false smile of congratulation.",
+   "exampleZh": "她向他虚情假意地微微一笑表示祝贺。",
+   "mnemonic": "词根词缀：来自拉丁语falsus,虚假，欺骗，词源同fail, fault."
+  },
+  {
+   "id": "zj-2507",
+   "packId": "environment-60",
+   "lemma": "judge",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 法官；裁判员",
+   "phonetic": {
+    "uk": "/dʒʌdʒ/",
+    "us": "/dʒʌdʒ/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2507.webp",
+   "example": "He knows better than to judge by appearances.",
+   "exampleZh": "他明白得很，绝不会凭表面现象来判断。",
+   "mnemonic": "词源记忆：它来自古法语juge和拉丁语iudex（宣告律法的人），后者由ius（权力，法律）和dicere（说）的词根复合构成…"
+  },
+  {
+   "id": "zj-2508",
+   "packId": "environment-60",
+   "lemma": "jury",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.陪审团；(比赛的)评判委员会",
+   "phonetic": {
+    "uk": "/ˈdʒʊəri/",
+    "us": "/ˈdʒʊri/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2508.webp",
+   "example": "Has the jury reached a verdict ?",
+   "exampleZh": "陪审团作出裁定了吗？",
+   "mnemonic": "词根词缀：-jur-法律,公正 + -y"
+  },
+  {
+   "id": "zj-2509",
+   "packId": "environment-60",
+   "lemma": "trial",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 试验；审判",
+   "phonetic": {
+    "uk": "/ˈtraɪəl/",
+    "us": "/ˈtraɪəl/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2509.webp",
+   "example": "Everyone has a right to a fair trial.",
+   "exampleZh": "每个人都有权获得公正的审判。",
+   "mnemonic": "词源记忆：这个单词是个名词，来源于盎格鲁法语trial，后者是由triet（尝试）演化而来的名词形式…"
+  },
+  {
+   "id": "zj-2510",
+   "packId": "environment-60",
+   "lemma": "suspect",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 嫌疑犯 v. 怀疑",
+   "phonetic": {
+    "uk": "/səˈspekt/",
+    "us": "/səˈspekt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2510.webp",
+   "example": "I rather suspect we're making a mistake.",
+   "exampleZh": "我有点儿怀疑我们正在犯错误。",
+   "mnemonic": "词源记忆：大家是否注意到，当我们偷看一个人的时候，目光就会从下往上的打量别人，可能是因为这样的小动作，这个单词才慢慢引申出了“怀疑的”的含义…"
+  },
+  {
+   "id": "zj-2511",
+   "packId": "environment-60",
+   "lemma": "sentence",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 判决 v. 宣判",
+   "phonetic": {
+    "uk": "/ˈsentəns/",
+    "us": "/ˈsentəns/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2511.webp",
+   "example": "What do you think of this sentence, my dear Lizzy?",
+   "exampleZh": "你觉得这一句怎么样，亲爱的丽兹？",
+   "mnemonic": "词源记忆：从14世纪末开始，sentence逐渐引申出“（法庭）判决”的意思，看到sentence我们会自然而然的想到“句子”，一个句子就是一个语法单位，但是这层含义是从15世纪开始才引申出来的…"
+  },
+  {
+   "id": "zj-2512",
+   "packId": "environment-60",
+   "lemma": "arrest",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 逮捕；吸引(注意)n. 逮捕",
+   "phonetic": {
+    "uk": "/əˈrest/",
+    "us": "/əˈrest/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2512.webp",
+   "example": "She was kept under close arrest.",
+   "exampleZh": "她被严密监禁。",
+   "mnemonic": "词源记忆：作为名词，arrest出现在14世纪后期，源自盎格鲁法语arest和古法语名词areste（中断，延迟），更早可追溯至动词arester（停留，停止）…"
+  },
+  {
+   "id": "zj-2513",
+   "packId": "environment-60",
+   "lemma": "jail",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.监狱  v.监禁",
+   "phonetic": {
+    "uk": "/dʒeɪl/",
+    "us": "/dʒeɪl/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2513.webp",
+   "example": "He has been released from jail.",
+   "exampleZh": "他已从监狱里放出来了。",
+   "mnemonic": "词源记忆：从词源上看，jail一词源自晚期拉丁语caveola，后者是拉丁语cavea（笼子）的小化词，后进入中古拉丁语写作gabiola，最后经古法语jaiole（笼子，监狱）进入英语，中古英语曾将其写作jaile…"
+  },
+  {
+   "id": "zj-2514",
+   "packId": "environment-60",
+   "lemma": "prison",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.监狱；监禁",
+   "phonetic": {
+    "uk": "/ˈprɪz(ə)n/",
+    "us": "/ˈprɪzn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2514.webp",
+   "example": "The prison is infested with rats.",
+   "exampleZh": "那座监狱里鼠满为患。",
+   "mnemonic": "词源记忆：作为动词，该词意为“监禁”“关进监狱”，出现于14世纪早期，衍生于它的名词词性或者源于古法语中的prisoner…"
+  },
+  {
+   "id": "zj-2515",
+   "packId": "environment-60",
+   "lemma": "confine",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [~s] 边界，范围  v.限制；监禁",
+   "phonetic": {
+    "uk": "/kənˈfaɪn/",
+    "us": "/kənˈfaɪn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2515.webp",
+   "example": "He did not confine himself to the one language.",
+   "exampleZh": "他没把自己局限于这一门语言。",
+   "mnemonic": "词根词缀：con-加强意义 + -fin-界限 + -e"
+  },
+  {
+   "id": "zj-2516",
+   "packId": "environment-60",
+   "lemma": "oversee",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 监督，监管",
+   "phonetic": {
+    "uk": "/ˌəʊvəˈsiː/",
+    "us": "/ˌoʊvərˈsiː/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2516.webp",
+   "example": "From that vantage, an officer could oversee the crowd.",
+   "exampleZh": "从那个有利位置上，警察可以监督人群。",
+   "mnemonic": "词源记忆：即在上面看的，引申词义监督，监管，over-,在上，see,看…"
+  },
+  {
+   "id": "zj-2517",
+   "packId": "environment-60",
+   "lemma": "supervise",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.监督，管理，指导",
+   "phonetic": {
+    "uk": "/ˈsuːpəvaɪz/",
+    "us": "/ˈsuːpərvaɪz/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2517.webp",
+   "example": "I supervise the packing of all mail orders.",
+   "exampleZh": "我监督所有邮购商品的包装。",
+   "mnemonic": "词根词缀：super-上,超过 + -vis-看见 + -e动词词尾 → 在上面看"
+  },
+  {
+   "id": "zj-2518",
+   "packId": "environment-60",
+   "lemma": "restrict",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 限制，限定；约束",
+   "phonetic": {
+    "uk": "/rɪˈstrɪkt/",
+    "us": "/rɪˈstrɪkt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2518.webp",
+   "example": "I restrict myself to one cup of coffee a day.",
+   "exampleZh": "我限制自己每天只喝一杯咖啡。",
+   "mnemonic": "词根词缀：re-回,向后 + -strict-束缚 → 向后捆住"
+  },
+  {
+   "id": "zj-2519",
+   "packId": "environment-60",
+   "lemma": "restrain",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 抑制；制止",
+   "phonetic": {
+    "uk": "/rɪˈstreɪn/",
+    "us": "/rɪˈstreɪn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2519.webp",
+   "example": "The government is taking steps to restrain inflation.",
+   "exampleZh": "政府正在采取措施控制通货膨胀。",
+   "mnemonic": "词根词缀：re-回,向后 + -strain-束缚 → 紧紧拉回"
+  },
+  {
+   "id": "zj-2520",
+   "packId": "environment-60",
+   "lemma": "commit",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 犯(罪)，做(坏事)",
+   "phonetic": {
+    "uk": "/kəˈmɪt/",
+    "us": "/kəˈmɪt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2520.webp",
+   "example": "They must commit to spending time with their older neighbours.",
+   "exampleZh": "他们必须承诺与年长的邻居共度时光。",
+   "mnemonic": "词根词缀：com-共同 + -mit-送,派 → 放在一起,一起送"
+  },
+  {
+   "id": "zj-2521",
+   "packId": "environment-60",
+   "lemma": "sin",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 罪孽 v. 犯戒律",
+   "phonetic": {
+    "uk": "/sɪn/",
+    "us": "/sɪn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2521.webp",
+   "example": "Queue-jumpe is a kind of rudeness rather than a sin.",
+   "exampleZh": "插队是一种无礼的行为，但不是罪恶。",
+   "mnemonic": "词源记忆：来 自 古 英 语 sinn, 伤 害 ， 有 罪 ， 罪 行 ， 来 自 Proto-Germanic*sundijo, 罪 ， 罪 行 ， 来 自 Proto-Germanic*sunjo,真实，事实，来自 PIE*se…"
+  },
+  {
+   "id": "zj-2522",
+   "packId": "environment-60",
+   "lemma": "crime",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.罪行；犯罪活动",
+   "phonetic": {
+    "uk": "/kraɪm/",
+    "us": "/kraɪm/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2522.webp",
+   "example": "We will unite in fighting crime.",
+   "exampleZh": "我们将联手打击犯罪。",
+   "mnemonic": "词源记忆：从14世纪后期开始，crime逐渐引申出了“依照法律可被惩罚的犯罪”“以国家的名义用法律进行惩处的作为或不作为犯罪”等含义…"
+  },
+  {
+   "id": "zj-2523",
+   "packId": "environment-60",
+   "lemma": "vice",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 恶行；缺点",
+   "phonetic": {
+    "uk": "/vaɪs/",
+    "us": "/vaɪs/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2523.webp",
+   "example": "Tim Munton becomes the new vice-captain.",
+   "exampleZh": "蒂姆·芒顿成为新的副队长。",
+   "mnemonic": "词根词缀：来自拉丁语 vitium,缺陷，过错，污点，字母 c,t 音变，词源同 vicious,vitiate.引申词义罪行。"
+  },
+  {
+   "id": "zj-2524",
+   "packId": "environment-60",
+   "lemma": "bribe",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 贿赂 v. 向......行贿",
+   "phonetic": {
+    "uk": "/braɪb/",
+    "us": "/braɪb/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2524.webp",
+   "example": "[color=#000000]Journalists are an obvious target for bribe-seekers.",
+   "exampleZh": "[font=Tahoma][color=#000000]记者是索贿者的一个明显目标。",
+   "mnemonic": "词根词缀：在古英语指施舍给乞丐的小片面包，词源同break, 分开，小块。"
+  },
+  {
+   "id": "zj-2525",
+   "packId": "environment-60",
+   "lemma": "rob",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.抢劫；夺走",
+   "phonetic": {
+    "uk": "/rɒb/",
+    "us": "/rɑːb/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2525.webp",
+   "example": "Do not defraud your neighbor or rob him.",
+   "exampleZh": "不可欺骗你的邻舍，也不可抢劫他。",
+   "mnemonic": "词源记忆：短语rob the cradle一开始指美国内战时期招募年轻士兵，但到了1949年，它引申为“与比自己年轻很多的异性约会”的意思，俗称“老牛吃嫩草”…"
+  },
+  {
+   "id": "zj-2526",
+   "packId": "environment-60",
+   "lemma": "pirate",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.海盗；盗版者 v. 盗印，窃用",
+   "phonetic": {
+    "uk": "/ˈpaɪrət/",
+    "us": "/ˈpaɪrət/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2526.webp",
+   "example": "This is probably a pirate ship?",
+   "exampleZh": "这应该是海盗船吧？",
+   "mnemonic": "词源记忆：除其本义“海盗”外，从1701年开始，它还有了“侵犯专利权者”的含义…"
+  },
+  {
+   "id": "zj-2527",
+   "packId": "environment-60",
+   "lemma": "steal",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 偷，窃取；剽窃",
+   "phonetic": {
+    "uk": "/stiːl/",
+    "us": "/stiːl/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2527.webp",
+   "example": "He tried to steal second base but was out.",
+   "exampleZh": "他试图偷二垒但被判出局。",
+   "mnemonic": "词源记忆：它还可以引申为用技巧取得，表示“获取”“博得”，比如steal someone's heart（博得欢心）…"
+  },
+  {
+   "id": "zj-2528",
+   "packId": "environment-60",
+   "lemma": "thief",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.窃贼，偷窃犯",
+   "phonetic": {
+    "uk": "/θiːf/",
+    "us": "/θiːf/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2528.webp",
+   "example": "The thief used a false identity.",
+   "exampleZh": "窃贼使用的是假身份。",
+   "mnemonic": "词源记忆：这个单词意为“小偷”“强盗”，在古英语中写作peof（小偷），由原始日耳曼语theuba-（小偷）演化而来，再往前追溯则词源不详…"
+  },
+  {
+   "id": "zj-2529",
+   "packId": "environment-60",
+   "lemma": "murder",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.谋杀 v. 谋杀",
+   "phonetic": {
+    "uk": "/ˈmɜːdə(r)/",
+    "us": "/ˈmɜːrdər/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2529.webp",
+   "example": "The story opens with a murder.",
+   "exampleZh": "这个故事以谋杀案开始。",
+   "mnemonic": "词源记忆：但是《牛津英语词典》对于古英语里对应的这个动词是否保留到了中古英语表示怀疑，并认为其现代拼写可能来自其名词形式…"
+  },
+  {
+   "id": "zj-2530",
+   "packId": "environment-60",
+   "lemma": "suicide",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 自杀",
+   "phonetic": {
+    "uk": "/ˈsuːɪsaɪd/",
+    "us": "/ˈsuːɪsaɪd/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2530.webp",
+   "example": "It would have been political suicide for him to challenge the allegations in court.",
+   "exampleZh": "假如当时他在法庭上质疑那些指控，那无异于自毁政治前程。",
+   "mnemonic": "词根词缀：来源于拉丁语suicida,是由sui(自己)和caedere(切)组成的复合词。 按其拉丁语词源,可词根词缀为： sui自己 + -cid-切 + -e"
+  },
+  {
+   "id": "zj-2531",
+   "packId": "environment-60",
+   "lemma": "deceive",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.欺骗；蒙蔽，误导",
+   "phonetic": {
+    "uk": "/dɪˈsiːv/",
+    "us": "/dɪˈsiːv/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2531.webp",
+   "example": "Could you love your neighbor as yourself and deceive him?",
+   "exampleZh": "你会像爱自己那样爱邻居，而且还欺骗他吗？",
+   "mnemonic": "词源记忆：这个单词源自古法语decevoir（欺骗），往前可追溯到拉丁语中的前缀de（来自，或表贬义）和动词capere（抓住，拿下）构成的复合动词decipere（诱入陷阱，欺骗），最早还可追溯至原始印欧语词根kap-（抓住）…"
+  },
+  {
+   "id": "zj-2532",
+   "packId": "environment-60",
+   "lemma": "cheat",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 欺骗；作弊 n. 作弊者",
+   "phonetic": {
+    "uk": "/tʃiːt/",
+    "us": "/tʃiːt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2532.webp",
+   "example": "It is just not credible that she would cheat.",
+   "exampleZh": "她会行骗简直难以置信。",
+   "mnemonic": "词源记忆：作动词时，这个单词源自15世纪中期，当时这个单词的意思是“财产充公”，是古法语escheat（法律术语，指某人逝世后如没有继承人，他的财产将收归国有）的简写形式…"
+  },
+  {
+   "id": "zj-2533",
+   "packId": "environment-60",
+   "lemma": "fraud",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 骗子；赝品；欺诈",
+   "phonetic": {
+    "uk": "/frɔːd/",
+    "us": "/frɔːd/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2533.webp",
+   "example": "This is a clear case of fraud.",
+   "exampleZh": "这无疑是一桩诈骗案。",
+   "mnemonic": "词根词缀：来自拉丁语fraus, 欺骗，伤害，来自PIE*dhreugh, 欺骗，伤害，来自PIE*der的扩大格，撕开，剥皮，词源同tear, dermis."
+  },
+  {
+   "id": "zj-2534",
+   "packId": "environment-60",
+   "lemma": "liar",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 说谎的人",
+   "phonetic": {
+    "uk": "/ˈlaɪə(r)/",
+    "us": "/ˈlaɪər/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2534.webp",
+   "example": "She was a plausible liar.",
+   "exampleZh": "她是个巧言令色的说谎高手。",
+   "mnemonic": "词源记忆：该词是个名词，含义是“故意说谎的人”，它出现于13世纪早期，演变自古英语leogere（说谎的人，虚假的目击者，伪君子），与盎格鲁方言legan和西撒克逊语leogan（不真实的，说谎）相关…"
+  },
+  {
+   "id": "zj-2535",
+   "packId": "environment-60",
+   "lemma": "trap",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 陷阱；诡计 ，诱骗",
+   "phonetic": {
+    "uk": "/træp/",
+    "us": "/træp/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2535.webp",
+   "example": "Thankfully, there is a way out of this trap but it involves striking a subtle balance.",
+   "exampleZh": "值得庆幸的是，有一个摆脱这种陷阱的方法，但这需要找到一种微妙的平衡。",
+   "mnemonic": "词源记忆：该词最初可能源于原始印欧语词根der-（跑，走）的扩展形式dreb-…"
+  },
+  {
+   "id": "zj-2536",
+   "packId": "environment-60",
+   "lemma": "trick",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.诡计 v.哄骗",
+   "phonetic": {
+    "uk": "/trɪk/",
+    "us": "/trɪk/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2536.webp",
+   "example": "Could you tell me the trick of making such tasty food?",
+   "exampleZh": "你能告诉我做出这么好吃的食物的窍门吗？",
+   "mnemonic": "词源记忆：作为名词时，该词最早出现于15世纪早期，这个单词的意思是“作弊”“诡计”，它源自古法国北部方言trique（诡计，欺诈，背叛，作弊），来自古法语trichier（欺诈，作弊）的变体trikier（欺诈，作弊），trichie…"
+  },
+  {
+   "id": "zj-2537",
+   "packId": "environment-60",
+   "lemma": "pretend",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 假装；假扮",
+   "phonetic": {
+    "uk": "/prɪˈtend/",
+    "us": "/prɪˈtend/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2537.webp",
+   "example": "She can sunbathe and pretend she's in Cancun.",
+   "exampleZh": "她会进行日光浴并假装她是在坎昆。",
+   "mnemonic": "拆词记忆：pre（在前）+ tend（伸展）"
+  },
+  {
+   "id": "zj-2538",
+   "packId": "environment-60",
+   "lemma": "fool",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 蠢人，傻子 v. 欺骗",
+   "phonetic": {
+    "uk": "/fuːl/",
+    "us": "/fuːl/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2538.webp",
+   "example": "In no case should we make a fool of others.",
+   "exampleZh": "在任何情况下我们都不应该愚弄别人。",
+   "mnemonic": "词根词缀：来自拉丁语follis, 风箱，皮袋，词源同bellows. 特指铁匠的鼓风袋，后来词义引申为夸夸其谈的人，笨蛋，傻瓜，等。"
+  },
+  {
+   "id": "zj-2539",
+   "packId": "environment-60",
+   "lemma": "stigma",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 耻辱， 污名",
+   "phonetic": {
+    "uk": "/ˈstɪɡmə/",
+    "us": "/ˈstɪɡmə/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2539.webp",
+   "example": "The stigma is the sticky knob at the top of the pistil.",
+   "exampleZh": "柱头是雌蕊顶端的黏球。",
+   "mnemonic": "词根词缀：来自拉丁语 stigma,烙印，伤痕，来自希腊语 stigma,烙印，刺痕标记，来自 stizein,作标记， 刺青，来自 PIE*steig,刺，词源同 stick,sting.引申词义耻辱标记，耻辱，羞耻等。"
+  },
+  {
+   "id": "zj-2540",
+   "packId": "environment-60",
+   "lemma": "confess",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 供认；忏悔",
+   "phonetic": {
+    "uk": "/kənˈfes/",
+    "us": "/kənˈfes/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2540.webp",
+   "example": "She was reluctant to confess her ignorance.",
+   "exampleZh": "她不愿意承认自己无知。",
+   "mnemonic": "词源记忆：它最初的宗教意义是指“因宣扬自己主张而遭受排挤、迫害的人”，因此在古法语中confesser还有“损害”“伤害”和“使遭受痛苦”的引申含义…"
+  },
+  {
+   "id": "zj-2541",
+   "packId": "environment-60",
+   "lemma": "conform",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.遵守； 顺从；相符合",
+   "phonetic": {
+    "uk": "/kənˈfɔːm/",
+    "us": "/kənˈfɔːrm/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2541.webp",
+   "example": "The building does not conform with safety regulations.",
+   "exampleZh": "这座建筑物不符合安全条例。",
+   "mnemonic": "词根词缀：con-共同 + -form-形"
+  },
+  {
+   "id": "zj-2542",
+   "packId": "environment-60",
+   "lemma": "reconcile",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 使和解；调和",
+   "phonetic": {
+    "uk": "/ˈrekənsaɪl/",
+    "us": "/ˈrekənsaɪl/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2542.webp",
+   "example": "It was hard to reconcile his career ambitions with the needs of his children.",
+   "exampleZh": "他很难兼顾事业上的抱负和孩子们的需要。",
+   "mnemonic": "词根词缀：re-再 + con-共同 + cile召集,cile来源于拉丁语calare(宣布,召集) → 再召集在一起,使其言归于好。"
+  },
+  {
+   "id": "zj-2543",
+   "packId": "environment-60",
+   "lemma": "obey",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 服从， 顺从",
+   "phonetic": {
+    "uk": "/əˈbeɪ/",
+    "us": "/əˈbeɪ/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2543.webp",
+   "example": "Dogs can be trained to obey orders.",
+   "exampleZh": "狗可以训练得听从命令。",
+   "mnemonic": "词源记忆：因此从词源上来看，《阿拉丁神灯》里的一句著名对白To hear is to obey（听到就得遵从）也确实是有理有据的…"
+  },
+  {
+   "id": "zj-2544",
+   "packId": "environment-60",
+   "lemma": "succumb",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 屈服，屈从",
+   "phonetic": {
+    "uk": "/səˈkʌm/",
+    "us": "/səˈkʌm/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2544.webp",
+   "example": "They will never succumb to the enemy.",
+   "exampleZh": "他们决不向敌人屈服。",
+   "mnemonic": "词根词缀：suc-,在下，-cumb,躺，词源同 succubus,recumbent.即躺在下面，引申比喻义屈服，屈从。"
+  },
+  {
+   "id": "zj-2545",
+   "packId": "environment-60",
+   "lemma": "penalty",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 惩罚，处罚",
+   "phonetic": {
+    "uk": "/ˈpenəlti/",
+    "us": "/ˈpenəlti/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2545.webp",
+   "example": "The two men are facing the death penalty.",
+   "exampleZh": "这二人面临死刑。",
+   "mnemonic": "词根词缀：-pen-惩罚 + -al形容词词尾 + -ty名词词尾"
+  },
+  {
+   "id": "zj-2546",
+   "packId": "environment-60",
+   "lemma": "fine",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.罚款  adj. 美好的",
+   "phonetic": {
+    "uk": "/faɪn/",
+    "us": "/faɪn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2546.webp",
+   "example": "If the weather's fine, we'll go hiking this weekend.",
+   "exampleZh": "如果天气好，我们这个周末就去远足。",
+   "mnemonic": "词源记忆：作为名词，该词可追溯至13世纪，早期表示“结束”“生命的终结”，源自古法语fin，更早来自拉丁语finis…"
+  },
+  {
+   "id": "zj-2547",
+   "packId": "environment-60",
+   "lemma": "mortgage",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 抵押(房屋、土地)借款 n. 房屋抵押贷款",
+   "phonetic": {
+    "uk": "/ˈmɔːɡɪdʒ/",
+    "us": "/ˈmɔːrɡɪdʒ/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2547.webp",
+   "example": "We paid off our mortgage after fifteen years.",
+   "exampleZh": "我们历经十五年的时间还清了抵押借款。",
+   "mnemonic": "词根词缀：-mort-死 + -gage-(承诺,抵押) → 抵押人(mortgagor)到期如果不能清还贷款,其被抵押的财产就会死(丧失) 同源词：wed, wage, engage 搭配：in mortgage 在抵押中on mortgage 以抵押方式place a mortgage on… "
+  },
+  {
+   "id": "zj-2548",
+   "packId": "environment-60",
+   "lemma": "ownership",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 所有权，物主身份",
+   "phonetic": {
+    "uk": "/ˈəʊnəʃɪp/",
+    "us": "/ˈoʊnərʃɪp/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2548.webp",
+   "example": "From our experience so far, flexible seating enhances student ownership of space and engagement in learning, while reducing rates of student disengagement and disciplinary actions.",
+   "exampleZh": "根据我们迄今的经验，灵活座位安排增强了学生对空间的归属感和学习参与度，同时降低了学生脱离学习和违纪行为的比率。",
+   "mnemonic": "词源记忆：owner,所有者，-ship,抽象名词后缀…"
+  },
+  {
+   "id": "zj-2549",
+   "packId": "environment-60",
+   "lemma": "copyright",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.版权",
+   "phonetic": {
+    "uk": "/ˈkɒpiraɪt/",
+    "us": "/ˈkɑːpiraɪt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2549.webp",
+   "example": "The agreement assigns copyright to the publisher.",
+   "exampleZh": "协议规定将版权转让给出版商。",
+   "mnemonic": "词根词缀：copy拷贝 + right权利"
+  },
+  {
+   "id": "zj-2550",
+   "packId": "environment-60",
+   "lemma": "privilege",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 特权",
+   "phonetic": {
+    "uk": "/ˈprɪvəlɪdʒ/",
+    "us": "/ˈprɪvəlɪdʒ/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2550.webp",
+   "example": "It was a great privilege to hear her sing.",
+   "exampleZh": "听她唱歌真是三生有幸。",
+   "mnemonic": "词根词缀：-priv-私人,私下 + -i- + -leg-法规 + -e"
+  },
+  {
+   "id": "zj-2551",
+   "packId": "environment-60",
+   "lemma": "accredit",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "V. 把……归于；委任",
+   "phonetic": {
+    "uk": "/əˈkredɪt/",
+    "us": "/əˈkredɪt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2551.webp",
+   "example": "They accredit these views to him.",
+   "exampleZh": "他们认定这些是他的见解。",
+   "mnemonic": "词根词缀：ac-来,临近 + -cred-相信,信任 + -it名词词尾(名词动化)"
+  },
+  {
+   "id": "zj-2552",
+   "packId": "environment-60",
+   "lemma": "clue",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.线索；提示",
+   "phonetic": {
+    "uk": "/kluː/",
+    "us": "/kluː/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2552.webp",
+   "example": "This gave me a clue as to the source of the problem.",
+   "exampleZh": "这给了我一个关于问题根源的线索。",
+   "mnemonic": "词源记忆：该词源于日耳曼语，在中古英语中写作clewe或cleue，直到15世纪中期该词才最终写作clue…"
+  },
+  {
+   "id": "zj-2553",
+   "packId": "environment-60",
+   "lemma": "access",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 通路，入径：查阅(或使用、接近)的机会(或权利)",
+   "phonetic": {
+    "uk": "/ˈækses/",
+    "us": "/ˈækses/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2553.webp",
+   "example": "We have unrestricted access to all the facilities.",
+   "exampleZh": "我们可随意使用一切设施。",
+   "mnemonic": "词源记忆：17世纪时英语中的access一词也指“入口”，直接来源于拉丁语…"
+  },
+  {
+   "id": "zj-2554",
+   "packId": "environment-60",
+   "lemma": "anonymous",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 匿名的",
+   "phonetic": {
+    "uk": "/əˈnɒnɪməs/",
+    "us": "/əˈnɑːnɪməs/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2554.webp",
+   "example": "The man was arrested after an anonymous tip-off.",
+   "exampleZh": "有人匿名举报后，那个人被抓了起来。",
+   "mnemonic": "词根词缀：an-无,不 + -onym-名 + -ous形容词词尾"
+  },
+  {
+   "id": "zj-2555",
+   "packId": "environment-60",
+   "lemma": "genuine",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 真诚的；真正的",
+   "phonetic": {
+    "uk": "/ˈdʒenjuɪn/",
+    "us": "/ˈdʒenjuɪn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2555.webp",
+   "example": "If this offer is genuine, I will gladly accept it.",
+   "exampleZh": "如果这份帮助是真诚的，我将愉快地接受它。",
+   "mnemonic": "词源记忆：此外，也有人认为它的词源是拉丁语genu（膝盖），因为据传在古罗马的古老习俗中，男子会通过将新生儿放置在他的膝头来承认或认可自己的父亲身份…"
+  },
+  {
+   "id": "zj-2556",
+   "packId": "environment-60",
+   "lemma": "procedure",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 手续；程序",
+   "phonetic": {
+    "uk": "/prəˈsiːdʒə(r)/",
+    "us": "/prəˈsiːdʒər/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2556.webp",
+   "example": "The next day I repeated the procedure.",
+   "exampleZh": "第二天我重复了这个程序。",
+   "mnemonic": "词根词缀：pro-前 + -ced-行走 + -ure名词词尾"
+  },
+  {
+   "id": "zj-2557",
+   "packId": "environment-60",
+   "lemma": "routine",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 例行公事；需规 adj. 惯例的",
+   "phonetic": {
+    "uk": "/ruːˈtiːn/",
+    "us": "/ruːˈtiːn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2557.webp",
+   "example": "She completed the routine without even working up a sweat.",
+   "exampleZh": "她完成了一套常规动作，连汗都没出。",
+   "mnemonic": "词源记忆：作为名词，它出现在17世纪70年代，源自16世纪的法语单词routine（常规做法，常走的路），由名词route（道路）和名词后缀-ine组合而成…"
+  },
+  {
+   "id": "zj-2558",
+   "packId": "environment-60",
+   "lemma": "consequence",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 后果",
+   "phonetic": {
+    "uk": "/ˈkɒnsɪkwəns/",
+    "us": "/ˈkɑːnsɪkwens; ˈkɑːnsəˌkwens/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2558.webp",
+   "example": "This is a necessary consequence of progress.",
+   "exampleZh": "这是发展的必然后果。",
+   "mnemonic": "词根词缀：con-共同 + -sequ-跟随 + -ence名词词尾"
+  },
+  {
+   "id": "zj-2559",
+   "packId": "environment-60",
+   "lemma": "demand",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 要求；需要 n. 要求；需求；需求量",
+   "phonetic": {
+    "uk": "/dɪˈmɑːnd/",
+    "us": "/dɪˈmænd/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2559.webp",
+   "example": "Firms have to be responsive to consumer demand.",
+   "exampleZh": "公司必须对顾客的需求作出积极反应。",
+   "mnemonic": "拆词记忆：de-（向下/去除）+ mand（命令）"
+  },
+  {
+   "id": "zj-2560",
+   "packId": "environment-60",
+   "lemma": "request",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.要求，请求 v. 要求，请求",
+   "phonetic": {
+    "uk": "/rɪˈkwest/",
+    "us": "/rɪˈkwest/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2560.webp",
+   "example": "When you decline a request, you are saving your future time.",
+   "exampleZh": "当你拒绝一个请求时，你就是在节省未来的时间。",
+   "mnemonic": "拆词记忆：re-（再/回）+ quest（寻求）"
+  },
+  {
+   "id": "zj-2561",
+   "packId": "environment-60",
+   "lemma": "require",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 需要；命令，规定",
+   "phonetic": {
+    "uk": "/rɪˈkwaɪə(r)/",
+    "us": "/rɪˈkwaɪər/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2561.webp",
+   "example": "It will require positive action by all in the industry.",
+   "exampleZh": "这将需要业内全体同人和衷共济。",
+   "mnemonic": "拆词记忆：re-（再/回）+ quir（寻求）"
+  },
+  {
+   "id": "zj-2562",
+   "packId": "environment-60",
+   "lemma": "petition",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 请求 n. 请愿书；上诉",
+   "phonetic": {
+    "uk": "/pəˈtɪʃn/",
+    "us": "/pəˈtɪʃn/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2562.webp",
+   "example": "Jill volunteered to organize a petition.",
+   "exampleZh": "吉尔自告奋勇组织请愿。",
+   "mnemonic": "词根词缀：来自拉丁语petere,努力，寻求，渴望，祈求，来自PIE*pete,展开，追寻，词源同feather,propitiate.引申词义祈求，请愿。"
+  },
+  {
+   "id": "zj-2563",
+   "packId": "environment-60",
+   "lemma": "command",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 命令；指挥，统率 n. 命令；指挥，控制；运用能力",
+   "phonetic": {
+    "uk": "/kəˈmɑːnd/",
+    "us": "/kəˈmænd/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2563.webp",
+   "example": "For the first time in years, she felt in command of her life.",
+   "exampleZh": "多少年来第一次，她觉得生活掌握在自己的手里。",
+   "mnemonic": "拆词记忆：com（共同）+ mand（命令）"
+  },
+  {
+   "id": "zj-2564",
+   "packId": "environment-60",
+   "lemma": "instruct",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.指导，讲授；通知；命令",
+   "phonetic": {
+    "uk": "/ɪnˈstrʌkt/",
+    "us": "/ɪnˈstrʌkt/"
+   },
+   "groupId": "g17",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2564.webp",
+   "example": "Does it corrupt or instruct our children?",
+   "exampleZh": "那它会使我们的孩子堕落，还是会教导他们呢？",
+   "mnemonic": "词根词缀：in-入,向内 + -struct-建设,结构"
+  }
+ ]
+}

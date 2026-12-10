@@ -2,7 +2,7 @@
 // 用法：node scripts/apply-reviews.mjs <path-to-reviews.json>
 // 原则（general-agents 8.6）：只改 qualityStatus 一个字段，不动其他内容；
 // 无对应词条的 entryId 记入警告；文件写回使用 2 空格缩进保持可读 diff。
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -20,7 +20,13 @@ if (!Array.isArray(reviews)) {
 }
 
 const packRoot = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'packs', 'environment-60')
-const files = [join(packRoot, 'pack.json'), ...Array.from({ length: 20 }, (_, i) => join(packRoot, 'groups', `g${String(i + 7).padStart(2, '0')}.json`))]
+// 分组文件数量随词库规模变化（当前 22 章 g01–g22），动态扫描目录避免硬编码范围与词库脱节。
+const groupDir = join(packRoot, 'groups')
+const groupFiles = readdirSync(groupDir)
+  .filter((name) => name.endsWith('.json'))
+  .sort()
+  .map((name) => join(groupDir, name))
+const files = [join(packRoot, 'pack.json'), ...groupFiles]
 
 const decisionByEntry = new Map(reviews.map((review) => [review.entryId, review.status]))
 const missing = new Set(decisionByEntry.keys())

@@ -2,7 +2,7 @@
 // 学习页（PRD 4.3 / 5.3）：
 // 进入即创建或恢复会话；刷新 / 重新打开时若存在未结束会话，提示“继续上次学习 / 重新开始”。
 // 键盘快捷键：Space 翻面、1/2/3 评分（翻面后）、R 重播发音；输入框聚焦时不生效（PRD 6.1）。
-import { ElButton, ElEmpty, ElResult, ElSkeleton } from 'element-plus'
+import { ElButton, ElEmpty, ElMessage, ElProgress, ElResult, ElSkeleton } from 'element-plus'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import StudyCard from '@/components/study/StudyCard.vue'
@@ -12,7 +12,8 @@ import { settingsService } from '@/services/settingsService'
 import { studyService } from '@/services/studyService'
 import { useStudyStore } from '@/stores/study'
 import { formatClock, formatMonthDay } from '@/utils/datetime'
-import { speakEnglish } from '@/utils/speech'
+import { playWordPronunciation } from '@/utils/pronunciation'
+import { getSpeechStatus, speakEnglish } from '@/utils/speech'
 
 const route = useRoute()
 const router = useRouter()
@@ -39,9 +40,29 @@ function onExit(): void {
   router.push('/')
 }
 
-function onReplay(): void {
+/** 发音失败提示节流：一次会话内连续点击不重复弹消息。 */
+let lastSpeechWarningAt = 0
+function warnSpeechIfNeeded(): void {
+  const status = getSpeechStatus()
+  const now = Date.now()
+  if (now - lastSpeechWarningAt < 8000) return
+  if (!status.supported) {
+    lastSpeechWarningAt = now
+    ElMessage.warning('当前浏览器不支持语音合成，发音不可用。')
+    return
+  }
+  if (status.voicesLoaded && !status.englishVoice) {
+    lastSpeechWarningAt = now
+    ElMessage.warning('未检测到英文语音包，发音可能无声；请在系统或浏览器中添加英文语音。')
+  }
+}
+
+async function onReplay(): Promise<void> {
   const entry = store.currentEntry
-  if (entry) speakEnglish(entry.lemma)
+  if (!entry) return
+  if (await playWordPronunciation(entry.lemma)) return
+  warnSpeechIfNeeded()
+  speakEnglish(entry.lemma)
 }
 
 // 生词本：本轮会话内记录已入本的词条，避免重复点击（PRD 0.x P1 生词本入口）。
@@ -85,6 +106,22 @@ function onKeydown(event: KeyboardEvent): void {
 
 // 图片开关（PRD 4.6：用户可关闭图片节省流量），学习页挂载时读取一次。
 const showImage = ref(true)
+/** 自动播放发音（默认开，设置页可关）：新卡出现在正面时自动朗读词形。 */
+const autoPlayAudio = ref(true)
+
+// 自动播放：当前卡变化且未翻面时朗读词形（回顾模式与手动重播不重复触发）。
+watch(
+  () => [store.currentEntry?.id, store.phase] as const,
+  ([entryId, phase]) => {
+    if (!autoPlayAudio.value || !entryId || phase !== 'active') return
+    if (store.isReviewing || store.flipped) return
+    const entry = store.currentEntry
+    if (!entry) return
+    void playWordPronunciation(entry.lemma).then((played) => {
+      if (!played) speakEnglish(entry.lemma)
+    })
+  },
+)
 
 // 小结展示下一次复习时间（PRD 4.2）：到期未复习优先，其次最近一次未来到期。
 const nextDue = ref<{ dueAt: number; count: number } | null>(null)
@@ -109,6 +146,7 @@ watch(
 onMounted(async () => {
   window.addEventListener('keydown', onKeydown)
   showImage.value = await settingsService.getImagesEnabled()
+  autoPlayAudio.value = await settingsService.getAutoPlayAudio()
   store.init(requestedMode())
 })
 
@@ -141,10 +179,16 @@ onBeforeUnmount(() => {
   </section>
 
   <!-- 学习进行中 -->
-  <div v-else-if="store.phase === 'active'" class="space-y-4">
-    <header class="flex items-center justify-between gap-3">
-      <span class="text-sm font-semibold text-muted">{{ modeLabel }}</span>
-      <span class="text-sm text-muted">{{ store.progress.done }} / {{ store.progress.total }}</span>
+  <div v-else-if="store.phase === 'active'" class="mx-auto max-w-3xl space-y-4">
+    <header class="flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-card">
+      <span class="shrink-0 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">{{ modeLabel }}</span>
+      <el-progress
+        class="flex-1"
+        :percentage="store.progress.total === 0 ? 0 : Math.round((store.progress.done / store.progress.total) * 100)"
+        :stroke-width="8"
+        :show-text="false"
+      />
+      <span class="shrink-0 font-mono text-sm tabular-nums text-muted">{{ store.progress.done }} / {{ store.progress.total }}</span>
       <el-button link @click="onExit">退出</el-button>
     </header>
 
@@ -180,7 +224,7 @@ onBeforeUnmount(() => {
   </section>
 
   <!-- 一轮完成小结 -->
-  <section v-else-if="store.phase === 'finished' && store.summary" class="space-y-5">
+  <section v-else-if="store.phase === 'finished' && store.summary" class="anim-pop-in space-y-5">
     <el-result icon="success" title="本轮完成 🎉">
       <template #sub-title>
         <span class="text-sm text-muted">
@@ -190,16 +234,16 @@ onBeforeUnmount(() => {
       </template>
       <template #extra>
         <div class="grid w-full grid-cols-3 gap-3 text-center">
-          <div class="rounded-lg border border-danger bg-danger-soft py-3">
-            <p class="text-2xl font-bold text-danger">{{ store.summary.counts.again }}</p>
+          <div class="rounded-2xl border border-danger/40 bg-danger-soft py-3">
+            <p class="text-2xl font-bold tabular-nums text-danger">{{ store.summary.counts.again }}</p>
             <p class="text-xs text-muted">忘记</p>
           </div>
-          <div class="rounded-lg border border-border bg-surface-muted py-3">
-            <p class="text-2xl font-bold">{{ store.summary.counts.good }}</p>
+          <div class="rounded-2xl border border-border bg-surface-muted py-3">
+            <p class="text-2xl font-bold tabular-nums">{{ store.summary.counts.good }}</p>
             <p class="text-xs text-muted">认识</p>
           </div>
-          <div class="rounded-lg border border-primary bg-primary-soft py-3">
-            <p class="text-2xl font-bold text-primary">{{ store.summary.counts.easy }}</p>
+          <div class="rounded-2xl border border-primary/40 bg-primary-soft py-3">
+            <p class="text-2xl font-bold tabular-nums text-primary">{{ store.summary.counts.easy }}</p>
             <p class="text-xs text-muted">秒懂</p>
           </div>
         </div>

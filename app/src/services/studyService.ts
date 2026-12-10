@@ -6,8 +6,9 @@ import { createNewCard, schedule } from '@/core/srs'
 import { database } from '@/db/database'
 import type { Card, Grade, ReviewLog, SessionMode, StudySession } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
-import { getEntry, getPack } from '@/packs/environment-60'
+import { allEntries, findEntry } from '@/services/entryCatalog'
 import { settingsService } from '@/services/settingsService'
+import { startOfToday } from '@/utils/datetime'
 
 export interface DueCounts {
   learning: number
@@ -22,6 +23,23 @@ export interface SessionBundle {
 
 export interface GradeResult {
   nextDueAt: number
+}
+
+/**
+ * IndexedDB 不能克隆 Vue 响应式 Proxy（DataCloneError）。
+ * 服务层收到会话对象后统一展开为纯数据结构，避免 UI 层传来的响应式对象写入失败。
+ */
+function snapshotSession(session: StudySession): StudySession {
+  const base: StudySession = {
+    id: session.id,
+    startedAt: session.startedAt,
+    mode: session.mode,
+    queueEntryIds: [...session.queueEntryIds],
+    cursor: session.cursor,
+    gradeCounts: { ...session.gradeCounts },
+    interrupted: session.interrupted,
+  }
+  return session.endedAt === undefined ? base : { ...base, endedAt: session.endedAt }
 }
 
 /** 当前队列没有可学习的卡片（例如轻量模式下无到期卡）。 */
@@ -42,14 +60,14 @@ export const studyService = {
     return { learning, review }
   },
 
-  /** 尚未建立卡片的词条（按词包顺序），即可选的新词池。 */
+  /** 尚未建立卡片的词条（按词包顺序，词书词条排在词包之后），即可选的新词池。 */
   async getAvailableNewEntryIds(): Promise<string[]> {
     const cards = await database.cards.toArray()
     const activeEntryIds = new Set(
       cards.filter((card) => card.state !== 'suspended').map((card) => card.entryId),
     )
-    return getPack()
-      .entries.filter((entry) => !activeEntryIds.has(entry.id))
+    return allEntries()
+      .filter((entry) => !activeEntryIds.has(entry.id))
       .map((entry) => entry.id)
   },
 
@@ -75,6 +93,33 @@ export const studyService = {
   async getLearnedEntryCount(): Promise<number> {
     const cards = await database.cards.toArray()
     return cards.filter((card) => card.reps > 0).length
+  },
+
+  /**
+   * 时间窗内首次进入学习的词数（备考计划、周概览共用）。
+   * 判定口径：某词在窗口内的 reviewLogs 里出现，且窗口之前没有任何评分记录。
+   * 不能只看「窗口内评过」，否则复习旧词会被算成新学词。
+   */
+  async getNewLearnedSince(start: number, end: number): Promise<number> {
+    const logs = await database.reviewLogs.where('reviewedAt').between(start, end, true, true).toArray()
+    if (logs.length === 0) return 0
+    const entryIds = [...new Set(logs.map((log) => log.entryId))]
+    const earlier = await database.reviewLogs
+      .where('entryId')
+      .anyOf(entryIds)
+      .filter((log) => log.reviewedAt < start)
+      .toArray()
+    return entryIds.length - new Set(earlier.map((log) => log.entryId)).size
+  },
+
+  /** 今天首次进入学习的词数（getNewLearnedSince 的当日特例）。 */
+  async getNewLearnedToday(now: number): Promise<number> {
+    return this.getNewLearnedSince(startOfToday(now), now)
+  },
+
+  /** 时间窗内的评分次数（周概览用）。 */
+  async getReviewCountBetween(start: number, end: number): Promise<number> {
+    return database.reviewLogs.where('reviewedAt').between(start, end, true, true).count()
   },
 
   /** 批量词条的卡片状态，键为 entryId（词包浏览页一次性取齐）。 */
@@ -117,7 +162,7 @@ export const studyService = {
       interrupted: false,
     }
     await database.sessions.add(session)
-    return { session, entries: plan.entryIds.map((entryId) => getEntry(entryId)!).filter(isEntry) }
+    return { session, entries: plan.entryIds.map((entryId) => findEntry(entryId)).filter(isEntry) }
   },
 
   /** 最近一次未结束的会话（刷新 / 重开后用于中断恢复提示）。 */
@@ -130,15 +175,16 @@ export const studyService = {
     return database.sessions.get(sessionId)
   },
 
-  /** 继续上次学习：队列快照仍有效；词包升级移除的词条从快照中剔除并对齐游标。 */
-  async resumeSession(session: StudySession): Promise<SessionBundle> {
-    const entries = session.queueEntryIds.map((entryId) => getEntry(entryId)).filter(isEntry)
+  /** 继续上次学习：队列快照仍有效；词条失效（词包升级移除/词书删除）的从快照中剔除并对齐游标。 */
+  async resumeSession(reactiveSession: StudySession): Promise<SessionBundle> {
+    const session = snapshotSession(reactiveSession)
+    const entries = session.queueEntryIds.map((entryId) => findEntry(entryId)).filter(isEntry)
     if (entries.length !== session.queueEntryIds.length) {
       session.queueEntryIds = entries.map((entry) => entry.id)
       session.cursor = Math.min(session.cursor, entries.length)
-      await database.sessions.put(session)
+      await database.sessions.put(snapshotSession(session))
     }
-    return { session, entries }
+    return { session: snapshotSession(session), entries }
   },
 
   /** 用户选择“重新开始”：旧会话标记为非正常结束，保留其复习日志。 */
@@ -175,8 +221,14 @@ export const studyService = {
   async listSuspendedCards(): Promise<Array<{ card: Card; entry: Entry | undefined }>> {
     const cards = await database.cards.where('state').equals('suspended').toArray()
     return cards
-      .map((card) => ({ card, entry: getEntry(card.entryId) }))
+      .map((card) => ({ card, entry: findEntry(card.entryId) }))
       .sort((left, right) => left.card.updatedAt - right.card.updatedAt)
+  },
+
+  /** 已被卡片占用的词条 id 集合（一次全表扫描，供「重新关联」候选过滤，避免逐 id 查询）。 */
+  async getOccupiedEntryIds(): Promise<Set<string>> {
+    const cards = await database.cards.toArray()
+    return new Set(cards.map((card) => card.entryId))
   },
 
   /** 删除挂起卡片（用户显式选择）；复习日志是历史事实，保留不动。 */
@@ -192,7 +244,7 @@ export const studyService = {
    * SRS 成熟度属于旧词，不迁移——为新词条建一张新卡，旧卡删除（历史留在 reviewLogs）。
    */
   async reassociateSuspendedCard(oldEntryId: string, newEntryId: string): Promise<void> {
-    if (!getEntry(newEntryId)) throw new Error(`目标词条不存在：${newEntryId}`)
+    if (!findEntry(newEntryId)) throw new Error(`目标词条不存在：${newEntryId}`)
     await database.transaction('rw', [database.cards], async () => {
       const old = await database.cards.get(oldEntryId)
       if (!old) throw new Error(`卡片不存在：${oldEntryId}`)
@@ -267,7 +319,7 @@ export const studyService = {
         const gradeKey = grade === 1 ? 'again' : grade === 2 ? 'good' : 'easy'
         session.cursor += 1
         session.gradeCounts[gradeKey] += 1
-        await database.sessions.put(session)
+        await database.sessions.put(snapshotSession(session))
 
         return { nextDueAt: scheduled.nextDueAt }
       },

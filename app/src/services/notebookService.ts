@@ -6,7 +6,7 @@ import type { NotebookEntry, NotebookSource } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
 import { matchEntryByLemma, normalizeLemmaText } from '@/core/notebook'
 import { createNewCard } from '@/core/srs'
-import { getPack } from '@/packs/environment-60'
+import { allEntries } from '@/services/entryCatalog'
 
 export type { NotebookSource }
 
@@ -24,7 +24,7 @@ export const notebookService = {
   async add(input: AddNotebookInput): Promise<NotebookEntry> {
     const originalText = input.originalText.trim()
     if (!originalText) throw new Error('内容不能为空')
-    const matched = matchEntryByLemma(getPack().entries, originalText)
+    const matched = matchEntryByLemma(allEntries(), originalText)
     const entryId = matched?.id
 
     const existing = await findDuplicate(originalText, entryId)
@@ -62,9 +62,9 @@ export const notebookService = {
     await database.notebook.delete(id)
   },
 
-  /** 手动关联：按输入文本精确匹配词包，命中则写入 entryId；返回命中的词条。 */
+  /** 手动关联：按输入文本精确匹配词条目录，命中则写入 entryId；返回命中的词条。 */
   async associateByLemma(id: string, text: string): Promise<Entry | undefined> {
-    const matched = matchEntryByLemma(getPack().entries, text)
+    const matched = matchEntryByLemma(allEntries(), text)
     if (matched) await database.notebook.update(id, { entryId: matched.id })
     return matched
   },

@@ -1,0 +1,62 @@
+# CI 门禁：lint（不带 --fix）→ type-check → 单元测试 → 构建。
+# 本地开发脚本带 --fix/--cache 是为了自动修复与缓存；CI 里必须只读校验，
+# 否则「跑一遍 lint 顺手改了文件」会掩盖不合格的提交。
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # 与 app/package.json engines 对齐：22.x 需 >=22.18.0，低版本 jsdom/undici 无法启动测试。
+          node-version: 22.18.1
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint (no fix)
+        run: npm run lint:ci
+      - name: Type check
+        run: npm run type-check
+      - name: Unit tests
+        run: npm run test:unit -- --run
+      - name: Build
+        run: npm run build
+
+  launcher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.18.1
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci
+      - name: Build embedded web assets
+        working-directory: app
+        run: npm run build-only
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: Prepare launcher/web
+        run: |
+          mkdir -p launcher/web
+          cp -R app/dist/. launcher/web/
+      - name: Go checks
+        working-directory: launcher
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test ./...

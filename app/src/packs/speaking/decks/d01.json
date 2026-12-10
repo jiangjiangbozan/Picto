@@ -1,0 +1,105 @@
+[
+  {
+    "id": "spk-001",
+    "title": "家乡与住处",
+    "part1": [
+      "Where is your hometown and do you like living there?",
+      "Do you live in a house or an apartment? What do you like about it?",
+      "Has your hometown changed much in recent years?"
+    ],
+    "part2": {
+      "topic": "Describe a place in your hometown that you often visit.",
+      "prompts": ["where it is", "how often you go there", "what you do there", "and explain why you like visiting it"]
+    },
+    "part3": [
+      "Why do many people prefer living in cities rather than in the countryside?",
+      "How can city planners make neighborhoods more pleasant to live in?"
+    ]
+  },
+  {
+    "id": "spk-002",
+    "title": "日常与作息",
+    "part1": [
+      "Are you a morning person or a night owl? Why?",
+      "What is the busiest part of your day?",
+      "Do you think your daily routine will change in the next few years?"
+    ],
+    "part2": {
+      "topic": "Describe a typical day in your life when you are very busy.",
+      "prompts": ["when it happens", "what you have to do", "who you spend time with", "and explain how you feel at the end of such a day"]
+    },
+    "part3": [
+      "Why do some people find it hard to keep a regular routine?",
+      "Do you think working from home makes daily schedules easier or harder to keep?"
+    ]
+  },
+  {
+    "id": "spk-003",
+    "title": "学习与工作",
+    "part1": [
+      "What are you studying or working on at the moment?",
+      "Do you prefer studying alone or with others? Why?",
+      "What skills would you like to learn in the future?"
+    ],
+    "part2": {
+      "topic": "Describe a skill you learned outside school.",
+      "prompts": ["what the skill is", "how you learned it", "how long it took", "and explain why learning it was useful"]
+    },
+    "part3": [
+      "Should universities teach practical skills as well as academic subjects?",
+      "How might technology change the way people learn in ten years?"
+    ]
+  },
+  {
+    "id": "spk-004",
+    "title": "科技与网络",
+    "part1": [
+      "How often do you use your phone in a day?",
+      "What app could you not live without? Why?",
+      "Do you think people spend too much time online?"
+    ],
+    "part2": {
+      "topic": "Describe a piece of technology that changed how you live.",
+      "prompts": ["what it is", "when you started using it", "how you use it", "and explain why it made a difference"]
+    },
+    "part3": [
+      "Should older adults receive training to use new technology?",
+      "Do you think social media brings people closer together or pushes them apart?"
+    ]
+  },
+  {
+    "id": "spk-005",
+    "title": "环境与出行",
+    "part1": [
+      "How do you usually travel around your city?",
+      "Do you think public transport in your area is good enough?",
+      "Have you ever taken a long journey? Where did you go?"
+    ],
+    "part2": {
+      "topic": "Describe a journey you would like to make in the future.",
+      "prompts": ["where you would go", "who you would go with", "how you would travel", "and explain why you want to make this journey"]
+    },
+    "part3": [
+      "Why are more cities encouraging people to cycle instead of drive?",
+      "Who should pay for improving public transport: the government or passengers?"
+    ]
+  },
+  {
+    "id": "spk-006",
+    "title": "休闲与兴趣",
+    "part1": [
+      "What do you do to relax after a busy day?",
+      "Did you have any hobbies when you were a child?",
+      "Do you prefer indoor or outdoor activities? Why?"
+    ],
+    "part2": {
+      "topic": "Describe a hobby you enjoy doing with other people.",
+      "prompts": ["what the hobby is", "who you do it with", "how often you do it", "and explain why you enjoy sharing it with others"]
+    },
+    "part3": [
+      "Why do some hobbies become less popular over time?",
+      "Do you think children today have enough time for free play? Why or why not?"
+    ]
+  }
+]
+

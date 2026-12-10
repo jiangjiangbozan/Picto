@@ -3,10 +3,143 @@
   <head>
     <meta charset="UTF-8">
     <link rel="icon" href="/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
+    <meta name="theme-color" content="#0f9d6a">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Picto · 雅思词汇场景记忆</title>
+    <script>
+      // 首屏主题：在样式表加载前先决定深浅色，避免启动屏闪白。
+      try {
+        const preference = localStorage.getItem('picto-theme')
+        const dark = preference === 'dark'
+          || ((preference === null || preference === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)
+        if (dark) document.documentElement.classList.add('dark')
+      } catch {
+        // 隐私模式禁用 localStorage 时保持浅色，不影响应用启动。
+      }
+    </script>
+    <style>
+      /* 启动屏直接写在 HTML 里：Vite 预构建/大依赖解析期间也能立刻看到反馈。 */
+      #boot-splash {
+        --boot-bg: #f6f8f7;
+        --boot-surface: #ffffff;
+        --boot-border: #dde5e1;
+        --boot-text: #1a2924;
+        --boot-muted: #5d6f67;
+        --boot-primary: #0f9d6a;
+        --boot-track: #edf2ef;
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: var(--boot-bg);
+        color: var(--boot-text);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        transition: opacity 200ms ease;
+      }
+      .dark #boot-splash {
+        --boot-bg: #101614;
+        --boot-surface: #18211d;
+        --boot-border: #2b3a33;
+        --boot-text: #e4efe9;
+        --boot-muted: #91a49a;
+        --boot-primary: #34c98e;
+        --boot-track: #202b26;
+      }
+      #boot-splash.boot-splash-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot-splash .splash-panel {
+        width: min(420px, 100%);
+      }
+      #boot-splash .splash-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+      #boot-splash .splash-mark {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: var(--boot-primary);
+        color: #fff;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      #boot-splash .splash-name {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      #boot-splash .splash-tagline {
+        margin: 2px 0 0;
+        color: var(--boot-muted);
+        font-size: 12px;
+      }
+      #boot-splash .splash-label {
+        margin: 0 0 10px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      #boot-splash .splash-track {
+        height: 4px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--boot-track);
+      }
+      #boot-splash .splash-bar {
+        width: 38%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--boot-primary);
+        animation: splash-slide 1.2s ease-in-out infinite;
+      }
+      #boot-splash .splash-hint {
+        margin: 22px 0 0;
+        color: var(--boot-muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      @keyframes splash-slide {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(290%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-splash .splash-bar {
+          width: 100%;
+          animation: none;
+          opacity: 0.55;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="boot-splash" role="status" aria-live="polite">
+      <div class="splash-panel">
+        <div class="splash-brand">
+          <span class="splash-mark" aria-hidden="true">P</span>
+          <div>
+            <p class="splash-name">Picto</p>
+            <p class="splash-tagline">一词一景 · 雅思词汇</p>
+          </div>
+        </div>
+        <p class="splash-label">正在启动 Picto</p>
+        <div class="splash-track"><div class="splash-bar"></div></div>
+        <p class="splash-hint">首次启动需要加载词库，通常几秒到十几秒；加载完成后这里会自动进入首页。</p>
+        <noscript><p class="splash-hint">需要启用 JavaScript 才能使用 Picto。</p></noscript>
+      </div>
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

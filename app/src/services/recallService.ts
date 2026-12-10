@@ -5,7 +5,7 @@ import { database } from '@/db/database'
 import type { RecallLog } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
 import { dueStages, type RecallStage } from '@/core/recall'
-import { getEntry } from '@/packs/environment-60'
+import { findEntry } from '@/services/entryCatalog'
 
 export interface RecallCheck {
   entry: Entry
@@ -39,7 +39,7 @@ export const recallService = {
     const checks: RecallCheck[] = []
     for (const [entryId, firstReviewedAt] of firstByEntry) {
       if (!activeEntryIds.has(entryId)) continue
-      const entry = getEntry(entryId)
+      const entry = findEntry(entryId)
       if (!entry) continue
       for (const stage of dueStages(firstReviewedAt, now)) {
         if (doneKeys.has(`${entryId}:${stage}`)) continue

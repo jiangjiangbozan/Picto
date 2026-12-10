@@ -1,10 +1,18 @@
 // 生词本服务测试：添加自动关联、幂等防重、手动关联/解除、删除、加入复习计划建卡。
 // fake-indexeddb 提供真实 IndexedDB 运行时，Dexie 为真实依赖。
 import 'fake-indexeddb/auto'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { database } from '@/db/database'
-import { getEntry } from '@/packs/environment-60'
+import type { Entry } from '@/models/word-pack'
+import { ensurePack } from '@/packs/environment-60'
 import { notebookService } from '@/services/notebookService'
+
+// 词库整体替换后旧词条（es-*）已不存在，样例词条改为从当前词包取首条，保持「真实词包关联」语义。
+// 词包按需加载（D44）：样例在 beforeAll 中加载后赋值。
+let SAMPLE: Entry
+beforeAll(async () => {
+  SAMPLE = (await ensurePack()).entries[0]!
+})
 
 beforeEach(async () => {
   await database.delete()
@@ -17,7 +25,7 @@ afterEach(async () => {
 
 describe('添加条目', () => {
   it('原词命中词包时自动关联 entryId，原文保留用户输入', async () => {
-    const entry = getEntry('es-001')!
+    const entry = SAMPLE
     const added = await notebookService.add({
       originalText: `  ${entry.lemma.toUpperCase()} `,
       source: 'manual',
@@ -54,9 +62,9 @@ describe('关联与复习计划', () => {
     const added = await notebookService.add({ originalText: 'no-match-phrase', source: 'manual' })
     expect(added.entryId).toBeUndefined()
 
-    const matched = await notebookService.associateByLemma(added.id, 'EcoSystem')
-    expect(matched?.id).toBe('es-001')
-    expect((await database.notebook.get(added.id))?.entryId).toBe('es-001')
+    const matched = await notebookService.associateByLemma(added.id, SAMPLE.lemma.toUpperCase())
+    expect(matched?.id).toBe(SAMPLE.id)
+    expect((await database.notebook.get(added.id))?.entryId).toBe(SAMPLE.id)
 
     const unmatched = await notebookService.associateByLemma(added.id, 'still no match')
     expect(unmatched).toBeUndefined()
@@ -71,7 +79,7 @@ describe('关联与复习计划', () => {
   })
 
   it('加入复习计划：建立 new 卡片且幂等，不覆盖已有卡片', async () => {
-    const entryId = 'es-001'
+    const entryId = SAMPLE.id
     expect(await notebookService.isInStudyPlan(entryId)).toBe(false)
 
     await notebookService.addToStudyPlan(entryId)

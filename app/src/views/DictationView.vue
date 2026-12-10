@@ -30,7 +30,7 @@ import type { Entry } from '@/models/word-pack'
 import { getPack } from '@/packs/environment-60'
 import { dictationService, type DictationStats } from '@/services/dictationService'
 import { notebookService } from '@/services/notebookService'
-import { speakEnglish } from '@/utils/speech'
+import { hasEnglishVoice, speakEnglishSequence, warmupSpeechVoices } from '@/utils/speech'
 
 type Phase = 'config' | 'playing' | 'finished'
 
@@ -56,6 +56,10 @@ const played = ref(false)
 const revealed = ref(false)
 const lastCorrect = ref<boolean | null>(null)
 const overallStats = ref<DictationStats | null>(null)
+
+// 语音能力诊断：不支持合成或缺英文语音包时，配置区给出明确提示（避免"播放无声"不知所措）。
+const speechAvailable = ref(true)
+const englishVoice = ref(true)
 
 const isStrict = computed(() => policy.value === 'strict')
 /** 严格模式开关（el-switch 绑定布尔，映射到 DictationPolicy）。 */
@@ -98,7 +102,8 @@ function startRound(): void {
 
 function play(): void {
   if (!canPlay.value) return
-  for (const text of playbackTexts.value) speakEnglish(text)
+  // 多段文本（词-句-词三连播）必须走队列播放：逐段 speakEnglish 会互相 cancel 吞音。
+  speakEnglishSequence(playbackTexts.value)
   played.value = true
 }
 
@@ -143,6 +148,11 @@ function restart(): void {
 }
 
 onMounted(async () => {
+  warmupSpeechVoices()
+  speechAvailable.value = typeof window !== 'undefined' && 'speechSynthesis' in window
+  // voices 异步加载：稍等一拍再检测英文语音包（预热回调会填充缓存）。
+  await new Promise((resolve) => setTimeout(resolve, 300))
+  englishVoice.value = hasEnglishVoice()
   overallStats.value = await dictationService.getOverallStats()
 })
 </script>
@@ -196,6 +206,21 @@ onMounted(async () => {
 
       <el-button type="primary" size="large" @click="startRound">开始听写</el-button>
 
+      <el-alert
+        v-if="!speechAvailable"
+        class="mt-4"
+        type="warning"
+        :closable="false"
+        title="当前浏览器不支持语音合成，听写无法播放音频；请使用 Chrome / Edge 打开"
+      />
+      <el-alert
+        v-else-if="!englishVoice"
+        class="mt-4"
+        type="warning"
+        :closable="false"
+        title="未检测到英文语音包：系统缺少英文 TTS 语音时播放会无声，请在系统设置安装英文语音后刷新重试"
+      />
+
       <p v-if="overallStats && overallStats.total > 0" class="mt-4 text-sm text-muted">
         历史累计：{{ overallStats.total }} 题 · 正确率
         {{ Math.round(overallStats.accuracy * 100) }}%
@@ -203,11 +228,21 @@ onMounted(async () => {
     </section>
 
     <!-- 听写中 -->
-    <section v-else-if="phase === 'playing'" class="rounded-2xl border border-border bg-surface p-5">
-      <p class="mb-4 text-sm text-muted">第 {{ roundIndex + 1 }} / {{ roundEntries.length }} 题</p>
+    <section v-else-if="phase === 'playing'" class="rounded-2xl border border-border bg-surface p-5 shadow-card">
+      <div class="mb-4 flex items-center gap-3">
+        <span class="rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
+          第 {{ roundIndex + 1 }} / {{ roundEntries.length }} 题
+        </span>
+        <el-progress
+          class="flex-1"
+          :percentage="Math.round(((roundIndex + (revealed ? 1 : 0)) / Math.max(roundEntries.length, 1)) * 100)"
+          :stroke-width="6"
+          :show-text="false"
+        />
+      </div>
 
-      <div class="mb-4 flex flex-wrap items-center gap-3">
-        <el-button :icon="Headset" :disabled="!canPlay" @click="play">播放音频</el-button>
+      <div class="mb-4 flex flex-wrap items-center gap-3 rounded-2xl bg-surface-muted px-4 py-3">
+        <el-button :icon="Headset" round :disabled="!canPlay" @click="play">播放音频</el-button>
         <span v-if="isStrict" class="text-xs" :class="played ? 'text-warn' : 'text-muted'">
           严格模式{{ played ? '：本段已播放，不可重播' : '：每段音频仅一次' }}
         </span>
@@ -270,7 +305,7 @@ onMounted(async () => {
         <li
           v-for="item in wrongItems"
           :key="item.entry.id"
-          class="flex flex-wrap items-center gap-2 rounded-lg bg-surface-muted px-3 py-2 text-sm"
+          class="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-surface-muted px-3 py-2 text-sm"
         >
           <span class="font-semibold text-text">{{ item.entry.lemma }}</span>
           <span class="text-muted">{{ item.entry.meaningZh }}</span>

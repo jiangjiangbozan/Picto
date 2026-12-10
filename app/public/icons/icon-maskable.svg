@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Picto">
+  <rect width="512" height="512" fill="#0f9d6a" />
+  <path d="M160 148h124c50 0 86 34 86 82s-36 82-86 82h-56v72h-68V148zm68 56v52h50c17 0 29-10 29-26s-12-26-29-26h-50z" fill="#ffffff" />
+  <circle cx="352" cy="352" r="24" fill="#c9f2df" />
+</svg>

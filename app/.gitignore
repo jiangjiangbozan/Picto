@@ -40,3 +40,6 @@ __screenshots__/
 
 # 开发者脚本原始素材（图片生成源 jpg，体积大，产物已转 WebP 进 public/assets/images/）
 scripts/.tmp/
+
+# 版权内容不入仓库（PRD 2.3 / 9.4）：词书种子由用户本地 Excel 经脚本生成，仅存本机
+public/assets/seeds/

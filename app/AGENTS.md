@@ -15,10 +15,11 @@
 | 静态检查 | `npm run lint`（oxlint + eslint） |
 | 类型检查 | `npm run type-check` |
 | 生产构建 | `npm run build` |
+| 离线打包 | `pwsh -File ../launcher/build.ps1`（通常产出 `release/Picto.exe`；旧 exe 正在运行时另存 `release/Picto-<版本>.exe`） |
 
 ## 区域规则与裁剪
 
-- **技术栈**：Vue 3 + TypeScript + Vite + Pinia + Dexie + UnoCSS + Vitest（PRD 9.1）。样式只用 UnoCSS 原子类与 `main.css` 语义变量，不引组件库、不写自定义样式文件（general-agents 10.1）。
+- **技术栈**：Vue 3 + TypeScript + Vite + Pinia + Dexie + Element Plus + UnoCSS + Vitest（PRD 9.1；D36 已引入 Element Plus）。交互组件用 Element Plus，布局/间距/颜色用 UnoCSS 原子类与 `main.css` 语义变量；不新增第二套组件库，也不写绕过主题变量的自定义样式文件（general-agents 10.1）。
 - **测试基线**：仓库已启用 Vitest，业务逻辑改动必须带测试，与业务代码同一提交（general-agents 11.1 的 B 档）。测试文件放 `src/**/__tests__/`，与源码镜像目录。
 - **浏览器验证**：不手工开浏览器“看一眼”；本地验证 = lint + type-check + test + build（general-agents 12.7）。
 - **i18n 裁剪**：MVP 为单语言中文产品（PRD 0.2），i18n 键与多语言文件在出现第二种语言需求时再引入（general-agents 10.17 的例外）。
@@ -43,3 +44,4 @@
 - 不要在前端任何位置放 API Key、不要直连第三方 AI 接口（PRD 7.4）：图片/助记由开发者在本地脚本批量生成后放入 `public/assets/images/`。
 - 不要手工改 `src/db/database.ts` 的表结构：迁移走 `version(n).stores()`（general-agents 8.7）。
 - 不要给“学习记录”加兜底逻辑：中断恢复只有一条路径——未结束会话提示继续/重新开始（PRD 5.3）。
+- 不要在 Windows 上用 `npm run build` 作为打包入口：本机 mise 激活后的 PATH 约 9000–10000 字符，超过 cmd.exe 的 8191 上限，cmd.exe 会整段丢弃继承的 PATH，`run-p`、`vue-tsc` 这些从 `node_modules/.bin` 解析的命令一律报「不是内部或外部命令」。`launcher/build.ps1` 因此改为串行执行 type-check 与 build-only，并把 `npm_config_script_shell` 指向当前 pwsh 绕开 cmd.exe；DEV 里直接跑 `npm run build` 仍需先把 PATH 降下来（如 `mise activate pwsh --shims`）。

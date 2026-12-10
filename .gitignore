@@ -18,8 +18,17 @@ release/
 .env.*
 !.env.example
 
-# AI 生成任务进度（本地任务清单，PRD 7.3）
-scripts/ai-tasks/*.progress.json
+# AI 生成任务进度与本地工具配置（不入库）
+**/scripts/ai-tasks/*.progress.json
+.opencode/
+
+# 根目录打包产物（release/ 内产物由 CI/本地脚本生成）
+/release.zip
+
+# 本地真题/词书素材：版权内容，仅存本机，禁止入库
+/雅思资料/
+/past-paper-bank/
+/past-paper-bank.zip
 
 # 日志与临时文件
 *.log

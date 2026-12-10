@@ -5,7 +5,17 @@ import { defineConfig, presetWind3 } from 'unocss'
 // dark 通过 <html class="dark"> 切换，浅色/深色两套主题必须同时可用（general-agents 10.2）。
 export default defineConfig({
   presets: [presetWind3({ dark: 'class' })],
+  // 全站原子组件快捷类：统一卡片/标题/辅助文字，避免各页手写重复组合。
+  shortcuts: {
+    'ui-panel': 'rounded-card border border-border bg-surface',
+    'ui-panel-pad': 'ui-panel p-5',
+    'ui-title': 'text-base font-semibold text-text',
+    'ui-subtle': 'text-xs text-muted',
+  },
   theme: {
+    fontFamily: {
+      ielts: 'var(--font-ielts)',
+    },
     colors: {
       bg: 'var(--c-bg)',
       surface: 'var(--c-surface)',
@@ -19,7 +29,22 @@ export default defineConfig({
       danger: 'var(--c-danger)',
       'danger-soft': 'var(--c-danger-soft)',
       warn: 'var(--c-warn)',
+      'warn-soft': 'var(--c-warn-soft)',
       success: 'var(--c-success)',
+      info: 'var(--c-info)',
+      'info-soft': 'var(--c-info-soft)',
+    },
+    // 统一原子圆角：控件 / 卡片 / 胶囊，与 main.css 设计令牌一一对应。
+    borderRadius: {
+      control: 'var(--radius-control)',
+      card: 'var(--radius-card)',
+      pill: 'var(--radius-pill)',
+    },
+    // 统一卡片语言：圆角 2xl + 语义阴影，替代各页面手写 shadow。
+    boxShadow: {
+      card: 'var(--shadow-sm)',
+      pop: 'var(--shadow-md)',
+      float: 'var(--shadow-lg)',
     },
   },
 })

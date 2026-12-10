@@ -1,0 +1,2536 @@
+{
+ "group": {
+  "id": "g14",
+  "title": "Chapter 14 交通旅行",
+  "description": "共 133 词"
+ },
+ "entries": [
+  {
+   "id": "zj-2001",
+   "packId": "environment-60",
+   "lemma": "navigate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.航行；横渡",
+   "phonetic": {
+    "uk": "/ˈnævɪɡeɪt/",
+    "us": "/ˈnævɪɡeɪt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2001.webp",
+   "example": "The river became too narrow and shallow to navigate.",
+   "exampleZh": "河道变得又窄又浅，无法航行。",
+   "mnemonic": "词源记忆：它是navigation的逆构词，或者它也有可能来自拉丁语navigatus，后者是navigare（航行）的过去分词，而navigare则由navis（船只）和agere（驾驶，前进）的词根组合而成…"
+  },
+  {
+   "id": "zj-2002",
+   "packId": "environment-60",
+   "lemma": "voyage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.航海，航天；航行",
+   "phonetic": {
+    "uk": "/ˈvɔɪɪdʒ/",
+    "us": "/ˈvɔɪɪdʒ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2002.webp",
+   "example": "This voyage was his first taste of freedom.",
+   "exampleZh": "这次航行使他第一次体验到自由的滋味。",
+   "mnemonic": "词源记忆：这个单词由词根voy（路）和表名词性质尾缀-age组合而成，意思是“旅行”“航海”“航空”…"
+  },
+  {
+   "id": "zj-2003",
+   "packId": "environment-60",
+   "lemma": "aviation",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.航空；航空学；航空工业",
+   "phonetic": {
+    "uk": "/ˌeɪviˈeɪʃ(ə)n/",
+    "us": "/ˌeɪviˈeɪʃn/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2003.webp",
+   "example": "Here are some live links to other aviation-related web pages.",
+   "exampleZh": "这是另外一些与航空有关网页的有效链接。",
+   "mnemonic": "词根词缀：-avi-鸟 + -ation名词词尾"
+  },
+  {
+   "id": "zj-2004",
+   "packId": "environment-60",
+   "lemma": "journey",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.旅行；历程",
+   "phonetic": {
+    "uk": "/ˈdʒɜːni/",
+    "us": "/ˈdʒɜːrni/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2004.webp",
+   "example": "Wish you have a happy journey!",
+   "exampleZh": "愿你旅途愉快！",
+   "mnemonic": "词源记忆：自15世纪起，它在中古英语中的意思是“一天”，15世纪中期后也指“一天的工作”…"
+  },
+  {
+   "id": "zj-2005",
+   "packId": "environment-60",
+   "lemma": "travel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.旅行  v. 旅行",
+   "phonetic": {
+    "uk": "/ˈtræv(ə)l/",
+    "us": "/ˈtrævl/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2005.webp",
+   "example": "We spent hours poring over travel brochures.",
+   "exampleZh": "我们花了几个小时仔细研究旅游宣传册。",
+   "mnemonic": "词源记忆：作为名词时，它出现在14世纪晚期，意为“旅行”，由其动词词性引申而来…"
+  },
+  {
+   "id": "zj-2006",
+   "packId": "environment-60",
+   "lemma": "safari",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (尤指在东非的)观兽旅行",
+   "phonetic": {
+    "uk": "/səˈfɑːri/",
+    "us": "/səˈfɑːri/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2006.webp",
+   "example": "On one of my visits to North Luangwa, I came across Sunday Justice who was then working as a safari guide.",
+   "exampleZh": "在我去北卢安瓜的一次旅行中，我遇到了当时正在做游猎向导的 Sunday Justice。",
+   "mnemonic": "词源记忆：该词是个名词，1860年时，这个单词作为外来词出现，由斯瓦西里语传入，其字面含义是“旅程”“探险”，该词又来源于阿拉伯语词汇，字面含义是“和旅程相关的”，再往前能追溯到safar（旅程），safar这个词自1858年之后也被…"
+  },
+  {
+   "id": "zj-2007",
+   "packId": "environment-60",
+   "lemma": "parade",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.游行；炫耀n.庆祝游行；列队行选；炫耀",
+   "phonetic": {
+    "uk": "/pəˈreɪd/",
+    "us": "/pəˈreɪd/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2007.webp",
+   "example": "He is not one to parade his achievements.",
+   "exampleZh": "他不是一个爱炫耀自己成就的人。",
+   "mnemonic": "词源记忆：作为动词时，它出现在17世纪80年代，意为“列队行进”，源自其名词词性以及含义…"
+  },
+  {
+   "id": "zj-2008",
+   "packId": "environment-60",
+   "lemma": "haunt",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.(鬼魂等｝常出没于n.常去的地方",
+   "phonetic": {
+    "uk": "/hɔːnt/",
+    "us": "/hɔːnt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2008.webp",
+   "example": "The Wanglang Preserve in western Sichuan is the haunt of the giant panda.",
+   "exampleZh": "川西的王朗自然保护区是大熊猫出没的地方。",
+   "mnemonic": "词根词缀：来自Proto-Germanic*haimaz,家，住所，词源同home.该词原指死后回家的灵魂，引申词义鬼魂出没，萦绕。拼写比较lamp,lantern."
+  },
+  {
+   "id": "zj-2009",
+   "packId": "environment-60",
+   "lemma": "attraction",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 吸引；具有吸引力的事物",
+   "phonetic": {
+    "uk": "/əˈtrækʃ(ə)n/",
+    "us": "/əˈtrækʃn; əˈtrækʃən/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2009.webp",
+   "example": "Part of the attraction of photography is gadgets and mechanical doodads.",
+   "exampleZh": "摄影术的吸引力部分在于它那些小装置和机械玩意儿。",
+   "mnemonic": "同根词联想：attractive（吸引人的；有魅力的；引人注目的）、attractable（可被吸引的）、attractively（迷人地；有吸引力地；动人地）"
+  },
+  {
+   "id": "zj-2010",
+   "packId": "environment-60",
+   "lemma": "memorial",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.纪念碑adj.纪念的，悼念的",
+   "phonetic": {
+    "uk": "/məˈmɔːriəl/",
+    "us": "/məˈmɔːriəl/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2010.webp",
+   "example": "The Queen laid a wreath at the war memorial.",
+   "exampleZh": "女王向阵亡将士纪念碑献了花圈。",
+   "mnemonic": "词根词缀：-memor-记忆 + -i- + -al名词词尾"
+  },
+  {
+   "id": "zj-2011",
+   "packId": "environment-60",
+   "lemma": "pyramid",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 金字塔；棱锥体",
+   "phonetic": {
+    "uk": "/ˈpɪrəmɪd/",
+    "us": "/ˈpɪrəmɪd/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2011.webp",
+   "example": "Imagine this as a pyramid and not a triangle.",
+   "exampleZh": "想象这是个金字塔，而不是个三角形。",
+   "mnemonic": "词源记忆：它源于希腊语pyramis（金字塔），后者很明显是埃及语pimar（金字塔）的变形…"
+  },
+  {
+   "id": "zj-2012",
+   "packId": "environment-60",
+   "lemma": "port",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.港口；左舷",
+   "phonetic": {
+    "uk": "/pɔːt/",
+    "us": "/pɔːrt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2012.webp",
+   "example": "A variety of heavy industries grew up alongside the port.",
+   "exampleZh": "各种重工业在港口边上兴起并发展起来。",
+   "mnemonic": "词源记忆：在16世纪40年代该词引申出“船的左舷”的含义，源于“面对港口的一侧(当船靠岸时)”的概念…"
+  },
+  {
+   "id": "zj-2013",
+   "packId": "environment-60",
+   "lemma": "visa",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.签证",
+   "phonetic": {
+    "uk": "/ˈviːzə/",
+    "us": "/ˈviːzə/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2013.webp",
+   "example": "Do you need a visa for the USA?",
+   "exampleZh": "你需要美国签证吗？",
+   "mnemonic": "词根词缀：-vis-看见 + -a名词词尾"
+  },
+  {
+   "id": "zj-2014",
+   "packId": "environment-60",
+   "lemma": "traffic",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.交通，车流",
+   "phonetic": {
+    "uk": "/ˈtræfɪk/",
+    "us": "/ˈtræfɪk/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2014.webp",
+   "example": "If we go early we should beat the traffic.",
+   "exampleZh": "我们早点出发就会避开交通拥挤。",
+   "mnemonic": "词源记忆：动词trafficare可能源自通俗拉丁语单词transfricare（擦过），后者由trans（穿过）和fricare（摩擦）组合而成…"
+  },
+  {
+   "id": "zj-2015",
+   "packId": "environment-60",
+   "lemma": "airline",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.航空公司",
+   "phonetic": {
+    "uk": "/ˈeəlaɪn/",
+    "us": "/ˈerlaɪn/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2015.webp",
+   "example": "The airline industry took a hit last year.",
+   "exampleZh": "去年航空业受到了严重冲击。",
+   "mnemonic": "拆词记忆：air（空气）+ line（线）"
+  },
+  {
+   "id": "zj-2016",
+   "packId": "environment-60",
+   "lemma": "airplane",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.飞机",
+   "phonetic": {
+    "uk": "/ˈeəpleɪn/",
+    "us": "/ˈerpleɪn/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2016.webp",
+   "example": "The airplane had dual controls.",
+   "exampleZh": "这架飞机有两套操纵装置。",
+   "mnemonic": "拆词记忆：air（空气）+ plane（飞机）"
+  },
+  {
+   "id": "zj-2017",
+   "packId": "environment-60",
+   "lemma": "helicopter",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.直升机v.用直升机载送；乘直升机旅行",
+   "phonetic": {
+    "uk": "/ˈhelɪkɒptə(r)/",
+    "us": "/ˈhelɪkɑːptər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2017.webp",
+   "example": "The helicopter rose into the air.",
+   "exampleZh": "直升机升上了天空。",
+   "mnemonic": "词源记忆：在最初的设想中，人们希望能从螺旋翼片中获得升力从而使飞机飞起来，但并不奏效…"
+  },
+  {
+   "id": "zj-2018",
+   "packId": "environment-60",
+   "lemma": "jet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 喷气式飞机；喷射口",
+   "phonetic": {
+    "uk": "/dʒet/",
+    "us": "/dʒet/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2018.webp",
+   "example": "The jet landed after a flight of just under three hours.",
+   "exampleZh": "这架喷气式飞机在仅仅不到三个小时的飞行后就抵达了。",
+   "mnemonic": "词源记忆：从1825年开始，它引申出了“用于发射水、气体或燃料等的喷口或喷嘴”之意…"
+  },
+  {
+   "id": "zj-2019",
+   "packId": "environment-60",
+   "lemma": "parachute",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.降落伞",
+   "phonetic": {
+    "uk": "/ˈpærəʃuːt/",
+    "us": "/ˈpærəʃuːt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2019.webp",
+   "example": "The pilot was able to parachute to safety.",
+   "exampleZh": "飞行员得以跳伞脱险。",
+   "mnemonic": "词源记忆：作名词时，这个单词出现在1784年，源自法语parachute，由词根para-（防止）和名词chute（下降）组成，其字面意思是“防止下降的设备”…"
+  },
+  {
+   "id": "zj-2020",
+   "packId": "environment-60",
+   "lemma": "flight",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.飞行；航班",
+   "phonetic": {
+    "uk": "/flaɪt/",
+    "us": "/flaɪt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2020.webp",
+   "example": "We met on a flight from London to Paris.",
+   "exampleZh": "我们在从伦敦到巴黎的飞行途中相遇。",
+   "mnemonic": "词源记忆：在14世纪后期，它的拼写方式发生了改变，从中古英语fliht变为了如今的flight…"
+  },
+  {
+   "id": "zj-2021",
+   "packId": "environment-60",
+   "lemma": "pilot",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.飞行员",
+   "phonetic": {
+    "uk": "/ˈpaɪlət/",
+    "us": "/ˈpaɪlət/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2021.webp",
+   "example": "The pilot escaped death by seconds.",
+   "exampleZh": "这位飞行员数秒之内死里逃生。",
+   "mnemonic": "词源记忆：17世纪90年代它有“驾驶（飞行器）”“领航（船只）”的含义，衍生自其名词词性，或源于法语piloter…"
+  },
+  {
+   "id": "zj-2022",
+   "packId": "environment-60",
+   "lemma": "passenger",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.乘客",
+   "phonetic": {
+    "uk": "/ˈpæsɪndʒə(r)/",
+    "us": "/ˈpæsɪndʒər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2022.webp",
+   "example": "The airhostess assured the passenger that nothing was wrong with the plane.",
+   "exampleZh": "空姐向乘客保证飞机一切正常。",
+   "mnemonic": "词源记忆：14世纪早期，这个单词写作passager（路人，旅行者），它演变自古法语passagier和passageor（旅行者，路人），是形容词passagier（经过的，短暂的，移动的）的名词用法，更早来自passage（山口…"
+  },
+  {
+   "id": "zj-2023",
+   "packId": "environment-60",
+   "lemma": "baggage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. ［尤美］行李",
+   "phonetic": {
+    "uk": "/ˈbæɡɪdʒ/",
+    "us": "/ˈbæɡɪdʒ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2023.webp",
+   "example": "I was weighed down with baggage.",
+   "exampleZh": "我被行李压得走不动路。",
+   "mnemonic": "场景联想：把「［尤美］行李」记成例句里那一幕——我被行李压得走不动路。"
+  },
+  {
+   "id": "zj-2024",
+   "packId": "environment-60",
+   "lemma": "luggage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.行李",
+   "phonetic": {
+    "uk": "/ˈlʌɡɪdʒ/",
+    "us": "/ˈlʌɡɪdʒ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2024.webp",
+   "example": "A luggage rack is a sensible option.",
+   "exampleZh": "行李架是个明智的选择。",
+   "mnemonic": "词源记忆：从20世纪开始，这个单词在英式英语中开始引申出“乘客的行李”的意思，想象一下，在我们长途奔波时，是不是经常需要吃力地拖着行李到处走来走去呢…"
+  },
+  {
+   "id": "zj-2025",
+   "packId": "environment-60",
+   "lemma": "suitcase",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.手提箱",
+   "phonetic": {
+    "uk": "/ˈsuːtkeɪs/",
+    "us": "/ˈsuːtkeɪs/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2025.webp",
+   "example": "My suitcase was full of books.",
+   "exampleZh": "我的提箱装满了书。",
+   "mnemonic": "词源记忆：单词suit出现在14世纪，源自盎格鲁法语suit和siwete，在此之前源于古法语suite和sieute（追求，追捕，随行，集会），往前还可追溯至通俗拉丁语sequita…"
+  },
+  {
+   "id": "zj-2026",
+   "packId": "environment-60",
+   "lemma": "carry-on",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.［美］(可随身携带上飞机的)小包adj.随身携带上飞机的",
+   "phonetic": {
+    "uk": "/ˈkæri ɒn/",
+    "us": "/ˈkæri ɑːn/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2026.webp",
+   "example": "On my first trip to Europe, I took nothing more than a small carry-on bag.",
+   "exampleZh": "在我第一次去欧洲旅行的时候，我只带了一个小小的随身行李。",
+   "mnemonic": "场景联想：把「［美］(可随身携带上飞机的)小包adj.随身携带上飞机的」记成例句里那一幕——在我第一次去欧洲旅行的时候，我只带了一个小小的随身行李。"
+  },
+  {
+   "id": "zj-2027",
+   "packId": "environment-60",
+   "lemma": "rack",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n搁物架，挂物架",
+   "phonetic": {
+    "uk": "/ræk/",
+    "us": "/ræk/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2027.webp",
+   "example": "He lifted the suitcase down from the rack.",
+   "exampleZh": "他把手提箱从行李架上搬下来。",
+   "mnemonic": "词源记忆：作为动词时，其“对……施以肢刑”的含义出现在15世纪初，由其第一层名词含义衍生而来，到了1600年左右，又引申出了“折磨”之义…"
+  },
+  {
+   "id": "zj-2028",
+   "packId": "environment-60",
+   "lemma": "freight",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.货运；货物v.运送｛货物)",
+   "phonetic": {
+    "uk": "/freɪt/",
+    "us": "/freɪt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2028.webp",
+   "example": "Trains are taking a lot of freight that used to be routed via trucks.",
+   "exampleZh": "火车正在运送过去由卡车运送的大批货物。",
+   "mnemonic": "词根词缀：来自Proto-Germanic*fra-aigan, *fra, 整个的，*aigan, 拥有，所有，词源同own.即所有物，装上船的，发货的。其原义仅指水运或船运，后词义通用化。"
+  },
+  {
+   "id": "zj-2029",
+   "packId": "environment-60",
+   "lemma": "atlas",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.地图册，地图集",
+   "phonetic": {
+    "uk": "/ˈætləs/",
+    "us": "/ˈætləs/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2029.webp",
+   "example": "Provided you have not cheated by consulting an atlas, you will notice something rather surprising.",
+   "exampleZh": "如果你没有通过查阅地图集作弊，你会注意到一些相当令人惊讶的事情。",
+   "mnemonic": "词源记忆：在地图册的封面有古希腊神话中的撑天巨人阿特拉斯（the Titan Atlas）的画像…"
+  },
+  {
+   "id": "zj-2030",
+   "packId": "environment-60",
+   "lemma": "fare",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 车费，路费",
+   "phonetic": {
+    "uk": "/feə(r)/",
+    "us": "/fer/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2030.webp",
+   "example": "Some lady up ahead already paid your fare.",
+   "exampleZh": "前面有位女士已经帮你付了车费。",
+   "mnemonic": "词源记忆：在16世纪10年代，该词又引申出了“交通费用”的含义，例如“车费”“船费”及“飞机票价”等…"
+  },
+  {
+   "id": "zj-2031",
+   "packId": "environment-60",
+   "lemma": "route",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.路线",
+   "phonetic": {
+    "uk": "/ruːt/",
+    "us": "/ruːt; raʊt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2031.webp",
+   "example": "They took the scenic route back to the hotel.",
+   "exampleZh": "他们选了一条景色优美的路线回旅馆。",
+   "mnemonic": "词源记忆：15世纪该词表示“动物常走的道路”，1792年之后引申出了“运输东西的固定路线”的含义…"
+  },
+  {
+   "id": "zj-2032",
+   "packId": "environment-60",
+   "lemma": "itinerary",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.行程，路线",
+   "phonetic": {
+    "uk": "/aɪˈtɪnərəri/",
+    "us": "/aɪˈtɪnəreri/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2032.webp",
+   "example": "The next place on our itinerary was Sedona.",
+   "exampleZh": "我们旅行计划的下一站是塞多纳。",
+   "mnemonic": "词根词缀：-it-行,走 → itiner旅行 + -ary名词词尾"
+  },
+  {
+   "id": "zj-2033",
+   "packId": "environment-60",
+   "lemma": "passage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.通过；通道，走廊",
+   "phonetic": {
+    "uk": "/ˈpæsɪdʒ/",
+    "us": "/ˈpæsɪdʒ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2033.webp",
+   "example": "He inched his way through the narrow passage.",
+   "exampleZh": "他一点一点地穿过狭窄的通道。",
+   "mnemonic": "词源记忆：14世纪初期，该词还可指代“通过”这一动作，源自古法语passage（山道，通道）…"
+  },
+  {
+   "id": "zj-2034",
+   "packId": "environment-60",
+   "lemma": "intersection",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.十字路口，交叉路口",
+   "phonetic": {
+    "uk": "/ˌɪntəˈsekʃn/",
+    "us": "/ˌɪntərˈsekʃ(ə)n/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2034.webp",
+   "example": "Turn left at the intersection.",
+   "exampleZh": "在十字路口向左拐。",
+   "mnemonic": "词根词缀：inter-相互 + -sect-切割 + -ion"
+  },
+  {
+   "id": "zj-2035",
+   "packId": "environment-60",
+   "lemma": "cross",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 十字形；十字架 v.穿过",
+   "phonetic": {
+    "uk": "/krɒs/",
+    "us": "/krɔːs/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2035.webp",
+   "example": "The girl in red is helping an old man cross the road.",
+   "exampleZh": "那个穿红衣服的女孩正在帮助一位老人过马路。",
+   "mnemonic": "词源记忆：作动词时，cross除了引申自其名词词性，还受法语单词croiser的影响…"
+  },
+  {
+   "id": "zj-2036",
+   "packId": "environment-60",
+   "lemma": "way",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 路；方式",
+   "phonetic": {
+    "uk": "/weɪ/",
+    "us": "/weɪ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2036.webp",
+   "example": "Our way was lit by a full moon.",
+   "exampleZh": "一轮明月照亮了我们的路。",
+   "mnemonic": "词源记忆：作为名词，这个单词源自原始印欧语词根wegh-（移动），经由原始日耳曼语wega-（道路）传入古英语，写作weg，意为“道路”“空间”“生活习惯”…"
+  },
+  {
+   "id": "zj-2037",
+   "packId": "environment-60",
+   "lemma": "path",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.小路",
+   "phonetic": {
+    "uk": "/pɑːθ/",
+    "us": "/pæθ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2037.webp",
+   "example": "This path leads to the summit.",
+   "exampleZh": "这条路通往山顶。",
+   "mnemonic": "词源记忆：有学者指出它可能借用了伊朗语中的path-，而path-来自原始印欧语词根pent-（踩，走，经过）…"
+  },
+  {
+   "id": "zj-2038",
+   "packId": "environment-60",
+   "lemma": "lane",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.小巷；车道",
+   "phonetic": {
+    "uk": "/leɪn/",
+    "us": "/leɪn/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2038.webp",
+   "example": "I live in the last house but one in this lane.",
+   "exampleZh": "我住在这条胡同里倒数第二家。",
+   "mnemonic": "词源记忆：单词lane在古英语中曾写作lane，lanu（狭窄的、被包围的小路），它源自日耳曼语，与古弗里斯兰语lana，中古荷兰语lane，荷兰语laan（小路，小径，林荫道）同源，但更早的来源不详…"
+  },
+  {
+   "id": "zj-2039",
+   "packId": "environment-60",
+   "lemma": "avenue",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.大街；途径",
+   "phonetic": {
+    "uk": "/ˈævənjuː/",
+    "us": "/ˈævənuː/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2039.webp",
+   "example": "We will explore every avenue until we find an answer.",
+   "exampleZh": "我们要探索一切途径，直到找到答案为止。",
+   "mnemonic": "词源记忆：这个单词大约出现于17世纪，最初是一个军事用语，表示“前进的道路”…"
+  },
+  {
+   "id": "zj-2040",
+   "packId": "environment-60",
+   "lemma": "highway",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. ［尤美］公路",
+   "phonetic": {
+    "uk": "/ˈhaɪweɪ/",
+    "us": "/ˈhaɪweɪ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2040.webp",
+   "example": "This is a smooth, strongly built highway.",
+   "exampleZh": "这条公路坚实平整。",
+   "mnemonic": "拆词记忆：high（高）+ way（路）"
+  },
+  {
+   "id": "zj-2041",
+   "packId": "environment-60",
+   "lemma": "curb",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.路缘；起控制作用的事物",
+   "phonetic": {
+    "uk": "/kɜːb/",
+    "us": "/kɜːrb/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2041.webp",
+   "example": "He sees her sitting on the curb and cradling her head in her arms.",
+   "exampleZh": "他看见她坐在路边并抱着头。",
+   "mnemonic": "词根词缀：来自PIE*sker,转，弯，围，词源同ring,curve."
+  },
+  {
+   "id": "zj-2042",
+   "packId": "environment-60",
+   "lemma": "signpost",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.路标",
+   "phonetic": {
+    "uk": "/ˈsaɪnpəʊst/",
+    "us": "/ˈsaɪnpoʊst/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2042.webp",
+   "example": "There was a signpost where the two paths converged.",
+   "exampleZh": "两条小路的相交处有一路标。",
+   "mnemonic": "词源记忆：sign,标记，post,柱子…"
+  },
+  {
+   "id": "zj-2043",
+   "packId": "environment-60",
+   "lemma": "pave",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "V.铺(路或地面)",
+   "phonetic": {
+    "uk": "/peɪv/",
+    "us": "/peɪv/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2043.webp",
+   "example": "I believe this treaty will pave the way to peace in Europe.",
+   "exampleZh": "我相信这个条约将为欧洲的和平铺平道路。",
+   "mnemonic": "词根词缀：来自古法语paver,铺路，来自拉丁语pavire,击打，踩，践踏，来自PIE*pau,砍，击，引申词义思考，词源同pudenda,compute,putative."
+  },
+  {
+   "id": "zj-2044",
+   "packId": "environment-60",
+   "lemma": "vehicle",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.车辆，交通工具；工具，手段",
+   "phonetic": {
+    "uk": "/ˈviːəkl/",
+    "us": "/ˈviːəkl; ˈviːhɪkl/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2044.webp",
+   "example": "The engine roared, and the vehicle leapt forward.",
+   "exampleZh": "引擎轰鸣，车子猛地向前驶去。",
+   "mnemonic": "词源记忆：它演变自法语véhicule，更早来源于拉丁语vehiculum（交通工具，车辆，运送）以及vehere（忍受，携带，运送），其终极词源是原始印欧语词根wegh-（移动，用车辆运送），wegh-也是英语单词wagon（四轮运…"
+  },
+  {
+   "id": "zj-2045",
+   "packId": "environment-60",
+   "lemma": "auto",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.汽车",
+   "phonetic": {
+    "uk": "/ˈɔːtəʊ/",
+    "us": "/ˈɔːtoʊ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2045.webp",
+   "example": "American auto manufacturers are using quality improvement as one way to recapture world markets.",
+   "exampleZh": "美国汽车制造商正将质量的优化作为重新占领世界市场的一种方式。",
+   "mnemonic": "同根词联想：autocatalytic（[物化] 自动催化的）、autocatalysis（链式反应扩大；[物化] 自动催化作用）"
+  },
+  {
+   "id": "zj-2046",
+   "packId": "environment-60",
+   "lemma": "express",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 特快列车；快递服务 v. 表示 adj. 特快的",
+   "phonetic": {
+    "uk": "/ɪkˈspres/",
+    "us": "/ɪkˈspres/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2046.webp",
+   "example": "No words can fully express my gratitude.",
+   "exampleZh": "千言万语也表达不尽我的感激心情。",
+   "mnemonic": "词源记忆：该词作为动词的第二层含义为“快递邮寄”，出现于1716年，源自其名词词性…"
+  },
+  {
+   "id": "zj-2047",
+   "packId": "environment-60",
+   "lemma": "tram",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. ［尤英］有轨电车",
+   "phonetic": {
+    "uk": "/træm/",
+    "us": "/træm/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2047.webp",
+   "example": "You can get to the beach easily from the centre of town by tram.",
+   "exampleZh": "你可以很容易地在市中心坐有轨电车到达海滩。",
+   "mnemonic": "词源记忆：该词来源于苏格兰语，最初用来指代在煤矿中运行的铁卡车，往前还可追溯到中古佛兰德语tram（横梁，手推车把手）…"
+  },
+  {
+   "id": "zj-2048",
+   "packId": "environment-60",
+   "lemma": "coach",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.［英］长途汽车；教练；［英］私人教师 v. 训练",
+   "phonetic": {
+    "uk": "/kəʊtʃ/",
+    "us": "/koʊtʃ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2048.webp",
+   "example": "The coach finally arrived and we all piled on.",
+   "exampleZh": "长途汽车终于开来了，我们一拥而上。",
+   "mnemonic": "词源记忆：此外，因为在18世纪的牛津大学校园，人们常常会说：“私人家教（像马车一样）支撑着、运载着学生通过考试”，因此这个单词也由此引申出了“讲师”“培训师”和“辅导老师”的含义…"
+  },
+  {
+   "id": "zj-2049",
+   "packId": "environment-60",
+   "lemma": "ambulance",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.救护车",
+   "phonetic": {
+    "uk": "/ˈæmbjələns/",
+    "us": "/ˈæmbjələns/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2049.webp",
+   "example": "An ambulance was on the spot within minutes.",
+   "exampleZh": "几分钟之内，一辆救护车便赶到现场。",
+   "mnemonic": "词源记忆：该词首见于1798年，意为“可移动的医院”“野战医院”，源于法语中的ambulance，即原来出现在17世纪的（hôpital）ambulant，后者的字面意义为“行走的（医院）”，源于拉丁语中的ambulantem，后者是…"
+  },
+  {
+   "id": "zj-2050",
+   "packId": "environment-60",
+   "lemma": "truck",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 卡车；敞篷货运火车",
+   "phonetic": {
+    "uk": "/trʌk/",
+    "us": "/trʌk/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2050.webp",
+   "example": "She hitched a lift on a truck.",
+   "exampleZh": "她免费搭乘了一辆卡车。",
+   "mnemonic": "词源记忆：该词的另一层动词含义为“把……装上车”，源自其名词词性以及含义，作为名词时，该词最初意为“小轮子”，可能来自拉丁语trochus（铁环），还可追溯到希腊语trokhos（轮子）和trekhein（跑）…"
+  },
+  {
+   "id": "zj-2051",
+   "packId": "environment-60",
+   "lemma": "lorry",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. ［英］卡车",
+   "phonetic": {
+    "uk": "/ˈlɒri/",
+    "us": "/ˈlɔːri/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2051.webp",
+   "example": "Emergency food supplies were brought in by lorry.",
+   "exampleZh": "应急食物是用卡车运来的。",
+   "mnemonic": "词源记忆：还有一种说法是来自英格兰北部方言里的动词lurry（拉，拖），这个词的具体词源不详，据推测可能来自发明卡车的人Laurie（中文译名为劳里）…"
+  },
+  {
+   "id": "zj-2052",
+   "packId": "environment-60",
+   "lemma": "van",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.厢式货车；客货车",
+   "phonetic": {
+    "uk": "/væn/",
+    "us": "/væn/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2052.webp",
+   "example": "The back wheels spun and the van spurted up the last few feet.",
+   "exampleZh": "后轮旋转起来，小货车冲过了最后几英尺。",
+   "mnemonic": "词源记忆：此外，该词还有“有篷卡车或货车”的含义，该层含义源于1829年，为caravan（大篷车，活动房车）一词的缩写…"
+  },
+  {
+   "id": "zj-2053",
+   "packId": "environment-60",
+   "lemma": "wagon",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 四轮运货马车(或牛车)；［英］(火车的)货车车厢",
+   "phonetic": {
+    "uk": "/ˈwæɡən/",
+    "us": "/ˈwæɡən/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2053.webp",
+   "example": "On Sunday the horses were harnessed to a heavy wagon for a day-long ride over the border.",
+   "exampleZh": "星期天这些马被套在一辆沉重的货车上，踏上长达一天的旅程越过边境。",
+   "mnemonic": "词源记忆：它源于原始印欧语wogh-no-（词根wegh-后缀形式，意指“移动”“运输”），演变到原始日耳曼语时变成了wagna-，随后在中古荷兰语中写作wagen或waghen，最后进入英语…"
+  },
+  {
+   "id": "zj-2054",
+   "packId": "environment-60",
+   "lemma": "carriage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 四轮马车；［英］(客运火车的)车厢",
+   "phonetic": {
+    "uk": "/ˈkærɪdʒ/",
+    "us": "/ˈkærɪdʒ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2054.webp",
+   "example": "I fought my way into a carriage just before the doors closed.",
+   "exampleZh": "我正好在车门关闭之前挤进了一节车厢。",
+   "mnemonic": "词源记忆：该词往前还可追溯到晚期拉丁语carricare，再往前还有拉丁语carrus（两轮马车）…"
+  },
+  {
+   "id": "zj-2055",
+   "packId": "environment-60",
+   "lemma": "tractor",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n拖拉机；牵引车",
+   "phonetic": {
+    "uk": "/ˈtræktə(r)/",
+    "us": "/ˈtræktər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2055.webp",
+   "example": "The truck was an 18-wheeler with a white tractor.",
+   "exampleZh": "这辆卡车有18轮，还有一个白色牵引车头。",
+   "mnemonic": "词源记忆：这个单词源自现代拉丁语tractor（拖东西的人或物），后者是拉丁语trahere（拖，拉）过去分词的施动者名词…"
+  },
+  {
+   "id": "zj-2056",
+   "packId": "environment-60",
+   "lemma": "cart",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 运货马车；［美］(超市等提供的)手推车，购物车",
+   "phonetic": {
+    "uk": "/kɑːt/",
+    "us": "/kɑːrt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2056.webp",
+   "example": "The cart began its gradual ascent up the hill.",
+   "exampleZh": "运货马车开始缓缓上山。",
+   "mnemonic": "词源记忆：单词cart还可以看成是car的衍生词，而car的本意是“有轮子的交通工具”，源自拉丁语名词carrum，原本指“马拉的双轮战车”，由此衍生的单词就是cart（二轮运货马车）…"
+  },
+  {
+   "id": "zj-2057",
+   "packId": "environment-60",
+   "lemma": "pedicab",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n(人力)三轮车",
+   "phonetic": {
+    "uk": "/ˈpedɪkæb/",
+    "us": "/ˈpedɪkæb/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2057.webp",
+   "example": "He once sold cigarettes, ice-cream, and worked as a pedicab driver.",
+   "exampleZh": "他卖过香烟、冰棍，还当过三轮车夫。",
+   "mnemonic": "场景联想：把「n(人力)三轮车」记成例句里那一幕——他卖过香烟、冰棍，还当过三轮车夫。"
+  },
+  {
+   "id": "zj-2058",
+   "packId": "environment-60",
+   "lemma": "cycle",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 骑(自行车) n. 周期；自行车",
+   "phonetic": {
+    "uk": "/ˈsaɪk(ə)l/",
+    "us": "/ˈsaɪk(ə)l/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2058.webp",
+   "example": "There are a multitude of small, quiet roads to cycle along.",
+   "exampleZh": "有多条可以骑自行车的僻静小路。",
+   "mnemonic": "词源记忆：从1870年开始，该词也可以指称“摩托车”，源于motorcycle的缩写形式，到1881年，它表示“自行车”“三轮车”，充当bicycle（自行车）或tricycle（三轮车）的缩写形式…"
+  },
+  {
+   "id": "zj-2059",
+   "packId": "environment-60",
+   "lemma": "garage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.汽车修理厂；车库",
+   "phonetic": {
+    "uk": "/ˈɡærɑːʒ/",
+    "us": "/ɡəˈrɑːʒ; ɡəˈrɑːdʒ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2059.webp",
+   "example": "The police found him asleep in a garage.",
+   "exampleZh": "警察发现他在一处车库里睡着了。",
+   "mnemonic": "词源记忆：作为名词，这个单词源自法语garage（通常意为“存放物品的地方”，也特指“车辆的遮蔽处”），在此之前源自动词garer（遮蔽，保护），往前追溯则是古法语garir（照顾，保护，保存，备用，救援），而garir又来自法兰克语…"
+  },
+  {
+   "id": "zj-2060",
+   "packId": "environment-60",
+   "lemma": "motor",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.发动机adj.机动的",
+   "phonetic": {
+    "uk": "/ˈməʊtə(r)/",
+    "us": "/ˈmoʊtər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2060.webp",
+   "example": "The motor industry is rejoicing at the cut in car tax.",
+   "exampleZh": "汽车工业对汽车减税感到非常高兴。",
+   "mnemonic": "词源记忆：作为名词时，该词最早出现于15世纪中期，motor的意思是“控制者”“倡导者”，源自后期拉丁语motor（字面上的意思是“提议的人”），后者是拉丁语movere（移动，推动）的过去分词词干的施动者名词，movere则源自原始…"
+  },
+  {
+   "id": "zj-2061",
+   "packId": "environment-60",
+   "lemma": "horsepower",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.马力",
+   "phonetic": {
+    "uk": "/ˈhɔːspaʊə(r)/",
+    "us": "/ˈhɔːrspaʊər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2061.webp",
+   "example": "Not knowledge or intellectual horsepower.",
+   "exampleZh": "不是知识或智力。",
+   "mnemonic": "词根词缀：horse马 + -poss- → power能,能够"
+  },
+  {
+   "id": "zj-2062",
+   "packId": "environment-60",
+   "lemma": "wheel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.方向盘；车轮",
+   "phonetic": {
+    "uk": "/wiːl/",
+    "us": "/wiːl/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2062.webp",
+   "example": "She turned the wheel sharply to the left.",
+   "exampleZh": "她猛地向左打方向盘。",
+   "mnemonic": "词源记忆：作名词时，它源于古英语hweol或hweogol（车轮），再往前来自原始日耳曼语的hwewlaz，最早的词源则是原始印欧语kw(e)-kwl-o-（车轮，圆圈），而kw(e)-kwl-o-是词根kwel-（旋转，逗留，居住）…"
+  },
+  {
+   "id": "zj-2063",
+   "packId": "environment-60",
+   "lemma": "brake",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 车闸；刹车 v. 刹车",
+   "phonetic": {
+    "uk": "/breɪk/",
+    "us": "/breɪk/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2063.webp",
+   "example": "The truck fishtailed when Bruun hit the brake.",
+   "exampleZh": "当布隆踩刹车时，卡车摆尾行驶。",
+   "mnemonic": "词源记忆：它的词义曾受到过古法语brac的影响，后者源自bras（手臂），因而又引申出了“杠杆或手柄”之意，14世纪后期，英语开始使用这一含义…"
+  },
+  {
+   "id": "zj-2064",
+   "packId": "environment-60",
+   "lemma": "tyre",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "(=tire) n.轮胎",
+   "phonetic": {
+    "uk": "/ˈtaɪə(r)/",
+    "us": "/ˈtaɪər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2064.webp",
+   "example": "That back tyre needs changing.",
+   "exampleZh": "那个后轮胎需要更换。",
+   "mnemonic": "词源记忆：到了15世纪后期，tyre及其变体tire开始被用于指称“马车轮子的外边缘铁板”，后来引申为“轮胎”…"
+  },
+  {
+   "id": "zj-2065",
+   "packId": "environment-60",
+   "lemma": "honk",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 汽车喇叭声；鹅叫声 v. 按(汽车喇叭)",
+   "phonetic": {
+    "uk": "/hɒŋk/",
+    "us": "/hɑːŋk/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2065.webp",
+   "example": "Cars honk their horns in support.",
+   "exampleZh": "汽车司机鸣笛表示支持。",
+   "mnemonic": "词源记忆：拟声词，模仿鹅的叫声，后也用来指汽车鸣喇叭的声音，比较hoot."
+  },
+  {
+   "id": "zj-2066",
+   "packId": "environment-60",
+   "lemma": "crew",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (轮船、飞机等上的)全体工作人员；(有专门技术的) 一组工作人员",
+   "phonetic": {
+    "uk": "/kruː/",
+    "us": "/kruː/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2066.webp",
+   "example": "Rescuers made heroic efforts to save the crew.",
+   "exampleZh": "救援人员不畏艰险努力营救全体船员。",
+   "mnemonic": "词源记忆：该词更早还可追溯到拉丁语crescere（升起，生长），再往前则源于原始印欧语词根ker-（生长）…"
+  },
+  {
+   "id": "zj-2067",
+   "packId": "environment-60",
+   "lemma": "captain",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.船长；队长",
+   "phonetic": {
+    "uk": "/ˈkæptɪn/",
+    "us": "/ˈkæptɪn/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2067.webp",
+   "example": "He eventually rose to the rank of captain.",
+   "exampleZh": "他最终升到了船长的职位。",
+   "mnemonic": "词源记忆：作为名词时，该词出现在14世纪后期，曾写作capitayn，原意为“领导者”“首领”，源自古法语capitaine（船长，领袖），在此之前源自后期拉丁语capitaneus（首领），后者是形容词capitaneus（突出的…"
+  },
+  {
+   "id": "zj-2068",
+   "packId": "environment-60",
+   "lemma": "steward",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.男乘务员；管家",
+   "phonetic": {
+    "uk": "/ˈstjuːəd/",
+    "us": "/ˈstuːərd/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2068.webp",
+   "example": "They also claim that the security team elbowed aside a steward.",
+   "exampleZh": "他们还声称治安队把一名乘务员推到了一边。",
+   "mnemonic": "词源记忆：后引申词义管家，监工，司务长，船上食品管理员， 现词义乘务员，服务员等…"
+  },
+  {
+   "id": "zj-2069",
+   "packId": "environment-60",
+   "lemma": "stern",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 船尾",
+   "phonetic": {
+    "uk": "/stɜːn/",
+    "us": "/stɜːrn/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2069.webp",
+   "example": "The tug crossed our stern not fifty yards away.",
+   "exampleZh": "那艘拖船在不到50码的地方与我们的船尾错过。",
+   "mnemonic": "词源记忆：作为形容词时，该词在古英语中写作styrne（严厉的，严格的），最早源于原始印欧语词根ster-（严格的，僵硬的），后来进入原始日耳曼语变成了sternjaz一词…"
+  },
+  {
+   "id": "zj-2070",
+   "packId": "environment-60",
+   "lemma": "emergency",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.紧急事件adj.应急的",
+   "phonetic": {
+    "uk": "/ɪˈmɜːdʒənsi/",
+    "us": "/ɪˈmɜːrdʒənsi/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2070.webp",
+   "example": "Jim had provided for just such an emergency.",
+   "exampleZh": "吉姆已经为这样的突发事件做好了准备。",
+   "mnemonic": "词源记忆：作为名词使用时，这个单词最早出现在17世纪30年代，来自拉丁语emergere（出现）的现在分词形式emergens…"
+  },
+  {
+   "id": "zj-2071",
+   "packId": "environment-60",
+   "lemma": "wreck",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.使失事；破坏n.失事的船只(或汽车、飞机等)；残破的东西",
+   "phonetic": {
+    "uk": "/rek/",
+    "us": "/rek/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2071.webp",
+   "example": "The wreck is lying at the bottom of the sea.",
+   "exampleZh": "沉船躺在海底。",
+   "mnemonic": "词源记忆：作为名词时，这个单词源自盎格鲁法语wrec，来源于某个与古挪威语wrek（沉船，残骸）类似的斯堪的纳维亚语，与reka（推动）相关，往前可追溯到原始日耳曼语wrekan…"
+  },
+  {
+   "id": "zj-2072",
+   "packId": "environment-60",
+   "lemma": "crash",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.撞击；崩溃：破产",
+   "phonetic": {
+    "uk": "/kræʃ/",
+    "us": "/kræʃ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2072.webp",
+   "example": "Airbags are designed to soften the impact of a car crash.",
+   "exampleZh": "气囊用来减轻汽车碰撞的冲击力。",
+   "mnemonic": "词源记忆：作为动词时，这个单词出现于14世纪晚期，当时写作crasschen（碎成碎片，发出很大的咔嚓声或哗啦声），可能来源于对声音的模仿…"
+  },
+  {
+   "id": "zj-2073",
+   "packId": "environment-60",
+   "lemma": "crush",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 压碎，压坏 n. 拥挤的人群；迷恋；迷恋对象",
+   "phonetic": {
+    "uk": "/krʌʃ/",
+    "us": "/krʌʃ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2073.webp",
+   "example": "They crush the olives with a heavy wooden press.",
+   "exampleZh": "他们用沉重的木制压榨机把橄榄压碎。",
+   "mnemonic": "词源记忆：该词来自古法语cruissir，后者是croissir（咬牙，打碎，破碎）的变体，往前还可追溯至法兰克语krostjan（咬牙），同源词有哥特语kriustan和古瑞典语krysta（咬牙）…"
+  },
+  {
+   "id": "zj-2074",
+   "packId": "environment-60",
+   "lemma": "dash",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 猛冲；猛摔",
+   "phonetic": {
+    "uk": "/dæʃ/",
+    "us": "/dæʃ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2074.webp",
+   "example": "If a section has a dash or special character in it, the word is probably too long.",
+   "exampleZh": "如果某部分中有一个破折号或者一个特殊的字符，那这个词就有可能太长。",
+   "mnemonic": "词源记忆：在14世纪左右，dash一词引申出“急奔”“猛冲”以及“猛投”的意思…"
+  },
+  {
+   "id": "zj-2075",
+   "packId": "environment-60",
+   "lemma": "vanish",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 突然消失；绝迹",
+   "phonetic": {
+    "uk": "/ˈvænɪʃ/",
+    "us": "/ˈvænɪʃ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2075.webp",
+   "example": "I wait for their car to vanish before I put up the sign.",
+   "exampleZh": "我等到他们的车消失在视线里才挂上标示。",
+   "mnemonic": "词源记忆：这个单词出现在大约14世纪，原意为“快速消失”，是esvaniss-的缩写形式，源自古法语esvanir（消失，导致消失）的词干，还可追溯到通俗拉丁语exvanire，来自拉丁语evanescere（消失，过世，消亡），后者…"
+  },
+  {
+   "id": "zj-2076",
+   "packId": "environment-60",
+   "lemma": "disappear",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 失踪；消失",
+   "phonetic": {
+    "uk": "/ˌdɪsəˈpɪə(r)/",
+    "us": "/ˌdɪsəˈpɪr/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2076.webp",
+   "example": "They watched the bus disappear into the distance.",
+   "exampleZh": "他们注视着公共汽车消失在远方。",
+   "mnemonic": "词源记忆：后来该词有了及物动词用法，表示“使……消失”，1897年首次出现在化学用语中…"
+  },
+  {
+   "id": "zj-2077",
+   "packId": "environment-60",
+   "lemma": "hazard",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 危险 v. 使冒风险",
+   "phonetic": {
+    "uk": "/ˈhæzəd/",
+    "us": "/ˈhæzərd/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2077.webp",
+   "example": "A new report suggests that chewing gum may be a health hazard.",
+   "exampleZh": "一份新的报告指出，嚼口香糖可能给健康带来危害。",
+   "mnemonic": "词源记忆：来自古法语hasard,来自西班牙语azar,骰子，掷骰子赌博，来自阿拉伯语zahr,骰子，拼写受后缀-ard影响俗化…"
+  },
+  {
+   "id": "zj-2078",
+   "packId": "environment-60",
+   "lemma": "harbour",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "( = harbor) n.港口",
+   "phonetic": {
+    "uk": "/ˈhɑːbə(r)/",
+    "us": "/ˈhɑːrbər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2078.webp",
+   "example": "The harbour has now silted up.",
+   "exampleZh": "港口现已淤塞。",
+   "mnemonic": "词源记忆：该词的词源不详，可能是由labour（labor的英式拼写）这个单词类推而来…"
+  },
+  {
+   "id": "zj-2079",
+   "packId": "environment-60",
+   "lemma": "dock",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.码头，船坞",
+   "phonetic": {
+    "uk": "/dɒk/",
+    "us": "/dɑːk/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2079.webp",
+   "example": "They dropped the sails and threw a line to a man on the dock.",
+   "exampleZh": "他们放下风帆，把船缆抛给码头上的人。",
+   "mnemonic": "词根词缀：来自词根duc, 引导，词源同duke, conduct. 用于指码头，船坞。"
+  },
+  {
+   "id": "zj-2080",
+   "packId": "environment-60",
+   "lemma": "anchor",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.锚",
+   "phonetic": {
+    "uk": "/ˈæŋkə(r)/",
+    "us": "/ˈæŋkər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2080.webp",
+   "example": "The roots anchor the plant in the earth.",
+   "exampleZh": "根须把这植物固定在土里。",
+   "mnemonic": "词源记忆：除了表示“锚”，该词在14世纪后期引申出比喻义“精神支柱”“顶梁柱”…"
+  },
+  {
+   "id": "zj-2081",
+   "packId": "environment-60",
+   "lemma": "submerge",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. (使)浸没；掩盖",
+   "phonetic": {
+    "uk": "/səbˈmɜːdʒ/",
+    "us": "/səbˈmɜːrdʒ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2081.webp",
+   "example": "The waters were rising about the rock and would soon submerge it.",
+   "exampleZh": "水涨到快跟岩石一样高了，很快就会将它淹没。",
+   "mnemonic": "词根词缀：sub-下,低 + -merg-沉,浸 + -e → 使沉没在下"
+  },
+  {
+   "id": "zj-2082",
+   "packId": "environment-60",
+   "lemma": "sailor",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.海员，水手",
+   "phonetic": {
+    "uk": "/ˈseɪlə(r)/",
+    "us": "/ˈseɪlər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2082.webp",
+   "example": "A sailor carrying a sawn-off shotgun was arrested in Los Angeles.",
+   "exampleZh": "一位携带着锯短的散弹枪的水手在洛杉矶被捕。",
+   "mnemonic": "词源记忆：该词意为“海员”“乘船者”，它的出现代替了更早表示这些含义的单词seaman和mariner，而古英语中表示“海员”的单词还有merefara…"
+  },
+  {
+   "id": "zj-2083",
+   "packId": "environment-60",
+   "lemma": "seaman",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 海员，水手",
+   "phonetic": {
+    "uk": "/ˈsiːmən/",
+    "us": "/ˈsiːmən/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2083.webp",
+   "example": "\"I'm a seaman second class, \" came the reply.",
+   "exampleZh": "“我是二等水兵。” 对方答复道。",
+   "mnemonic": "拆词记忆：sea（海）+ man（手）"
+  },
+  {
+   "id": "zj-2084",
+   "packId": "environment-60",
+   "lemma": "carrier",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.航空母舰；运输工具",
+   "phonetic": {
+    "uk": "/ˈkæriə(r)/",
+    "us": "/ˈkæriər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2084.webp",
+   "example": "Hydrogen is seen as an important future energy carrier.",
+   "exampleZh": "氢被认为是未来重要的能源载体。",
+   "mnemonic": "同根词联想：cart（二轮运货马车）"
+  },
+  {
+   "id": "zj-2085",
+   "packId": "environment-60",
+   "lemma": "steamer",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.汽船，轮船",
+   "phonetic": {
+    "uk": "/ˈstiːmə(r)/",
+    "us": "/ˈstiːmər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2085.webp",
+   "example": "The steamer Swadeshi had fouled the Howrah bridge and sunk.",
+   "exampleZh": "“斯瓦德希”号轮船撞在豪拉桥上沉没了。",
+   "mnemonic": "词根词缀：steam用蒸汽开动 + -er"
+  },
+  {
+   "id": "zj-2086",
+   "packId": "environment-60",
+   "lemma": "liner",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.邮轮，客轮",
+   "phonetic": {
+    "uk": "/ˈlaɪnə(r)/",
+    "us": "/ˈlaɪnər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2086.webp",
+   "example": "Hundreds of small craft bobbed around the liner as it steamed into the harbour.",
+   "exampleZh": "班轮驶进港口时，周围的许多小船颠簸起来。",
+   "mnemonic": "词根词缀：line(v.)加衬 + -er"
+  },
+  {
+   "id": "zj-2087",
+   "packId": "environment-60",
+   "lemma": "vessel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.大船，舰；容器，器皿",
+   "phonetic": {
+    "uk": "/ˈves(ə)l/",
+    "us": "/ˈvesl/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2087.webp",
+   "example": "The vessel yesterday reached anchorage off Dubai.",
+   "exampleZh": "该船昨日抵达迪拜附近的锚地。",
+   "mnemonic": "词源记忆：这个单词也源于后期拉丁语单词vacellum，意思是“小花瓶或者缸”，也指“一艘船”，是vas（船）的小词…"
+  },
+  {
+   "id": "zj-2088",
+   "packId": "environment-60",
+   "lemma": "ferry",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 渡船 v. 渡运",
+   "phonetic": {
+    "uk": "/ˈferi/",
+    "us": "/ˈferi/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2088.webp",
+   "example": "We caught the ferry at Ostend.",
+   "exampleZh": "我们在奥斯坦德及时赶上了渡船。",
+   "mnemonic": "词源记忆：作为动词时，该词在古英语中的对应词为ferian（携带，运送），从词源的角度说，ferry可以追溯到原始印欧语词根per-（通过），后经由原始日耳曼语farjan（运送）进入英语…"
+  },
+  {
+   "id": "zj-2089",
+   "packId": "environment-60",
+   "lemma": "sail",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 航行；驾驶(帆船)",
+   "phonetic": {
+    "uk": "/seɪl/",
+    "us": "/seɪl/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2089.webp",
+   "example": "We set sail (for France) at high tide.",
+   "exampleZh": "我们在涨潮时起航（前往法国）。",
+   "mnemonic": "词源记忆：有人认为它与原始印欧语词根sek-（切割）有关，似乎也有“零头布”或“边角剩料”的意思…"
+  },
+  {
+   "id": "zj-2090",
+   "packId": "environment-60",
+   "lemma": "raft",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 木筏，木排",
+   "phonetic": {
+    "uk": "/rɑːft/",
+    "us": "/ræft/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2090.webp",
+   "example": "My raft helps me cross the ocean of life.",
+   "exampleZh": "我的木筏帮助我横渡生命的海洋。",
+   "mnemonic": "词源记忆：此外，这个单词还可用作动词，表示“乘筏出行”，出现于17世纪80年代，源自其名词词性以及含义…"
+  },
+  {
+   "id": "zj-2091",
+   "packId": "environment-60",
+   "lemma": "canoe",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.独木舟",
+   "phonetic": {
+    "uk": "/kəˈnuː/",
+    "us": "/kəˈnuː/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2091.webp",
+   "example": "The canoe floated upside down on the lake.",
+   "exampleZh": "独木舟底朝天漂浮在湖面上。",
+   "mnemonic": "词源记忆：作为名词时，该词出现在16世纪中期，原意为“由手持桨推动的轻型船”，最早出现在西印度语当中，源自西班牙语canoa，曾被航海家哥伦布使用过，最早可追溯至海地的阿拉瓦语canaoua…"
+  },
+  {
+   "id": "zj-2092",
+   "packId": "environment-60",
+   "lemma": "oar",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.桨v.用桨划(船)",
+   "phonetic": {
+    "uk": "/ɔː(r)/",
+    "us": "/ɔːr/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2092.webp",
+   "example": "The blade of the oar had entangled itself with the strap of her bag.",
+   "exampleZh": "桨叶和她包的带子紧紧缠在了一起。",
+   "mnemonic": "词源记忆：作为名词，这个单词在中古英语中写作or，源于古英语ar（船桨），往前追溯则源于原始日耳曼语airo，再往前词源不详…"
+  },
+  {
+   "id": "zj-2093",
+   "packId": "environment-60",
+   "lemma": "deck",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 甲板 v. 装饰",
+   "phonetic": {
+    "uk": "/dek/",
+    "us": "/dek/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2093.webp",
+   "example": "I was hurled bodily to the deck.",
+   "exampleZh": "我整个人被扔到了甲板上。",
+   "mnemonic": "词源记忆：它来自中古荷兰语decken（覆盖，放在屋顶下）和原始日耳曼语thakjan，更早则来源于原始印欧语词根(s)teg-（覆盖）…"
+  },
+  {
+   "id": "zj-2094",
+   "packId": "environment-60",
+   "lemma": "turbine",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 涡轮机",
+   "phonetic": {
+    "uk": "/ˈtɜːbaɪn/",
+    "us": "/ˈtɜːrbaɪn; ˈtɜːrbɪn/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2094.webp",
+   "example": "His name was Nenoit Fourneyron, and his device was the first successful water turbine.",
+   "exampleZh": "他叫奈诺伊特·福内隆，他成功发明了第一个水轮机。",
+   "mnemonic": "词根词缀：-turb-混乱,骚扰 + -ine名词词尾"
+  },
+  {
+   "id": "zj-2095",
+   "packId": "environment-60",
+   "lemma": "propeller",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 螺旋桨，推进器",
+   "phonetic": {
+    "uk": "/prəˈpelə(r)/",
+    "us": "/prəˈpelər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2095.webp",
+   "example": "With a low-pitched rumbling noise, the propeller began to rotate.",
+   "exampleZh": "随着低沉的隆隆声，螺旋桨开始旋转起来。",
+   "mnemonic": "拆词记忆：pro-（向前）+ pel（推）"
+  },
+  {
+   "id": "zj-2096",
+   "packId": "environment-60",
+   "lemma": "aboard",
+   "variants": [],
+   "pos": "adv.",
+   "meaningZh": "adv.在(船、飞机等)上",
+   "phonetic": {
+    "uk": "/əˈbɔːd/",
+    "us": "/əˈbɔːrd/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2096.webp",
+   "example": "She invited 750 people aboard the luxury yacht, the Savarona.",
+   "exampleZh": "她邀请了750人登上这艘豪华游艇，萨瓦罗纳号。",
+   "mnemonic": "词根词缀：a-在,到 + board甲板"
+  },
+  {
+   "id": "zj-2097",
+   "packId": "environment-60",
+   "lemma": "embark",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 上船(或飞机等)；开始做",
+   "phonetic": {
+    "uk": "/ɪmˈbɑːk/",
+    "us": "/ɪmˈbɑːrk/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2097.webp",
+   "example": "Some forethought and preparation is necessary before you embark on the project.",
+   "exampleZh": "你着手进行这个项目之前必须有所考虑，有所准备。",
+   "mnemonic": "词源记忆：em-, 进入，使，bark, 船，驳船，同barge…"
+  },
+  {
+   "id": "zj-2098",
+   "packId": "environment-60",
+   "lemma": "channel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 航道；电视频道；海峡",
+   "phonetic": {
+    "uk": "/ˈtʃæn(ə)l/",
+    "us": "/ˈtʃænl/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2098.webp",
+   "example": "Water runs along the channel to the fields.",
+   "exampleZh": "水顺着渠道流进田地里。",
+   "mnemonic": "词源记忆：作名词时，该词源于拉丁语canalis（凹槽，水渠，水管），进入古法语写作chanel（水管）…"
+  },
+  {
+   "id": "zj-2099",
+   "packId": "environment-60",
+   "lemma": "canal",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 运河；(人体内输送食物、空气等的)管",
+   "phonetic": {
+    "uk": "/kəˈnæl/",
+    "us": "/kəˈnæl/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2099.webp",
+   "example": "The canal was built between 1793 and 1797.",
+   "exampleZh": "该运河建于1793至1797年之间。",
+   "mnemonic": "词源记忆：到了17世纪，canal则进一步引申出“用于灌溉或通航的人工运河”的意思…"
+  },
+  {
+   "id": "zj-2100",
+   "packId": "environment-60",
+   "lemma": "ditch",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 沟，渠 v. 抛弃",
+   "phonetic": {
+    "uk": "/dɪtʃ/",
+    "us": "/dɪtʃ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2100.webp",
+   "example": "Both vehicles ended up in a ditch.",
+   "exampleZh": "两辆车都掉进了沟里。",
+   "mnemonic": "词源记忆：这个单词的动词词性源于14世纪晚期，意思是“用沟渠包围”或“挖掘沟渠”，是由其名词词性衍生而来的…"
+  },
+  {
+   "id": "zj-2101",
+   "packId": "environment-60",
+   "lemma": "railroad",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.［美］铁路，铁路公司",
+   "phonetic": {
+    "uk": "/ˈreɪlrəʊd/",
+    "us": "/ˈreɪlroʊd/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2101.webp",
+   "example": "Court decisions always went against railroad workers.",
+   "exampleZh": "法院的判决总是对铁路工人不利。",
+   "mnemonic": "词源记忆：引申比喻义强迫，迫使，来自火车这一庞然大物的比喻义，rail,铁轨，road,道路…"
+  },
+  {
+   "id": "zj-2102",
+   "packId": "environment-60",
+   "lemma": "railway",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. ［英］铁路，铁路系统",
+   "phonetic": {
+    "uk": "/ˈreɪlweɪ/",
+    "us": "/ˈreɪlweɪ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2102.webp",
+   "example": "The railway line was electrified in the 1950s.",
+   "exampleZh": "这条铁路线在20世纪50年代就实现了电气化。",
+   "mnemonic": "词源记忆：古希腊是第一个拥有路轨运输的国家，至少二千年前已有马拉的车沿着轨道运行…"
+  },
+  {
+   "id": "zj-2103",
+   "packId": "environment-60",
+   "lemma": "locomotive",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.火车头，机车",
+   "phonetic": {
+    "uk": "/ˌləʊkəˈməʊtɪv/",
+    "us": "/ˌloʊkəˈmoʊtɪv/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2103.webp",
+   "example": "The locomotive is not the same as the caboose.",
+   "exampleZh": "火车头和守车不是同一样东西。",
+   "mnemonic": "词根词缀：-loc-地方,位置 + -o- + -mot-移动 + -ive形容词词尾 → 移动位置的(机器)"
+  },
+  {
+   "id": "zj-2104",
+   "packId": "environment-60",
+   "lemma": "subway",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. ［英］地下通道；［美］地铁",
+   "phonetic": {
+    "uk": "/ˈsʌbweɪ/",
+    "us": "/ˈsʌbweɪ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2104.webp",
+   "example": "The subway is efficient and spotlessly clean.",
+   "exampleZh": "地铁快，而且一尘不染。",
+   "mnemonic": "拆词记忆：sub（在下）+ way（路）"
+  },
+  {
+   "id": "zj-2105",
+   "packId": "environment-60",
+   "lemma": "underground",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.地下的；秘密的n. ［英］地铁",
+   "phonetic": {
+    "uk": "/ˌʌndəˈɡraʊnd/",
+    "us": "/ˌʌndərˈɡraʊnd/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2105.webp",
+   "example": "Why not take the underground to the university?",
+   "exampleZh": "为什么不乘地铁去大学呢？",
+   "mnemonic": "拆词记忆：under（在下）+ ground（地面）"
+  },
+  {
+   "id": "zj-2106",
+   "packId": "environment-60",
+   "lemma": "tunnel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n隧道，地道",
+   "phonetic": {
+    "uk": "/ˈtʌn(ə)l/",
+    "us": "/ˈtʌn(ə)l/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2106.webp",
+   "example": "Boston drivers love the tunnel.",
+   "exampleZh": "波士顿的司机们喜欢那条隧道。",
+   "mnemonic": "词源记忆：直到16世纪40年代该词才衍生出“管子”的含义，进而引申为“地道”“隧道”…"
+  },
+  {
+   "id": "zj-2107",
+   "packId": "environment-60",
+   "lemma": "rail",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n栏杆；铁路路轨",
+   "phonetic": {
+    "uk": "/reɪl/",
+    "us": "/reɪl/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2107.webp",
+   "example": "Ticket prices include your flight and onward rail journey.",
+   "exampleZh": "票价包括您的飞行航程和接续的铁路旅费。",
+   "mnemonic": "词源记忆：第一层名词含义是“栏杆”，首次出现于14世纪初期，该词源自古法语reille（螺栓，栏杆），往前可追溯到通俗拉丁语regla和拉丁语单词regula（直尺，一块直的木头）…"
+  },
+  {
+   "id": "zj-2108",
+   "packId": "environment-60",
+   "lemma": "depart",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 离开，启程",
+   "phonetic": {
+    "uk": "/dɪˈpɑːt/",
+    "us": "/dɪˈpɑːrt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2108.webp",
+   "example": "All aboard! The ship is about to depart.",
+   "exampleZh": "请各位上船！船就要离开了。",
+   "mnemonic": "拆词记忆：de-（向下/去除）+ part（部分）"
+  },
+  {
+   "id": "zj-2109",
+   "packId": "environment-60",
+   "lemma": "arrive",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 到达；取得成功",
+   "phonetic": {
+    "uk": "/əˈraɪv/",
+    "us": "/əˈraɪv/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2109.webp",
+   "example": "Remember to call me when you arrive!",
+   "exampleZh": "你到了之后别忘了给我打电话！",
+   "mnemonic": "词源记忆：该词最初的含义是“（船只）经过长途航行之后靠岸”，到了14世纪后期，也可以被用于描述除了海上航行之外的其他旅程…"
+  },
+  {
+   "id": "zj-2110",
+   "packId": "environment-60",
+   "lemma": "destination",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.目的地，终点",
+   "phonetic": {
+    "uk": "/ˌdestɪˈneɪʃn/",
+    "us": "/ˌdestɪˈneɪʃ(ə)n/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2110.webp",
+   "example": "At last, after twenty hours on the boat, they arrived at their destination.",
+   "exampleZh": "乘船二十小时之后，他们终于到达了目的地。",
+   "mnemonic": "词根词缀：de-, 向下，强调。-stin, 站，站立，词源同stand, institute. 即下一个立足点，目的的。"
+  },
+  {
+   "id": "zj-2111",
+   "packId": "environment-60",
+   "lemma": "delay",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 耽搁；延期 v. 使耽搁；使延期",
+   "phonetic": {
+    "uk": "/dɪˈleɪ/",
+    "us": "/dɪˈleɪ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2111.webp",
+   "example": "We would like to apologize for the delay.",
+   "exampleZh": "我们愿对延迟表示歉意。",
+   "mnemonic": "词源记忆：到了14世纪晚期，该词则引申出了现代常用含义“拖延”“耽搁”，作名词时，这个单词在13世纪中期写作delaie，源自古法语delaie，再往前追溯则是古法语delaiier…"
+  },
+  {
+   "id": "zj-2112",
+   "packId": "environment-60",
+   "lemma": "postpone",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 推迟，使延期",
+   "phonetic": {
+    "uk": "/pəˈspəʊn/",
+    "us": "/poʊˈspoʊn/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2112.webp",
+   "example": "I, for one, would prefer to postpone the meeting.",
+   "exampleZh": "主张推迟会期的，我就是一个。",
+   "mnemonic": "拆词记忆：post-（在后）+ pon（放置）"
+  },
+  {
+   "id": "zj-2113",
+   "packId": "environment-60",
+   "lemma": "defer",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 推迟，拖延",
+   "phonetic": {
+    "uk": "/dɪˈfɜː(r)/",
+    "us": "/dɪˈfɜːr/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2113.webp",
+   "example": "Customers often defer payment for as long as possible.",
+   "exampleZh": "顾客们经常尽可能地推迟付款。",
+   "mnemonic": "词根词缀：de-取消;离开,分离 + -fer-携带,拿取"
+  },
+  {
+   "id": "zj-2114",
+   "packId": "environment-60",
+   "lemma": "lull",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 暂停，暂时平静期 v. 使昏昏欲睡",
+   "phonetic": {
+    "uk": "/lʌl/",
+    "us": "/lʌl/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2114.webp",
+   "example": "There was a lull in political violence after the election of the current president.",
+   "exampleZh": "现任总统选举结束以后，政治暴力曾暂时平息。",
+   "mnemonic": "词源记忆：来自中古英语lullen,哄小孩睡觉，来自lu-lu,la-la的催眠声…"
+  },
+  {
+   "id": "zj-2115",
+   "packId": "environment-60",
+   "lemma": "expire",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 期满；气绝，死亡",
+   "phonetic": {
+    "uk": "/ɪkˈspaɪə(r)/",
+    "us": "/ɪkˈspaɪər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2115.webp",
+   "example": "Most of these contracts expire this month.",
+   "exampleZh": "这些合同大部分在本月到期。",
+   "mnemonic": "词根词缀：ex-出 + (s略)-spir-呼吸 + -e"
+  },
+  {
+   "id": "zj-2116",
+   "packId": "environment-60",
+   "lemma": "due",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.到期的，预期的",
+   "phonetic": {
+    "uk": "/djuː/",
+    "us": "/duː/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2116.webp",
+   "example": "The village lies five miles due north of York.",
+   "exampleZh": "这个村庄位于约克正北五英里处。",
+   "mnemonic": "词源记忆：除此之外，它也可以形容指南针的指针“精确地”，这层含义源于17世纪，短语in due time的意思是“在一个合适的时间”，源于14世纪晚期…"
+  },
+  {
+   "id": "zj-2117",
+   "packId": "environment-60",
+   "lemma": "postage",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n邮费，邮资",
+   "phonetic": {
+    "uk": "/ˈpəʊstɪdʒ/",
+    "us": "/ˈpoʊstɪdʒ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2117.webp",
+   "example": "For foreign orders postage is extra.",
+   "exampleZh": "对于国外订单，邮资是另计的。",
+   "mnemonic": "词根词缀：post(= -posit- )放置 → 邮递 + -age名词词尾"
+  },
+  {
+   "id": "zj-2118",
+   "packId": "environment-60",
+   "lemma": "stamp",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 邮票；印章 v. 在......上贴邮票；盖(章)",
+   "phonetic": {
+    "uk": "/stæmp/",
+    "us": "/stæmp/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2118.webp",
+   "example": "A commemorative stamp will be issued October 15.",
+   "exampleZh": "一枚纪念邮票将于10月15日发行。",
+   "mnemonic": "词源记忆：该词意为“踩踏”“捣”“碾碎”或“击打”，它的引申含义有“盖章”“压印图案”“公章”“冲压”“钢印”“铭刻”和“戳记”等…"
+  },
+  {
+   "id": "zj-2119",
+   "packId": "environment-60",
+   "lemma": "mail",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 邮件，邮包；邮政 v. 邮寄",
+   "phonetic": {
+    "uk": "/meɪl/",
+    "us": "/meɪl/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2119.webp",
+   "example": "The mail carrier in our neighborhood is a friend of all children.",
+   "exampleZh": "我们社区的这个邮递员是所有孩子的朋友。",
+   "mnemonic": "词源记忆：该词源于古法语male（钱包，包），来自原始日耳曼语malho，可追溯至原始印欧语molko-（包）…"
+  },
+  {
+   "id": "zj-2120",
+   "packId": "environment-60",
+   "lemma": "packet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. ［英］包装盒；［尤英］小件包裹",
+   "phonetic": {
+    "uk": "/ˈpækɪt/",
+    "us": "/ˈpækɪt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2120.webp",
+   "example": "He went out to buy a packet of cigarettes.",
+   "exampleZh": "他出去买了一包香烟。",
+   "mnemonic": "词源记忆：17世纪40年代出现了词组packet boat，意思是“客货船”，这种船最初是被用来运输邮件的…"
+  },
+  {
+   "id": "zj-2121",
+   "packId": "environment-60",
+   "lemma": "package",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 包裹;［美］盒，包 v. 包装",
+   "phonetic": {
+    "uk": "/ˈpækɪdʒ/",
+    "us": "/ˈpækɪdʒ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2121.webp",
+   "example": "He plunked the package down on the desk.",
+   "exampleZh": "他把包裹砰地撂到桌子上。",
+   "mnemonic": "词源记忆：作名词时，该词出现于16世纪30年代，表示“打包”，由英语单词pack（包裹，打包）和-age（表示名词后缀）组合而成，或源自同源的荷兰语pakkage（行李）…"
+  },
+  {
+   "id": "zj-2122",
+   "packId": "environment-60",
+   "lemma": "bind",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 捆，绑",
+   "phonetic": {
+    "uk": "/baɪnd/",
+    "us": "/baɪnd/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2122.webp",
+   "example": "We need to bind the input to some input data.",
+   "exampleZh": "我们需要将输入绑定到一些输入数据上。",
+   "mnemonic": "词源记忆：该词还可以作为名词，一开始表示“任何捆在一起的东西”，出现于后期古英语，衍生自其动词词性…"
+  },
+  {
+   "id": "zj-2123",
+   "packId": "environment-60",
+   "lemma": "parcel",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 打包，包 n. (土地的)一块；［尤英］包裹",
+   "phonetic": {
+    "uk": "/ˈpɑːs(ə)l/",
+    "us": "/ˈpɑːrs(ə)l/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2123.webp",
+   "example": "I managed secretly to undo a corner of the parcel.",
+   "exampleZh": "我设法偷偷地打开包裹的一角。",
+   "mnemonic": "词源记忆：15世纪中期时，它表示“包裹中的部分商品”，到了17世纪40年代，该词则引申出了现代主流含义“包裹”…"
+  },
+  {
+   "id": "zj-2124",
+   "packId": "environment-60",
+   "lemma": "load",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.装载，装满n.负荷；大量",
+   "phonetic": {
+    "uk": "/ləʊd/",
+    "us": "/loʊd/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2124.webp",
+   "example": "An efficient bulb may lighten the load of power stations.",
+   "exampleZh": "节能灯可减轻发电站的负荷。",
+   "mnemonic": "词源记忆：到了15世纪晚期，该词还可以作动词使用，意为“装载”“承载”，源自其名词词性和含义…"
+  },
+  {
+   "id": "zj-2125",
+   "packId": "environment-60",
+   "lemma": "burden",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. (使)担负 n. 重担，负担",
+   "phonetic": {
+    "uk": "/ˈbɜːd(ə)n/",
+    "us": "/ˈbɜːrdn/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2125.webp",
+   "example": "If we can help ease their financial burden, we will.",
+   "exampleZh": "如果我们能够帮助他们减轻经济负担，我们一定会尽力。",
+   "mnemonic": "词源记忆：来自bear, 承担，承载…"
+  },
+  {
+   "id": "zj-2126",
+   "packId": "environment-60",
+   "lemma": "transfer",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. (使)迁移，(使)转移；(使)调动",
+   "phonetic": {
+    "uk": "/trænsˈfɜː(r)/",
+    "us": "/trænsˈfɜːr; ˈtrænsfɜːr/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2126.webp",
+   "example": "It was the first goal he had scored since his transfer from Chelsea.",
+   "exampleZh": "这是他从切尔西队转会过来之后的第一记入球。",
+   "mnemonic": "拆词记忆：trans（跨越）+ fer（带来）"
+  },
+  {
+   "id": "zj-2127",
+   "packId": "environment-60",
+   "lemma": "transmit",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 传送；传播，传染；传输",
+   "phonetic": {
+    "uk": "/trænzˈmɪt/",
+    "us": "/trænzˈmɪt; trænsˈmɪt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2127.webp",
+   "example": "The speed with which digital cameras can take, process, and transmit an image is phenomenal.",
+   "exampleZh": "数码相机拍摄、处理、传输图像的速度惊人。",
+   "mnemonic": "词根词缀：trans-横过 + -mit-送,派"
+  },
+  {
+   "id": "zj-2128",
+   "packId": "environment-60",
+   "lemma": "transit",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.通过；运送n.运输；通行；边境，中转",
+   "phonetic": {
+    "uk": "/ˈtrænzɪt/",
+    "us": "/ˈtrænzɪt/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2128.webp",
+   "example": "For some people, mass transit may answer all transportation needs.",
+   "exampleZh": "对一些人来说，公共交通也许可以满足所有的交通需求。",
+   "mnemonic": "词根词缀：trans-横过,越过 + -it-行,走"
+  },
+  {
+   "id": "zj-2129",
+   "packId": "environment-60",
+   "lemma": "deliver",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.传送，递送",
+   "phonetic": {
+    "uk": "/dɪˈlɪvə(r)/",
+    "us": "/dɪˈlɪvər/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2129.webp",
+   "example": "We guarantee to deliver your goods within a week.",
+   "exampleZh": "我们保证一周内交货。",
+   "mnemonic": "词源记忆：这个单词在13世纪初写作deliveren，表示“解救”“释放”，源自古法语delivrer（解放，保护，移交，接生），往前追溯则来自后期拉丁语deliberare，后者由前缀de（离开）和拉丁语liberare（自由的，不…"
+  },
+  {
+   "id": "zj-2130",
+   "packId": "environment-60",
+   "lemma": "convey",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 运送，输送；表达，传递",
+   "phonetic": {
+    "uk": "/kənˈveɪ/",
+    "us": "/kənˈveɪ/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2130.webp",
+   "example": "With a simple personal story, they can convey fundamental values.",
+   "exampleZh": "通过一个简单的个人故事，他们可以传达基本的价值观。",
+   "mnemonic": "词根词缀：con-共同 + -vey-路"
+  },
+  {
+   "id": "zj-2131",
+   "packId": "environment-60",
+   "lemma": "speed",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.速度；迅速",
+   "phonetic": {
+    "uk": "/spiːd/",
+    "us": "/spiːd/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2131.webp",
+   "example": "What impressed him most was their speed.",
+   "exampleZh": "最令他钦佩的是他们的速度。",
+   "mnemonic": "词源记忆：其“快速”“敏捷”之意由后期古英语演变而来，从13世纪开始，它又有了“运动或进展的速度（无论快还是慢）”的意思…"
+  },
+  {
+   "id": "zj-2132",
+   "packId": "environment-60",
+   "lemma": "velocity",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.速度",
+   "phonetic": {
+    "uk": "/vəˈlɒsəti/",
+    "us": "/vəˈlɑːsəti/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2132.webp",
+   "example": "Acceleration and velocity are both vectors.",
+   "exampleZh": "加速度和速度都是矢量。",
+   "mnemonic": "词根词缀：来自拉丁语 volo,飞，词源同 volatile,volley.引申词义极快的速度。或来自拉丁语 vehere,携带， 运载，词源同 vehicle."
+  },
+  {
+   "id": "zj-2133",
+   "packId": "environment-60",
+   "lemma": "swift",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.迅速的；敏捷的",
+   "phonetic": {
+    "uk": "/swɪft/",
+    "us": "/swɪft/"
+   },
+   "groupId": "g14",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2133.webp",
+   "example": "With a swift movement, Matthew Jerrold sat upright.",
+   "exampleZh": "马修·杰罗德迅速地坐直了。",
+   "mnemonic": "词源记忆：作为形容词，该词表示“迅即发生的”“速度快的”，来自古英语中swift（意为“快速移动的”，最初表示“快速转向的”），往前追溯则来自原始日耳曼语swip-，后者也是单词swivel（旋转）的词源…"
+  }
+ ]
+}

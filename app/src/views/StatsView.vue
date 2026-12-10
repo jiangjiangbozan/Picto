@@ -5,6 +5,9 @@
  */
 import {
   ElButton,
+  ElCollapse,
+  ElCollapseItem,
+  ElMessage,
   ElProgress,
   ElStatistic,
   ElTable,
@@ -14,18 +17,38 @@ import {
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { ExperimentReport } from '@/core/experiment'
+import { buildTrend } from '@/core/examTrend'
+import type { WeeklySnapshot } from '@/models/weekly-snapshot'
 import type { Grade, ReviewLog } from '@/models/learning'
 import { getEntry, getPack } from '@/packs/environment-60'
 import { dailyStatsService } from '@/services/dailyStatsService'
 import { dictationService } from '@/services/dictationService'
+import { examService } from '@/services/examService'
 import { experimentService } from '@/services/experimentService'
 import { feedbackService } from '@/services/feedbackService'
 import { notebookService } from '@/services/notebookService'
 import { recallService, type RecallStageStats } from '@/services/recallService'
 import { studyService } from '@/services/studyService'
-import { formatClock, formatMonthDay } from '@/utils/datetime'
+import { settingsService } from '@/services/settingsService'
+import { typingService } from '@/services/typingService'
+import { buildWeeklyReview, type WeeklyReview } from '@/core/weeklyReview'
+import { buildWeeklyTrend } from '@/core/weeklyTrend'
+import { weeklySnapshotService } from '@/services/weeklySnapshotService'
+import TrendSparkline from '@/components/ui/TrendSparkline.vue'
+import { addDays, formatClock, formatMonthDay, startOfToday } from '@/utils/datetime'
 
 const pack = getPack()
+
+/** 复制周报复盘文案：写剪贴板成功与否都给可见反馈，不静默。 */
+async function copyReview(): Promise<void> {
+  if (!weeklyReview.value) return
+  try {
+    await navigator.clipboard.writeText(weeklyReview.value.text)
+    ElMessage.success('复盘文案已复制到剪贴板')
+  } catch (error: unknown) {
+    ElMessage.error(error instanceof Error ? `复制失败：${error.message}` : '复制失败')
+  }
+}
 
 const GRADE_LABELS: Record<Grade, string> = { 1: '忘记', 2: '认识', 3: '秒懂' }
 
@@ -48,6 +71,25 @@ const recall = ref<Record<'24h' | '7d', RecallStageStats> | null>(null)
 const imageStats = ref<ImageStatRow[]>([])
 const recentLogs = ref<ReviewLog[]>([])
 const experiment = ref<ExperimentReport | null>(null)
+/** 近 7 天跨域概览：词汇、模考、打字放在同一屏，回答「这周有没有进步」。 */
+const weekNew = ref(0)
+const weekReviews = ref(0)
+const weekBand = ref<number | null>(null)
+const typingAvgWpm = ref<number | null>(null)
+/** 周报复盘：既有近 7 天数字的叙事化组合，可复制分享。 */
+const weeklyReview = ref<WeeklyReview | null>(null)
+/** 历史周报（最近 8 周，倒序）；本周快照生成后一并刷新。 */
+const weeklyHistory = ref<WeeklySnapshot[]>([])
+/** 跨周趋势：四条迷你折线（升序），null 断线。 */
+const trendSeries = computed(() => {
+  const trend = buildWeeklyTrend(weeklyHistory.value)
+  return [
+    { label: '每周新学词', values: trend.newLearned.map((point) => point.value) },
+    { label: '每周复习次数', values: trend.reviewCount.map((point) => point.value) },
+    { label: '模考均分', values: trend.examAverage.map((point) => point.value) },
+    { label: '打字 WPM', values: trend.typingWpm.map((point) => point.value) },
+  ]
+})
 const experimentRows = computed(() =>
   experiment.value
     ? [
@@ -59,8 +101,24 @@ const experimentRows = computed(() =>
 
 onMounted(async () => {
   const now = Date.now()
-  const [reviews, learned, notebook, due, streakValue, totalDays, dictationStats, recallStats, imageByFile, recent, experimentReport] =
-    await Promise.all([
+  const weekStart = addDays(startOfToday(now), -6)
+  const [
+    reviews,
+    learned,
+    notebook,
+    due,
+    streakValue,
+    totalDays,
+    dictationStats,
+    recallStats,
+    imageByFile,
+    recent,
+    experimentReport,
+    newThisWeek,
+    reviewsThisWeek,
+    attempts,
+    typingTotals,
+  ] = await Promise.all([
       studyService.getTotalReviewCount(),
       studyService.getLearnedEntryCount(),
       notebookService.list(),
@@ -72,6 +130,10 @@ onMounted(async () => {
       feedbackService.statsByImage(),
       studyService.listRecentReviewLogs(10),
       experimentService.getReport(),
+      studyService.getNewLearnedSince(weekStart, now),
+      studyService.getReviewCountBetween(weekStart, now),
+      examService.listAllAttempts(),
+      typingService.getTotals(),
     ])
   totalReviews.value = reviews
   learnedEntries.value = learned
@@ -84,7 +146,45 @@ onMounted(async () => {
   imageStats.value = buildImageRows(imageByFile)
   recentLogs.value = recent
   experiment.value = experimentReport
+  weekNew.value = newThisWeek
+  weekReviews.value = reviewsThisWeek
+  const trend = buildTrend(attempts)
+  weekBand.value = trend.length > 0 ? (trend[trend.length - 1]?.overallBand ?? null) : null
+  typingAvgWpm.value = typingTotals.total === 0 ? null : Math.round(typingTotals.avgWpm)
+  const goal = await settingsService.getDailyNewGoal()
+  weeklyReview.value = buildWeeklyReview({
+    now,
+    newLearned: newThisWeek,
+    reviewCount: reviewsThisWeek,
+    examAverage: weekBand.value,
+    typingWpm: typingAvgWpm.value,
+    streak: streakValue,
+    dailyGoal: goal,
+  })
+  // 历史周报（P4）：本周快照幂等写入（同周覆盖），并拉最近 8 周供翻阅；失败不阻塞统计页。
+  try {
+    await weeklySnapshotService.snapshotIfDue(
+      {
+        text: weeklyReview.value.text,
+        newLearned: newThisWeek,
+        reviewCount: reviewsThisWeek,
+        examAverage: weekBand.value,
+        typingWpm: typingAvgWpm.value,
+        streak: streakValue,
+      },
+      now,
+    )
+    weeklyHistory.value = await weeklySnapshotService.list(8)
+  } catch (error: unknown) {
+    console.warn('历史周报快照失败：', error)
+  }
 })
+
+async function removeWeeklySnapshot(snapshot: WeeklySnapshot): Promise<void> {
+  await weeklySnapshotService.remove(snapshot.weekStart)
+  weeklyHistory.value = weeklyHistory.value.filter((item) => item.weekStart !== snapshot.weekStart)
+  ElMessage.success('该周复盘已删除')
+}
 
 /** 把「图片 → 反馈计数」转成带词条名与有帮助率的展示行，无反馈图片不展示。 */
 function buildImageRows(byFile: Record<string, { helpful: number; mismatched: number }>): ImageStatRow[] {
@@ -116,6 +216,13 @@ function percent(value: number): string {
 function accuracyPercent(value: number): number {
   return Math.round(value * 100)
 }
+
+/** 列表里的缩略图缺失时（如未经瘦身脚本处理的旧图）回退到原图路径。 */
+function onThumbError(event: Event): void {
+  const image = event.target as HTMLImageElement
+  const fallback = image.src.replace('/images/thumbs/', '/images/')
+  if (image.src !== fallback) image.src = fallback
+}
 </script>
 
 <template>
@@ -128,7 +235,7 @@ function accuracyPercent(value: number): number {
     </div>
 
     <!-- 概览 -->
-    <section class="rounded-2xl border border-border bg-surface p-5">
+    <section class="ui-panel-pad">
       <h2 class="mb-3 text-base font-semibold">概览</h2>
       <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
         <el-statistic title="累计评分次数" :value="totalReviews" />
@@ -140,9 +247,65 @@ function accuracyPercent(value: number): number {
       </div>
     </section>
 
+    <!-- 近 7 天跨域概览：词汇、模考、打字同一屏 -->
+    <section class="ui-panel-pad">
+      <div class="mb-3 flex items-baseline justify-between">
+        <h2 class="text-base font-semibold">近 7 天</h2>
+        <RouterLink to="/exam/trend" class="text-xs text-primary no-underline">成绩趋势 →</RouterLink>
+      </div>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div>
+          <p class="text-xs text-muted">新学词</p>
+          <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-text">{{ weekNew }}</p>
+        </div>
+        <div>
+          <p class="text-xs text-muted">评分次数</p>
+          <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-text">{{ weekReviews }}</p>
+        </div>
+        <div>
+          <p class="text-xs text-muted">最近模考均分</p>
+          <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-text">
+            {{ weekBand === null ? '—' : weekBand }}
+          </p>
+          <p class="mt-1 text-xs text-muted">{{ weekBand === null ? '还没有机考成绩' : '听力 + 阅读' }}</p>
+        </div>
+        <div>
+          <p class="text-xs text-muted">打字平均 WPM</p>
+          <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-text">
+            {{ typingAvgWpm === null ? '—' : typingAvgWpm }}
+          </p>
+          <p class="mt-1 text-xs text-muted">{{ typingAvgWpm === null ? '还没有打字记录' : '全历史平均' }}</p>
+        </div>
+      </div>
+      <div v-if="weeklyReview" class="mt-4 rounded-xl bg-surface-muted p-3 text-sm leading-6">
+        <p class="text-text">{{ weeklyReview.lines[0] }}</p>
+        <p v-for="line in weeklyReview.lines.slice(1)" :key="line" class="mt-1 text-muted">{{ line }}</p>
+        <el-button size="small" class="mt-2" @click="copyReview">复制复盘文案</el-button>
+      </div>
+      <div v-if="weeklyHistory.length > 0" class="mt-4 border-t border-border pt-3">
+        <h3 class="mb-2 text-sm font-semibold text-text">历史周报（最近 8 周）</h3>
+        <!-- 跨周趋势：四条迷你折线，null 断线（如某周无模考） -->
+        <div class="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div v-for="series in trendSeries" :key="series.label" class="rounded-xl bg-surface-muted p-2">
+            <p class="text-xs text-muted">{{ series.label }}</p>
+            <TrendSparkline :points="series.values" :width="180" :height="40" class="mt-1" />
+          </div>
+        </div>
+        <el-collapse>
+          <el-collapse-item v-for="snapshot in weeklyHistory" :key="snapshot.weekStart" :name="snapshot.weekStart">
+            <template #title>
+              <span class="text-xs text-muted">本周始于 {{ snapshot.weekStart }} · 新学 {{ snapshot.newLearned }} 词 · 复习 {{ snapshot.reviewCount }} 次</span>
+            </template>
+            <p class="whitespace-pre-line text-xs leading-5 text-muted">{{ snapshot.text }}</p>
+            <el-button size="small" link type="danger" class="mt-2" @click="removeWeeklySnapshot(snapshot)">删除该周</el-button>
+          </el-collapse-item>
+        </el-collapse>
+      </div>
+    </section>
+
     <!-- 听写与回忆检查 -->
     <section class="grid gap-6 sm:grid-cols-2">
-      <div class="rounded-2xl border border-border bg-surface p-5 text-sm">
+      <div class="ui-panel-pad text-sm">
         <h2 class="mb-3 text-base font-semibold">词汇听写</h2>
         <p v-if="dictation.total === 0" class="text-muted">还没有听写记录。</p>
         <template v-else>
@@ -154,7 +317,7 @@ function accuracyPercent(value: number): number {
         </template>
       </div>
 
-      <div class="rounded-2xl border border-border bg-surface p-5 text-sm">
+      <div class="ui-panel-pad text-sm">
         <h2 class="mb-3 text-base font-semibold">回忆检查</h2>
         <template v-if="recall">
           <p class="text-text">
@@ -170,17 +333,19 @@ function accuracyPercent(value: number): number {
     </section>
 
     <!-- 图像帮助度（PRD 3.2 指标展示） -->
-    <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
+    <section class="ui-panel-pad text-sm">
       <h2 class="mb-1 text-base font-semibold">场景图帮助度</h2>
       <p class="mb-4 text-muted">按你反馈的「有帮助 / 不贴切」统计，用于验证图片记忆价值。</p>
       <p v-if="imageStats.length === 0" class="text-muted">暂无图片反馈。学习中遇到图片时可以提交反馈。</p>
       <ul v-else class="divide-y divide-border">
         <li v-for="row in imageStats" :key="row.imageFile" class="flex flex-wrap items-center gap-3 py-2">
+          <!-- 列表只加载 160px 缩略图（D44），原图留给详情与学习卡片 -->
           <img
-            :src="`/assets/images/${row.imageFile}`"
+            :src="`/assets/images/thumbs/${row.imageFile}`"
             :alt="`${row.lemmas.join('、')} 的场景图`"
             class="h-10 w-16 rounded object-cover"
             loading="lazy"
+            @error="onThumbError"
           />
           <span class="w-32 truncate text-text">{{ row.lemmas.join('、') }}</span>
           <span class="text-muted">有帮助 {{ row.helpful }} · 不贴切 {{ row.mismatched }}</span>
@@ -193,7 +358,7 @@ function accuracyPercent(value: number): number {
     </section>
 
     <!-- 图像价值对照实验（PRD 1.3 验证） -->
-    <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
+    <section class="ui-panel-pad text-sm">
       <h2 class="mb-1 text-base font-semibold">图像价值对照实验</h2>
       <p class="mb-4 text-muted">
         A 组（有图）/ B 组（无图）各 30 词，对比 24 小时与 7 日回忆留存；仅首批 60 词参与，扩展词不参与。
@@ -239,7 +404,7 @@ function accuracyPercent(value: number): number {
     </section>
 
     <!-- 最近复习记录 -->
-    <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
+    <section class="ui-panel-pad text-sm">
       <div class="mb-3 flex items-center justify-between">
         <h2 class="text-base font-semibold">最近复习</h2>
         <RouterLink to="/history" class="no-underline">

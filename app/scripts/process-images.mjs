@@ -1,5 +1,5 @@
 // 图片落地脚本（PRD 7.3）：把生成器输出的原始图转成随应用分发的 WebP 资源。
-// 规则：宽度 1280、WebP 格式、单张 ≤ 200 KB（PRD 7.3 资源归档规则）；
+// 规则（D44 调整）：宽度 800、WebP 质量 65、单张 ≤ 200 KB；与 scripts/optimize-images.mjs 保持同一资源规范。
 // 文件名按 {groupId}-{序号}.webp 放入 public/assets/images/。
 // 用法：node scripts/process-images.mjs
 import { readdir, stat } from 'node:fs/promises'
@@ -9,7 +9,7 @@ import sharp from 'sharp'
 const SOURCE_DIR = resolve(import.meta.dirname, '.tmp')
 const TARGET_DIR = resolve(import.meta.dirname, '../public/assets/images')
 const MAX_BYTES = 200 * 1024
-const WIDTH = 1280
+const WIDTH = 800
 
 const files = (await readdir(SOURCE_DIR)).filter((name) => /\.(jpe?g|png|webp)$/i.test(name))
 
@@ -19,8 +19,8 @@ for (const file of files) {
   const target = join(TARGET_DIR, `${name}.webp`)
   const sourceBytes = (await stat(source)).size
 
-  // 先按质量 72 压缩，仍超限则逐档降质；图像尺寸已由生成器固定为 1280×720 级别。
-  let quality = 72
+  // 先按质量 65 压缩，仍超限则逐档降质；图像尺寸由生成器输出，这里统一缩到 800px 宽。
+  let quality = 65
   let output = null
   while (quality >= 40) {
     output = await sharp(source)

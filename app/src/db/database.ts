@@ -3,6 +3,12 @@
 // 核心索引 [state+dueAt] 支撑到期队列查询；
 // 结构变更一律通过 version(n).stores() 的迁移脚本演进，禁止手工改库（general-agents 8.7）。
 import Dexie, { type EntityTable } from 'dexie'
+import type { ExamAsset, ExamAttempt, ExamPaperRecord, SpeakingRecording } from '@/models/exam'
+import type { ResourceFile } from '@/models/library'
+import type { SpeakingPracticeLog } from '@/models/speaking-practice'
+import type { SynonymCustomGroup, SynonymLog } from '@/models/synonym'
+import type { WeeklySnapshot } from '@/models/weekly-snapshot'
+import type { VocabBook, VocabBookEntry } from '@/models/vocab-book'
 import type {
   Card,
   DictationLog,
@@ -31,6 +37,17 @@ export type PictoDatabase = Dexie & {
   recallLogs: EntityTable<RecallLog, 'id'>
   wordReviews: EntityTable<WordReview, 'entryId'>
   typingLogs: EntityTable<TypingLog, 'id'>
+  examAttempts: EntityTable<ExamAttempt, 'id'>
+  examPapers: EntityTable<ExamPaperRecord, 'paperId'>
+  vocabBooks: EntityTable<VocabBook, 'bookId'>
+  vocabEntries: EntityTable<VocabBookEntry, 'id'>
+  resourceFiles: EntityTable<ResourceFile, 'id'>
+  speakingRecordings: EntityTable<SpeakingRecording, 'id'>
+  examAssets: EntityTable<ExamAsset, 'id'>
+  synonymLogs: EntityTable<SynonymLog, 'id'>
+  speakingPracticeLogs: EntityTable<SpeakingPracticeLog, 'id'>
+  weeklySnapshots: EntityTable<WeeklySnapshot, 'weekStart'>
+  synonymCustomGroups: EntityTable<SynonymCustomGroup, 'id'>
 }
 
 export const database = new Dexie('picto') as PictoDatabase
@@ -90,4 +107,172 @@ database.version(5).stores({
   recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
   wordReviews: '&entryId, status, reviewedAt',
   typingLogs: '&id, mode, createdAt',
+})
+
+// v6：新增 examAttempts（雅思机考作答与成绩单快照）与 examPapers（用户导入的套题）。
+// 内置套题仍来自打包 JSON 不入库；仅加表不改动既有表结构。
+database.version(6).stores({
+  cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
+  dictationLogs: 'id, entryId, createdAt',
+  recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
+  wordReviews: '&entryId, status, reviewedAt',
+  typingLogs: '&id, mode, createdAt',
+  examAttempts: '&id, paperId, status, startedAt, updatedAt, [paperId+status]',
+  examPapers: '&paperId, importedAt',
+})
+
+// v7：新增词书（vocabBooks 元数据 + vocabEntries 词条，用户从本地 Excel/PDF 导入）
+// 与资料库（resourceFiles：真题/解析 PDF、听力音频 Blob 直接入库）。
+// 词条缓存进内存目录（entryCatalog），学习系统按统一词条消费；仅加表不改动既有表结构。
+database.version(7).stores({
+  cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
+  dictationLogs: 'id, entryId, createdAt',
+  recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
+  wordReviews: '&entryId, status, reviewedAt',
+  typingLogs: '&id, mode, createdAt',
+  examAttempts: '&id, paperId, status, startedAt, updatedAt, [paperId+status]',
+  examPapers: '&paperId, importedAt',
+  vocabBooks: '&bookId, importedAt',
+  vocabEntries: '&id, bookId, lemma, [bookId+order], [bookId+lemma]',
+  resourceFiles: '&id, kind, bookNo, importedAt, [kind+bookNo]',
+})
+
+// v8：新增口语录音表（speakingRecordings）。录音是用户声音，Blob 直接入库、
+// 仅存本机且不进 JSON 备份；按 [attemptId+questionId] 唯一，重录即覆盖。
+// 仅加表，既有表结构不动。
+database.version(8).stores({
+  cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
+  dictationLogs: 'id, entryId, createdAt',
+  recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
+  wordReviews: '&entryId, status, reviewedAt',
+  typingLogs: '&id, mode, createdAt',
+  examAttempts: '&id, paperId, status, startedAt, updatedAt, [paperId+status]',
+  examPapers: '&paperId, importedAt',
+  vocabBooks: '&bookId, importedAt',
+  vocabEntries: '&id, bookId, lemma, [bookId+order], [bookId+lemma]',
+  resourceFiles: '&id, kind, bookNo, importedAt, [kind+bookNo]',
+  speakingRecordings: '&id, attemptId, questionId, &[attemptId+questionId], createdAt',
+})
+
+// v9：新增机考配图表（examAssets）：写作 Task 1 的图表/地图以 Blob 入库，
+// 每题最多一张（[paperId+questionId] 唯一）。仅加表，既有表结构不动。
+database.version(9).stores({
+  cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
+  dictationLogs: 'id, entryId, createdAt',
+  recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
+  wordReviews: '&entryId, status, reviewedAt',
+  typingLogs: '&id, mode, createdAt',
+  examAttempts: '&id, paperId, status, startedAt, updatedAt, [paperId+status]',
+  examPapers: '&paperId, importedAt',
+  vocabBooks: '&bookId, importedAt',
+  vocabEntries: '&id, bookId, lemma, [bookId+order], [bookId+lemma]',
+  resourceFiles: '&id, kind, bookNo, importedAt, [kind+bookNo]',
+  speakingRecordings: '&id, attemptId, questionId, &[attemptId+questionId], createdAt',
+  examAssets: '&id, paperId, questionId, &[paperId+questionId], importedAt',
+})
+
+// v10：新增 synonymLogs（同义替换练习记录，只追加，进 JSON 备份）与
+// speakingPracticeLogs（口语独立练习录音，Blob 入库仅存本机，不进 JSON 备份、走媒体备份包）。
+// 仅加表，既有表结构不动。
+database.version(10).stores({
+  cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
+  dictationLogs: 'id, entryId, createdAt',
+  recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
+  wordReviews: '&entryId, status, reviewedAt',
+  typingLogs: '&id, mode, createdAt',
+  examAttempts: '&id, paperId, status, startedAt, updatedAt, [paperId+status]',
+  examPapers: '&paperId, importedAt',
+  vocabBooks: '&bookId, importedAt',
+  vocabEntries: '&id, bookId, lemma, [bookId+order], [bookId+lemma]',
+  resourceFiles: '&id, kind, bookNo, importedAt, [kind+bookNo]',
+  speakingRecordings: '&id, attemptId, questionId, &[attemptId+questionId], createdAt',
+  examAssets: '&id, paperId, questionId, &[paperId+questionId], importedAt',
+  synonymLogs: '&id, groupId, createdAt',
+  speakingPracticeLogs: '&id, deckId, part, questionId, createdAt',
+})
+
+// v11：新增 weeklySnapshots（历史周报，按业务时区周一起始日幂等覆盖）与
+// synonymCustomGroups（用户自制的同义替换组）。两表都进 JSON 备份；仅加表，既有表结构不动。
+database.version(11).stores({
+  cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
+  dictationLogs: 'id, entryId, createdAt',
+  recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
+  wordReviews: '&entryId, status, reviewedAt',
+  typingLogs: '&id, mode, createdAt',
+  examAttempts: '&id, paperId, status, startedAt, updatedAt, [paperId+status]',
+  examPapers: '&paperId, importedAt',
+  vocabBooks: '&bookId, importedAt',
+  vocabEntries: '&id, bookId, lemma, [bookId+order], [bookId+lemma]',
+  resourceFiles: '&id, kind, bookNo, importedAt, [kind+bookNo]',
+  speakingRecordings: '&id, attemptId, questionId, &[attemptId+questionId], createdAt',
+  examAssets: '&id, paperId, questionId, &[paperId+questionId], importedAt',
+  synonymLogs: '&id, groupId, createdAt',
+  speakingPracticeLogs: '&id, deckId, part, questionId, createdAt',
+  weeklySnapshots: '&weekStart, createdAt',
+  synonymCustomGroups: '&id, createdAt',
+})
+
+// v12：同义替换历史快照与自制组编辑。
+// - synonymLogs 新增 prompt/answer/meaningZh 可选快照（旧记录不回填，界面按 groupId 回查）；
+// - synonymCustomGroups 新增 updatedAt，旧记录在升级时补为 createdAt，备份合并按 updatedAt 取舍。
+// 字段变更不改变主键与既有表关系，仍沿用同一批表。
+database.version(12).stores({
+  cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
+  dictationLogs: 'id, entryId, createdAt',
+  recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
+  wordReviews: '&entryId, status, reviewedAt',
+  typingLogs: '&id, mode, createdAt',
+  examAttempts: '&id, paperId, status, startedAt, updatedAt, [paperId+status]',
+  examPapers: '&paperId, importedAt',
+  vocabBooks: '&bookId, importedAt',
+  vocabEntries: '&id, bookId, lemma, [bookId+order], [bookId+lemma]',
+  resourceFiles: '&id, kind, bookNo, importedAt, [kind+bookNo]',
+  speakingRecordings: '&id, attemptId, questionId, &[attemptId+questionId], createdAt',
+  examAssets: '&id, paperId, questionId, &[paperId+questionId], importedAt',
+  synonymLogs: '&id, groupId, createdAt',
+  speakingPracticeLogs: '&id, deckId, part, questionId, createdAt',
+  weeklySnapshots: '&weekStart, createdAt',
+  synonymCustomGroups: '&id, createdAt, updatedAt',
+}).upgrade(async (transaction) => {
+  await transaction
+    .table('synonymCustomGroups')
+    .toCollection()
+    .modify((row: SynonymCustomGroup) => {
+      if (typeof row.updatedAt !== 'number') row.updatedAt = row.createdAt
+    })
 })

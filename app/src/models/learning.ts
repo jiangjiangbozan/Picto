@@ -36,7 +36,8 @@ export interface ReviewLog {
   sessionId: string
 }
 
-export type NotebookSource = 'manual' | 'reading' | 'dictation' | 'external'
+/** 生词来源：手动 / 阅读取词 / 听写错词 / 机考错题 / 外部导入。 */
+export type NotebookSource = 'manual' | 'reading' | 'dictation' | 'exam' | 'external'
 
 /** 生词本条目；MVP 不实现写入入口，表结构随 schema v1 一并建立。 */
 export interface NotebookEntry {

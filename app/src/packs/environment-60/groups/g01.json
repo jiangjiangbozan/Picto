@@ -1,0 +1,4587 @@
+{
+ "group": {
+  "id": "g01",
+  "title": "Chapter 1 自然地理",
+  "description": "共 241 词"
+ },
+ "entries": [
+  {
+   "id": "zj-0001",
+   "packId": "environment-60",
+   "lemma": "atmosphere",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 大气层，大气圈；气氛",
+   "phonetic": {
+    "uk": "/ˈætməsfɪə(r)/",
+    "us": "/ˈætməsfɪr/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0001.webp",
+   "example": "The house has an informal atmosphere.",
+   "exampleZh": "这屋子里有一种轻松随意的气氛。",
+   "mnemonic": "词源记忆：这个单词最初在英语中是与月亮相关的，不过这个用法已经不再使用了，它演变自近代拉丁语atmosphaera，后者是由希腊语atmos（蒸汽，水汽）和sphaira（范围，球体，包围）构成…"
+  },
+  {
+   "id": "zj-0002",
+   "packId": "environment-60",
+   "lemma": "hydrosphere",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 水圈；大气中的水汽",
+   "phonetic": {
+    "uk": "/ˈhaɪdrəʊsfɪə(r)/",
+    "us": "/ˈhaɪdroʊsfɪr/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0002.webp",
+   "example": "These dissolved materials thus pass from the lithosphere to the hydrosphere.",
+   "exampleZh": "因此，这些溶解了的物质就从岩石圈转移到水圈。",
+   "mnemonic": "场景联想：把「水圈」记成例句里那一幕——因此，这些溶解了的物质就从岩石圈转移到水圈。"
+  },
+  {
+   "id": "zj-0003",
+   "packId": "environment-60",
+   "lemma": "lithosphere",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 岩石圈",
+   "phonetic": {
+    "uk": "/ˈlɪθəsfɪə(r)/",
+    "us": "/ˈlɪθəsfɪr/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0003.webp",
+   "example": "These dissolved materials thus pass from the lithosphere to the hydrosphere.",
+   "exampleZh": "因此，这些溶解了的物质就从岩石圈转移到水圈。",
+   "mnemonic": "词源记忆：litho-,石头，sphere,圈，层…"
+  },
+  {
+   "id": "zj-0004",
+   "packId": "environment-60",
+   "lemma": "oxygen",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 氧气",
+   "phonetic": {
+    "uk": "/ˈɒksɪdʒən/",
+    "us": "/ˈɑːksɪdʒən/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0004.webp",
+   "example": "Fish take in oxygen through their gills.",
+   "exampleZh": "鱼用鳃吸取氧气。",
+   "mnemonic": "词源记忆：该词由希腊语oxys（尖锐的，刺鼻的）和法语词缀-gène（产生的东西）组合而成，意思是“酸气”…"
+  },
+  {
+   "id": "zj-0005",
+   "packId": "environment-60",
+   "lemma": "oxide",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 氧化物",
+   "phonetic": {
+    "uk": "/ˈɒksaɪd/",
+    "us": "/ˈɑːksaɪd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0005.webp",
+   "example": "To recover the energy, the gas is fed back over the calcium oxide.",
+   "exampleZh": "为了回收能量，气体重新与氧化钙反应。",
+   "mnemonic": "词源记忆：来自oxygen和acide的合成词，并由该词衍生后缀-ide,化合物…"
+  },
+  {
+   "id": "zj-0006",
+   "packId": "environment-60",
+   "lemma": "carbon dioxide",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 二氧化碳",
+   "phonetic": {
+    "uk": "/ˌkɑːbən daɪˈɒksaɪd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0006.webp",
+   "example": "Humans take in oxygen and breathe out carbon dioxide.",
+   "exampleZh": "人吸入氧气，呼出二氧化碳。",
+   "mnemonic": "场景联想：把「二氧化碳」记成例句里那一幕——人吸入氧气，呼出二氧化碳。"
+  },
+  {
+   "id": "zj-0007",
+   "packId": "environment-60",
+   "lemma": "hydrogen",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 氢气",
+   "phonetic": {
+    "uk": "/ˈhaɪdrədʒən/",
+    "us": "/ˈhaɪdrədʒən/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0007.webp",
+   "example": "He mobilized public opinion all over the world against hydrogen-bomb tests.",
+   "exampleZh": "他动员起世界各地的舆论，反对氢弹试验。",
+   "mnemonic": "词根词缀：-hydr-水 + -o- + -gen-生殖"
+  },
+  {
+   "id": "zj-0008",
+   "packId": "environment-60",
+   "lemma": "core",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.果核",
+   "phonetic": {
+    "uk": "/kɔː(r)/",
+    "us": "/kɔːr/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0008.webp",
+   "example": "Concern for the environment is at the core of our policies.",
+   "exampleZh": "对环境的关注是我们政策的核心。",
+   "mnemonic": "词源记忆：在现代，core多指“核心”的意思，从而引申出“最重要的部分”的抽象含义…"
+  },
+  {
+   "id": "zj-0009",
+   "packId": "environment-60",
+   "lemma": "crust",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 地壳；外壳",
+   "phonetic": {
+    "uk": "/krʌst/",
+    "us": "/krʌst/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0009.webp",
+   "example": "The most ancient parts of the continental crust are 4000 million years old.",
+   "exampleZh": "该大陆地壳最古老的那些部分有40亿年了。",
+   "mnemonic": "词源记忆：其名词词性首见于14世纪早期，意为“面包皮”，源于古法语中的crouste，并且直接来自拉丁语中的crusta（外壳，树皮），还可追溯到原始印欧语词根kreus-（开始结冰，结成外壳）的添加后缀形式krus-to-（被硬化的…"
+  },
+  {
+   "id": "zj-0010",
+   "packId": "environment-60",
+   "lemma": "mantle",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 地幔；斗篷，披风 v. 覆盖",
+   "phonetic": {
+    "uk": "/ˈmænt(ə)l/",
+    "us": "/ˈmæntl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0010.webp",
+   "example": "Reservoirs of this hot rock collect in the base of the mantle.",
+   "exampleZh": "这些热岩石的储层聚集在地幔的底部。",
+   "mnemonic": "词源记忆：来自拉丁语mantum,披风，斗篷，-le,小词后缀，引申词义责任，衣钵…"
+  },
+  {
+   "id": "zj-0011",
+   "packId": "environment-60",
+   "lemma": "longitude",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 经度",
+   "phonetic": {
+    "uk": "/ˈlɒŋɡɪtjuːd/",
+    "us": "/ˈlɑːndʒɪtuːd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0011.webp",
+   "example": "Requests to the service specify query ranges for latitude, longitude, date, or magnitude.",
+   "exampleZh": "对服务的请求指定纬度、经度、日期或震级的查询范围。",
+   "mnemonic": "词根词缀：long长的 + -i- + -tude名词词尾"
+  },
+  {
+   "id": "zj-0012",
+   "packId": "environment-60",
+   "lemma": "latitude",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 纬度",
+   "phonetic": {
+    "uk": "/ˈlætɪtjuːd/",
+    "us": "/ˈlætɪtuːd; ˈlætəˌtuːd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0012.webp",
+   "example": "Requests to the service specify query ranges for latitude, longitude, date, or magnitude.",
+   "exampleZh": "对服务的请求指定纬度、经度、日期或震级的查询范围。",
+   "mnemonic": "词根词缀：-lat-宽的 + -i- + -tude名词词尾"
+  },
+  {
+   "id": "zj-0013",
+   "packId": "environment-60",
+   "lemma": "horizon",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 地平线；[~s] 眼界，见识",
+   "phonetic": {
+    "uk": "/həˈraɪz(ə)n/",
+    "us": "/həˈraɪzn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0013.webp",
+   "example": "He scanned the horizon for any sign of land.",
+   "exampleZh": "他仔细眺望地平线，找寻陆地的踪影。",
+   "mnemonic": "词源记忆：随后在17世纪，由于英文效仿拉丁文，因此失去的“h”又重新回来了，至此horizon沿用至今，意指“天边”“边界”“地平线”，还可表示“（欲望、知识或兴趣的）范围”…"
+  },
+  {
+   "id": "zj-0014",
+   "packId": "environment-60",
+   "lemma": "altitude",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 高度，海拔",
+   "phonetic": {
+    "uk": "/ˈæltɪtjuːd/",
+    "us": "/ˈæltɪtuːd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0014.webp",
+   "example": "The plane made a dive to a lower altitude.",
+   "exampleZh": "飞机俯冲到较低高度。",
+   "mnemonic": "词根词缀：-alt-高 + -i- + -tude名词后缀"
+  },
+  {
+   "id": "zj-0015",
+   "packId": "environment-60",
+   "lemma": "disaster",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 灾难",
+   "phonetic": {
+    "uk": "/dɪˈzɑːstə(r)/",
+    "us": "/dɪˈzæstər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0015.webp",
+   "example": "We have learned that a market crash need not lead to economic disaster.",
+   "exampleZh": "我们已经认识到一次市场崩溃未必导致经济灾难。",
+   "mnemonic": "词源记忆：在中古拉丁语中astrum sinistrum（厄运）在字面上的意思就是“不幸之星”，就如同英语中的ill-starred…"
+  },
+  {
+   "id": "zj-0016",
+   "packId": "environment-60",
+   "lemma": "mishap",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 小灾难",
+   "phonetic": {
+    "uk": "/ˈmɪshæp/",
+    "us": "/ˈmɪshæp/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0016.webp",
+   "example": "I managed to get home without (further) mishap.",
+   "exampleZh": "我总算平安回到了家。",
+   "mnemonic": "词根词缀：mis-,坏的，错的，不好的，hap,机会，运气，词源同happy."
+  },
+  {
+   "id": "zj-0017",
+   "packId": "environment-60",
+   "lemma": "catastrophic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 灾难性的",
+   "phonetic": {
+    "uk": "/ˌkætəˈstrɒfɪk/",
+    "us": "/ˌkætəˈstrɑːfɪk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0017.webp",
+   "example": "The water shortage in this country is potentially catastrophic.",
+   "exampleZh": "该国水资源的匮乏很可能是灾难性的。",
+   "mnemonic": "同根词联想：catastrophe（大灾难；大祸；惨败）"
+  },
+  {
+   "id": "zj-0018",
+   "packId": "environment-60",
+   "lemma": "calamity",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 灾难，不幸的事",
+   "phonetic": {
+    "uk": "/kəˈlæməti/",
+    "us": "/kəˈlæməti/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0018.webp",
+   "example": "A greater natural calamity cannot daunt us.",
+   "exampleZh": "再大的自然灾害也不能吓坏我们。",
+   "mnemonic": "词源记忆：来自calamus, 芦苇，指不结实，豆腐渣…"
+  },
+  {
+   "id": "zj-0019",
+   "packId": "environment-60",
+   "lemma": "endanger",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 使遭受危险，危及",
+   "phonetic": {
+    "uk": "/ɪnˈdeɪndʒə(r)/",
+    "us": "/ɪnˈdeɪndʒər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0019.webp",
+   "example": "The erupting gas might endanger local children.",
+   "exampleZh": "喷发的气体可能危及当地的儿童。",
+   "mnemonic": "词源记忆：en-, 进入，使，danger, 危险…"
+  },
+  {
+   "id": "zj-0020",
+   "packId": "environment-60",
+   "lemma": "jeopardise",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 危害，危及",
+   "phonetic": {
+    "uk": "/ˈdʒepədaɪz/",
+    "us": "/ˈdʒepərdaɪz/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0020.webp",
+   "example": "Why should either want to jeopardise this relationship?",
+   "exampleZh": "那么为什么双方会想要破坏这段关系呢？",
+   "mnemonic": "同根词联想：jeopardy（危险；（被告处于被判罪或受处罚的）危险境地）、jeopardize（危害；使陷危地；使受危困）"
+  },
+  {
+   "id": "zj-0021",
+   "packId": "environment-60",
+   "lemma": "destructive",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 破坏性的，有害的",
+   "phonetic": {
+    "uk": "/dɪˈstrʌktɪv/",
+    "us": "/dɪˈstrʌktɪv/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0021.webp",
+   "example": "The war was a paradigm of the destructive side of human nature.",
+   "exampleZh": "那场战争尽显人性中具有破坏性的一面。",
+   "mnemonic": "拆词记忆：de-（向下/去除）+ struct（建造）"
+  },
+  {
+   "id": "zj-0022",
+   "packId": "environment-60",
+   "lemma": "El Nino",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 厄尔尼诺现象",
+   "phonetic": {
+    "uk": "/ˌel ˈniːnjəʊ/",
+    "us": "/ˌel ˈniːnjoʊ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0022.webp",
+   "example": "On the positive side, el nino can help to suppress Atlantic hurricane activity.",
+   "exampleZh": "其积极的一方面是，厄尔尼诺现象有助于遏制大西洋飓风活动。",
+   "mnemonic": "场景联想：把「厄尔尼诺现象」记成例句里那一幕——其积极的一方面是，厄尔尼诺现象有助于遏制大西洋飓风活动。"
+  },
+  {
+   "id": "zj-0023",
+   "packId": "environment-60",
+   "lemma": "greenhouse",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 温室，暖房",
+   "phonetic": {
+    "uk": "/ˈɡriːnhaʊs/",
+    "us": "/ˈɡriːnhaʊs/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0023.webp",
+   "example": "Our greenhouse is nothing compared with yours.",
+   "exampleZh": "我们这个温室比起你们那个简直是小巫见大巫。",
+   "mnemonic": "拆词记忆：green（绿色）+ house（房子）"
+  },
+  {
+   "id": "zj-0024",
+   "packId": "environment-60",
+   "lemma": "phenomenon",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 现象",
+   "phonetic": {
+    "uk": "/fəˈnɒmɪnən/",
+    "us": "/fəˈnɑːmɪnən/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0024.webp",
+   "example": "Smell, however, is a highly elusive phenomenon.",
+   "exampleZh": "然而，气味是一种非常难以捉摸的现象。",
+   "mnemonic": "词源记忆：引申词义现象，有代表性的体现，后也用于指非凡的人，pheno-,显示，展现，-men,名词后缀…"
+  },
+  {
+   "id": "zj-0025",
+   "packId": "environment-60",
+   "lemma": "pebble",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 鹅卵石",
+   "phonetic": {
+    "uk": "/ˈpeb(ə)l/",
+    "us": "/ˈpeb(ə)l/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0025.webp",
+   "example": "You throw a pebble in a pool and it ripples.",
+   "exampleZh": "你把卵石扔进水池里，水面就泛起涟漪。",
+   "mnemonic": "词源记忆：作为名词，这一词最初意为“小而光滑的石头”，该词在14世纪初期写作pibel，来自古英语papolstan（小卵石），再往前词源不详，可能是源自一个拟声词，模仿磨的声音…"
+  },
+  {
+   "id": "zj-0026",
+   "packId": "environment-60",
+   "lemma": "magnet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 磁铁，吸铁石",
+   "phonetic": {
+    "uk": "/ˈmæɡnət/",
+    "us": "/ˈmæɡnət/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0026.webp",
+   "example": "Many openers have a magnet or set of clamps to grip the open lid.",
+   "exampleZh": "许多开启器是用磁铁或夹具来夹紧要开启的盖子。",
+   "mnemonic": "词源记忆：希腊人将这种矿石称作ho Magnes lithos（翻译成英文是the Magnesian stone），意思是“马格尼西亚的石头”…"
+  },
+  {
+   "id": "zj-0027",
+   "packId": "environment-60",
+   "lemma": "ore",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 矿石；矿",
+   "phonetic": {
+    "uk": "/ɔː(r)/",
+    "us": "/ɔːr/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0027.webp",
+   "example": "Smaller mills buy iron ore on the spot market.",
+   "exampleZh": "较小的钢厂在当地市场上购买铁矿石。",
+   "mnemonic": "词根词缀：来自古英语ora,矿石，矿土，未冶炼金属，词源同earth.同时受另一个古英语词ar影响，黄铜，铜矿，来自PIE*aus,金黄色的，词源同aurora,ormolu."
+  },
+  {
+   "id": "zj-0028",
+   "packId": "environment-60",
+   "lemma": "mineral",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 矿物，矿物质；矿产",
+   "phonetic": {
+    "uk": "/ˈmɪnərəl/",
+    "us": "/ˈmɪnərəl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0028.webp",
+   "example": "The product provided inadequate vitamin and mineral supplementation.",
+   "exampleZh": "这种产品不能充分补充维生素和矿物质。",
+   "mnemonic": "词源记忆：源自古法语mineral，再往前追溯则是由中世纪拉丁语mineralis演化而来…"
+  },
+  {
+   "id": "zj-0029",
+   "packId": "environment-60",
+   "lemma": "marble",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 大理石；(玩具)弹球",
+   "phonetic": {
+    "uk": "/ˈmɑːb(ə)l/",
+    "us": "/ˈmɑːrb(ə)l/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0029.webp",
+   "example": "The marble floor was beginning to chill me.",
+   "exampleZh": "大理石的地板开始让我感到很冷。",
+   "mnemonic": "词源记忆：作为名词时，该词出现在14世纪初，原指用来制作雕塑或纪念碑等的一种结晶石灰石…"
+  },
+  {
+   "id": "zj-0030",
+   "packId": "environment-60",
+   "lemma": "quartz",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 石英",
+   "phonetic": {
+    "uk": "/kwɔːts/",
+    "us": "/kwɔːrts/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0030.webp",
+   "example": "To this class of substance belong mica, porcelain, quartz, glass, wood, etc.",
+   "exampleZh": "属于这类物质的有云母、瓷器、石英、玻璃、木材等等。",
+   "mnemonic": "词源记忆：来自德语Quarz,石头结晶体，石英…"
+  },
+  {
+   "id": "zj-0031",
+   "packId": "environment-60",
+   "lemma": "granite",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 花岗岩",
+   "phonetic": {
+    "uk": "/ˈɡrænɪt/",
+    "us": "/ˈɡrænɪt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0031.webp",
+   "example": "The towers are made of steel cased in granite.",
+   "exampleZh": "这些塔楼是钢结构，花岗岩贴面。",
+   "mnemonic": "词源记忆：来自grain, 颗粒，因这种岩石颗粒状的纹理而得名…"
+  },
+  {
+   "id": "zj-0032",
+   "packId": "environment-60",
+   "lemma": "gust",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 一阵狂风；(感情的)迸发",
+   "phonetic": {
+    "uk": "/ɡʌst/",
+    "us": "/ɡʌst/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0032.webp",
+   "example": "A gust of wind blew my hat off.",
+   "exampleZh": "一阵风把我的帽子刮掉了。",
+   "mnemonic": "词源记忆：后来该词还引申出“（感情的）爆发”的含义…"
+  },
+  {
+   "id": "zj-0033",
+   "packId": "environment-60",
+   "lemma": "breeze",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 微风，和风",
+   "phonetic": {
+    "uk": "/briːz/",
+    "us": "/briːz/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0033.webp",
+   "example": "Flags fluttered in the breeze.",
+   "exampleZh": "旗帜在微风中飘扬。",
+   "mnemonic": "词源记忆：另外，这个单词也有可能源自东弗利西亚语中的brisen（风新鲜而猛烈）…"
+  },
+  {
+   "id": "zj-0034",
+   "packId": "environment-60",
+   "lemma": "monsoon",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 季风；雨季",
+   "phonetic": {
+    "uk": "/ˌmɒnˈsuːn/",
+    "us": "/ˌmɑːnˈsuːn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0034.webp",
+   "example": "That more normal monsoon pattern arrived just in time.",
+   "exampleZh": "更正常的季风模式及时到来。",
+   "mnemonic": "词源记忆：来自阿拉伯语mawsim,一年的某时间，某季节，来自ma-,指示前缀，wasama,标记，记号…"
+  },
+  {
+   "id": "zj-0035",
+   "packId": "environment-60",
+   "lemma": "gale",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 大风",
+   "phonetic": {
+    "uk": "/ɡeɪl/",
+    "us": "/ɡeɪl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0035.webp",
+   "example": "A gale was blowing from the east.",
+   "exampleZh": "大风从东面吹来。",
+   "mnemonic": "词源记忆：还有人认为该词可能是因声音而来，来自古英语galan（唱歌）或者giellan（喊叫）…"
+  },
+  {
+   "id": "zj-0036",
+   "packId": "environment-60",
+   "lemma": "hurricane",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 飓风；暴风",
+   "phonetic": {
+    "uk": "/ˈhʌrɪkən/",
+    "us": "/ˈhɜːrəkeɪn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0036.webp",
+   "example": "The hurricane left a trail of destruction behind it.",
+   "exampleZh": "飓风过后满目疮痍。",
+   "mnemonic": "词源记忆：这个单词出现在16世纪50年代，表示“飓风”，由西班牙语huracan、furacan变化而来，最初源于某个阿拉瓦克语词，它的由来有这样一种说法，说是欧洲的航海者第一次在墨西哥湾和加勒比海遭遇旋风之后借用了当地词汇来命名，将…"
+  },
+  {
+   "id": "zj-0037",
+   "packId": "environment-60",
+   "lemma": "tornado",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 龙卷风",
+   "phonetic": {
+    "uk": "/tɔːˈneɪdəʊ/",
+    "us": "/tɔːrˈneɪdoʊ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0037.webp",
+   "example": "A landspout tornado touched down in Arkansas.",
+   "exampleZh": "一股陆上龙卷风袭击了阿肯色州。",
+   "mnemonic": "词源记忆：从词源来看，单词tornado应该是演变自西班牙语tronada（雷暴雨）和tronar（打雷），更早则源自拉丁语tonare（打雷）…"
+  },
+  {
+   "id": "zj-0038",
+   "packId": "environment-60",
+   "lemma": "typhoon",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 台风",
+   "phonetic": {
+    "uk": "/taɪˈfuːn/",
+    "us": "/taɪˈfuːn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0038.webp",
+   "example": "The next day, guess what? A typhoon hit.",
+   "exampleZh": "第二天，你猜怎么着？台风来袭了。",
+   "mnemonic": "词源记忆：该词源自希腊神话中的万妖之祖提丰（Typhon），提丰是大地之母盖亚（Gaia）和地狱深渊塔耳塔洛斯（Tartarus）的幼子…"
+  },
+  {
+   "id": "zj-0039",
+   "packId": "environment-60",
+   "lemma": "volcano",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 火山",
+   "phonetic": {
+    "uk": "/vɒlˈkeɪnəʊ/",
+    "us": "/vɑːlˈkeɪnoʊ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0039.webp",
+   "example": "He is painting a huge volcano.",
+   "exampleZh": "他正在画一座巨型火山。",
+   "mnemonic": "词源记忆：这个单词指“火山”，源自意大利语vulcano（火山），往前可追溯至拉丁语Vulcanus（伏尔甘）…"
+  },
+  {
+   "id": "zj-0040",
+   "packId": "environment-60",
+   "lemma": "erupt",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 爆发，喷发；(斑疹等)突然出现",
+   "phonetic": {
+    "uk": "/ɪˈrʌpt/",
+    "us": "/ɪˈrʌpt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0040.webp",
+   "example": "An active volcano may erupt at any time.",
+   "exampleZh": "活火山会随时喷发。",
+   "mnemonic": "词源记忆：由erupt和形容词后缀-ive组合而成的形容词eruptive出现于17世纪40年代，可能来源于法语éruptif，在现在表示“爆发的，喷火的”之义…"
+  },
+  {
+   "id": "zj-0041",
+   "packId": "environment-60",
+   "lemma": "magma",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 岩浆",
+   "phonetic": {
+    "uk": "/ˈmæɡmə/",
+    "us": "/ˈmæɡmə/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0041.webp",
+   "example": "They are formed over a hot spot of magma.",
+   "exampleZh": "它们是在岩浆热点上形成的。",
+   "mnemonic": "词根词缀：来自希腊语magma,油膏，软膏，来自PIE*mag,揉，捏，词源同make,massage.引申词义岩浆，因其流动如软膏而得名。"
+  },
+  {
+   "id": "zj-0042",
+   "packId": "environment-60",
+   "lemma": "thermodynamic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 热力的；热力学的",
+   "phonetic": {
+    "uk": "/ˌθɜːməʊdaɪˈnæmɪk/",
+    "us": "/ˌθɜːrmoʊdaɪˈnæmɪk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0042.webp",
+   "example": "What thermodynamic function is naturally a function of N, V, T?",
+   "exampleZh": "什么热力学量,是V，N和T的自然函数？",
+   "mnemonic": "同根词联想：thermally（热地；用热的方法）、thermodynamics（热力学）"
+  },
+  {
+   "id": "zj-0043",
+   "packId": "environment-60",
+   "lemma": "smog",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 烟雾，雾霾",
+   "phonetic": {
+    "uk": "/smɒɡ/",
+    "us": "/smɑːɡ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0043.webp",
+   "example": "Cars cause pollution, both smog and acid rain.",
+   "exampleZh": "汽车引起污染，既有烟雾又有酸雨。",
+   "mnemonic": "词源记忆：缩合词：smoke + fog"
+  },
+  {
+   "id": "zj-0044",
+   "packId": "environment-60",
+   "lemma": "fume",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [~s](难闻且常为有害的)烟，气体 v. 冒烟；发怒",
+   "phonetic": {
+    "uk": "/fjuːm/",
+    "us": "/fjuːm/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0044.webp",
+   "example": "You can gush, fume or whine - anything goes.",
+   "exampleZh": "你可以滔滔不绝、勃然大怒，或者哀嚎抱怨，怎么样都行。",
+   "mnemonic": "词根词缀：来自拉丁语fumus, 烟，蒸气，PIE*dheu, 烟，雾，尘，词源同dust, dusk, thyme."
+  },
+  {
+   "id": "zj-0045",
+   "packId": "environment-60",
+   "lemma": "mist",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 薄雾；水汽；使视线模糊的东西",
+   "phonetic": {
+    "uk": "/mɪst/",
+    "us": "/mɪst/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0045.webp",
+   "example": "The city was shrouded in mist.",
+   "exampleZh": "城市笼罩在雾霭之中。",
+   "mnemonic": "词源记忆：作为动词，它在古英语中写作mistian，意为“（使）结满雾气（模糊不清）”，源自其名词词性以及含义…"
+  },
+  {
+   "id": "zj-0046",
+   "packId": "environment-60",
+   "lemma": "tsunami",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 海啸",
+   "phonetic": {
+    "uk": "/tsuːˈnɑːmi/",
+    "us": "/tsuːˈnɑːmi/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0046.webp",
+   "example": "The tsunami pulverized everything in its path.",
+   "exampleZh": "这场海啸将所经之地夷为平地。",
+   "mnemonic": "词源记忆：来自日语 tsunami,可能为日式汉语，来自 tsu,津，nami,波…"
+  },
+  {
+   "id": "zj-0047",
+   "packId": "environment-60",
+   "lemma": "drought",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 干旱，旱灾",
+   "phonetic": {
+    "uk": "/draʊt/",
+    "us": "/draʊt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0047.webp",
+   "example": "The drought there is the worst in a century.",
+   "exampleZh": "那里的旱情百年不遇。",
+   "mnemonic": "词源记忆：与该词意思相同的还有drouth，它是一个中古英语变体，主要用于苏格兰英语和北部英语方言以及诗歌中…"
+  },
+  {
+   "id": "zj-0048",
+   "packId": "environment-60",
+   "lemma": "flooding",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 洪水泛滥",
+   "phonetic": {
+    "uk": "/ˈflʌdɪŋ/",
+    "us": "/ˈflʌdɪŋ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0048.webp",
+   "example": "When water levels rise, flooding results.",
+   "exampleZh": "水位上升，就会发生洪水。",
+   "mnemonic": "同根词联想：flood（洪水；泛滥；一大批）"
+  },
+  {
+   "id": "zj-0049",
+   "packId": "environment-60",
+   "lemma": "torrent",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 激流，洪流",
+   "phonetic": {
+    "uk": "/ˈtɒrənt/",
+    "us": "/ˈtɔːrənt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0049.webp",
+   "example": "The torrent scoured a gully down the hillside.",
+   "exampleZh": "急流冲刷着山坡下的一条水沟。",
+   "mnemonic": "词根词缀：来自拉丁语 torrere,燃烧，使干燥，来自 PIE*ters,干的，词源同 terrain,torrid.比喻用法，后用 于指激流，湍流，因其咆哮的声音如同热水沸腾而得名。"
+  },
+  {
+   "id": "zj-0050",
+   "packId": "environment-60",
+   "lemma": "earthquake",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 地震",
+   "phonetic": {
+    "uk": "/ˈɜːθkweɪk/",
+    "us": "/ˈɜːrθkweɪk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0050.webp",
+   "example": "The organization distributed food to the earthquake victims.",
+   "exampleZh": "这个机构向地震灾民分发了食品。",
+   "mnemonic": "拆词记忆：earth（大地）+ quake（震动）"
+  },
+  {
+   "id": "zj-0051",
+   "packId": "environment-60",
+   "lemma": "seismic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 地震的，地震引起的",
+   "phonetic": {
+    "uk": "/ˈsaɪzmɪk/",
+    "us": "/ˈsaɪzmɪk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0051.webp",
+   "example": "Earthquakes produce two types of seismic waves.",
+   "exampleZh": "地震产生两种类型的地震波。",
+   "mnemonic": "词源记忆：seism-,地震，-ic,形容词后缀…"
+  },
+  {
+   "id": "zj-0052",
+   "packId": "environment-60",
+   "lemma": "avalanche",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 雪崩",
+   "phonetic": {
+    "uk": "/ˈævəlɑːnʃ/",
+    "us": "/ˈævəlæntʃ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0052.webp",
+   "example": "The survivors of the avalanche included 12 Britons.",
+   "exampleZh": "雪崩的幸存者中有12名英国人。",
+   "mnemonic": "词源记忆：此外，从1872年开始，它还可以被用作动词，表示“（雪、冰或岩石等）崩塌”，源自其名词词性…"
+  },
+  {
+   "id": "zj-0053",
+   "packId": "environment-60",
+   "lemma": "terrain",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 地形",
+   "phonetic": {
+    "uk": "/təˈreɪn/",
+    "us": "/təˈreɪn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0053.webp",
+   "example": "The terrain changed quickly from arable land to desert.",
+   "exampleZh": "这里的地形很快由耕地变为沙漠。",
+   "mnemonic": "词根词缀：-terr-土地 + -ain名词词尾"
+  },
+  {
+   "id": "zj-0054",
+   "packId": "environment-60",
+   "lemma": "landscape",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 风景，地貌 v. 对……进行景观美化",
+   "phonetic": {
+    "uk": "/ˈlændskeɪp/",
+    "us": "/ˈlændskeɪp/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0054.webp",
+   "example": "The landscape had a stark, unworldly beauty.",
+   "exampleZh": "那景色有一种简朴、超凡的美。",
+   "mnemonic": "词源记忆：作为名词，17世纪时，这个单词的意思是“描绘自然全景的画作”，来源于荷兰语landschap（风景，风景画），在艺术方面，landscape的第二层含义“风景画”来自中古荷兰语landscap（地区，地域），后者由land（…"
+  },
+  {
+   "id": "zj-0055",
+   "packId": "environment-60",
+   "lemma": "continent",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 大陆；洲",
+   "phonetic": {
+    "uk": "/ˈkɒntɪnənt/",
+    "us": "/ˈkɑːntɪnənt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0055.webp",
+   "example": "He traversed alone the whole continent of Africa from east to west.",
+   "exampleZh": "他独自一人从东到西横越整个非洲大陆。",
+   "mnemonic": "词源记忆：作名词时，这个单词源于16世纪50年代，意思是“连续的陆地”…"
+  },
+  {
+   "id": "zj-0056",
+   "packId": "environment-60",
+   "lemma": "cave",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 洞穴，山洞",
+   "phonetic": {
+    "uk": "/keɪv/",
+    "us": "/keɪv/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0056.webp",
+   "example": "The guide flashed a light into the cave.",
+   "exampleZh": "导游用手电筒照射洞穴。",
+   "mnemonic": "词源记忆：所以，cave原指“拱起来的小空间”，后来词义具体化，表示“洞穴”“窑洞”…"
+  },
+  {
+   "id": "zj-0057",
+   "packId": "environment-60",
+   "lemma": "cliff",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 悬崖，峭壁",
+   "phonetic": {
+    "uk": "/klɪf/",
+    "us": "/klɪf/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0057.webp",
+   "example": "The cliff was almost vertical.",
+   "exampleZh": "那悬崖几乎是笔陡的。",
+   "mnemonic": "词源记忆：这个单词源于原始日耳曼单词kliban（同源词还有古撒克逊语clif，古挪威语klif、中古荷兰语klippe以及荷兰语klip等）…"
+  },
+  {
+   "id": "zj-0058",
+   "packId": "environment-60",
+   "lemma": "glacier",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 冰河，冰川",
+   "phonetic": {
+    "uk": "/ˈɡlæsiə(r)/",
+    "us": "/ˈɡleɪʃər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0058.webp",
+   "example": "Do you think we can glide down this glacier?",
+   "exampleZh": "你觉得我们可以从冰河上滑行下去吗？",
+   "mnemonic": "同根词联想：glacial（冰的；冰冷的；冰河时代的）、glaciated（受到冰河作用的；冻结成冰的）、glacially（冰川地）"
+  },
+  {
+   "id": "zj-0059",
+   "packId": "environment-60",
+   "lemma": "swamp",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 沼泽，湿地",
+   "phonetic": {
+    "uk": "/swɒmp/",
+    "us": "/swɑːmp/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0059.webp",
+   "example": "The site for the airport will be reclaimed from the swamp.",
+   "exampleZh": "这片湿地将会被开发来建机场。",
+   "mnemonic": "词源记忆：混 合 词 ， 来 自 中 古 英 语 swam, 沼 泽 ， 和 中 古 英 语 sompe, 沼 泽 ， 最 终 都 来 自 Proto-Germanic*sumpaz,沼泽，泥沼，词源同 sump.引申比喻义陷入沼泽…"
+  },
+  {
+   "id": "zj-0060",
+   "packId": "environment-60",
+   "lemma": "delta",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 三角洲",
+   "phonetic": {
+    "uk": "/ˈdeltə/",
+    "us": "/ˈdeltə/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0060.webp",
+   "example": "The Nile divides at its mouth and forms a delta.",
+   "exampleZh": "尼罗河在河口分岔， 形成了一个三角洲。",
+   "mnemonic": "词源记忆：来自古希腊语δέλτα."
+  },
+  {
+   "id": "zj-0061",
+   "packId": "environment-60",
+   "lemma": "plain",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 平原 adj. 简朴的；明白的",
+   "phonetic": {
+    "uk": "/pleɪn/",
+    "us": "/pleɪn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0061.webp",
+   "example": "She swapped her plain suit for a girlie dress.",
+   "exampleZh": "她把一身朴素的套装换成了一条有女人味的裙子。",
+   "mnemonic": "词源记忆：后来该词由“平的”引申出诸多相关词义，包括“简朴的”“清晰的”“直截了当的”“平凡的”等含义…"
+  },
+  {
+   "id": "zj-0062",
+   "packId": "environment-60",
+   "lemma": "plateau",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 高原",
+   "phonetic": {
+    "uk": "/ˈplætəʊ/",
+    "us": "/plæˈtoʊ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0062.webp",
+   "example": "We took a plane southwest across the Anatolian plateau to Cappadocia.",
+   "exampleZh": "我们乘飞机朝西南方,越过安纳托利亚高原,飞往卡帕多细亚。",
+   "mnemonic": "词根词缀：来自法语plateau,高原，平地，来自plat,平的，展开，词源同plate,plan.-eau,小词后缀，对应-ille.引申词义水平，稳定期，停滞期等。"
+  },
+  {
+   "id": "zj-0063",
+   "packId": "environment-60",
+   "lemma": "oasis",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 绿洲；宜人之地",
+   "phonetic": {
+    "uk": "/əʊˈeɪsɪs/",
+    "us": "/oʊˈeɪsɪs/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0063.webp",
+   "example": "Make your personal space an oasis of calm and taste.",
+   "exampleZh": "让你的个人空间成为宁静和品位的绿洲。",
+   "mnemonic": "词源记忆：它源自18世纪的法语单词oasis，直接词源为晚期拉丁语oasis，这个单词出现于17世纪初期，意思是“（沙漠中的）绿洲”，最初特指利比亚沙漠中的绿洲…"
+  },
+  {
+   "id": "zj-0064",
+   "packId": "environment-60",
+   "lemma": "globe",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 球体；地球仪；[the ~] 地球",
+   "phonetic": {
+    "uk": "/ɡləʊb/",
+    "us": "/ɡloʊb/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0064.webp",
+   "example": "You could back off to see the state, the country, the continent, even the globe itself.",
+   "exampleZh": "你可以退一步去看看这个州、这个国家、这个大陆，甚至这个地球本身。",
+   "mnemonic": "词源记忆：该词来自中古法语globe，并直接来源于拉丁语globus（球），后者可能与gleba（土块）相关，也可能与glomus（球）相关…"
+  },
+  {
+   "id": "zj-0065",
+   "packId": "environment-60",
+   "lemma": "hemisphere",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 半球",
+   "phonetic": {
+    "uk": "/ˈhemɪsfɪə(r)/",
+    "us": "/ˈhemɪsfɪr/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0065.webp",
+   "example": "Of course, were they the first people in the Western hemisphere?",
+   "exampleZh": "当然，他们是西半球的第一批人吗？",
+   "mnemonic": "词源记忆：这个单词源于希腊语hēmisphairion，它由hēmi-（半）和sphaira（球体）构成，意为“半球”，传入后期拉丁语后则进一步演化成了hemisphaerium（半球），最后进入英语，在14世纪晚期写作hemyspe…"
+  },
+  {
+   "id": "zj-0066",
+   "packId": "environment-60",
+   "lemma": "equator",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 赤道",
+   "phonetic": {
+    "uk": "/ɪˈkweɪtə(r)/",
+    "us": "/ɪˈkweɪtər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0066.webp",
+   "example": "The equator is an imaginary line around the middle of the earth.",
+   "exampleZh": "赤道是一条假想的环绕地球腰部的线。",
+   "mnemonic": "词源记忆：该词形成于14世纪后期，最早源于中古拉丁语名词aequator（昼夜的平分），后者是拉丁语动词aequare（使相等）的施动者名词…"
+  },
+  {
+   "id": "zj-0067",
+   "packId": "environment-60",
+   "lemma": "arctic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 极冷的；[A~] 北极的 n. [the A~] 北极地区，北极",
+   "phonetic": {
+    "uk": "/ˈɑːktɪk/",
+    "us": "/ˈɑːrktɪk; ˈɑːrtɪk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0067.webp",
+   "example": "The bathroom, with its spartan pre-war facilities, is positively arctic.",
+   "exampleZh": "这个有简陋战前设施的浴室实在冷极了。",
+   "mnemonic": "词源记忆：来自希腊语arktos, 熊，北极的代表动物…"
+  },
+  {
+   "id": "zj-0068",
+   "packId": "environment-60",
+   "lemma": "Antarctic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 南极的 n. [the ~] 南极地区，南极洲",
+   "phonetic": {
+    "uk": "/ænˈtɑːktɪk/",
+    "us": "/æntˈɑːrktɪk; æntˈɑːrtɪk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0068.webp",
+   "example": "I dreamed to step on the Antarctic one day.",
+   "exampleZh": "我梦想着某一天能够踏上南极洲。",
+   "mnemonic": "场景联想：把「南极的 n. [the ~] 南极地区，南极洲」记成例句里那一幕——我梦想着某一天能够踏上南极洲。"
+  },
+  {
+   "id": "zj-0069",
+   "packId": "environment-60",
+   "lemma": "pole",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.竿，杆",
+   "phonetic": {
+    "uk": "/pəʊl/",
+    "us": "/poʊl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0069.webp",
+   "example": "The truck crashed into a telegraph pole.",
+   "exampleZh": "卡车撞上了电线杆。",
+   "mnemonic": "词源记忆：作为名词时，pole有两个含义，一是“杆”“棍”，它在后期古英语中的对应词为pal（棍，杆）…"
+  },
+  {
+   "id": "zj-0070",
+   "packId": "environment-60",
+   "lemma": "polar",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 极地的，近极地的；对立的",
+   "phonetic": {
+    "uk": "/ˈpəʊlə(r)/",
+    "us": "/ˈpoʊlər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0070.webp",
+   "example": "On Wednesday, a polar wind brought bitter cold to the Midwest.",
+   "exampleZh": "周三，一股极地风给中西部地区带来了刺骨的严寒。",
+   "mnemonic": "词根词缀：-pol-极 + -ar形容词词尾"
+  },
+  {
+   "id": "zj-0071",
+   "packId": "environment-60",
+   "lemma": "axis",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 轴，轴线",
+   "phonetic": {
+    "uk": "/ˈæksɪs/",
+    "us": "/ˈæksɪs/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0071.webp",
+   "example": "The third axis is the longitudinal axis.",
+   "exampleZh": "第三个轴是纵轴。",
+   "mnemonic": "词源记忆：来自PIE *aks, 轴…"
+  },
+  {
+   "id": "zj-0072",
+   "packId": "environment-60",
+   "lemma": "deteriorate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 恶化，变坏",
+   "phonetic": {
+    "uk": "/dɪˈtɪəriəreɪt/",
+    "us": "/dɪˈtɪriəreɪt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0072.webp",
+   "example": "The chemicals on shoes can deteriorate air quality.",
+   "exampleZh": "鞋子上的化学物质会恶化空气质量。",
+   "mnemonic": "词源记忆：-ter, 比较级后缀，见interior. 即使更下，恶化，de-, 向下…"
+  },
+  {
+   "id": "zj-0073",
+   "packId": "environment-60",
+   "lemma": "aggravate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 加重，加剧，使恶化",
+   "phonetic": {
+    "uk": "/ˈæɡrəveɪt/",
+    "us": "/ˈæɡrəveɪt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0073.webp",
+   "example": "Military intervention will only aggravate the conflict even further.",
+   "exampleZh": "军事介入只会使冲突加剧。",
+   "mnemonic": "词根词缀：ag-加强意义 + -grav-重;压迫;重要 + -ate"
+  },
+  {
+   "id": "zj-0074",
+   "packId": "environment-60",
+   "lemma": "degrade",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 降解；降低……的身份；使恶化，使退化",
+   "phonetic": {
+    "uk": "/dɪˈɡreɪd/",
+    "us": "/dɪˈɡreɪd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0074.webp",
+   "example": "Certain irrigation practices degrade soil quality and reduce agricultural productivity.",
+   "exampleZh": "某些灌溉措施会降低土壤质量，降低农业生产力。",
+   "mnemonic": "词根词缀：de-去掉,取消 + -grad-步,级 + -e"
+  },
+  {
+   "id": "zj-0075",
+   "packId": "environment-60",
+   "lemma": "upgrade",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "V. 使升级；提高，改善",
+   "phonetic": {
+    "uk": "/ˌʌpˈɡreɪd/",
+    "us": "/ˌʌpˈɡreɪd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0075.webp",
+   "example": "How do we know when to invest in an upgrade?",
+   "exampleZh": "我们如何知道何时投资升级？",
+   "mnemonic": "拆词记忆：up-（向上）+ grad（步）"
+  },
+  {
+   "id": "zj-0076",
+   "packId": "environment-60",
+   "lemma": "erode",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 侵蚀，腐蚀",
+   "phonetic": {
+    "uk": "/ɪˈrəʊd/",
+    "us": "/ɪˈroʊd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0076.webp",
+   "example": "They may erode the workplace environment.",
+   "exampleZh": "它们可能会侵蚀工作场所环境。",
+   "mnemonic": "词根词缀：e-, 向外。-rad, 刮，磨，词源同raze, rodent."
+  },
+  {
+   "id": "zj-0077",
+   "packId": "environment-60",
+   "lemma": "Mediterranean",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 地中海的；地中海地区的 n. 地中海；地中海地区",
+   "phonetic": {
+    "uk": "/ˌmedɪtəˈreɪniən/",
+    "us": "/ˌmedɪtəˈreɪniən/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0077.webp",
+   "example": "Climate in the Mediterranean is very pleasant.",
+   "exampleZh": "地中海的气候很宜人。",
+   "mnemonic": "场景联想：把「地中海的」记成例句里那一幕——地中海的气候很宜人。"
+  },
+  {
+   "id": "zj-0078",
+   "packId": "environment-60",
+   "lemma": "Atlantic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 大西洋的 n. [the ~] 大西洋",
+   "phonetic": {
+    "uk": "/ətˈlæntɪk/",
+    "us": "/ətˈlæntɪk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0078.webp",
+   "example": "Welcome back to this side of the Atlantic!",
+   "exampleZh": "欢迎回到大西洋的这一边！",
+   "mnemonic": "场景联想：把「大西洋的 n. [the ~] 大西洋」记成例句里那一幕——欢迎回到大西洋的这一边！"
+  },
+  {
+   "id": "zj-0079",
+   "packId": "environment-60",
+   "lemma": "pacific",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 平静的，和平的；[P~] 太平洋的 n. [the P~] 太平洋",
+   "phonetic": {
+    "uk": "/pəˈsɪfɪk/",
+    "us": "/pəˈsɪfɪk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0079.webp",
+   "example": "Palm trees stir in the soft Pacific breeze.",
+   "exampleZh": "棕榈树在太平洋和煦的微风里轻轻摇动。",
+   "mnemonic": "词根词缀：-pac-和平 + -i- + -fic形容词词尾"
+  },
+  {
+   "id": "zj-0080",
+   "packId": "environment-60",
+   "lemma": "ocean",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 海洋；(五大洋之一的)洋",
+   "phonetic": {
+    "uk": "/ˈəʊʃ(ə)n/",
+    "us": "/ˈoʊʃ(ə)n/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0080.webp",
+   "example": "Every room has a window facing the ocean.",
+   "exampleZh": "每个房间都有一扇面对大海的窗。",
+   "mnemonic": "词源记忆：这个单词与希腊神话中的大洋河神俄刻阿诺斯（Oceanus）颇有渊源，所谓大洋河是希腊人想象中环绕整个大地的巨大河流，代表了世界上的全部海域…"
+  },
+  {
+   "id": "zj-0081",
+   "packId": "environment-60",
+   "lemma": "marine",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 海生的，海洋的；海事的 n. 水兵",
+   "phonetic": {
+    "uk": "/məˈriːn/",
+    "us": "/məˈriːn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0081.webp",
+   "example": "It is a tremendous joint effort to protect the range of marine habitats.",
+   "exampleZh": "保护各类海洋栖息地需要付出巨大的共同努力。",
+   "mnemonic": "词根词缀：-mar-海 + -ine形容词词尾"
+  },
+  {
+   "id": "zj-0082",
+   "packId": "environment-60",
+   "lemma": "navigation",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 航行；航海",
+   "phonetic": {
+    "uk": "/ˌnævɪˈɡeɪʃ(ə)n/",
+    "us": "/ˌnævɪˈɡeɪʃn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0082.webp",
+   "example": "We don't have that problem anymore, because we have navigation systems like GPS.",
+   "exampleZh": "我们不再有这个问题了，因为我们有了GPS之类的导航系统。",
+   "mnemonic": "词根词缀：-nav-船 + -ig-驾驶,引导 + -ation名词词尾"
+  },
+  {
+   "id": "zj-0083",
+   "packId": "environment-60",
+   "lemma": "gulf",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 海湾",
+   "phonetic": {
+    "uk": "/ɡʌlf/",
+    "us": "/ɡʌlf/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0083.webp",
+   "example": "In ancient mythology there was no impassable gulf separating the divine from the human beings.",
+   "exampleZh": "在上古神话中，神与人之间没有不可逾越的鸿沟。",
+   "mnemonic": "词源记忆：1775年出现的the Gulf Stream（墨西哥湾流）的说法源于the Gulf of Mexico（墨西哥湾），the U.S. Gulf States（美国的海湾各州）这一说法则出现于1836年…"
+  },
+  {
+   "id": "zj-0084",
+   "packId": "environment-60",
+   "lemma": "beach",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 海滩，河滩",
+   "phonetic": {
+    "uk": "/biːtʃ/",
+    "us": "/biːtʃ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0084.webp",
+   "example": "We had a day out at the beach.",
+   "exampleZh": "我们在海滩玩了一天。",
+   "mnemonic": "词源记忆：单词beach出现于16世纪30年代，最初指“海岸边流水侵蚀而成的卵石”（现仅在某些方言中保留），可能取自古英语方言中的bece（小溪），源于原始日耳曼语bakiz…"
+  },
+  {
+   "id": "zj-0085",
+   "packId": "environment-60",
+   "lemma": "coast",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 海岸，海滨",
+   "phonetic": {
+    "uk": "/kəʊst/",
+    "us": "/koʊst/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0085.webp",
+   "example": "You can take a boat trip along the coast.",
+   "exampleZh": "你可以乘船沿海岸旅游一趟。",
+   "mnemonic": "词源记忆：作为名词，12世纪早期时，这个单词的意思是“肋骨”，来源自拉丁语costa（肋骨），可能是与bone（骨头）的词根相关…"
+  },
+  {
+   "id": "zj-0086",
+   "packId": "environment-60",
+   "lemma": "shore",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(海、湖等大水域的)岸，滨",
+   "phonetic": {
+    "uk": "/ʃɔː(r)/",
+    "us": "/ʃɔːr/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0086.webp",
+   "example": "He swam to the shore against a strong current.",
+   "exampleZh": "他逆着急流游向岸边。",
+   "mnemonic": "词源记忆：按照词源学家们一开始的解读，该词描述的是一种将土地和水划分开来的形态，但如果它起源于非洲大陆的北海岸边，则可能也有“潮汐沼泽将土地从大陆切断”的含义…"
+  },
+  {
+   "id": "zj-0087",
+   "packId": "environment-60",
+   "lemma": "tide",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 趋势，潮流；潮汐",
+   "phonetic": {
+    "uk": "/taɪd/",
+    "us": "/taɪd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0087.webp",
+   "example": "The beach had been washed clean by the tide.",
+   "exampleZh": "海滩让潮水冲刷得干干净净。",
+   "mnemonic": "词源记忆：在现代，tide的名词释义多指“潮汐”，进而引申出了“潮流”“趋势”的含义…"
+  },
+  {
+   "id": "zj-0088",
+   "packId": "environment-60",
+   "lemma": "current",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 潮流，趋势 adj. 当前的",
+   "phonetic": {
+    "uk": "/ˈkʌrənt/",
+    "us": "/ˈkɜːrənt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0088.webp",
+   "example": "Amidst the current bunch of nonentities, he is a towering figure.",
+   "exampleZh": "在目前这帮无足轻重的人里面，他算是鹤立鸡群了。",
+   "mnemonic": "词源记忆：作为名词，这个单词之前写作curraunt，源自古法语corant（流）…"
+  },
+  {
+   "id": "zj-0089",
+   "packId": "environment-60",
+   "lemma": "brook",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 小河，溪",
+   "phonetic": {
+    "uk": "/brʊk/",
+    "us": "/brʊk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0089.webp",
+   "example": "Pearl, who had enough shadow in her own little life, chose to break off all acquaintance with this repining brook.",
+   "exampleZh": "在她小小的生命中已经有了太多的阴影的珠儿，便放弃了这条如泣如诉的小溪，不再和它交往。",
+   "mnemonic": "词源记忆：词源不详，可能来自break, 分开…"
+  },
+  {
+   "id": "zj-0090",
+   "packId": "environment-60",
+   "lemma": "stream",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 小河，溪；流 v. 流动，流出",
+   "phonetic": {
+    "uk": "/striːm/",
+    "us": "/striːm/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0090.webp",
+   "example": "The large garden is bordered by a stream.",
+   "exampleZh": "大花园紧临着一条小溪。",
+   "mnemonic": "词源记忆：作为名词时，它在古英语中写作stream（一道水流），由原始日耳曼语strauma-演化而来，终极词源为原始印欧语词根sreu-（流动）…"
+  },
+  {
+   "id": "zj-0091",
+   "packId": "environment-60",
+   "lemma": "source",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 河的源头；根源",
+   "phonetic": {
+    "uk": "/sɔːs/",
+    "us": "/sɔːrs/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0091.webp",
+   "example": "Success in sport is a source of national pride.",
+   "exampleZh": "体育成就是民族光荣的源泉。",
+   "mnemonic": "词源记忆：这里的sub-表示“自下而上”，regere来自原始印欧语词根*reg-（沿直线运动…"
+  },
+  {
+   "id": "zj-0092",
+   "packId": "environment-60",
+   "lemma": "shallow",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 浅的；肤浅的，浅薄的",
+   "phonetic": {
+    "uk": "/ˈʃæləʊ/",
+    "us": "/ˈʃæloʊ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0092.webp",
+   "example": "They waded the river at a shallow point.",
+   "exampleZh": "他们在水浅处蹚过河。",
+   "mnemonic": "词源记忆：作为形容词，这个单词首见于15世纪初，曾写作schalowe，意为“不深的”“浅的”，它可能来自古英语sceald或与其相关…"
+  },
+  {
+   "id": "zj-0093",
+   "packId": "environment-60",
+   "lemma": "superficial",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.表面的，外表的；肤浅的",
+   "phonetic": {
+    "uk": "/ˌsuːpəˈfɪʃ(ə)l/",
+    "us": "/ˌsuːpərˈfɪʃl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0093.webp",
+   "example": "The other injured man had a superficial stomach wound.",
+   "exampleZh": "另一名受伤男子是腹部表层受伤。",
+   "mnemonic": "词根词缀：super-上,超过 + fac(e)面 + -ial属于…的"
+  },
+  {
+   "id": "zj-0094",
+   "packId": "environment-60",
+   "lemma": "flat",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.【尤英】单元房，公寓",
+   "phonetic": {
+    "uk": "/flæt/",
+    "us": "/flæt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0094.webp",
+   "example": "This portable seat folds flat for easy storage.",
+   "exampleZh": "这张便携式座椅可折平，便于存放。",
+   "mnemonic": "同根词联想：flatly（断然地；平平地；直截了当地）、flatness（平坦；单调；断然的态度）、flatmate（合住一套公寓的人；合租者）"
+  },
+  {
+   "id": "zj-0095",
+   "packId": "environment-60",
+   "lemma": "smooth",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 光滑的；平稳的；流畅的",
+   "phonetic": {
+    "uk": "/smuːð/",
+    "us": "/smuːð/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0095.webp",
+   "example": "Her skin was as smooth as silk.",
+   "exampleZh": "她的皮肤像丝绸一样光滑。",
+   "mnemonic": "词源记忆：作为动词，该词源于晚期古英语出现的单词smoþ，意为“使光滑”，源自其形容词词性的词源…"
+  },
+  {
+   "id": "zj-0096",
+   "packId": "environment-60",
+   "lemma": "rough",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 粗糙的；粗略的",
+   "phonetic": {
+    "uk": "/rʌf/",
+    "us": "/rʌf/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0096.webp",
+   "example": "He was shown a red card for a rough tackle.",
+   "exampleZh": "他因为粗暴抢球而被红牌罚下。",
+   "mnemonic": "词源记忆：它还作名词，其名词词性来源于形容词词性，表示“粗暴”“（高尔夫球场的）深草区”…"
+  },
+  {
+   "id": "zj-0097",
+   "packId": "environment-60",
+   "lemma": "sandy",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 铺满沙的；含沙的",
+   "phonetic": {
+    "uk": "/ˈsændi/",
+    "us": "/ˈsændi/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0097.webp",
+   "example": "The Sahara is a sandy desert with great sand hills.",
+   "exampleZh": "撒哈拉沙漠是一个沙质沙漠，有很多沙丘。",
+   "mnemonic": "词源记忆：来自中世纪英语sandi, 来自古英语sandiġ(\"sandy\"), 等价于sand + -y. 同源于荷兰语zandig(\"sandy\"), 德语sandig(\"sandy\"), 瑞典语sandig(\"sandy\")."
+  },
+  {
+   "id": "zj-0098",
+   "packId": "environment-60",
+   "lemma": "stony",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 石头的；多石的",
+   "phonetic": {
+    "uk": "/ˈstəʊni/",
+    "us": "/ˈstoʊni/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0098.webp",
+   "example": "The steep, stony ground is well drained.",
+   "exampleZh": "多石陡峭的地面很容易排水。",
+   "mnemonic": "词根词缀：stone石头 + -y形容词词尾"
+  },
+  {
+   "id": "zj-0099",
+   "packId": "environment-60",
+   "lemma": "vertical",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 垂直的，直立的",
+   "phonetic": {
+    "uk": "/ˈvɜːtɪk(ə)l/",
+    "us": "/ˈvɜːrtɪk(ə)l/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0099.webp",
+   "example": "The climber inched up a vertical wall of rock.",
+   "exampleZh": "那名登山者一点点爬上了一处垂直的岩石峭壁。",
+   "mnemonic": "词源记忆：英语vertical的原义为“顶点的”“极点的”“在头正上方的”…"
+  },
+  {
+   "id": "zj-0100",
+   "packId": "environment-60",
+   "lemma": "steep",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 陡峭的，陡直的",
+   "phonetic": {
+    "uk": "/stiːp/",
+    "us": "/stiːp/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0100.webp",
+   "example": "The girls ran down the steep grassy bank.",
+   "exampleZh": "女孩子们沿着长满青草的陡坡跑下去。",
+   "mnemonic": "词源记忆：作为动词时，该词表示“浸泡（在液体中）”，词源不详，原本与“大麦”或“麦芽”有关，可能与古挪威语steypa（倒出来，抛）同源，来自原始日耳曼语staupijanan…"
+  },
+  {
+   "id": "zj-0101",
+   "packId": "environment-60",
+   "lemma": "parallel",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 平行线；相似之物；相似之处 adj. 平行的 v. 与…… 相似；比得上",
+   "phonetic": {
+    "uk": "/ˈpærəlel/",
+    "us": "/ˈpærəlel/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0101.webp",
+   "example": "For a time the two trains ran parallel, now one gaining a little, now the other.",
+   "exampleZh": "有一段时间，两列火车平行行驶，有时一列火车稍微靠前，有时则是另一列。",
+   "mnemonic": "词源记忆：其中allelois来源于allos（另一个），更早则源自原始印欧语词根al-（超出，超过）…"
+  },
+  {
+   "id": "zj-0102",
+   "packId": "environment-60",
+   "lemma": "narrow",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 狭窄的；有局限的 n. [~s] 海峡 v. 变窄",
+   "phonetic": {
+    "uk": "/ˈnærəʊ/",
+    "us": "/ˈnæroʊ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0102.webp",
+   "example": "Thousands of people crowded the narrow streets.",
+   "exampleZh": "成千上万的人把狭窄的街道挤得水泄不通。",
+   "mnemonic": "词源记忆：作形容词时，这个单词来自西日耳曼语narwaz（狭小），在古英语中narrow的对应词为nearu（狭窄的，压抑的），传入中古英语后演变成narwe…"
+  },
+  {
+   "id": "zj-0103",
+   "packId": "environment-60",
+   "lemma": "Oceania",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 大洋洲",
+   "phonetic": {
+    "uk": "/ˌəʊsiˈɑːniə/",
+    "us": "/ˌoʊʃiˈɑːniə/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0103.webp",
+   "example": "My fellow passengers were aged between 30 and 80, and mainly from Oceania.",
+   "exampleZh": "同船乘客的年龄从30岁到80岁，大部分来自大洋洲。",
+   "mnemonic": "场景联想：把「大洋洲」记成例句里那一幕——同船乘客的年龄从30岁到80岁，大部分来自大洋洲。"
+  },
+  {
+   "id": "zj-0104",
+   "packId": "environment-60",
+   "lemma": "mainland",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 大陆，本土",
+   "phonetic": {
+    "uk": "/ˈmeɪnlənd/",
+    "us": "/ˈmeɪnlənd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0104.webp",
+   "example": "Similar trends are observable in mainland Europe.",
+   "exampleZh": "类似的趋势在欧洲大陆也能见到。",
+   "mnemonic": "场景联想：把「大陆，本土」记成例句里那一幕——类似的趋势在欧洲大陆也能见到。"
+  },
+  {
+   "id": "zj-0105",
+   "packId": "environment-60",
+   "lemma": "peninsula",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 半岛",
+   "phonetic": {
+    "uk": "/pəˈnɪnsjələ/",
+    "us": "/pəˈnɪnsələ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0105.webp",
+   "example": "The boat was anchored off the northern coast of the peninsula.",
+   "exampleZh": "那只船停泊在了离半岛北海岸不远处。",
+   "mnemonic": "词根词缀：pen-几乎 + -insul-岛 + -a名词词尾 → 差不多是一个岛"
+  },
+  {
+   "id": "zj-0106",
+   "packId": "environment-60",
+   "lemma": "climate",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 气候；风气，思潮，环境",
+   "phonetic": {
+    "uk": "/ˈklaɪmət/",
+    "us": "/ˈklaɪmət; ˈklaɪmɪt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0106.webp",
+   "example": "These plants flourish in a damp climate.",
+   "exampleZh": "这些植物在潮湿的气候下长势茂盛。",
+   "mnemonic": "词源记忆：气候和“角度”“倾斜”有关是因为在希腊人们认为一个地区的气候和太阳光线与地面的形成的倾斜角度相关，倾斜角越大，气候越温暖（也更靠近赤道）…"
+  },
+  {
+   "id": "zj-0107",
+   "packId": "environment-60",
+   "lemma": "weather",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 天气，气象",
+   "phonetic": {
+    "uk": "/ˈweðə(r)/",
+    "us": "/ˈweðər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0107.webp",
+   "example": "The weather was very kind to us.",
+   "exampleZh": "天气非常宜人。",
+   "mnemonic": "词源记忆：古英语中与其相关的动词是wederian，意思是“表现出天气的变化”…"
+  },
+  {
+   "id": "zj-0108",
+   "packId": "environment-60",
+   "lemma": "meteorology",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 气象学",
+   "phonetic": {
+    "uk": "/ˌmiːtiəˈrɒlədʒi/",
+    "us": "/ˌmiːtiəˈrɑːlədʒi/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0108.webp",
+   "example": "It didn't mean a shooting star, but the study of weather—what meteorology means now.",
+   "exampleZh": "它并不是指流星，而是指气象研究，也就是现在 meteorology 一词的意思。",
+   "mnemonic": "词源记忆：来自meteor,大气现象，-logy,学说，即气象学…"
+  },
+  {
+   "id": "zj-0109",
+   "packId": "environment-60",
+   "lemma": "mild",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 温和的；不严重的",
+   "phonetic": {
+    "uk": "/maɪld/",
+    "us": "/maɪld/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0109.webp",
+   "example": "She received a mild reproof from the teacher.",
+   "exampleZh": "她受到了老师温和的责备。",
+   "mnemonic": "词源记忆：其最早的词源为原始印欧语词根meldh-，后者源于词根mel-（柔和的）…"
+  },
+  {
+   "id": "zj-0110",
+   "packId": "environment-60",
+   "lemma": "heating",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 供暖；暖气装置",
+   "phonetic": {
+    "uk": "/ˈhiːtɪŋ/",
+    "us": "/ˈhiːtɪŋ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0110.webp",
+   "example": "Better insulation of your home will help to reduce heating bills.",
+   "exampleZh": "增加房子的隔热性能会有助于减少供暖费用。",
+   "mnemonic": "场景联想：把「供暖」记成例句里那一幕——增加房子的隔热性能会有助于减少供暖费用。"
+  },
+  {
+   "id": "zj-0111",
+   "packId": "environment-60",
+   "lemma": "moderate",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.适度的；温和的；中等的 v.(使)缓和",
+   "phonetic": {
+    "uk": "/ˈmɒdərət/",
+    "us": "/ˈmɑːdərət; ˈmɑːdəreɪt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0111.webp",
+   "example": "The article was moderate in tone and presented both sides of the case.",
+   "exampleZh": "这篇文章的基调是温和的，对争论双方的意见都予以表达。",
+   "mnemonic": "词根词缀：-mod-模式 → 控制 → 适中 + -er + -ate形容词词尾"
+  },
+  {
+   "id": "zj-0112",
+   "packId": "environment-60",
+   "lemma": "warm",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 温暖的 v(使)变暖",
+   "phonetic": {
+    "uk": "/wɔːm/",
+    "us": "/wɔːrm/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0112.webp",
+   "example": "It was nice and warm yesterday.",
+   "exampleZh": "昨天的天气暖洋洋的。",
+   "mnemonic": "词源记忆：作为形容词，这个单词在古英语中的对应词为wearm（温暖的），该词也具有动词词性，它在古英语中的对应词为wyrman和wearmian，它们的意思分别是“取暖”，“变暖”…"
+  },
+  {
+   "id": "zj-0113",
+   "packId": "environment-60",
+   "lemma": "thermal",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 热量的",
+   "phonetic": {
+    "uk": "/ˈθɜːm(ə)l/",
+    "us": "/ˈθɜːrm(ə)l/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0113.webp",
+   "example": "He was found by a police helicopter using thermal imaging equipment.",
+   "exampleZh": "他被一架警用直升飞机用热成像设备找到了。",
+   "mnemonic": "词源记忆：therm-,热，热量，-al,形容词后缀…"
+  },
+  {
+   "id": "zj-0114",
+   "packId": "environment-60",
+   "lemma": "tropics",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [the ~] 热带地区",
+   "phonetic": {
+    "uk": "/ˈtrɒpɪks/",
+    "us": "/ˈtrɑːpɪks/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0114.webp",
+   "example": "The waters of the tropics are invitingly clear.",
+   "exampleZh": "热带地区的水域清澈诱人。",
+   "mnemonic": "同根词联想：tropical（热带的；热情的；酷热的）、tropic（热带的）、tropically（关于热带方面）"
+  },
+  {
+   "id": "zj-0115",
+   "packId": "environment-60",
+   "lemma": "arid",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 干燥的，干旱的；枯燥的",
+   "phonetic": {
+    "uk": "/ˈærɪd/",
+    "us": "/ˈærɪd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0115.webp",
+   "example": "There are extreme arid regions where only the fittest survive.",
+   "exampleZh": "有些极端干旱地区只有适者生存。",
+   "mnemonic": "词根词缀：来自词根ar, 同ard, 火，烧。"
+  },
+  {
+   "id": "zj-0116",
+   "packId": "environment-60",
+   "lemma": "moist",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 潮湿的，湿润的",
+   "phonetic": {
+    "uk": "/mɔɪst/",
+    "us": "/mɔɪst/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0116.webp",
+   "example": "The outside air was heavy and moist and sultry.",
+   "exampleZh": "户外的空气阴沉、潮湿而闷热。",
+   "mnemonic": "词源记忆：这是一个形容词，源于14世纪晚期，意思是“潮湿的”“湿的”或“灌溉好的”，由古法语单词moiste（湿的，浸渍的）演化而来…"
+  },
+  {
+   "id": "zj-0117",
+   "packId": "environment-60",
+   "lemma": "damp",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 潮湿的，湿气重的",
+   "phonetic": {
+    "uk": "/dæmp/",
+    "us": "/dæmp/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0117.webp",
+   "example": "The cottage was cold and damp.",
+   "exampleZh": "这小屋又冷又湿。",
+   "mnemonic": "词源记忆：如果不是来源于古英语的话，那么它有可能来自中古低地德语damp，更早则可以追溯到原始日耳曼语dampaz…"
+  },
+  {
+   "id": "zj-0118",
+   "packId": "environment-60",
+   "lemma": "humid",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 潮湿的，湿热的",
+   "phonetic": {
+    "uk": "/ˈhjuːmɪd/",
+    "us": "/ˈhjuːmɪd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0118.webp",
+   "example": "The island is hot and humid in the summer.",
+   "exampleZh": "这个岛在夏季又热又潮湿。",
+   "mnemonic": "词根词缀：-hum-湿 + -id形容词词尾,具有…性质的"
+  },
+  {
+   "id": "zj-0119",
+   "packId": "environment-60",
+   "lemma": "snowy",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 下雪多的；被雪覆盖的",
+   "phonetic": {
+    "uk": "/ˈsnəʊi/",
+    "us": "/ˈsnoʊi/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0119.webp",
+   "example": "Winter is snowy and very cold.",
+   "exampleZh": "冬天会下雪，天气很冷。",
+   "mnemonic": "词源记忆：snow,积雪，-y,形容词后缀…"
+  },
+  {
+   "id": "zj-0120",
+   "packId": "environment-60",
+   "lemma": "frost",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 霜；霜冻；严寒",
+   "phonetic": {
+    "uk": "/frɒst/",
+    "us": "/frɔːst/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0120.webp",
+   "example": "The car windows were covered with frost.",
+   "exampleZh": "车窗玻璃结了霜。",
+   "mnemonic": "词源记忆：作为名词，它最早的词源为原始印欧语preus-（冻结）的添加后缀形式，进入原始日耳曼语后变成frustaz（冰冻，霜），传入古英语写作frost和 forst（霜冻，极度寒冷），这两个词直到15世纪中期都很常用，之后该词定型…"
+  },
+  {
+   "id": "zj-0121",
+   "packId": "environment-60",
+   "lemma": "hail",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 雹，冰雹 v. 赞扬；招呼；下雹",
+   "phonetic": {
+    "uk": "/heɪl/",
+    "us": "/heɪl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0121.webp",
+   "example": "No amount of foul weather, whether hail, wind, rain or snow, seems to deter them.",
+   "exampleZh": "不管天气有多恶劣，哪怕是冰雹、大风、雨还是雪，似乎都阻止不了他们。",
+   "mnemonic": "词源记忆：该词到了16世纪60年代有了“从远处打来电话”之意（最初用于航海的语境当中）…"
+  },
+  {
+   "id": "zj-0122",
+   "packId": "environment-60",
+   "lemma": "thaw",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 解冻，融解，融化 n. 解冻时期",
+   "phonetic": {
+    "uk": "/θɔː/",
+    "us": "/θɔː/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0122.webp",
+   "example": "We slogged through the mud of an early spring thaw.",
+   "exampleZh": "我们在初春解冻期的泥泞里艰难跋涉。",
+   "mnemonic": "词源记忆：作为动词，thaw来自原始印欧语词根ta-（融化，溶解），进入原始日耳曼语后变成thawon-，传入古英语演变成及物动词pawian，意思是“使……融解”，直到14世纪初期thaw一词才出现了作为不及物动词的用法，表示“融解…"
+  },
+  {
+   "id": "zj-0123",
+   "packId": "environment-60",
+   "lemma": "chill",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.(使)变冷；使恐惧 n. 寒冷；害怕",
+   "phonetic": {
+    "uk": "/tʃɪl/",
+    "us": "/tʃɪl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0123.webp",
+   "example": "September is here, bringing with it a chill in the mornings.",
+   "exampleZh": "9月到了，带来了清晨的寒意。",
+   "mnemonic": "词根词缀：来自PIE*gel, 冷，词源同cold,glacier."
+  },
+  {
+   "id": "zj-0124",
+   "packId": "environment-60",
+   "lemma": "freeze",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 结冰 n. 霜冻；严寒期",
+   "phonetic": {
+    "uk": "/friːz/",
+    "us": "/friːz/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0124.webp",
+   "example": "The trees were damaged by a freeze in December.",
+   "exampleZh": "那些树被12月的一次冰冻冻坏了。",
+   "mnemonic": "词源记忆：同时，该词受“结冰”释义的影响，引申出了抽象含义“无动于衷”，到了14世纪，该词引申出了“冻死”的意思…"
+  },
+  {
+   "id": "zj-0125",
+   "packId": "environment-60",
+   "lemma": "frigid",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 寒冷的",
+   "phonetic": {
+    "uk": "/ˈfrɪdʒɪd/",
+    "us": "/ˈfrɪdʒɪd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0125.webp",
+   "example": "A snowstorm hit the West today, bringing with it frigid temperatures.",
+   "exampleZh": "一场暴风雪今天袭击西部地区，带来了严寒低温。",
+   "mnemonic": "词根词缀：-frig-寒冷 + -id形容词词尾"
+  },
+  {
+   "id": "zj-0126",
+   "packId": "environment-60",
+   "lemma": "tremble",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.战栗，颤抖  n. 战栗，颤抖",
+   "phonetic": {
+    "uk": "/ˈtremb(ə)l/",
+    "us": "/ˈtremb(ə)l/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0126.webp",
+   "example": "His mouth became dry, his eyes widened, and he began to tremble all over.",
+   "exampleZh": "他嘴巴干涩，眼睛睁大，而且开始全身发抖。",
+   "mnemonic": "词源记忆：大约从16世纪起，这个单词还可用作名词，表示“战栗”“颤抖”和“哆嗦”等，源自其动词词性以及含义…"
+  },
+  {
+   "id": "zj-0127",
+   "packId": "environment-60",
+   "lemma": "shiver",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 颤抖，哆嗦，发抖",
+   "phonetic": {
+    "uk": "/ˈʃɪvə(r)/",
+    "us": "/ˈʃɪvər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0127.webp",
+   "example": "A cold shiver ran down her spine.",
+   "exampleZh": "她打了一个寒颤。",
+   "mnemonic": "词源记忆：作为动词shiver的第二层词义为“打碎”，该层含义最早出现于13世纪初，来源于其名词词性…"
+  },
+  {
+   "id": "zj-0128",
+   "packId": "environment-60",
+   "lemma": "thunder",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 雷；雷声 v. 打雷；轰隆隆地快速移动",
+   "phonetic": {
+    "uk": "/ˈθʌndə(r)/",
+    "us": "/ˈθʌndər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0128.webp",
+   "example": "There was thunder and lightning, and torrential rain.",
+   "exampleZh": "雷电交加，暴雨倾盆而下。",
+   "mnemonic": "词源记忆：作为动词，该词出现于13世纪，源于古英语þunrian，往前的词源来自其名词词性的词源…"
+  },
+  {
+   "id": "zj-0129",
+   "packId": "environment-60",
+   "lemma": "lightning",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 闪电 adj. 闪电般的，极快的",
+   "phonetic": {
+    "uk": "/ˈlaɪtnɪŋ/",
+    "us": "/ˈlaɪtnɪŋ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0129.webp",
+   "example": "Driving today demands lightning reflexes.",
+   "exampleZh": "如今驾车需要飞快的反应。",
+   "mnemonic": "词源记忆：中古英语中，还有另一个词与该词相对应，即leven，词源不详，lightning rod指的是“避雷针”，由此还引申出了“引火烧身的人（或事）”之意…"
+  },
+  {
+   "id": "zj-0130",
+   "packId": "environment-60",
+   "lemma": "stormy",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 有暴风雨的；争吵激烈的；(大海)波涛汹涌的",
+   "phonetic": {
+    "uk": "/ˈstɔːmi/",
+    "us": "/ˈstɔːrmi/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0130.webp",
+   "example": "It had been a night of stormy weather, with torrential rain and high winds.",
+   "exampleZh": "这是一个暴风雨之夜，下着倾盆大雨，刮着强风。",
+   "mnemonic": "词源记忆：来自中世纪英语stormi, 来自古英语stormiġ(\"stormy\"), 等价于storm + -y. 同源于荷兰语stormig(\"stormy\"), 德语stürmig(\"stormy\"), 瑞典语stormig(\"…"
+  },
+  {
+   "id": "zj-0131",
+   "packId": "environment-60",
+   "lemma": "downpour",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 倾盆大雨",
+   "phonetic": {
+    "uk": "/ˈdaʊnpɔː(r)/",
+    "us": "/ˈdaʊnpɔːr/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0131.webp",
+   "example": "That day, after a downpour, there was a musty smell in the house.",
+   "exampleZh": "那天，一场倾盆大雨过后，房子里有股霉味。",
+   "mnemonic": "拆词记忆：down（向下）+ pour（倾注）"
+  },
+  {
+   "id": "zj-0132",
+   "packId": "environment-60",
+   "lemma": "rainfall",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 降雨量",
+   "phonetic": {
+    "uk": "/ˈreɪnfɔːl/",
+    "us": "/ˈreɪnfɔːl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0132.webp",
+   "example": "There has been below average rainfall this month.",
+   "exampleZh": "这个月的降雨低于平均降雨量。",
+   "mnemonic": "拆词记忆：rain（雨）+ fall（落下）"
+  },
+  {
+   "id": "zj-0133",
+   "packId": "environment-60",
+   "lemma": "sprinkle",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 撒，洒；下小雨 n. 少量；小雨",
+   "phonetic": {
+    "uk": "/ˈsprɪŋk(ə)l/",
+    "us": "/ˈsprɪŋk(ə)l/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0133.webp",
+   "example": "You can sprinkle shallots and tomatoes on the surface as you like.",
+   "exampleZh": "你可以随喜好在表面撒上青葱和番茄。",
+   "mnemonic": "词源记忆：这是个动词，最早来源于原始印欧语词根(s)preg-（分散，突然一动），这个词根同时还是拉丁语中spargere（分散，撒）的来源…"
+  },
+  {
+   "id": "zj-0134",
+   "packId": "environment-60",
+   "lemma": "rainbow",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 虹，彩虹",
+   "phonetic": {
+    "uk": "/ˈreɪnbəʊ/",
+    "us": "/ˈreɪnboʊ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0134.webp",
+   "example": "The moon was casting a rainbow through the spray from the waterfall.",
+   "exampleZh": "月亮在瀑布溅起的水雾中映出了一道彩虹。",
+   "mnemonic": "拆词记忆：rain（雨）+ bow（弓）"
+  },
+  {
+   "id": "zj-0135",
+   "packId": "environment-60",
+   "lemma": "shower",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 阵雨；(一)阵；淋浴",
+   "phonetic": {
+    "uk": "/ˈʃaʊə(r)/",
+    "us": "/ˈʃaʊər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0135.webp",
+   "example": "She usually sings in the shower.",
+   "exampleZh": "她常常边冲澡边唱歌。",
+   "mnemonic": "词源记忆：作为名词使用时，shower在古英语中写作scur（阵雨，暴风雨，暴乱，微风），往前可追溯到原始日耳曼语skuraz，更早的词源为原始印欧语词根kew-(e)ro-（北方，北风）…"
+  },
+  {
+   "id": "zj-0136",
+   "packId": "environment-60",
+   "lemma": "Celsius",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 摄氏的 n. 摄氏温度",
+   "phonetic": {
+    "uk": "/ˈselsiəs/",
+    "us": "/ˈselsiəs/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0136.webp",
+   "example": "How to get Celsius from Fahrenheit.",
+   "exampleZh": "怎样从华氏温度获得摄氏温度。",
+   "mnemonic": "场景联想：把「摄氏的 n. 摄氏温度」记成例句里那一幕——怎样从华氏温度获得摄氏温度。"
+  },
+  {
+   "id": "zj-0137",
+   "packId": "environment-60",
+   "lemma": "temperature",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 气温；体温；温度",
+   "phonetic": {
+    "uk": "/ˈtemprətʃə(r)/",
+    "us": "/ˈtemprətʃər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0137.webp",
+   "example": "The temperature reached a record low in London last night.",
+   "exampleZh": "昨晚伦敦的气温降到了有记录以来的最低点。",
+   "mnemonic": "词源记忆：1670年开始出现“冷热程度”的含义，此义来源于拉丁语temperatura，为伽利略所用…"
+  },
+  {
+   "id": "zj-0138",
+   "packId": "environment-60",
+   "lemma": "forecast",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 预测，预报 v. 预测，预言",
+   "phonetic": {
+    "uk": "/ˈfɔːkɑːst/",
+    "us": "/ˈfɔːrkæst/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0138.webp",
+   "example": "Cooler weather is forecast for the weekend.",
+   "exampleZh": "预报本周末天气较凉。",
+   "mnemonic": "词源记忆：作为名词，它在15世纪早期意为“谨慎”“深谋远虑”，可能来自它的动词词性及含义…"
+  },
+  {
+   "id": "zj-0139",
+   "packId": "environment-60",
+   "lemma": "peak",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 山峰；顶点 v. 达到最大值",
+   "phonetic": {
+    "uk": "/piːk/",
+    "us": "/piːk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0139.webp",
+   "example": "He ascended to the peak of sporting achievement.",
+   "exampleZh": "他达到了运动成就的顶峰。",
+   "mnemonic": "词源记忆：作名词时它起源于16世纪20年代，表示“尖顶，突出的山峰”，是pike（尖点）的变体…"
+  },
+  {
+   "id": "zj-0140",
+   "packId": "environment-60",
+   "lemma": "mount",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 渐渐增加；爬上，登上 n. [M~] 山",
+   "phonetic": {
+    "uk": "/maʊnt/",
+    "us": "/maʊnt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0140.webp",
+   "example": "The pressure for change continued to mount.",
+   "exampleZh": "改革的呼声持续高涨。",
+   "mnemonic": "词源记忆：14世纪时，mount写作mounten，最初指“骑上马”，14世纪中期才慢慢引申为“攀登”之义…"
+  },
+  {
+   "id": "zj-0141",
+   "packId": "environment-60",
+   "lemma": "mountain",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 山，山岳，高山",
+   "phonetic": {
+    "uk": "/ˈmaʊntən/",
+    "us": "/ˈmaʊnt(ə)n/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0141.webp",
+   "example": "The mountain tops were wreathed in mist.",
+   "exampleZh": "山顶笼罩在薄雾之中。",
+   "mnemonic": "词源记忆：它来源于拉丁语mons（山）的衍生词montanus（山，有山的），进入通俗拉丁语为montanea（山,山区），后者是montaneus（山,多山）一词的阴性形式的名词化用法，后来进入古法语变成montaigne（近代法语…"
+  },
+  {
+   "id": "zj-0142",
+   "packId": "environment-60",
+   "lemma": "range",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.(在一定幅度内)变动",
+   "phonetic": {
+    "uk": "/reɪndʒ/",
+    "us": "/reɪndʒ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0142.webp",
+   "example": "They talked amiably and easily about a range of topics.",
+   "exampleZh": "他们亲切而又轻松地谈着一系列的话题。",
+   "mnemonic": "词源记忆：作名词时，该词在英语中出现在13世纪，源于古法语range（行列，次序），意思是“一群人”或“一列人”，通常指“猎人”或“士兵”…"
+  },
+  {
+   "id": "zj-0143",
+   "packId": "environment-60",
+   "lemma": "ridge",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 山脊，山脉 v. 使隆起",
+   "phonetic": {
+    "uk": "/rɪdʒ/",
+    "us": "/rɪdʒ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0143.webp",
+   "example": "Larks were rising in spirals from the ridge.",
+   "exampleZh": "云雀在从山脊上盘旋飞升。",
+   "mnemonic": "词源记忆：来 自 古 英 语 hrycg, 人 的 背 部 ， 驮 畜 的 背 部 ， 来 自 Proto-Germanic*hrugjaz, 背 ， 来 自 PIE*skreuk,*sker,弯，转，词源同 ring,curve.后…"
+  },
+  {
+   "id": "zj-0144",
+   "packId": "environment-60",
+   "lemma": "slope",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 倾斜；有坡度 n. 山坡；斜坡",
+   "phonetic": {
+    "uk": "/sləʊp/",
+    "us": "/sloʊp/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0144.webp",
+   "example": "After a mile, the slope steepened.",
+   "exampleZh": "过了一英里后，山坡变陡了。",
+   "mnemonic": "词源记忆：作为动词时，该词最早出现于16世纪90年代，slope的意思是“往斜坡方向去……”，来自其较早的形容词词义“倾斜的”“有斜度的”…"
+  },
+  {
+   "id": "zj-0145",
+   "packId": "environment-60",
+   "lemma": "valley",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 山谷，溪谷",
+   "phonetic": {
+    "uk": "/ˈvæli/",
+    "us": "/ˈvæli/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0145.webp",
+   "example": "A milky mist filled the valley.",
+   "exampleZh": "乳白色的薄雾弥漫了山谷。",
+   "mnemonic": "词源记忆：而另一表达Valley of Death（死亡谷）则源于中古英语中的Helldale…"
+  },
+  {
+   "id": "zj-0146",
+   "packId": "environment-60",
+   "lemma": "hillside",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(小山的)山腰，山坡",
+   "phonetic": {
+    "uk": "/ˈhɪlsaɪd/",
+    "us": "/ˈhɪlsaɪd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0146.webp",
+   "example": "The local rock is quarried from the hillside.",
+   "exampleZh": "当地的石头都是从那片山坡开采的。",
+   "mnemonic": "拆词记忆：hill（小山）+ side（边）"
+  },
+  {
+   "id": "zj-0147",
+   "packId": "environment-60",
+   "lemma": "overlook",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 俯瞰，远眺；未注意到",
+   "phonetic": {
+    "uk": "/ˌəʊvəˈlʊk/",
+    "us": "/ˌoʊvərˈlʊk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0147.webp",
+   "example": "Houses which overlook the lake cost more.",
+   "exampleZh": "俯瞰湖泊的房子要价高些。",
+   "mnemonic": "词根词缀：over-在…上 + look看"
+  },
+  {
+   "id": "zj-0148",
+   "packId": "environment-60",
+   "lemma": "southern",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 南部的；南方的",
+   "phonetic": {
+    "uk": "/ˈsʌðən/",
+    "us": "/ˈsʌðərn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0148.webp",
+   "example": "Located in southern Italy, Etna is the highest active volcano in Europe.",
+   "exampleZh": "埃特纳火山位于意大利南部，是欧洲最高的活火山。",
+   "mnemonic": "词源记忆：south,南方的，-ern,表方位…"
+  },
+  {
+   "id": "zj-0149",
+   "packId": "environment-60",
+   "lemma": "southeast",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 东南方；东南部 adj. 东南方的；东南部的",
+   "phonetic": {
+    "uk": "/ˌsaʊθˈiːst/",
+    "us": "/ˌsaʊθˈiːst/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0149.webp",
+   "example": "I know we have to go southeast, more or less.",
+   "exampleZh": "我知道我们大概得往东南方向走。",
+   "mnemonic": "同根词联想：southeasterly（往东南的；来自东南的）、southerly（来自南方的；向南的）、southeaster（东南的强风；东南风）"
+  },
+  {
+   "id": "zj-0150",
+   "packId": "environment-60",
+   "lemma": "southwest",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 西南方；西南部 adj. 西南方的；西南部的",
+   "phonetic": {
+    "uk": "/ˌsaʊθˈwest/",
+    "us": "/ˌsaʊθˈwest/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0150.webp",
+   "example": "It's some 65 miles southwest of Houston.",
+   "exampleZh": "它位于休斯敦西南方约六十五英里。",
+   "mnemonic": "同根词联想：southerly（来自南方的；向南的）、southwesterly（来自西南的；往西南的）、southwestward（向西南的；来自西南方的；在西南方的）"
+  },
+  {
+   "id": "zj-0151",
+   "packId": "environment-60",
+   "lemma": "northeast",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 东北方；东北部 adj. 东北方的；东北部的",
+   "phonetic": {
+    "uk": "/ˌnɔːθˈiːst/",
+    "us": "/ˌnɔːrθˈiːst/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0151.webp",
+   "example": "The northeast has been particularly hard hit..",
+   "exampleZh": "东北部受影响尤其严重。",
+   "mnemonic": "同根词联想：northeasterly（向东北的；来自东北的）、northeastward（向东北的）、northerly（北方的，向北的；来自北方的）"
+  },
+  {
+   "id": "zj-0152",
+   "packId": "environment-60",
+   "lemma": "northwest",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 西北方；西北部 adj. 西北方的；西北部的",
+   "phonetic": {
+    "uk": "/ˌnɔːθˈwest/",
+    "us": "/ˌnɔːrθˈwest/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0152.webp",
+   "example": "Shaoyang is in the northwest of Hunan province.",
+   "exampleZh": "邵阳在湖南省的西北部。",
+   "mnemonic": "同根词联想：northerly（北方的，向北的；来自北方的）、northwesterly（向西北的；来自西北的）、northwestward（向西北的）"
+  },
+  {
+   "id": "zj-0153",
+   "packId": "environment-60",
+   "lemma": "eastern",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 东部的；东方的",
+   "phonetic": {
+    "uk": "/ˈiːstən/",
+    "us": "/ˈiːstərn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0153.webp",
+   "example": "He points to the brightest stars and describes how to use them to navigate to the Bilma oasis in the eastern desert.",
+   "exampleZh": "他指着那些最明亮的星星，讲述怎么利用它们找到位于沙漠东部的比尔马绿洲。",
+   "mnemonic": "同根词联想：east（东方的；向东的；从东方来的）、eastward（向东方的；朝东的）、easterly（在东方的；向东的）"
+  },
+  {
+   "id": "zj-0154",
+   "packId": "environment-60",
+   "lemma": "oriental",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 东方的(尤指中国和日本的)",
+   "phonetic": {
+    "uk": "/ˌɔːriˈent(ə)l/",
+    "us": "/ˌɔːriˈentl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0154.webp",
+   "example": "The floor was overlaid with rugs of oriental design.",
+   "exampleZh": "地板上覆盖着东方图案的地毯。",
+   "mnemonic": "同根词联想：oriented（导向的；定向的；以…为方向的）、orient（东方的）、orientation（方向；定向；适应；情况介绍；向东方）"
+  },
+  {
+   "id": "zj-0155",
+   "packId": "environment-60",
+   "lemma": "inevitable",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 不可避免的，必然的",
+   "phonetic": {
+    "uk": "/ɪnˈevɪtəb(ə)l/",
+    "us": "/ɪnˈevɪtəb(ə)l/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0155.webp",
+   "example": "Dementia is not an inevitable part of the normal aging process.",
+   "exampleZh": "痴呆症并不是正常衰老过程中不可避免的一部分。",
+   "mnemonic": "词根词缀：in-,不，非，e-,向外，-vit,分开，离开，词源同divide,widow.即不可离开的，引申词义无可避免的。"
+  },
+  {
+   "id": "zj-0156",
+   "packId": "environment-60",
+   "lemma": "irreversible",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 不可逆转的；不可挽回的",
+   "phonetic": {
+    "uk": "/ˌɪrɪˈvɜːsəb(ə)l/",
+    "us": "/ˌɪrɪˈvɜːrsəbl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0156.webp",
+   "example": "She could suffer irreversible brain damage if she is not treated within seven days.",
+   "exampleZh": "如果在7天内得不到治疗，她的大脑有可能会受到不可恢复的损害。",
+   "mnemonic": "词根词缀：ir-不,无 + re-回,向后 + -vers-转 + -ible形容词词尾,被动意义 → 转不回去的"
+  },
+  {
+   "id": "zj-0157",
+   "packId": "environment-60",
+   "lemma": "irregularly",
+   "variants": [],
+   "pos": "adv.",
+   "meaningZh": "adv. 不规则地；不合常规地",
+   "phonetic": {
+    "uk": "/ɪˈreɡjələli/",
+    "us": "/ɪˈreɡjələrli/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0157.webp",
+   "example": "It has been held irregularly since 1995.",
+   "exampleZh": "1995年以来，多次不定期地举行。",
+   "mnemonic": "同根词联想：irregular（不规则的；无规律的；非正规的；不合法的）、irregularity（不规则；无规律；不整齐）"
+  },
+  {
+   "id": "zj-0158",
+   "packId": "environment-60",
+   "lemma": "inappropriate",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 不合适的",
+   "phonetic": {
+    "uk": "/ˌɪnəˈprəʊpriət/",
+    "us": "/ˌɪnəˈproʊpriət/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0158.webp",
+   "example": "It would be inappropriate for me to comment.",
+   "exampleZh": "由我评论并不恰当。",
+   "mnemonic": "词根词缀：in-不,无 + ap-加强意义 + -propri-适当的,本身所有的 + -ate形容词词尾"
+  },
+  {
+   "id": "zj-0159",
+   "packId": "environment-60",
+   "lemma": "abnormal",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 不正常的，反常的；变态的",
+   "phonetic": {
+    "uk": "/æbˈnɔːm(ə)l/",
+    "us": "/æbˈnɔːrml/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0159.webp",
+   "example": "They thought his behaviour was abnormal.",
+   "exampleZh": "他们认为他行为反常。",
+   "mnemonic": "词根词缀：ab-分离,脱离 + -norm-正规,常规 + -al形容词词尾 → 离开常规的"
+  },
+  {
+   "id": "zj-0160",
+   "packId": "environment-60",
+   "lemma": "sediment",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 沉淀物；沉积物",
+   "phonetic": {
+    "uk": "/ˈsedɪmənt/",
+    "us": "/ˈsedəmənt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0160.webp",
+   "example": "They found a unique layer of sediment worldwide.",
+   "exampleZh": "他们在世界各地发现了一层独特的沉积物。",
+   "mnemonic": "词根词缀：来自拉丁语 sedere,坐下，词源同 sit,seat.-ment,名词后缀。引申比喻义沉积物，沉淀物。"
+  },
+  {
+   "id": "zj-0161",
+   "packId": "environment-60",
+   "lemma": "silt",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 淤泥，泥沙 v.(使)淤塞",
+   "phonetic": {
+    "uk": "/sɪlt/",
+    "us": "/sɪlt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0161.webp",
+   "example": "The lake was almost solid with silt and vegetation.",
+   "exampleZh": "这个湖几乎填满了泥沙和植被。",
+   "mnemonic": "词根词缀：来自古英语 sealt,盐，词源同 salt.原指海水沉积物，后引申词义淤泥，淤沙，淤积，淤塞等。"
+  },
+  {
+   "id": "zj-0162",
+   "packId": "environment-60",
+   "lemma": "muddy",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 泥泞的；浑浊的",
+   "phonetic": {
+    "uk": "/ˈmʌdi/",
+    "us": "/ˈmʌdi/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0162.webp",
+   "example": "The muddy water slowly cleared.",
+   "exampleZh": "浑浊的水慢慢变得清澈起来。",
+   "mnemonic": "同根词联想：muddled（糊涂的；混乱的；头脑昏昏然的）、muddleheaded（头脑糊涂的；混乱的）、mud（泥；诽谤的话；无价值的东西）"
+  },
+  {
+   "id": "zj-0163",
+   "packId": "environment-60",
+   "lemma": "clay",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 黏土，陶土",
+   "phonetic": {
+    "uk": "/kleɪ/",
+    "us": "/kleɪ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0163.webp",
+   "example": "There she began to model in clay.",
+   "exampleZh": "她开始在那儿用黏土做模型。",
+   "mnemonic": "词源记忆：这个单词表示“黏土”“陶土”，来自古英语clæg（黏土），往前还可追溯到原始日耳曼语klaijaz（黏土，陶土）…"
+  },
+  {
+   "id": "zj-0164",
+   "packId": "environment-60",
+   "lemma": "dirt",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 污垢，灰尘；［尤美］泥土",
+   "phonetic": {
+    "uk": "/dɜːt/",
+    "us": "/dɜːrt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0164.webp",
+   "example": "I started to scrub off the dirt.",
+   "exampleZh": "我开始擦除灰尘。",
+   "mnemonic": "词源记忆：它来源于原始日耳曼语dritan，后来进入古挪威语中写作drit，最后进入英语…"
+  },
+  {
+   "id": "zj-0165",
+   "packId": "environment-60",
+   "lemma": "rural",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 农村的，乡村的；田园的",
+   "phonetic": {
+    "uk": "/ˈrʊərəl/",
+    "us": "/ˈrʊrəl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0165.webp",
+   "example": "There are tax breaks for businesses that locate in rural areas.",
+   "exampleZh": "在农村地区创办企业享有税收减免。",
+   "mnemonic": "词根词缀：来自拉丁语 ruralis,乡村的，来自 rus,开阔地，乡村，来自 PIE*reue,展开，词源同 room,rustic."
+  },
+  {
+   "id": "zj-0166",
+   "packId": "environment-60",
+   "lemma": "suburb",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 郊区，郊外，近郊",
+   "phonetic": {
+    "uk": "/ˈsʌbɜːb/",
+    "us": "/ˈsʌbɜːrb/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0166.webp",
+   "example": "They live in a wealthy suburb of Chicago.",
+   "exampleZh": "他们住在芝加哥郊区的一处富人区。",
+   "mnemonic": "拆词记忆：sub（在下）+ urb（城市）"
+  },
+  {
+   "id": "zj-0167",
+   "packId": "environment-60",
+   "lemma": "outskirts",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 郊区，市郊",
+   "phonetic": {
+    "uk": "/ˈaʊtskɜːts/",
+    "us": "/ˈaʊtskɜːrts/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0167.webp",
+   "example": "He did not take the direct route to his home, but made a detour around the outskirts of the city.",
+   "exampleZh": "他没有直接回家，而是在市郊绕了一段路。",
+   "mnemonic": "词根词缀：out-外 + skirt裙子 + -s"
+  },
+  {
+   "id": "zj-0168",
+   "packId": "environment-60",
+   "lemma": "remote",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 遥远的；偏僻的；疏远的",
+   "phonetic": {
+    "uk": "/rɪˈməʊt/",
+    "us": "/rɪˈmoʊt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0168.webp",
+   "example": "Though the town was quiet and remote, they felt very happy.",
+   "exampleZh": "虽然小城幽静而偏僻，但他们感觉很幸福。",
+   "mnemonic": "拆词记忆：re-（再/回）+ mot（移动）"
+  },
+  {
+   "id": "zj-0169",
+   "packId": "environment-60",
+   "lemma": "desolate",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 荒凉的",
+   "phonetic": {
+    "uk": "/ˈdesələt/",
+    "us": "/ˈdesələt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0169.webp",
+   "example": "Dust accumulated on the insulated simulator in the desolate lab.",
+   "exampleZh": "在荒凉的实验室中，灰尘聚集在绝缘模拟器上。",
+   "mnemonic": "词根词缀：de-离开 + -sol-单独 + -ate形容词词尾"
+  },
+  {
+   "id": "zj-0170",
+   "packId": "environment-60",
+   "lemma": "distant",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 疏远的；遥远的",
+   "phonetic": {
+    "uk": "/ˈdɪstənt/",
+    "us": "/ˈdɪstənt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0170.webp",
+   "example": "Astronomers have discovered a distant galaxy.",
+   "exampleZh": "天文学家们发现了一个遥远的星系。",
+   "mnemonic": "词源记忆：这个单词出现在14世纪后期，原意为“站在或离开一个特定地点的”，源自古法语distant，在此之前为拉丁语distantem，这一拉丁语不仅是distans的主格形式，还是distare（分开）的现在分词形式，distare…"
+  },
+  {
+   "id": "zj-0171",
+   "packId": "environment-60",
+   "lemma": "adjacent",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 邻近的，毗连的",
+   "phonetic": {
+    "uk": "/əˈdʒeɪs(ə)nt/",
+    "us": "/əˈdʒeɪsnt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0171.webp",
+   "example": "The schools were adjacent but there were separate doors.",
+   "exampleZh": "这些学校相邻，但是有各自的门。",
+   "mnemonic": "词根词缀：ad-来,临近 + -jac-投,射 + -ent形容词词尾"
+  },
+  {
+   "id": "zj-0172",
+   "packId": "environment-60",
+   "lemma": "toxic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 有毒的",
+   "phonetic": {
+    "uk": "/ˈtɒksɪk/",
+    "us": "/ˈtɑːksɪk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0172.webp",
+   "example": "Too much toxic waste is being dumped at sea.",
+   "exampleZh": "太多的有毒废料在向大海里倾倒。",
+   "mnemonic": "词源记忆：tox-,毒，有毒的，-ic,形容词后缀…"
+  },
+  {
+   "id": "zj-0173",
+   "packId": "environment-60",
+   "lemma": "pollution",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 污染",
+   "phonetic": {
+    "uk": "/pəˈluːʃ(ə)n/",
+    "us": "/pəˈluːʃ(ə)n/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0173.webp",
+   "example": "We are taking steps to prevent pollution.",
+   "exampleZh": "我们正在采取措施防止污染。",
+   "mnemonic": "词根词缀：-pollut-弄脏 + -ion名词词尾"
+  },
+  {
+   "id": "zj-0174",
+   "packId": "environment-60",
+   "lemma": "pollutant",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 污染物质",
+   "phonetic": {
+    "uk": "/pəˈluːtənt/",
+    "us": "/pəˈluːtənt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0174.webp",
+   "example": "Nitrogen dioxide is a pollutant emitted by automobiles.",
+   "exampleZh": "二氧化氮是汽车排放的一种污染物。",
+   "mnemonic": "词根词缀：-pollut-弄脏 + -ant名词词尾"
+  },
+  {
+   "id": "zj-0175",
+   "packId": "environment-60",
+   "lemma": "contaminate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 弄脏，污染",
+   "phonetic": {
+    "uk": "/kənˈtæmɪneɪt/",
+    "us": "/kənˈtæmɪneɪt; kənˈtæməˌneɪt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0175.webp",
+   "example": "Radioactivity cannot contaminate the food that is packaged.",
+   "exampleZh": "包装好的食品不会受到放射性污染。",
+   "mnemonic": "词根词缀：con-共同 + tamin(-tang-)接触 + -ate动词词尾"
+  },
+  {
+   "id": "zj-0176",
+   "packId": "environment-60",
+   "lemma": "geology",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 地质学；地质状况",
+   "phonetic": {
+    "uk": "/dʒiˈɒlədʒi/",
+    "us": "/dʒiˈɑːlədʒi/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0176.webp",
+   "example": "He was visiting professor of geology at the University of Georgia.",
+   "exampleZh": "他曾是佐治亚大学的地质学客座教授。",
+   "mnemonic": "词根词缀：-geo-地球,大地 + -logy…学"
+  },
+  {
+   "id": "zj-0177",
+   "packId": "environment-60",
+   "lemma": "border",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 边界；边界地区；镶边 v. 和……毗邻；形成……的边界",
+   "phonetic": {
+    "uk": "/ˈbɔːdə(r)/",
+    "us": "/ˈbɔːrdər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0177.webp",
+   "example": "Guards have been posted along the border.",
+   "exampleZh": "边界上已部署了边防岗哨。",
+   "mnemonic": "词源记忆：古人用它指称“边缘”，到了14世纪末它有了地理概念“国界”及“边界”，并引申出了“边界地区”的含义…"
+  },
+  {
+   "id": "zj-0178",
+   "packId": "environment-60",
+   "lemma": "margin",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 边缘；页边空白；余地",
+   "phonetic": {
+    "uk": "/ˈmɑːdʒɪn/",
+    "us": "/ˈmɑːrdʒɪn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0178.webp",
+   "example": "I put a mark in the margin to remind me to check the figure.",
+   "exampleZh": "我在页边做了个记号来提醒我核对一下这个数字。",
+   "mnemonic": "词源记忆：作名词时，这个单词出现在14世纪中期，意思是“海洋或者湖泊的边缘地带”，源自古法语margin并直接源于拉丁语marginem（边缘，边界），源自原始印欧语词根merg-（界限，边界）…"
+  },
+  {
+   "id": "zj-0179",
+   "packId": "environment-60",
+   "lemma": "fringe",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 边缘；刘海儿 adj. 次要的；非主流的",
+   "phonetic": {
+    "uk": "/frɪndʒ/",
+    "us": "/frɪndʒ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0179.webp",
+   "example": "My fringe was cut short, but the rest of my hair was long.",
+   "exampleZh": "我的刘海剪得短,但其余的头发长。",
+   "mnemonic": "词源记忆：作名词时，这个单词源于14世纪早期，意思是“装饰性的花边”或“做边饰的材料”…"
+  },
+  {
+   "id": "zj-0180",
+   "packId": "environment-60",
+   "lemma": "plate",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.(地质学中的大陆)板块；盘",
+   "phonetic": {
+    "uk": "/pleɪt/",
+    "us": "/pleɪt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0180.webp",
+   "example": "She heaped my plate with food.",
+   "exampleZh": "她往我的盘子里夹了很多食物。",
+   "mnemonic": "词源记忆：后经中世纪拉丁语plata（金属板，金属片）进入古法语形成plate（薄金属片），最后进入英语…"
+  },
+  {
+   "id": "zj-0181",
+   "packId": "environment-60",
+   "lemma": "debris",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 碎片，残骸",
+   "phonetic": {
+    "uk": "/ˈdebriː/",
+    "us": "/dəˈbriː/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0181.webp",
+   "example": "Survivors clung to pieces of floating debris.",
+   "exampleZh": "生还者紧紧抱住一块块漂浮在水面上的残骸。",
+   "mnemonic": "词根词缀：de-加强意义 + -bris-来自拉丁语名词brisa,brisae,f(葡萄挤压后的残留物)"
+  },
+  {
+   "id": "zj-0182",
+   "packId": "environment-60",
+   "lemma": "crack",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 破裂；发出爆裂声 n. 裂缝；缝隙",
+   "phonetic": {
+    "uk": "/kræk/",
+    "us": "/kræk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0182.webp",
+   "example": "The ice started to crack.",
+   "exampleZh": "冰开始裂了。",
+   "mnemonic": "词源记忆：作为动词时，该词在古英语中写作cracian（发出尖锐的声音，发出响亮而突然的声音），由原始日耳曼语krakojan演化而来，可能最初是个拟声词…"
+  },
+  {
+   "id": "zj-0183",
+   "packId": "environment-60",
+   "lemma": "gap",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 缺口，裂缝；差距；空白",
+   "phonetic": {
+    "uk": "/ɡæp/",
+    "us": "/ɡæp/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0183.webp",
+   "example": "The product has filled a gap in the market.",
+   "exampleZh": "这个产品填补了市场的空白。",
+   "mnemonic": "词源记忆：该词和原始日耳曼语动词gapa（把嘴张大）有关，后者演化自原始印欧语词根ghieh-（打哈欠，张开）…"
+  },
+  {
+   "id": "zj-0184",
+   "packId": "environment-60",
+   "lemma": "splendid",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 极好的；壮观的",
+   "phonetic": {
+    "uk": "/ˈsplendɪd/",
+    "us": "/ˈsplendɪd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0184.webp",
+   "example": "He gave them a splendid lunch of smoked salmon.",
+   "exampleZh": "他款待了他们一顿极好的熏三文鱼午餐。",
+   "mnemonic": "词源记忆：单词splendid最早源于原始印欧语splnd-（明显），传入拉丁语后演化成了splendidus，表示“闪亮的”“灿烂的”或“华丽的”，进入英语后，15世纪早期写作splendidious，到了17世纪20年代，该词演变…"
+  },
+  {
+   "id": "zj-0185",
+   "packId": "environment-60",
+   "lemma": "grand",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 宏大的；豪华的，宏伟的；极好的",
+   "phonetic": {
+    "uk": "/ɡrænd/",
+    "us": "/ɡrænd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0185.webp",
+   "example": "The service was grand without being pompous.",
+   "exampleZh": "该仪式盛大而不铺张。",
+   "mnemonic": "词源记忆：作为形容词时，它在14世纪晚期写作grant（宏大的），由盎格鲁法语graunt演化而来，直接来自古法语grant或grand（大的，高的，成长的，有力量的，重要的，严重的，广泛的），再往前追溯则是拉丁语grandis（巨大…"
+  },
+  {
+   "id": "zj-0186",
+   "packId": "environment-60",
+   "lemma": "magnificent",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 壮丽的，宏伟的；令人印象深刻的",
+   "phonetic": {
+    "uk": "/mæɡˈnɪfɪs(ə)nt/",
+    "us": "/mæɡˈnɪfɪs(ə)nt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0186.webp",
+   "example": "The Taj Mahal is a magnificent building.",
+   "exampleZh": "泰姬陵是一座宏伟的建筑。",
+   "mnemonic": "词源记忆：这个单词表示“壮丽的”“华丽的”“宏伟的”，来源于古法语magnificent，后者是由拉丁语magnificentior逆构而来…"
+  },
+  {
+   "id": "zj-0187",
+   "packId": "environment-60",
+   "lemma": "super",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 超级的，极好的",
+   "phonetic": {
+    "uk": "/ˈsuːpə(r)/",
+    "us": "/ˈsuːpər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0187.webp",
+   "example": "Say hello to China's super athletes.",
+   "exampleZh": "向中国的超级运动员问好。",
+   "mnemonic": "词源记忆：它首次出现于1837年，来源于superfine（最高等级的商品）的前缀，可追溯到拉丁语中的super（高于，超过）…"
+  },
+  {
+   "id": "zj-0188",
+   "packId": "environment-60",
+   "lemma": "interesting",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 有趣的；引人入胜的",
+   "phonetic": {
+    "uk": "/ˈɪntrəstɪŋ/",
+    "us": "/ˈɪntrəstɪŋ; ˈɪntrestɪŋ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0188.webp",
+   "example": "She browsed the shelves for something interesting to read.",
+   "exampleZh": "她浏览着书架，想找本有趣的书看。",
+   "mnemonic": "词根词缀：inter-相互 + -est-(esse是,存在) + -ing"
+  },
+  {
+   "id": "zj-0189",
+   "packId": "environment-60",
+   "lemma": "dramatic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 戏剧的；引人注目的",
+   "phonetic": {
+    "uk": "/drəˈmætɪk/",
+    "us": "/drəˈmætɪk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0189.webp",
+   "example": "It's just as dramatic as a film, only it's real.",
+   "exampleZh": "这真和电影一样富有戏剧性，只不过它是现实。",
+   "mnemonic": "词源记忆：这个单词出现在16世纪80年代，源自后期拉丁语dramaticus，更早可追溯至希腊语dramatikos（同戏剧相关的），以及更早些时候的单词drama…"
+  },
+  {
+   "id": "zj-0190",
+   "packId": "environment-60",
+   "lemma": "wilderness",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 荒野",
+   "phonetic": {
+    "uk": "/ˈwɪldənəs/",
+    "us": "/ˈwɪldərnəs/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0190.webp",
+   "example": "Forests around the world have been set aside as parks or wilderness areas.",
+   "exampleZh": "世界各地的森林都被辟为公园或荒野保护区。",
+   "mnemonic": "词源记忆：来自 wild,荒野的，狂野的…"
+  },
+  {
+   "id": "zj-0191",
+   "packId": "environment-60",
+   "lemma": "desert",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 沙漠 v. 离弃，遗弃；擅离",
+   "phonetic": {
+    "uk": "/ˈdezət/",
+    "us": "/ˈdezərt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0191.webp",
+   "example": "She had missed the glorious blooms of the desert spring.",
+   "exampleZh": "她错过了沙漠春天的繁花美景。",
+   "mnemonic": "词源记忆：在13世纪初期，desert在英语里表示“荒原”“荒地”，到了中古英语时期词义引申为“沙漠”，并逐渐成为其重要词义…"
+  },
+  {
+   "id": "zj-0192",
+   "packId": "environment-60",
+   "lemma": "deforest",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 毁掉……森林",
+   "phonetic": {
+    "uk": "/ˌdiːˈfɒrɪst/",
+    "us": "/ˌdiːˈfɔːrɪst/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0192.webp",
+   "example": "The fires are likely to permanently deforest the land.",
+   "exampleZh": "大火很可能永远地毁掉这片土地上的森林。",
+   "mnemonic": "词源记忆：即毁林，de-, 夺去，损毁…"
+  },
+  {
+   "id": "zj-0193",
+   "packId": "environment-60",
+   "lemma": "barren",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 贫瘠的，荒芜的；不结果实的",
+   "phonetic": {
+    "uk": "/ˈbærən/",
+    "us": "/ˈbærən/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0193.webp",
+   "example": "He wants to use the water to irrigate barren desert land.",
+   "exampleZh": "他想用该水来灌溉贫瘠的沙漠土地。",
+   "mnemonic": "词源记忆：词源不详，可能同bare, 裸露的，荒凉的…"
+  },
+  {
+   "id": "zj-0194",
+   "packId": "environment-60",
+   "lemma": "fertile",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 肥沃的，富饶的",
+   "phonetic": {
+    "uk": "/ˈfɜːtaɪl/",
+    "us": "/ˈfɜːrtl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0194.webp",
+   "example": "We have the most fertile soil in the Midwest.",
+   "exampleZh": "我们在中西部有最肥沃的土壤。",
+   "mnemonic": "词根词缀：来自词根fer,带来，携带，词源同bring, infer. 引申词义肥沃的，多产的。"
+  },
+  {
+   "id": "zj-0195",
+   "packId": "environment-60",
+   "lemma": "fertilise",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 施肥于(= fertilize)",
+   "phonetic": {
+    "uk": "/ˈfɜːtəlaɪz/",
+    "us": "/ˈfɜːrtəlaɪz/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0195.webp",
+   "example": "The discovery suggests that increased CO2 in the atmosphere could fertilise extra growth in the mature forests.",
+   "exampleZh": "研究表明大气中增加的二氧化碳可促进成熟森林的生长。",
+   "mnemonic": "同根词联想：fertile（富饶的，肥沃的；能生育的）、fertilizable（可受精的；可施肥的）、fertility（多产；肥沃；[农经] 生产力；丰饶）"
+  },
+  {
+   "id": "zj-0196",
+   "packId": "environment-60",
+   "lemma": "solar",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 太阳的，日光的",
+   "phonetic": {
+    "uk": "/ˈsəʊlə(r)/",
+    "us": "/ˈsoʊlər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0196.webp",
+   "example": "The solar system is a small part of the universe.",
+   "exampleZh": "太阳系是宇宙的一小部分。",
+   "mnemonic": "词源记忆：这是一个形容词，源于15世纪中期，当时的意思是“与太阳有关的”，该词在古英语中写作sunlic（太阳的），可追溯至拉丁语solaris（太阳的），往前还可至sol（太阳），最终可追溯至原始印欧语词根sawel-（太阳）…"
+  },
+  {
+   "id": "zj-0197",
+   "packId": "environment-60",
+   "lemma": "lunar",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 月亮的，月球的",
+   "phonetic": {
+    "uk": "/ˈluːnə(r)/",
+    "us": "/ˈluːnər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0197.webp",
+   "example": "Bring lunar materials back to Earth.",
+   "exampleZh": "把月球上的物质带回地球。",
+   "mnemonic": "词源记忆：单词lunar最早源自拉丁语luna（月亮）和lunaris（月亮的），进入古法语演变成lunaire，最后进入英语…"
+  },
+  {
+   "id": "zj-0198",
+   "packId": "environment-60",
+   "lemma": "calendar",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 日历；历法",
+   "phonetic": {
+    "uk": "/ˈkælɪndə(r)/",
+    "us": "/ˈkælɪndər; ˈkæləndər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0198.webp",
+   "example": "I use the old calendar I saved to do crafts with my kids.",
+   "exampleZh": "我用自己保留下的旧日历和孩子一起做手工。",
+   "mnemonic": "词源记忆：除了表示“日历”，该词还引申出“日程表”“（一年之中的）重大事件（或重要日期）一览表”的含义…"
+  },
+  {
+   "id": "zj-0199",
+   "packId": "environment-60",
+   "lemma": "sunrise",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 日出",
+   "phonetic": {
+    "uk": "/ˈsʌnraɪz/",
+    "us": "/ˈsʌnraɪz/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0199.webp",
+   "example": "The rain began before sunrise.",
+   "exampleZh": "雨是在日出前开始下的。",
+   "mnemonic": "拆词记忆：sun（太阳）+ rise（升起）"
+  },
+  {
+   "id": "zj-0200",
+   "packId": "environment-60",
+   "lemma": "sunset",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 日落",
+   "phonetic": {
+    "uk": "/ˈsʌnset/",
+    "us": "/ˈsʌnset/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0200.webp",
+   "example": "The fast is broken at sunset, traditionally with dates and water.",
+   "exampleZh": "日落时开斋，按传统会吃海枣、喝水。",
+   "mnemonic": "拆词记忆：sun（太阳）+ set（落下）"
+  },
+  {
+   "id": "zj-0201",
+   "packId": "environment-60",
+   "lemma": "eclipse",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 日食；月食",
+   "phonetic": {
+    "uk": "/ɪˈklɪps/",
+    "us": "/ɪˈklɪps/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0201.webp",
+   "example": "The total lunar eclipse coincided with the date of the December Solstice.",
+   "exampleZh": "这次月全食恰好发生在冬至日。",
+   "mnemonic": "词源记忆：这个词最早的词源或可追溯至原始印欧语词根leikw-（离开），此外，它在中古英语中也被用作不及物动词，意为“在日月食中受苦”，但如今这个用法已经过时…"
+  },
+  {
+   "id": "zj-0202",
+   "packId": "environment-60",
+   "lemma": "dusk",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 黄昏，傍晚",
+   "phonetic": {
+    "uk": "/dʌsk/",
+    "us": "/dʌsk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0202.webp",
+   "example": "The street lights go on at dusk.",
+   "exampleZh": "街灯在黄昏时分亮起来。",
+   "mnemonic": "词源记忆：这个单词是个名词，出现在17世纪20年代，指的是介于白天和黑夜之间的一种状态，即“黄昏”，源自其早期的形容词词性，还可追溯到中古英语dosc（昏暗的，幽暗的，朦胧的），也有人认为该词可能源自古英语dox（黑头发的，光线不足的…"
+  },
+  {
+   "id": "zj-0203",
+   "packId": "environment-60",
+   "lemma": "heaven",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 天堂；极乐(之地)；[the ~s] 天空",
+   "phonetic": {
+    "uk": "/ˈhev(ə)n/",
+    "us": "/ˈhev(ə)n/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0203.webp",
+   "example": "It will be a heaven-sent opportunity to prove himself.",
+   "exampleZh": "那将是他证明自己的一个天赐良机。",
+   "mnemonic": "词源记忆：这个单词的字面意思是“遮盖物”，可能最早来自原始印欧语词根kem-（覆盖）…"
+  },
+  {
+   "id": "zj-0204",
+   "packId": "environment-60",
+   "lemma": "paradise",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 天堂；乐园，福地",
+   "phonetic": {
+    "uk": "/ˈpærədaɪs/",
+    "us": "/ˈpærədaɪs/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0204.webp",
+   "example": "The ancient Egyptians saw paradise as an idealized version of their own lives.",
+   "exampleZh": "古埃及人把天堂视为他们现实生活的理想形式。",
+   "mnemonic": "词源记忆：来自拉丁语paradisus,来自希腊语paradeisos,伊甸园，天堂，花园，来自para-,在旁，在周围，-deisos,建造，修建，来自PIE*dheigh,建造，词源同dough,figure.即修建的花园，最早用…"
+  },
+  {
+   "id": "zj-0205",
+   "packId": "environment-60",
+   "lemma": "sunshine",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 阳光，日光",
+   "phonetic": {
+    "uk": "/ˈsʌnʃaɪn/",
+    "us": "/ˈsʌnʃaɪn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0205.webp",
+   "example": "The bay glittered in the sunshine.",
+   "exampleZh": "海湾在阳光下闪闪发光。",
+   "mnemonic": "词源记忆：除了表示“阳光”，sunshine在1942年引申出了“照亮他人生命的快乐的人”的含义…"
+  },
+  {
+   "id": "zj-0206",
+   "packId": "environment-60",
+   "lemma": "shade",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 阴影部分；背阴处 v. 给……遮挡(光线)",
+   "phonetic": {
+    "uk": "/ʃeɪd/",
+    "us": "/ʃeɪd/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0206.webp",
+   "example": "We sat in the leafy shade of an oak tree.",
+   "exampleZh": "我们坐在一棵枝繁叶茂的橡树树荫下。",
+   "mnemonic": "词源记忆：这个单词的动词词性源于15世纪，是由其名词词性衍生而来的，意思是“遮挡或隔绝光或热”…"
+  },
+  {
+   "id": "zj-0207",
+   "packId": "environment-60",
+   "lemma": "shadow",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 影子，阴影",
+   "phonetic": {
+    "uk": "/ˈʃædəʊ/",
+    "us": "/ˈʃædoʊ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0207.webp",
+   "example": "An oak tree cast its shadow over a tiny round pool.",
+   "exampleZh": "一棵橡树在一个小圆池塘上投下了它的影子。",
+   "mnemonic": "词源记忆：这个单词的动词词性则源于中古英语单词schadowen，还可追溯到后期古英语sceadwian，意思是“庇护”…"
+  },
+  {
+   "id": "zj-0208",
+   "packId": "environment-60",
+   "lemma": "vapour",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 蒸气；水汽",
+   "phonetic": {
+    "uk": "/ˈveɪpə(r)/",
+    "us": "/ˈveɪpər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0208.webp",
+   "example": "Water vapour condenses to form clouds.",
+   "exampleZh": "水蒸汽冷凝形成云。",
+   "mnemonic": "词源记忆：它源于拉丁语vaporem，其含义是“汽”“蒸汽”“热”，经由古法语的vapor（水分，蒸汽）进入盎格鲁法语写作vapour，最后进入英语…"
+  },
+  {
+   "id": "zj-0209",
+   "packId": "environment-60",
+   "lemma": "evaporate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.(使)蒸发；消失",
+   "phonetic": {
+    "uk": "/ɪˈvæpəreɪt/",
+    "us": "/ɪˈvæpəreɪt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0209.webp",
+   "example": "Crustal movements closed the straits, and the landlocked Mediterranean began to evaporate.",
+   "exampleZh": "地壳运动封闭了海峡，内陆的地中海开始了蒸发。",
+   "mnemonic": "词源记忆：这个单词最早起源于后期拉丁语词汇evaporatum，后者是evaporare（以蒸汽的形式散发）的过去分词…"
+  },
+  {
+   "id": "zj-0210",
+   "packId": "environment-60",
+   "lemma": "circulate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.(使)循环，(使)流通；(信息等)传播",
+   "phonetic": {
+    "uk": "/ˈsɜːkjəleɪt/",
+    "us": "/ˈsɜːrkjəleɪt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0210.webp",
+   "example": "Leave a gap at the top and bottom so air can circulate.",
+   "exampleZh": "在顶部和底部各留一点空隙，这样空气就可以流通了。",
+   "mnemonic": "同根词联想：circular（循环的；圆形的；间接的）、circulating（循环的；流通的）、circulatory（循环的）"
+  },
+  {
+   "id": "zj-0211",
+   "packId": "environment-60",
+   "lemma": "precipitate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.(水汽等)凝结；沉淀",
+   "phonetic": {
+    "uk": "/prɪˈsɪpɪteɪt/",
+    "us": "/prɪˈsɪpɪteɪt; prɪˈsɪpɪtət/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0211.webp",
+   "example": "A decrease in face-to-face social contact can precipitate depression.",
+   "exampleZh": "面对面社交接触的减少会导致抑郁。",
+   "mnemonic": "词根词缀：pre-,在前，-cip,头，词源同cap,captain,-ate,形容词后缀。即使头在前的，一头栽下的，引申 词义鲁莽的，仓促的。"
+  },
+  {
+   "id": "zj-0212",
+   "packId": "environment-60",
+   "lemma": "reservoir",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 水库，蓄水池",
+   "phonetic": {
+    "uk": "/ˈrezəvwɑː(r)/",
+    "us": "/ˈrezərvwɑːr/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0212.webp",
+   "example": "Torrents of water gushed into the reservoir.",
+   "exampleZh": "急流涌进了水库。",
+   "mnemonic": "拆词记忆：re-（再/回）+ serv（服务/保存）"
+  },
+  {
+   "id": "zj-0213",
+   "packId": "environment-60",
+   "lemma": "waterfall",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 瀑布",
+   "phonetic": {
+    "uk": "/ˈwɔːtəfɔːl/",
+    "us": "/ˈwɔːtərfɔːl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0213.webp",
+   "example": "A cloud of fine spray came up from the waterfall.",
+   "exampleZh": "飞瀑溅起一片水雾。",
+   "mnemonic": "拆词记忆：water（水）+ fall（落下）"
+  },
+  {
+   "id": "zj-0214",
+   "packId": "environment-60",
+   "lemma": "fountain",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 喷泉；源泉",
+   "phonetic": {
+    "uk": "/ˈfaʊntən; ˈfaʊntɪn/",
+    "us": "/ˈfaʊnt(ə)n/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0214.webp",
+   "example": "The main square has a fountain that spouts water 40 feet into the air.",
+   "exampleZh": "主广场有个喷泉，喷水高达40英尺。",
+   "mnemonic": "词源记忆：这个单词源自原始印欧语词根dhen-（流淌，流动），随后演变成了fons（fontis的所有格形式），进入拉丁语后变成了fontanus，之后在中世纪拉丁语中写作fontana（喷泉），到了古法语中则为fontaine（天然…"
+  },
+  {
+   "id": "zj-0215",
+   "packId": "environment-60",
+   "lemma": "spring",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 春天；泉水",
+   "phonetic": {
+    "uk": "/sprɪŋ/",
+    "us": "/sprɪŋ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0215.webp",
+   "example": "In spring the countryside bursts into life.",
+   "exampleZh": "乡村在春天生机盎然。",
+   "mnemonic": "词源记忆：作为动词时，它在古英语中写作springan（跳跃，伸展，成长，喷出）…"
+  },
+  {
+   "id": "zj-0216",
+   "packId": "environment-60",
+   "lemma": "dew",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 露水",
+   "phonetic": {
+    "uk": "/djuː/",
+    "us": "/duː/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0216.webp",
+   "example": "The grass was wet with early morning dew.",
+   "exampleZh": "清晨的露水使得青草湿漉漉的。",
+   "mnemonic": "词源记忆：到16世纪30年代，这个单词还引申出了比喻含义，表示“新鲜”或者“清新”…"
+  },
+  {
+   "id": "zj-0217",
+   "packId": "environment-60",
+   "lemma": "pour",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 倾泻；倒；(雨)倾盆而下",
+   "phonetic": {
+    "uk": "/pɔː(r)/",
+    "us": "/pɔːr/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0217.webp",
+   "example": "Letters of complaint continue to pour in.",
+   "exampleZh": "投诉信纷至沓来。",
+   "mnemonic": "词源记忆：在英语里，pour的基本意思是“大量液体向下倾倒”，引申后可指“人或物源源不断地涌入”…"
+  },
+  {
+   "id": "zj-0218",
+   "packId": "environment-60",
+   "lemma": "drain",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 排空；(使)流出 n. 耗竭",
+   "phonetic": {
+    "uk": "/dreɪn/",
+    "us": "/dreɪn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0218.webp",
+   "example": "She tipped the dirty water down the drain.",
+   "exampleZh": "她把脏水倒入了下水道。",
+   "mnemonic": "词源记忆：作为动词时，它有“排空……的水”“沥干”“耗尽”和“使精疲力竭”之意，在中古英语中写作dreinen，源自古英语dreahnian（液体逐渐消失或随温度的升高而蒸发），往前追溯则是由原始日耳曼语dreug-演化而来…"
+  },
+  {
+   "id": "zj-0219",
+   "packId": "environment-60",
+   "lemma": "drip",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 滴出(液体)；滴下",
+   "phonetic": {
+    "uk": "/drɪp/",
+    "us": "/drɪp/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0219.webp",
+   "example": "He was put on intravenous drip to treat his dehydration.",
+   "exampleZh": "他打点滴来治疗脱水。",
+   "mnemonic": "词源记忆：作为动词，它最早来源于原始印欧语词根dhreu-，而后进入原始日耳曼语演化成drupjanan，后来进入古英语中，写作drypan或dryppan…"
+  },
+  {
+   "id": "zj-0220",
+   "packId": "environment-60",
+   "lemma": "drown",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.(使)淹死；浸泡",
+   "phonetic": {
+    "uk": "/draʊn/",
+    "us": "/draʊn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0220.webp",
+   "example": "Animals get tangled in fishing nets and drown.",
+   "exampleZh": "动物被缠在渔网里淹死了。",
+   "mnemonic": "词源记忆：虽然说法不一，但据考究，这个单词最可能源自drincan（喝）的词基…"
+  },
+  {
+   "id": "zj-0221",
+   "packId": "environment-60",
+   "lemma": "blow",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 吹；(风)吹；吹动 n. 用力的一击；打击，挫折",
+   "phonetic": {
+    "uk": "/bləʊ/",
+    "us": "/bloʊ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0221.webp",
+   "example": "Can you help me blow up these balloons?",
+   "exampleZh": "你能帮我吹这些气球吗？",
+   "mnemonic": "词源记忆：作名词时，这个单词源于15世纪中期，意思是“（用拳头）重击”，作及物动词时，它源于古英语单词blawan（吹，呼吸，使空气流通，点燃，使膨胀），更早可追溯至原始日耳曼语单词blæ-anan，源自原始印欧语词根bhle-（吹）…"
+  },
+  {
+   "id": "zj-0222",
+   "packId": "environment-60",
+   "lemma": "puff",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 喷出；喘息 n.(吹出的)一股，一缕",
+   "phonetic": {
+    "uk": "/pʌf/",
+    "us": "/pʌf/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0222.webp",
+   "example": "The magician vanished in a puff of smoke.",
+   "exampleZh": "魔术师在一股烟雾中突然不见了。",
+   "mnemonic": "词源记忆：古英语[[pyffian]]"
+  },
+  {
+   "id": "zj-0223",
+   "packId": "environment-60",
+   "lemma": "gush",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.涌出 n. 涌出",
+   "phonetic": {
+    "uk": "/ɡʌʃ/",
+    "us": "/ɡʌʃ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0223.webp",
+   "example": "You can gush, fume or whine - anything goes.",
+   "exampleZh": "你可以滔滔不绝、勃然大怒，或者哀嚎抱怨，怎么样都行。",
+   "mnemonic": "词根词缀：来自PIE*gheu, 涌出，倾泻，词源同foundry, gut, gust."
+  },
+  {
+   "id": "zj-0224",
+   "packId": "environment-60",
+   "lemma": "dense",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 密集的；稠密的",
+   "phonetic": {
+    "uk": "/dens/",
+    "us": "/dens/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0224.webp",
+   "example": "We fought our way through the dense vegetation.",
+   "exampleZh": "我们在茂密的植被中开出一条通路。",
+   "mnemonic": "词源记忆：这个单词在15世纪早期意为“紧密压缩的”“厚实的”，由拉丁语densus（厚的，拥挤的，阴天的）演化而来…"
+  },
+  {
+   "id": "zj-0225",
+   "packId": "environment-60",
+   "lemma": "intensity",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 强度；强烈",
+   "phonetic": {
+    "uk": "/ɪnˈtensəti/",
+    "us": "/ɪnˈtensəti/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0225.webp",
+   "example": "A cyclone of this intensity tends to develop an eye.",
+   "exampleZh": "达到这种强度的气旋一般会形成风眼。",
+   "mnemonic": "词根词缀：in-入,向内 + -tens-延伸 + -ity名词词尾 → 拉紧,绷紧"
+  },
+  {
+   "id": "zj-0226",
+   "packId": "environment-60",
+   "lemma": "intensive",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 加强的，集中的，密集的",
+   "phonetic": {
+    "uk": "/ɪnˈtensɪv/",
+    "us": "/ɪnˈtensɪv/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0226.webp",
+   "example": "Ahead of us lay ten days of intensive training.",
+   "exampleZh": "我们还要进行十天的强化训练。",
+   "mnemonic": "词根词缀：in-入,向内 + -tens-延伸 + -ive形容词词尾"
+  },
+  {
+   "id": "zj-0227",
+   "packId": "environment-60",
+   "lemma": "emerge",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 浮现，露出；摆脱出来；暴露",
+   "phonetic": {
+    "uk": "/ɪˈmɜːdʒ/",
+    "us": "/ɪˈmɜːrdʒ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0227.webp",
+   "example": "Excellence does not emerge without appropriate help.",
+   "exampleZh": "没有适当的帮助，卓越是不会出现的。",
+   "mnemonic": "词源记忆：作为不及物动词，它的含义包括“出现”“浮现”“形成”“兴起”和“崛起”等，源于“物体由于受到浮力而从液体中升起”的现象…"
+  },
+  {
+   "id": "zj-0228",
+   "packId": "environment-60",
+   "lemma": "flash",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.(使)闪光；(使)闪现；(通过计算机、卫星等)快速发送 n. 闪光(灯)；闪现",
+   "phonetic": {
+    "uk": "/flæʃ/",
+    "us": "/flæʃ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0228.webp",
+   "example": "On the horizon, she saw a flash of silver—the sea!",
+   "exampleZh": "她看见天边闪现一片银色—大海！",
+   "mnemonic": "词源记忆：作为名词时，该词在16世纪60年代意为“突然爆发的火焰或闪光”，衍生自其动词词性，原指“闪电”…"
+  },
+  {
+   "id": "zj-0229",
+   "packId": "environment-60",
+   "lemma": "float",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 漂浮；飘浮",
+   "phonetic": {
+    "uk": "/fləʊt/",
+    "us": "/floʊt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0229.webp",
+   "example": "There wasn't enough water to float the ship.",
+   "exampleZh": "水不够深，船浮动不起来。",
+   "mnemonic": "词源记忆：作动词时，它在古英语中写作flotian（漂浮），源于原始日耳曼语flotan（漂浮），往前追溯可至原始印欧语plud-，其为词根pleu-（流动）的拓展形式…"
+  },
+  {
+   "id": "zj-0230",
+   "packId": "environment-60",
+   "lemma": "environment",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 自然环境；环境，周围状况",
+   "phonetic": {
+    "uk": "/ɪnˈvaɪrənmənt/",
+    "us": "/ɪnˈvaɪrənmənt/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0230.webp",
+   "example": "We have a moral obligation to protect the environment.",
+   "exampleZh": "我们有道义责任保护环境。",
+   "mnemonic": "词源记忆：到了1956年，该词成为了生态学的专门术语，它的含义是“生态环境”，短语environment protection指的是“环境保护”…"
+  },
+  {
+   "id": "zj-0231",
+   "packId": "environment-60",
+   "lemma": "surrounding",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 周围的，附近的",
+   "phonetic": {
+    "uk": "/səˈraʊndɪŋ/",
+    "us": "/səˈraʊndɪŋ/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0231.webp",
+   "example": "Peacocks strut in the surrounding meadow.",
+   "exampleZh": "孔雀在周围的草地上昂首阔步。",
+   "mnemonic": "词源记忆：surround,包围，围绕，-ing,形容词后缀…"
+  },
+  {
+   "id": "zj-0232",
+   "packId": "environment-60",
+   "lemma": "condition",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 条件；情况，状态",
+   "phonetic": {
+    "uk": "/kənˈdɪʃn/",
+    "us": "/kənˈdɪʃn; kənˈdɪʃən/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0232.webp",
+   "example": "The house is in tip-top condition.",
+   "exampleZh": "这座房子的状况没得挑。",
+   "mnemonic": "词源记忆：该词最早的词源则是原始印欧语词根deik-，意思是“展示”“严肃地宣判”…"
+  },
+  {
+   "id": "zj-0233",
+   "packId": "environment-60",
+   "lemma": "situation",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 情况，处境，形势",
+   "phonetic": {
+    "uk": "/ˌsɪtʃuˈeɪʃ(ə)n/",
+    "us": "/ˌsɪtʃuˈeɪʃn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0233.webp",
+   "example": "His assessment of the situation was spot on.",
+   "exampleZh": "他对形势的判断完全准确。",
+   "mnemonic": "词源记忆：该词更早可追溯至拉丁语单词situs（一个地方），源自原始印欧语词根tkei-（安定，安居）…"
+  },
+  {
+   "id": "zj-0234",
+   "packId": "environment-60",
+   "lemma": "nature",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 大自然；本性；性质",
+   "phonetic": {
+    "uk": "/ˈneɪtʃə(r)/",
+    "us": "/ˈneɪtʃər/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0234.webp",
+   "example": "The poem conveys his deep reverence for nature.",
+   "exampleZh": "这首诗表达了他对大自然的深深崇敬之情。",
+   "mnemonic": "词源记忆：13世纪末期时，这个单词的意思是“身体的复原能力”“生长的能力”，演变自古法语nature（自然，生物，特点，本质），源自拉丁语natura（事物的进程，自然特征，体质，质量，天地万物），后者字面上的意思是“诞生”，来源于n…"
+  },
+  {
+   "id": "zj-0235",
+   "packId": "environment-60",
+   "lemma": "natural",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 自然的；天然的",
+   "phonetic": {
+    "uk": "/ˈnætʃ(ə)rəl/",
+    "us": "/ˈnætʃrəl; ˈnætʃərəl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0235.webp",
+   "example": "She took to flying like a natural.",
+   "exampleZh": "她迷上了飞行，仿佛天生就会似的。",
+   "mnemonic": "词源记忆：作为形容词，14世纪初期时，这个单词写作naturel，表示“天生性格的”“遗传的”“与生俱来的”，演变自古法语naturel（本性，本子，天生的），直接来源于拉丁语naturalis（天生的，本性的），而naturalis…"
+  },
+  {
+   "id": "zj-0236",
+   "packId": "environment-60",
+   "lemma": "artificial",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 人造的",
+   "phonetic": {
+    "uk": "/ˌɑːtɪˈfɪʃ(ə)l/",
+    "us": "/ˌɑːrtɪˈfɪʃ(ə)l/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0236.webp",
+   "example": "The juice contains no artificial preservatives.",
+   "exampleZh": "这种果汁不含人工防腐剂。",
+   "mnemonic": "词源记忆：该词首见于14世纪后期，原意为“不自然的”或“并非自发的”，来自古法语artificial，源自拉丁语artificialis（艺术的），往前可追溯到拉丁语artificium（艺术作品，理论，系统）和artifex（工匠…"
+  },
+  {
+   "id": "zj-0237",
+   "packId": "environment-60",
+   "lemma": "synthetic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 人造的，合成的 n. [~s] 合成物",
+   "phonetic": {
+    "uk": "/sɪnˈθetɪk/",
+    "us": "/sɪnˈθetɪk/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0237.webp",
+   "example": "Boots made from synthetic materials can usually be washed in a machine.",
+   "exampleZh": "用合成材料做成的靴子通常可以在机器里洗。",
+   "mnemonic": "词根词缀：syn-共同,同时 + thesis放置(sis略) + -tic形容词词尾 同源词：thesis"
+  },
+  {
+   "id": "zj-0238",
+   "packId": "environment-60",
+   "lemma": "petrol",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [ 英 ] 汽油",
+   "phonetic": {
+    "uk": "/ˈpetrəl/",
+    "us": "/ˈpetrəl/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0238.webp",
+   "example": "We drove there and back on one tank of petrol.",
+   "exampleZh": "我们开车去那里来回用了一油箱汽油。",
+   "mnemonic": "词源记忆：该词过去指未加工提炼的原油，后来随着石油提炼技术的发展，才引申出了“（经提炼产生的）汽油”之义，它尤其指汽车的动力燃料，现这也作为该词的主流含义沿用至今…"
+  },
+  {
+   "id": "zj-0239",
+   "packId": "environment-60",
+   "lemma": "gas",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 气体；[ 美 ] 汽油",
+   "phonetic": {
+    "uk": "/ɡæs/",
+    "us": "/ɡæs/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0239.webp",
+   "example": "The boy had the presence of mind to turn off the gas.",
+   "exampleZh": "那男孩子镇定地关掉了煤气。",
+   "mnemonic": "词源记忆：作为名词时，该词最早出现于17世纪中期，它来自荷兰语gas，更早可能来自希腊语khaos（真空，真空区）…"
+  },
+  {
+   "id": "zj-0240",
+   "packId": "environment-60",
+   "lemma": "gasoline",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [ 美 ] 汽油",
+   "phonetic": {
+    "uk": "/ˈɡæsəliːn/",
+    "us": "/ˈɡæsəliːn; ˌɡæsəˈliːn/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0240.webp",
+   "example": "I siphoned the gasoline out of the car into a can.",
+   "exampleZh": "我用虹吸管把汽车里的汽油抽到桶里。",
+   "mnemonic": "场景联想：把「[ 美 ] 汽油」记成例句里那一幕——我用虹吸管把汽车里的汽油抽到桶里。"
+  },
+  {
+   "id": "zj-0241",
+   "packId": "environment-60",
+   "lemma": "petroleum",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 石油",
+   "phonetic": {
+    "uk": "/pəˈtrəʊlɪəm/",
+    "us": "/pəˈtroʊliəm/"
+   },
+   "groupId": "g01",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-0241.webp",
+   "example": "We ought to and can produce more petroleum.",
+   "exampleZh": "我们应该并且能够生产更多的石油。",
+   "mnemonic": "词根词缀：来自拉丁语petroleum,石油，来自petra,石头，词源同petrology,oleum,油，词源同oil."
+  }
+ ]
+}

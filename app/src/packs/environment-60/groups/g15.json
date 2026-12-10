@@ -1,0 +1,2818 @@
+{
+ "group": {
+  "id": "g15",
+  "title": "Chapter 15 国家政府",
+  "description": "共 148 词"
+ },
+ "entries": [
+  {
+   "id": "zj-2134",
+   "packId": "environment-60",
+   "lemma": "republic",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.共和国，共和政体",
+   "phonetic": {
+    "uk": "/rɪˈpʌblɪk/",
+    "us": "/rɪˈpʌblɪk/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2134.webp",
+   "example": "The republic was proclaimed with great ceremony.",
+   "exampleZh": "以隆重的仪式宣告共和国成立。",
+   "mnemonic": "词根词缀：re事物 + -publ-公众 + -ic"
+  },
+  {
+   "id": "zj-2135",
+   "packId": "environment-60",
+   "lemma": "Marxism",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.马克思主义",
+   "phonetic": {
+    "uk": "/ˈmɑːksɪzəm/",
+    "us": "/ˈmɑːrksɪzəm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2135.webp",
+   "example": "She is going to have the book on Marxism translated.",
+   "exampleZh": "她准备翻译马克思的书。",
+   "mnemonic": "场景联想：把「马克思主义」记成例句里那一幕——她准备翻译马克思的书。"
+  },
+  {
+   "id": "zj-2136",
+   "packId": "environment-60",
+   "lemma": "socialism",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.社会主义",
+   "phonetic": {
+    "uk": "/ˈsəʊʃəlɪz(ə)m/",
+    "us": "/ˈsoʊʃəlɪzəm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2136.webp",
+   "example": "William Morris was one of the early prophets of socialism.",
+   "exampleZh": "威廉•莫里斯是社会主义的早期传播者之一。",
+   "mnemonic": "词根词缀：-soci-联合 + -al形容词词尾 + -ism主义"
+  },
+  {
+   "id": "zj-2137",
+   "packId": "environment-60",
+   "lemma": "communism",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.共产主义",
+   "phonetic": {
+    "uk": "/ˈkɒmjənɪzəm/",
+    "us": "/ˈkɑːmjənɪzəm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2137.webp",
+   "example": "He wrote extensively about the theory of communism.",
+   "exampleZh": "他写了很多关于共产主义理论的文章。",
+   "mnemonic": "词根词缀：com-共同 + -mun-公共 + -ism名词词尾,主义"
+  },
+  {
+   "id": "zj-2138",
+   "packId": "environment-60",
+   "lemma": "regime",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.统治制度，政权，政体",
+   "phonetic": {
+    "uk": "/reɪˈʒiːm/",
+    "us": "/reɪˈʒiːm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2138.webp",
+   "example": "The Little Ice Age has given way to a new climatic regime, marked by prolonged and steady warming.",
+   "exampleZh": "小冰河时代已让位于以持续稳定变暖为特征的新气候体制。",
+   "mnemonic": "词根词缀：-reg-统治 + im + -e"
+  },
+  {
+   "id": "zj-2139",
+   "packId": "environment-60",
+   "lemma": "government",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.政府；政体；统治",
+   "phonetic": {
+    "uk": "/ˈɡʌvənmənt/",
+    "us": "/ˈɡʌvərnmənt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2139.webp",
+   "example": "The government is determined to tackle inflation.",
+   "exampleZh": "政府决心解决通货膨胀问题。",
+   "mnemonic": "词源记忆：该词在16世纪50年代引申出了“（尤指国家）统治和管理体制”的含义，1702年开始它有了“执政权力”的意思…"
+  },
+  {
+   "id": "zj-2140",
+   "packId": "environment-60",
+   "lemma": "authority",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 权力；权威人士；行政管理机构；［the authorities］当局",
+   "phonetic": {
+    "uk": "/ɔːˈθɒrətɪ/",
+    "us": "/əˈθɔːrəti/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2140.webp",
+   "example": "Her speech carried the ring of authority.",
+   "exampleZh": "她的讲话带着权威的口吻。",
+   "mnemonic": "词根词缀：auth(-auct-)增加 → 创造 → 权威 + -or名词词尾,行为 + -ity名词词尾"
+  },
+  {
+   "id": "zj-2141",
+   "packId": "environment-60",
+   "lemma": "political",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.政治的；政党的",
+   "phonetic": {
+    "uk": "/pəˈlɪtɪk(ə)l/",
+    "us": "/pəˈlɪtɪkl/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2141.webp",
+   "example": "What is his political creed?",
+   "exampleZh": "他的政治信仰是什么？",
+   "mnemonic": "词根词缀：-polit-政治 + -ical形容词词尾"
+  },
+  {
+   "id": "zj-2142",
+   "packId": "environment-60",
+   "lemma": "hierarchy",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.等级制度；统治集团",
+   "phonetic": {
+    "uk": "/ˈhaɪərɑːki/",
+    "us": "/ˈhaɪərɑːrki/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2142.webp",
+   "example": "Such a hierarchy may also exist in plants.",
+   "exampleZh": "这种等级结构也可能存在于植物中。",
+   "mnemonic": "词根词缀：hier神圣的 + -arch-统治 + -y名词词尾"
+  },
+  {
+   "id": "zj-2143",
+   "packId": "environment-60",
+   "lemma": "democracy",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.民主，民主制度；民主国家",
+   "phonetic": {
+    "uk": "/dɪˈmɒkrəsi/",
+    "us": "/dɪˈmɑːkrəsi/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2143.webp",
+   "example": "Democracy requires an informed and active citizenry.",
+   "exampleZh": "民主需要见识广博而积极参与的公民。",
+   "mnemonic": "词根词缀：-demo-人民 + -cracy-统治"
+  },
+  {
+   "id": "zj-2144",
+   "packId": "environment-60",
+   "lemma": "bureaucracy",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.官僚制度；官僚作风",
+   "phonetic": {
+    "uk": "/bjʊəˈrɒkrəsi/",
+    "us": "/bjʊˈrɑːkrəsi/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2144.webp",
+   "example": "In the mid-19th century, the post office department was far from a centralized bureaucracy.",
+   "exampleZh": "在19世纪中期，邮政部门远不是一个中央集权的官僚机构。",
+   "mnemonic": "词根词缀：bureau办公室 + -cracy-统治"
+  },
+  {
+   "id": "zj-2145",
+   "packId": "environment-60",
+   "lemma": "egalitarian",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.平等主义的，n.平等主义者",
+   "phonetic": {
+    "uk": "/iˌɡælɪˈteəriən/",
+    "us": "/iˌɡælɪˈteriən/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2145.webp",
+   "example": "Some say this egalitarian thinking might stand in the way.",
+   "exampleZh": "有人说，这种平等主义思想可能会成为障碍。",
+   "mnemonic": "词根词缀：egal-, 平等，词源同equal. 字母g,q音变。"
+  },
+  {
+   "id": "zj-2146",
+   "packId": "environment-60",
+   "lemma": "materialism",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.唯物主义；唯物论",
+   "phonetic": {
+    "uk": "/məˈtɪəriəlɪzəm/",
+    "us": "/məˈtɪriəlɪzəm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2146.webp",
+   "example": "We have not yet learned to manage our materialism properly.",
+   "exampleZh": "我们还没有学会恰当地处理我们的物质主义。",
+   "mnemonic": "词根词缀：-mater-母 + -ial形容词词尾 + -ism名词词尾"
+  },
+  {
+   "id": "zj-2147",
+   "packId": "environment-60",
+   "lemma": "revolution",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.革命；巨大变化",
+   "phonetic": {
+    "uk": "/ˌrevəˈluːʃn/",
+    "us": "/ˌrevəˈluːʃn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2147.webp",
+   "example": "His name was invoked as a symbol of the revolution.",
+   "exampleZh": "他的名字被提出作为那次革命的象征。",
+   "mnemonic": "词根词缀：re-再,重复 + -volut-卷动 + -ion名词词尾 → 革命是翻天覆地的大变化"
+  },
+  {
+   "id": "zj-2148",
+   "packId": "environment-60",
+   "lemma": "reform",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.改革，改良v.改革，改良；(使｝改过自新",
+   "phonetic": {
+    "uk": "/rɪˈfɔːm/",
+    "us": "/rɪˈfɔːrm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2148.webp",
+   "example": "Welfare reform is a top priority for the government.",
+   "exampleZh": "福利改革是政府的当务之急。",
+   "mnemonic": "词根词缀：re-再 + -form-形"
+  },
+  {
+   "id": "zj-2149",
+   "packId": "environment-60",
+   "lemma": "process",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 过程，进程 v. 处理；加工 v. 列队前进",
+   "phonetic": {
+    "uk": "/ˈprəʊses/",
+    "us": "/ˈprɑːses; prəˈses/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2149.webp",
+   "example": "Dementia is not an inevitable part of the normal aging process.",
+   "exampleZh": "痴呆症并不是正常衰老过程中不可避免的一部分。",
+   "mnemonic": "拆词记忆：pro（向前）+ cess（走）"
+  },
+  {
+   "id": "zj-2150",
+   "packId": "environment-60",
+   "lemma": "conservative",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.保守的n.保守党党员",
+   "phonetic": {
+    "uk": "/kənˈsɜːvətɪv/",
+    "us": "/kənˈsɜːrvətɪv/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2150.webp",
+   "example": "Her style of dress was never conservative.",
+   "exampleZh": "她的服装式样一点儿也不保守。",
+   "mnemonic": "词根词缀：con-加强意义 + -serv-保持,留心 + -ative形容词词尾"
+  },
+  {
+   "id": "zj-2151",
+   "packId": "environment-60",
+   "lemma": "meltdown",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (核反应堆的)堆芯熔毁；崩溃",
+   "phonetic": {
+    "uk": "/ˈmeltdaʊn/",
+    "us": "/ˈmeltdaʊn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2151.webp",
+   "example": "Scientists warned that emergency cooling systems could fail and a reactor meltdown could occur.",
+   "exampleZh": "科学家们警告说紧急冷却系统可能失灵，核反应堆的堆芯熔毁可能会发生。",
+   "mnemonic": "同根词联想：melter（[冶] 熔化器；熔炼工）"
+  },
+  {
+   "id": "zj-2152",
+   "packId": "environment-60",
+   "lemma": "municipal",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.市政的，地方政府的",
+   "phonetic": {
+    "uk": "/mjuːˈnɪsɪp(ə)l/",
+    "us": "/mjuːˈnɪsɪpl/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2152.webp",
+   "example": "The municipal authorities gave the go-ahead for the march.",
+   "exampleZh": "市政当局批准了此次游行。",
+   "mnemonic": "词根词缀：-mun-防御,公共 + -cip-拿 + -al形容词词尾"
+  },
+  {
+   "id": "zj-2153",
+   "packId": "environment-60",
+   "lemma": "neutral",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.中立的；中立国的",
+   "phonetic": {
+    "uk": "/ˈnjuːtrəl/",
+    "us": "/ˈnuːtrəl/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2153.webp",
+   "example": "Pure water is neutral with a pH of 7.",
+   "exampleZh": "纯净水是中性的，PH值为7。",
+   "mnemonic": "词根词缀：-neutr-中 + -al形容词词尾"
+  },
+  {
+   "id": "zj-2154",
+   "packId": "environment-60",
+   "lemma": "bilateral",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.双边的",
+   "phonetic": {
+    "uk": "/ˌbaɪˈlætərəl/",
+    "us": "/ˌbaɪˈlætərəl/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2154.webp",
+   "example": "We both agreed to further strengthen bilateral cooperation.",
+   "exampleZh": "双方一致同意进一步加强双边合作。",
+   "mnemonic": "词根词缀：bi-两,二 + -later-边,侧 + -al形容词词尾"
+  },
+  {
+   "id": "zj-2155",
+   "packId": "environment-60",
+   "lemma": "arena",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 竞技场，运动场；舞台，活动领域",
+   "phonetic": {
+    "uk": "/əˈriːnə/",
+    "us": "/əˈriːnə/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2155.webp",
+   "example": "The arena was scarred by deep muddy ruts.",
+   "exampleZh": "竞技场上留下了深深的车辙泥痕。",
+   "mnemonic": "词源记忆：来自拉丁语harena , 沙，指古罗马竞技场(斗牛场），铺沙以吸干血迹…"
+  },
+  {
+   "id": "zj-2156",
+   "packId": "environment-60",
+   "lemma": "flag",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 旗，旗帜",
+   "phonetic": {
+    "uk": "/flæɡ/",
+    "us": "/flæɡ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2156.webp",
+   "example": "The hotel flies the European Union flag.",
+   "exampleZh": "这家饭店悬挂着欧盟的旗帜。",
+   "mnemonic": "词源记忆：而flago-则来源于印欧语词根plak-（扁平）的衍生形式，该词第二层动词含义出现于1875年，由相应的名词含义衍生而来，表示“插旗子”，后引申为“做标记”的意思…"
+  },
+  {
+   "id": "zj-2157",
+   "packId": "environment-60",
+   "lemma": "banner",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.横幅，标语",
+   "phonetic": {
+    "uk": "/ˈbænə(r)/",
+    "us": "/ˈbænər/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2157.webp",
+   "example": "I felt the banner rip as we were pushed in opposite directions.",
+   "exampleZh": "当我们被挤向相反的方向的时候，我感到横幅撕裂了。",
+   "mnemonic": "词源记忆：从14世纪早期起，banner引申为“信仰”“原则”的意思…"
+  },
+  {
+   "id": "zj-2158",
+   "packId": "environment-60",
+   "lemma": "president",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 总统；校长；董事长",
+   "phonetic": {
+    "uk": "/ˈprezɪdənt/",
+    "us": "/ˈprezɪdənt; ˈprezədənt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2158.webp",
+   "example": "The president travelled by rail to his home town.",
+   "exampleZh": "总统乘火车回到了家乡。",
+   "mnemonic": "词源记忆：拉丁语praesidere的另一个派生词praesidium（驻防，堡垒）则经由俄语prezídium进入英语，表示“主席团”…"
+  },
+  {
+   "id": "zj-2159",
+   "packId": "environment-60",
+   "lemma": "premier",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.总理，首相；adj.首要的，第一的",
+   "phonetic": {
+    "uk": "/ˈpremiə(r)/",
+    "us": "/prɪˈmɪr/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2159.webp",
+   "example": "At the time, it was one of the premier cycle-racing facilities in the world.",
+   "exampleZh": "那时候，它是世界上一流的自行车竞赛设施之一。",
+   "mnemonic": "词根词缀：-prem-首要 + -ier名词词尾,人或物"
+  },
+  {
+   "id": "zj-2160",
+   "packId": "environment-60",
+   "lemma": "minister",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.部长，大臣；公使",
+   "phonetic": {
+    "uk": "/ˈmɪnɪstə(r)/",
+    "us": "/ˈmɪnɪstər/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2160.webp",
+   "example": "In a rousing speech the minister hit out at racism in the armed forces.",
+   "exampleZh": "在一次激励人心的讲话中，部长严厉抨击了军中的种族主义。",
+   "mnemonic": "词根词缀：-mini-小 + -ster名词词尾,人 → 大臣在君王面前是小人、奴才"
+  },
+  {
+   "id": "zj-2161",
+   "packId": "environment-60",
+   "lemma": "secretary",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n秘书；书记员；大臣",
+   "phonetic": {
+    "uk": "/ˈsekrət(ə)ri/",
+    "us": "/ˈsekrəteri/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2161.webp",
+   "example": "She earned a living as a part-time secretary.",
+   "exampleZh": "她靠做兼职秘书为生。",
+   "mnemonic": "词源记忆：自15世纪起，这个单词指“做记录的人”或“写信的人”，最初这类人主要为国王工作，后来它的词意慢慢泛化，主要指“秘书”…"
+  },
+  {
+   "id": "zj-2162",
+   "packId": "environment-60",
+   "lemma": "parliament",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 议会，国会；［P～] (英国)议会",
+   "phonetic": {
+    "uk": "/ˈpɑːləmənt/",
+    "us": "/ˈpɑːrləmənt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2162.webp",
+   "example": "We are now into the second half of the parliament.",
+   "exampleZh": "我们现已进入了本届议会的后半任期。",
+   "mnemonic": "词源记忆：这个单词可追溯至古法语parlement（交谈，谈话），源自单词parler（讲话）…"
+  },
+  {
+   "id": "zj-2163",
+   "packId": "environment-60",
+   "lemma": "senate",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 大学理事会；［the S～](美国等国家的)参议院",
+   "phonetic": {
+    "uk": "/ˈsenət/",
+    "us": "/ˈsenət/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2163.webp",
+   "example": "The Roman senate declares war on Tarentum.",
+   "exampleZh": "罗马元老院向塔伦特姆宣战。",
+   "mnemonic": "词根词缀：-sen-老 + -ate名词词尾"
+  },
+  {
+   "id": "zj-2164",
+   "packId": "environment-60",
+   "lemma": "conference",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (常持续数日的大型正式)会议；正式商谈",
+   "phonetic": {
+    "uk": "/ˈkɒnfərəns/",
+    "us": "/ˈkɑːnfərəns/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2164.webp",
+   "example": "The conference was hailed as a great success.",
+   "exampleZh": "会议被称颂为一次巨大的成功。",
+   "mnemonic": "词根词缀：con-一起 + -fer-携带,拿取 + -ence名词词尾 → 把意见等拿到一起来 → 会议"
+  },
+  {
+   "id": "zj-2165",
+   "packId": "environment-60",
+   "lemma": "meeting",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.会议；会面",
+   "phonetic": {
+    "uk": "/ˈmiːtɪŋ/",
+    "us": "/ˈmiːtɪŋ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2165.webp",
+   "example": "It was a chance meeting that would change my life.",
+   "exampleZh": "那次偶然的会面改变了我的一生。",
+   "mnemonic": "词源记忆：在16世纪10年代，该词进一步引申出现代常用含义，表示“会议”，该词是一个名词，源于古英语meting，意指“集会”，而后引申出“聚会”的含义，是由动词meet（遇见）衍生而来的动名词…"
+  },
+  {
+   "id": "zj-2166",
+   "packId": "environment-60",
+   "lemma": "headquarters",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.总部，总公司；司令部",
+   "phonetic": {
+    "uk": "/ˌhedˈkwɔːtəz/",
+    "us": "/ˈhedkwɔːrtərz/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2166.webp",
+   "example": "The warning was radioed to headquarters.",
+   "exampleZh": "通过无线电向总部发出了警报。",
+   "mnemonic": "词源记忆：与其搭配的短语有general headquaters，意思是“大本营”…"
+  },
+  {
+   "id": "zj-2167",
+   "packId": "environment-60",
+   "lemma": "delegation",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.代表团；委派",
+   "phonetic": {
+    "uk": "/ˌdelɪˈɡeɪʃn/",
+    "us": "/ˌdelɪˈɡeɪʃn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2167.webp",
+   "example": "Russia demanded that UNITA send a delegation to the peace talks.",
+   "exampleZh": "俄罗斯强烈要求安哥拉彻底独立全国同盟派遣一个代表团参加和谈。",
+   "mnemonic": "词根词缀：de-离开 + -leg-代理 + -ation名词词尾"
+  },
+  {
+   "id": "zj-2168",
+   "packId": "environment-60",
+   "lemma": "behalf",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. [on～of sb. )代表某人",
+   "phonetic": {
+    "uk": "/bɪˈhɑːf/",
+    "us": "/bɪˈhæf/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2168.webp",
+   "example": "On behalf of the department I would like to thank you all.",
+   "exampleZh": "我谨代表本部门感谢大家。",
+   "mnemonic": "词根词缀：be-附近 + half一半 → 我的这部分/我这边 → 利益"
+  },
+  {
+   "id": "zj-2169",
+   "packId": "environment-60",
+   "lemma": "police",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 警察；［the～］警方",
+   "phonetic": {
+    "uk": "/pəˈliːs/",
+    "us": "/pəˈliːs/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2169.webp",
+   "example": "I have nothing but praise for the police.",
+   "exampleZh": "我对警察只有赞扬。",
+   "mnemonic": "词源记忆：而它在1716年出现的“公共秩序管理”和“执法”的含义则源自法语，最初在英文语境中描述的是法国和其他国家的情况…"
+  },
+  {
+   "id": "zj-2170",
+   "packId": "environment-60",
+   "lemma": "statesman",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.政治家",
+   "phonetic": {
+    "uk": "/ˈsteɪtsmən/",
+    "us": "/ˈsteɪtsmən/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2170.webp",
+   "example": "Hamilton is a great statesman and political thinker.",
+   "exampleZh": "汉密尔顿是个伟大的政治家和政治思想家。",
+   "mnemonic": "词源记忆：来源于state’s man(治国之才)…"
+  },
+  {
+   "id": "zj-2171",
+   "packId": "environment-60",
+   "lemma": "mayor",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.市长",
+   "phonetic": {
+    "uk": "/meə(r)/",
+    "us": "/ˈmeɪər/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2171.webp",
+   "example": "The mayor kicked off the party.",
+   "exampleZh": "市长揭开了宴会的序幕。",
+   "mnemonic": "词源记忆：这是一个名词，源于14世纪，意思是“市或者区的主要行政人员或者市政当局”…"
+  },
+  {
+   "id": "zj-2172",
+   "packId": "environment-60",
+   "lemma": "service",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.服务；公共服务事业；公共事业机构",
+   "phonetic": {
+    "uk": "/ˈsɜːvɪs/",
+    "us": "/ˈsɜːrvɪs/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2172.webp",
+   "example": "The service was grand without being pompous.",
+   "exampleZh": "该仪式盛大而不铺张。",
+   "mnemonic": "词源记忆：从13世纪开始，它引申出诸多词义，包括“服务”“服侍”“服役”“仪式”等等…"
+  },
+  {
+   "id": "zj-2173",
+   "packId": "environment-60",
+   "lemma": "office",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 办公室；要职，官职；［O～］部，局，厅",
+   "phonetic": {
+    "uk": "/ˈɒfɪs/",
+    "us": "/ˈɑːfɪs/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2173.webp",
+   "example": "Moira bounced into the office.",
+   "exampleZh": "莫伊拉蹦蹦跳跳地走进办公室。",
+   "mnemonic": "词源记忆：该词从13世纪中期开始表示“岗位”“官职”，后来在14世纪晚期引申出了“办公室”的含义并被沿用至今…"
+  },
+  {
+   "id": "zj-2174",
+   "packId": "environment-60",
+   "lemma": "bureau",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.局，处，科；办事处",
+   "phonetic": {
+    "uk": "/ˈbjʊərəʊ/",
+    "us": "/ˈbjʊroʊ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2174.webp",
+   "example": "A baseball mitt and ball rested on top of the bureau.",
+   "exampleZh": "衣柜顶上摆着棒球手套和棒球。",
+   "mnemonic": "词根词缀：来自拉丁词burra, 羊毛，粗糙的布，桌布。代指办公室。词源同bur, 芒刺，形容布粗糙。"
+  },
+  {
+   "id": "zj-2175",
+   "packId": "environment-60",
+   "lemma": "department",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (政府、企业等机构的)部门；(大学的)系，所",
+   "phonetic": {
+    "uk": "/dɪˈpɑːtmənt/",
+    "us": "/dɪˈpɑːrtmənt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2175.webp",
+   "example": "The department led the world in cancer research.",
+   "exampleZh": "这个系在癌症研究方面走在了世界前列。",
+   "mnemonic": "词根词缀：de-离开,分离 + -part-分,局部 + -ment名词词尾"
+  },
+  {
+   "id": "zj-2176",
+   "packId": "environment-60",
+   "lemma": "administration",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.管理，行政",
+   "phonetic": {
+    "uk": "/ədˌmɪnɪˈstreɪʃ(ə)n/",
+    "us": "/ədˌmɪnɪˈstreɪʃn; ədˌmɪnəˈstreɪʃən/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2176.webp",
+   "example": "Education has been given a high-priority rating by the new administration.",
+   "exampleZh": "新一届政府将教育放在了高度优先的地位。",
+   "mnemonic": "同根词联想：administrative（管理的，行政的）、administrable（可管理的；可处理的）、administrator（管理人；行政官）"
+  },
+  {
+   "id": "zj-2177",
+   "packId": "environment-60",
+   "lemma": "dominate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "V.支配，控制；占优势",
+   "phonetic": {
+    "uk": "/ˈdɒmɪneɪt/",
+    "us": "/ˈdɑːmɪneɪt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2177.webp",
+   "example": "The big companies dominate the lower price points.",
+   "exampleZh": "大公司在低端价格领域占主导地位。",
+   "mnemonic": "词根词缀：-domin-统治 + -ate动词词尾"
+  },
+  {
+   "id": "zj-2178",
+   "packId": "environment-60",
+   "lemma": "power",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.能力；权力；政权；能源",
+   "phonetic": {
+    "uk": "/ˈpaʊə(r)/",
+    "us": "/ˈpaʊər/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2178.webp",
+   "example": "The printing press gave power to a few to change the world for the many.",
+   "exampleZh": "印刷机赋予了少数人为多数人改变世界的力量。",
+   "mnemonic": "词源记忆：它源自盎格鲁法语pouair，在此之前是古法语povoir（是其意为“能够”的动词不定式的名词用法，在9世纪时写作podir），往前可追溯至通俗拉丁语potere，而potere来自拉丁语potis（强大的），后者源自原始印…"
+  },
+  {
+   "id": "zj-2179",
+   "packId": "environment-60",
+   "lemma": "influence",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 影响，作用 v.影响",
+   "phonetic": {
+    "uk": "/ˈɪnfluəns/",
+    "us": "/ˈɪnfluəns/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2179.webp",
+   "example": "No job has more influence on the future of the world.",
+   "exampleZh": "没有哪种工作对世界的未来具有更大的影响。",
+   "mnemonic": "拆词记忆：in-（向内/不）+ flu（流动）"
+  },
+  {
+   "id": "zj-2180",
+   "packId": "environment-60",
+   "lemma": "affect",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 影响；(感情上)打动，使悲伤",
+   "phonetic": {
+    "uk": "/əˈfekt/",
+    "us": "/əˈfekt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2180.webp",
+   "example": "It did not affect his love for Rose, nor her love for him.",
+   "exampleZh": "这并不影响他对露丝的爱，也不影响露丝对他的爱。",
+   "mnemonic": "词源记忆：该词的另一层动词含义则为“（感情上）深深打动”“感染”，可能源自其名词词性以及含义，也有可能源自拉丁语affectus（情感，心理状态）…"
+  },
+  {
+   "id": "zj-2181",
+   "packId": "environment-60",
+   "lemma": "importance",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.重要，重要性",
+   "phonetic": {
+    "uk": "/ɪmˈpɔːt(ə)ns/",
+    "us": "/ɪmˈpɔːrt(ə)ns/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2181.webp",
+   "example": "They attach great importance to the project.",
+   "exampleZh": "他们高度重视这个项目。",
+   "mnemonic": "拆词记忆：im-（向内/不）+ port（携带）"
+  },
+  {
+   "id": "zj-2182",
+   "packId": "environment-60",
+   "lemma": "significance",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.重要性，意义",
+   "phonetic": {
+    "uk": "/sɪɡˈnɪfɪkəns/",
+    "us": "/sɪɡˈnɪfɪkəns/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2182.webp",
+   "example": "The new drug has great significance for the treatment of the disease.",
+   "exampleZh": "这种新药对于这种病的治疗有重大的意义。",
+   "mnemonic": "词根词缀：-sign-标记 + -i- + -fic-做,作 + -ance名词词尾"
+  },
+  {
+   "id": "zj-2183",
+   "packId": "environment-60",
+   "lemma": "organisation",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "( = organization ) n.组织，团体，机构",
+   "phonetic": {
+    "uk": "/ˌɔːɡənaɪˈzeɪʃ(ə)n/",
+    "us": "/ˌɔːrɡənəˈzeɪʃn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2183.webp",
+   "example": "When an organisation is shrinking, the best and most mobile workers are prone to leave voluntarily.",
+   "exampleZh": "当一个组织在萎缩时，最优秀、流动性最强的员工往往会自愿离职。",
+   "mnemonic": "词源记忆：来自中世纪法语organisation"
+  },
+  {
+   "id": "zj-2184",
+   "packId": "environment-60",
+   "lemma": "association",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.协会，团体；关联",
+   "phonetic": {
+    "uk": "/əˌsəʊsiˈeɪʃn; əˌsəʊʃiˈeɪʃn/",
+    "us": "/əˌsoʊsiˈeɪʃn; əˌsoʊʃiˈeɪʃn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2184.webp",
+   "example": "The trade association promotes ethical business practices.",
+   "exampleZh": "这个贸易协会提倡合乎道德标准的商业行为。",
+   "mnemonic": "同根词联想：associate（副的；联合的）、associated（关联的；联合的）、associative（联想的；联合的；组合的）"
+  },
+  {
+   "id": "zj-2185",
+   "packId": "environment-60",
+   "lemma": "union",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.联合；联盟；工会",
+   "phonetic": {
+    "uk": "/ˈjuːniən/",
+    "us": "/ˈjuːniən/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2185.webp",
+   "example": "In the Chinese tradition, the rainbow is a common symbol for marriage because the colours represent the union of yin and yang.",
+   "exampleZh": "在中国的传统中，彩虹是婚姻的普遍象征，因为它的颜色代表着阴阳的结合。",
+   "mnemonic": "词根词缀：-uni-单一 + -on名词词尾"
+  },
+  {
+   "id": "zj-2186",
+   "packId": "environment-60",
+   "lemma": "community",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.社区；群体；(生物的)群落",
+   "phonetic": {
+    "uk": "/kəˈmjuːnəti/",
+    "us": "/kəˈmjuːnəti/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2186.webp",
+   "example": "After retiring, she became involved in voluntary service in the local community.",
+   "exampleZh": "她在退休后投身于当地社区的志愿服务工作。",
+   "mnemonic": "词根词缀：com-共同 + -mun-公共 + -ity名词词尾"
+  },
+  {
+   "id": "zj-2187",
+   "packId": "environment-60",
+   "lemma": "consortium",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.财团，联营企业",
+   "phonetic": {
+    "uk": "/kənˈsɔːtiəm/",
+    "us": "/kənˈsɔːrʃiəm; kənˈsɔːrtiəm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2187.webp",
+   "example": "The consortium is a nonprofit group affiliated with the University of Chicago.",
+   "exampleZh": "这个联合会是一个附属于芝加哥大学的非盈利性团体。",
+   "mnemonic": "词根词缀：con-, 强调。-sort, 种类，类型，词源同series, sort. 即同类型的，形成团体的。"
+  },
+  {
+   "id": "zj-2188",
+   "packId": "environment-60",
+   "lemma": "league",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 联赛；联盟，同盟",
+   "phonetic": {
+    "uk": "/liːɡ/",
+    "us": "/liːɡ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2188.webp",
+   "example": "They finished the season at the top of the league.",
+   "exampleZh": "他们打完这个赛季之后积分高居联赛的榜首。",
+   "mnemonic": "词根词缀：leag(-lig-)捆,约束 + ue"
+  },
+  {
+   "id": "zj-2189",
+   "packId": "environment-60",
+   "lemma": "institution",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.社会福利机构；(大学、银行等大型)机构",
+   "phonetic": {
+    "uk": "/ˌɪnstɪˈtjuːʃ(ə)n/",
+    "us": "/ˌɪnstɪˈtuːʃn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2189.webp",
+   "example": "It is vital that once an institution claims to be particularly good at something, it must live up to it.",
+   "exampleZh": "至关重要的是，一旦一家机构声称自己在某方面特别擅长，它就必须做到这一点。",
+   "mnemonic": "词根词缀：in-向上 + -stitut-创建,建立 + -ion名词词尾"
+  },
+  {
+   "id": "zj-2190",
+   "packId": "environment-60",
+   "lemma": "unite",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. (使)联合，(使)团结",
+   "phonetic": {
+    "uk": "/juˈnaɪt/",
+    "us": "/juˈnaɪt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2190.webp",
+   "example": "Will they unite behind the new leader?",
+   "exampleZh": "他们会团结支持新领导人吗？",
+   "mnemonic": "词源记忆：其词源可追溯至后期拉丁语单词unitus，unitus是单词unire（团结，成为一体）的过去分词，再往前追溯，可至拉丁语单词unus（一），而unus则源于原始印欧语词根oi-no-（独一无二的）…"
+  },
+  {
+   "id": "zj-2191",
+   "packId": "environment-60",
+   "lemma": "unique",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.独一无二的，唯一的；独特的",
+   "phonetic": {
+    "uk": "/juˈniːk/",
+    "us": "/juˈniːk/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2191.webp",
+   "example": "It is a unique haven of endangered species.",
+   "exampleZh": "它是濒危物种的独特避难所。",
+   "mnemonic": "词源记忆：该词是个形容词，在17世纪时，表示“单个的，孤独的”之义，最早来源于原始印欧语词根oi-no-（一，唯一的），而后演变成了单词unus（一个），后进入拉丁语演变为unicus（唯一的，单独的，单一的，仅有的），到了中古法语时…"
+  },
+  {
+   "id": "zj-2192",
+   "packId": "environment-60",
+   "lemma": "nation",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.国家；民族；国民",
+   "phonetic": {
+    "uk": "/ˈneɪʃ(ə)n/",
+    "us": "/ˈneɪʃ(ə)n/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2192.webp",
+   "example": "We have to act to preserve the unity of this nation.",
+   "exampleZh": "我们必须行动起来以维护这个国家的统一。",
+   "mnemonic": "词源记忆：直到中古英语时期，该词的政治含义逐渐深化，主流含义便作“国家”，被人们使用至今…"
+  },
+  {
+   "id": "zj-2193",
+   "packId": "environment-60",
+   "lemma": "global",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.全球的，全世界的",
+   "phonetic": {
+    "uk": "/ˈɡləʊbl/",
+    "us": "/ˈɡləʊbl/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2193.webp",
+   "example": "It will drive technological progress on a global scale.",
+   "exampleZh": "它将在全球范围内推动技术进步。",
+   "mnemonic": "词根词缀：globe(e略)地球 + -al"
+  },
+  {
+   "id": "zj-2194",
+   "packId": "environment-60",
+   "lemma": "worldwide",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.世界范围的，遍及全球的",
+   "phonetic": {
+    "uk": "/ˌwɜːldˈwaɪd/",
+    "us": "/ˌwɜːrldˈwaɪd/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2194.webp",
+   "example": "He had notched up more than 25 victories worldwide.",
+   "exampleZh": "他已在世界范围内赢得了超过25次的胜利。",
+   "mnemonic": "拆词记忆：world（世界）+ wide（宽）"
+  },
+  {
+   "id": "zj-2195",
+   "packId": "environment-60",
+   "lemma": "federal",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.联邦的，联合的",
+   "phonetic": {
+    "uk": "/ˈfedərəl/",
+    "us": "/ˈfedərəl/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2195.webp",
+   "example": "He lowballed the cost of the project in order to obtain federal funding.",
+   "exampleZh": "他为了得到联邦资助而故意压低项目的成本价格。",
+   "mnemonic": "词源记忆：来自federation, 联盟…"
+  },
+  {
+   "id": "zj-2196",
+   "packId": "environment-60",
+   "lemma": "overseas",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 海外的，国外的 adv. 向海外； 在国外",
+   "phonetic": {
+    "uk": "/ˌəʊvəˈsiːz/",
+    "us": "/ˌoʊvərˈsiːz; ˈoʊvərˌsiːz/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2196.webp",
+   "example": "The company is girding its loins for a plunge into the overseas market.",
+   "exampleZh": "公司正准备打入海外市场。",
+   "mnemonic": "词根词缀：over-在…上 + sea海 + -s"
+  },
+  {
+   "id": "zj-2197",
+   "packId": "environment-60",
+   "lemma": "foreign",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.外国的；外来的；外交的",
+   "phonetic": {
+    "uk": "/ˈfɒrən/",
+    "us": "/ˈfɔːrən/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2197.webp",
+   "example": "They dreamed of travelling to foreign lands.",
+   "exampleZh": "他们梦想去外国旅游。",
+   "mnemonic": "词源记忆：它源自古法语forain（奇怪的，外国的，外部的，户外的，遥远的，偏僻的），在此之前为中世纪拉丁语foraneus（在外面的，外部的），往前追溯是拉丁语foris（意为“外面的”，字面含义是“在户外的”，与foris“门”有…"
+  },
+  {
+   "id": "zj-2198",
+   "packId": "environment-60",
+   "lemma": "abroad",
+   "variants": [],
+   "pos": "adv.",
+   "meaningZh": "adv.到国外，在国外；广为流传",
+   "phonetic": {
+    "uk": "/əˈbrɔːd/",
+    "us": "/əˈbrɔːd/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2198.webp",
+   "example": "I grasped the opportunity to work abroad.",
+   "exampleZh": "我毫不犹豫地抓住了去国外工作的机会。",
+   "mnemonic": "场景联想：把「到国外，在国外」记成例句里那一幕——我毫不犹豫地抓住了去国外工作的机会。"
+  },
+  {
+   "id": "zj-2199",
+   "packId": "environment-60",
+   "lemma": "civil",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 公民的，国内的；民用的；斯文的",
+   "phonetic": {
+    "uk": "/ˈsɪv(ə)l/",
+    "us": "/ˈsɪvl/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2199.webp",
+   "example": "His church became a sanctuary for thousands of people who fled the civil war.",
+   "exampleZh": "他的教堂成了数千逃避内战的人们的一个避难所。",
+   "mnemonic": "词根词缀：来自拉丁语civilis,市民的，来自civis,市民，来自PIE*kei,躺，休息，词源同home,city."
+  },
+  {
+   "id": "zj-2200",
+   "packId": "environment-60",
+   "lemma": "emigrate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.移居国外",
+   "phonetic": {
+    "uk": "/ˈemɪɡreɪt/",
+    "us": "/ˈemɪɡreɪt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2200.webp",
+   "example": "Certain formalities have to be gone through before you can emigrate.",
+   "exampleZh": "必须办理一定的手续方能移居他国。",
+   "mnemonic": "词根词缀：e-出,向外 + -migr-迁移 + -ate动词词尾"
+  },
+  {
+   "id": "zj-2201",
+   "packId": "environment-60",
+   "lemma": "immigrate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. (从外地)移居，移入",
+   "phonetic": {
+    "uk": "/ˈɪmɪɡreɪt/",
+    "us": "/ˈɪmɪɡreɪt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2201.webp",
+   "example": "He decided to immigrate to Australia to find work.",
+   "exampleZh": "他决定移居到澳大利亚找个工作。",
+   "mnemonic": "词根词缀：im-入,向内 + -migr-迁移 + -ate动词词尾"
+  },
+  {
+   "id": "zj-2202",
+   "packId": "environment-60",
+   "lemma": "reign",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 君主统治时期 v. 统治",
+   "phonetic": {
+    "uk": "/reɪn/",
+    "us": "/reɪn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2202.webp",
+   "example": "During her reign in the Tang Dynasty, Buddhism reached its golden age.",
+   "exampleZh": "在她统治唐朝期间，佛教达到了鼎盛时期。",
+   "mnemonic": "词源记忆：该词在14世纪中期时引申出“统治时期”“任期”的含义，且沿用至今…"
+  },
+  {
+   "id": "zj-2203",
+   "packId": "environment-60",
+   "lemma": "puppet",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 玩偶；傀儡",
+   "phonetic": {
+    "uk": "/ˈpʌpɪt/",
+    "us": "/ˈpʌpɪt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2203.webp",
+   "example": "I am wandering on the street when someone is putting on a puppet show around the street corner.",
+   "exampleZh": "我在街上闲逛，有人在街角进行木偶表演。",
+   "mnemonic": "词源记忆：木偶本身就没有灵魂，一般是人们用细线操控它的一举一动，所以在16世纪40年代，该词引申出了隐喻含义“傀儡”，即“受他人操控的人”…"
+  },
+  {
+   "id": "zj-2204",
+   "packId": "environment-60",
+   "lemma": "throne",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 王位；(君王的)宝座",
+   "phonetic": {
+    "uk": "/θrəʊn/",
+    "us": "/θroʊn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2204.webp",
+   "example": "She was forced to abdicate the throne of Spain.",
+   "exampleZh": "她被迫让出西班牙的王位。",
+   "mnemonic": "词源记忆：该词源于原始印欧语词根dher-（巩固，支持），这一词根进入古希腊语时演变成了thronos（高位，宝座），在拉丁语中写作thronus，演变到古法语形成trone，最后进入英语，起初写作trone…"
+  },
+  {
+   "id": "zj-2205",
+   "packId": "environment-60",
+   "lemma": "crown",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.王冠v.为......加冕",
+   "phonetic": {
+    "uk": "/kraʊn/",
+    "us": "/kraʊn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2205.webp",
+   "example": "She is determined to retain her Wimbledon crown.",
+   "exampleZh": "她决心卫冕她的温布尔登网球赛的冠军宝座。",
+   "mnemonic": "词源记忆：作动词时，crown源自后期古英语corounen，往前可追溯到古法语单词coroner和corone，该词表示“为……加冕”，之后又引申出“使圆满”的含义…"
+  },
+  {
+   "id": "zj-2206",
+   "packId": "environment-60",
+   "lemma": "wreath",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.花环，花冠；(祭奠用的)花圈",
+   "phonetic": {
+    "uk": "/riːθ/",
+    "us": "/riːθ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2206.webp",
+   "example": "The Queen laid a wreath at the war memorial.",
+   "exampleZh": "女王向阵亡将士纪念碑献了花圈。",
+   "mnemonic": "词源记忆：这个单词来源于古英语wriða（头带，绷带，环），往前追溯则是原始日耳曼语writh-，更早还可追溯到原始印欧语wreit-（转动，使弯曲）和词根wer-（转动，使弯曲）…"
+  },
+  {
+   "id": "zj-2207",
+   "packId": "environment-60",
+   "lemma": "soviet",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. [S～]苏联的 n. 苏维埃",
+   "phonetic": {
+    "uk": "/ˈsəʊviət/",
+    "us": "/ˈsoʊviet/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2207.webp",
+   "example": "Soviet Communism had collapsed.",
+   "exampleZh": "苏联土崩瓦解了。",
+   "mnemonic": "同根词联想：sovietise（苏联化（等于sovietize））"
+  },
+  {
+   "id": "zj-2208",
+   "packId": "environment-60",
+   "lemma": "New Zealand",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 新西兰",
+   "phonetic": {
+    "uk": "/ˌnjuː ˈziːlənd/",
+    "us": "/ˌnuː ˈziːlənd/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2208.webp",
+   "example": "China is a vital partner for New Zealand.",
+   "exampleZh": "中国是新西兰重要的伙伴。",
+   "mnemonic": "场景联想：把「新西兰」记成例句里那一幕——中国是新西兰重要的伙伴。"
+  },
+  {
+   "id": "zj-2209",
+   "packId": "environment-60",
+   "lemma": "Germany",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 德国",
+   "phonetic": {
+    "uk": "/ˈdʒɜːməni/",
+    "us": "/ˈdʒɜːrməni/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2209.webp",
+   "example": "Berlin is the capital of Germany.",
+   "exampleZh": "柏林是德国的首都。",
+   "mnemonic": "场景联想：把「德国」记成例句里那一幕——柏林是德国的首都。"
+  },
+  {
+   "id": "zj-2210",
+   "packId": "environment-60",
+   "lemma": "colony",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.殖民地",
+   "phonetic": {
+    "uk": "/ˈkɒləni/",
+    "us": "/ˈkɑːləni/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2210.webp",
+   "example": "What happened to the lost colony of the Americas?",
+   "exampleZh": "失去的美洲殖民地发生了什么事？",
+   "mnemonic": "词根词缀：-colon-耕种,殖民 + -y名词词尾"
+  },
+  {
+   "id": "zj-2211",
+   "packId": "environment-60",
+   "lemma": "liberty",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.自由",
+   "phonetic": {
+    "uk": "/ˈlɪbəti/",
+    "us": "/ˈlɪbərti/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2211.webp",
+   "example": "Swallows fly about, carefree and at liberty.",
+   "exampleZh": "燕子自由自在地飞翔。",
+   "mnemonic": "词根词缀：-liber-自由 + -ty名词词尾"
+  },
+  {
+   "id": "zj-2212",
+   "packId": "environment-60",
+   "lemma": "independence",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.独立；自立",
+   "phonetic": {
+    "uk": "/ˌɪndɪˈpendəns/",
+    "us": "/ˌɪndɪˈpendəns/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2212.webp",
+   "example": "I admired her independence and her spunk.",
+   "exampleZh": "我敬佩她的独立精神和她的勇气。",
+   "mnemonic": "词根词缀：in-否定 + de-下降 + -pend-悬挂,下垂 + -ence名词词尾"
+  },
+  {
+   "id": "zj-2213",
+   "packId": "environment-60",
+   "lemma": "slum",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.贫民窟",
+   "phonetic": {
+    "uk": "/slʌm/",
+    "us": "/slʌm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2213.webp",
+   "example": "He introduced a project for slum clearance.",
+   "exampleZh": "他提出一个清除贫民窟的计划。",
+   "mnemonic": "词源记忆：缩写自 back slum,后街，穷人街，来自俚语 slum,房间，屋子，可能来自拟声词，模仿破屋子 嘎吱嘎吱的声音…"
+  },
+  {
+   "id": "zj-2214",
+   "packId": "environment-60",
+   "lemma": "refuge",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.避难，庇护；避难所",
+   "phonetic": {
+    "uk": "/ˈrefjuːdʒ/",
+    "us": "/ˈrefjuːdʒ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2214.webp",
+   "example": "They took refuge in the embassy compound.",
+   "exampleZh": "他们在大使馆围区内避难。",
+   "mnemonic": "词根词缀：re-,向后，往回，-fug,逃避，逃跑，词源同 fugitive,centrifuge."
+  },
+  {
+   "id": "zj-2215",
+   "packId": "environment-60",
+   "lemma": "asylum",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.庇护；精神病院",
+   "phonetic": {
+    "uk": "/əˈsaɪləm/",
+    "us": "/əˈsaɪləm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2215.webp",
+   "example": "Only genuine refugees can apply for asylum.",
+   "exampleZh": "只有真正的难民才能申请政治避难。",
+   "mnemonic": "词根词缀：前缀a-, 不，非。-syl, 同词根sal, 跳，攻击，见assail. 指宗教圣殿，避难所。"
+  },
+  {
+   "id": "zj-2216",
+   "packId": "environment-60",
+   "lemma": "population",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.人口，人口数量",
+   "phonetic": {
+    "uk": "/ˌpɒpjuˈleɪʃ(ə)n/",
+    "us": "/ˌpɑːpjuˈleɪʃ(ə)n/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2216.webp",
+   "example": "China covers large areas and has a great population.",
+   "exampleZh": "中国幅员辽阔，人口众多。",
+   "mnemonic": "词源记忆：这个单词出现在17世纪10年代，是动词populate（居住）的名词形式，源自晚期拉丁语populatio的主格populationem（人，人群），往前可追溯至拉丁语populus（人）…"
+  },
+  {
+   "id": "zj-2217",
+   "packId": "environment-60",
+   "lemma": "demographic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.人口(学)的，人口统计(学)的",
+   "phonetic": {
+    "uk": "/ˌdeməˈɡræfɪk/",
+    "us": "/ˌdeməˈɡræfɪk/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2217.webp",
+   "example": "There are substantial differences among consumers with similar demographic characteristics.",
+   "exampleZh": "具有相似人口统计学特征的消费者之间存在实质性差异。",
+   "mnemonic": "同根词联想：demography（人口统计学）、demographer（[统计] 人口统计学家，人口学家）"
+  },
+  {
+   "id": "zj-2218",
+   "packId": "environment-60",
+   "lemma": "citizen",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.公民；市民",
+   "phonetic": {
+    "uk": "/ˈsɪtɪz(ə)n/",
+    "us": "/ˈsɪtɪzn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2218.webp",
+   "example": "How does the fourth estate simultaneously serve an audience that is both consumer and citizen?",
+   "exampleZh": "新闻界何以同时服务于消费者和公民？",
+   "mnemonic": "词源记忆：来自city,城市，城市居民，拼写受denizen 影响…"
+  },
+  {
+   "id": "zj-2219",
+   "packId": "environment-60",
+   "lemma": "resident",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.居民  adj.居住的",
+   "phonetic": {
+    "uk": "/ˈrezɪdənt/",
+    "us": "/ˈrezɪdənt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2219.webp",
+   "example": "They cover preventative care for the local resident.",
+   "exampleZh": "他们为当地居民提供预防保健服务。",
+   "mnemonic": "词根词缀：re-回,向后 + -sid-坐 + -ent形容词词尾"
+  },
+  {
+   "id": "zj-2220",
+   "packId": "environment-60",
+   "lemma": "ethnic",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.民族的，种族的",
+   "phonetic": {
+    "uk": "/ˈeθnɪk/",
+    "us": "/ˈeθnɪk/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2220.webp",
+   "example": "The police are trying to recruit more officers from ethnic minorities.",
+   "exampleZh": "警察机关正试图从少数民族中征募更多的新警员。",
+   "mnemonic": "词根词缀：-ethn-种族 + -ic形容词词尾,属于"
+  },
+  {
+   "id": "zj-2221",
+   "packId": "environment-60",
+   "lemma": "racial",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 种族的，人种的",
+   "phonetic": {
+    "uk": "/ˈreɪʃ(ə)l/",
+    "us": "/ˈreɪʃl/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2221.webp",
+   "example": "Inter-racial marriages have become commonplace.",
+   "exampleZh": "不同种族间的通婚已经变得很常见。",
+   "mnemonic": "词源记忆：来自 race,人种，种族…"
+  },
+  {
+   "id": "zj-2222",
+   "packId": "environment-60",
+   "lemma": "clan",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.宗族，家族；帮派",
+   "phonetic": {
+    "uk": "/klæn/",
+    "us": "/klæn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2222.webp",
+   "example": "His father belonged to the Lakhmid clan of seminomads who lived east of the Euphrates.",
+   "exampleZh": "他的父亲属于居住在幼发拉底河以东的半游牧民族拉赫密德氏族。",
+   "mnemonic": "词源记忆：比较pole,collar,cycle,来自PIE*kwel,转，来自苏格兰盖尔语clann,家族，种族，来自拉丁语planta,新枝，植物，后代…"
+  },
+  {
+   "id": "zj-2223",
+   "packId": "environment-60",
+   "lemma": "franchise",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "V. 出售……的特许经营权 n. 特许权；［the ~]选举权",
+   "phonetic": {
+    "uk": "/ˈfræntʃaɪz/",
+    "us": "/ˈfræntʃaɪz/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2223.webp",
+   "example": "In the reorganization, Southern Television lost their franchise.",
+   "exampleZh": "在改组过程中南方电视公司失去了特许经营权。",
+   "mnemonic": "词根词缀：来自古法语franc, 非奴役的，自由的，来自拉丁语francus, 法兰克人，自由人，词源同Frank. 其原词义即使享有自由权，后引申词义选举权，特许经销权等。"
+  },
+  {
+   "id": "zj-2224",
+   "packId": "environment-60",
+   "lemma": "entitle",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 给......权利(或资格)；给……题名",
+   "phonetic": {
+    "uk": "/ɪnˈtaɪt(ə)l/",
+    "us": "/ɪnˈtaɪtl/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2224.webp",
+   "example": "This ticket does not entitle you to travel first class.",
+   "exampleZh": "你拿这张票不能坐头等舱。",
+   "mnemonic": "词根词缀：en-使… + title标题,称号,头衔"
+  },
+  {
+   "id": "zj-2225",
+   "packId": "environment-60",
+   "lemma": "preference",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.偏爱；优先权",
+   "phonetic": {
+    "uk": "/ˈprefrəns/",
+    "us": "/ˈprefrəns/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2225.webp",
+   "example": "It was a preference for naturalness and simplicity that separated the Taoists from the Confucians.",
+   "exampleZh": "正是对自然和质朴的偏爱把道家人士从儒家人士中区分开。",
+   "mnemonic": "词根词缀：pre-前,先 + -fer-拿取 + -ence名词词尾"
+  },
+  {
+   "id": "zj-2226",
+   "packId": "environment-60",
+   "lemma": "vote",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 选举权；投票 v. 表决；投票",
+   "phonetic": {
+    "uk": "/vəʊt/",
+    "us": "/voʊt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2226.webp",
+   "example": "The issue was put to the vote.",
+   "exampleZh": "这一问题被付诸表决。",
+   "mnemonic": "词源记忆：如今这个单词“投票”的意思使用频率越来越高，而它的本意“发誓”“承诺”也就慢慢地不被人们所使用…"
+  },
+  {
+   "id": "zj-2227",
+   "packId": "environment-60",
+   "lemma": "elect",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.选举；选择",
+   "phonetic": {
+    "uk": "/ɪˈlekt/",
+    "us": "/ɪˈlekt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2227.webp",
+   "example": "The committee voted to re-elect him (as) chairman.",
+   "exampleZh": "委员会投票再次选举他担任主席。",
+   "mnemonic": "词源记忆：这个单词兼有动词和形容词两种词性，词源同collect（收集）和elite（精英）…"
+  },
+  {
+   "id": "zj-2228",
+   "packId": "environment-60",
+   "lemma": "respondent",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (民意测验等的)调查对象",
+   "phonetic": {
+    "uk": "/rɪˈspɒndənt/",
+    "us": "/rɪˈspɑːndənt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2228.webp",
+   "example": "One respondent to the survey believed that there is no true emotional bonding without touching and smelling a loved one.",
+   "exampleZh": "一名调查对象认为，如果触摸不到爱人和闻不到爱人的气味，就没有真正的情感纽带。",
+   "mnemonic": "词根词缀：re-回,向后 + -spond-允诺,约定 + -ent名词词尾"
+  },
+  {
+   "id": "zj-2229",
+   "packId": "environment-60",
+   "lemma": "poll",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.民意调查；选举投票；投票数",
+   "phonetic": {
+    "uk": "/pəʊl/",
+    "us": "/poʊl/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2229.webp",
+   "example": "The final result of the poll will be known tomorrow.",
+   "exampleZh": "投票结果将于明天公布。",
+   "mnemonic": "词源记忆：来自中古英语polle,头皮，头部，头，来自中古德语pol,头，顶点，顶部，来自Proto-Germanic*pullaz,头，头顶，圆形物体，来自PIE*boul,圆形物体，鼓起，泡沫，来自PIE*beu,吹，膨胀，鼓起…"
+  },
+  {
+   "id": "zj-2230",
+   "packId": "environment-60",
+   "lemma": "ambition",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.雄心，抱负",
+   "phonetic": {
+    "uk": "/æmˈbɪʃ(ə)n/",
+    "us": "/æmˈbɪʃn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2230.webp",
+   "example": "It was the realization of his greatest ambition.",
+   "exampleZh": "这就实现了他的宏伟抱负。",
+   "mnemonic": "词源记忆：政客拉选票自然是为了实现自己的政治抱负，所以ambition一词从“四处走”的含义中又引申出“野心”“政治抱负”等含义…"
+  },
+  {
+   "id": "zj-2231",
+   "packId": "environment-60",
+   "lemma": "nominate",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.提名；任命",
+   "phonetic": {
+    "uk": "/ˈnɒmɪneɪt/",
+    "us": "/ˈnɑːmɪneɪt; ˈnɑːməˌneɪt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2231.webp",
+   "example": "If you are interested, I will be happy to nominate you.",
+   "exampleZh": "如果你感兴趣，我很乐意提名你。",
+   "mnemonic": "词根词缀：-nomin-名 + -ate动词词尾"
+  },
+  {
+   "id": "zj-2232",
+   "packId": "environment-60",
+   "lemma": "checklist",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 清单；选民花名册",
+   "phonetic": {
+    "uk": "/ˈtʃeklɪst/",
+    "us": "/ˈtʃeklɪst/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2232.webp",
+   "example": "Make a checklist of the tools and materials you will need.",
+   "exampleZh": "写一张你所需工具和材料的清单。",
+   "mnemonic": "同根词联想：checked（选中的；格子花纹的）"
+  },
+  {
+   "id": "zj-2233",
+   "packId": "environment-60",
+   "lemma": "succession",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.连续；继承权，继位",
+   "phonetic": {
+    "uk": "/səkˈseʃ(ə)n/",
+    "us": "/səkˈseʃn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2233.webp",
+   "example": "She has won the award for the third year in succession.",
+   "exampleZh": "这是她连续第三年获得此奖。",
+   "mnemonic": "词根词缀：suc-下,低 + -cess-行走 + -ion名词词尾"
+  },
+  {
+   "id": "zj-2234",
+   "packId": "environment-60",
+   "lemma": "safety",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.安全；安全场所",
+   "phonetic": {
+    "uk": "/ˈseɪfti/",
+    "us": "/ˈseɪfti/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2234.webp",
+   "example": "Firefighters led the survivors to safety.",
+   "exampleZh": "消防队员把幸存者带到了安全的地方。",
+   "mnemonic": "词源记忆：这个单词最早出现在14世纪初期，来自古法语sauvete（安全，保障，救赎，担保），往前追溯则来源于中古拉丁语salvitatem（安全），再往前可追溯到拉丁语salvus（未受伤的，安全的）…"
+  },
+  {
+   "id": "zj-2235",
+   "packId": "environment-60",
+   "lemma": "welfare",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.健康，幸福",
+   "phonetic": {
+    "uk": "/ˈwelfeə(r)/",
+    "us": "/ˈwelfer/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2235.webp",
+   "example": "The state is still the main provider of welfare.",
+   "exampleZh": "政府仍然是福利的主要提供者。",
+   "mnemonic": "词根词缀：来自古英语 wel faran,来自 wel-,好的，词源同 well,fare,旅程，人生航程。引申词义社会福利。"
+  },
+  {
+   "id": "zj-2236",
+   "packId": "environment-60",
+   "lemma": "well-being",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.康乐，安宁",
+   "phonetic": {
+    "uk": "/ˈwel biːɪŋ/",
+    "us": "/ˈwel biːɪŋ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2236.webp",
+   "example": "Singing can create a sense of well-being.",
+   "exampleZh": "唱歌能产生一种幸福感。",
+   "mnemonic": "场景联想：把「康乐，安宁」记成例句里那一幕——唱歌能产生一种幸福感。"
+  },
+  {
+   "id": "zj-2237",
+   "packId": "environment-60",
+   "lemma": "harmony",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.协调，和谐；融洽；和声",
+   "phonetic": {
+    "uk": "/ˈhɑːməni/",
+    "us": "/ˈhɑːrməni/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2237.webp",
+   "example": "This design aims for harmony of form and function.",
+   "exampleZh": "这个设计旨在使形式和功能协调一致。",
+   "mnemonic": "词根词缀：来自希腊语harmonia,和谐，一致，和音，来自PIE*ar,连接，匹配，词源同art,articulate,-mony,名词后缀，词源同alimony."
+  },
+  {
+   "id": "zj-2238",
+   "packId": "environment-60",
+   "lemma": "steady",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.不摇晃的，平稳的；稳步的；稳定的",
+   "phonetic": {
+    "uk": "/ˈstedi/",
+    "us": "/ˈstedi/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2238.webp",
+   "example": "The country is experiencing slow but steady economic growth.",
+   "exampleZh": "国家经济正在缓慢但稳步地增长。",
+   "mnemonic": "词源记忆：到17世纪，该词还引申出副词词义“稳定地”“持续地”“稳固地”，它一开始指的是事物，意为“不变的”，在16世纪40年代，该词引申出“稳步的”“匀速的”的意思…"
+  },
+  {
+   "id": "zj-2239",
+   "packId": "environment-60",
+   "lemma": "flourish",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 繁荣，兴旺；茁壮成长",
+   "phonetic": {
+    "uk": "/ˈflʌrɪʃ/",
+    "us": "/ˈflɜːrɪʃ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2239.webp",
+   "example": "These plants flourish in a damp climate.",
+   "exampleZh": "这些植物在潮湿的气候下长势茂盛。",
+   "mnemonic": "词根词缀：-flour-花 + -ish动词词尾 → 像开花一样"
+  },
+  {
+   "id": "zj-2240",
+   "packId": "environment-60",
+   "lemma": "succeed",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.成功",
+   "phonetic": {
+    "uk": "/səkˈsiːd/",
+    "us": "/səkˈsiːd/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2240.webp",
+   "example": "If you believe in yourself you can succeed.",
+   "exampleZh": "对自己有信心，你就能成功。",
+   "mnemonic": "词源记忆：15世纪早期开始它引申出“继续”“持续”的意思，后来开始表示“有好的结果”，进而引申出了“成功”的含义…"
+  },
+  {
+   "id": "zj-2241",
+   "packId": "environment-60",
+   "lemma": "prospect",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.希望，可能性；风景",
+   "phonetic": {
+    "uk": "/ˈprɒspekt/",
+    "us": "/ˈprɑːspekt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2241.webp",
+   "example": "I was elated by the prospect of the new job ahead.",
+   "exampleZh": "我为眼前新工作的前景所鼓舞。",
+   "mnemonic": "词根词缀：pro-前 + -spect-看 → 向前看到的是前景和前途,也有景色"
+  },
+  {
+   "id": "zj-2242",
+   "packId": "environment-60",
+   "lemma": "perspective",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.景点；观点",
+   "phonetic": {
+    "uk": "/pəˈspektɪv/",
+    "us": "/pərˈspektɪv/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2242.webp",
+   "example": "His experience abroad provides a wider perspective on the problem.",
+   "exampleZh": "他在国外的经历使他以更广阔的视角看待这个问题。",
+   "mnemonic": "词根词缀：per-完全,贯穿 + -spect-看 + -ive名词词尾"
+  },
+  {
+   "id": "zj-2243",
+   "packId": "environment-60",
+   "lemma": "viewpoint",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.观点，看法；视角",
+   "phonetic": {
+    "uk": "/ˈvjuːpɔɪnt/",
+    "us": "/ˈvjuːpɔɪnt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2243.webp",
+   "example": "She will have her own viewpoint on the matter.",
+   "exampleZh": "她对这个问题会有她自己的看法。",
+   "mnemonic": "词根词缀：view(-vid-)看见 + point(-punct-)刺,点"
+  },
+  {
+   "id": "zj-2244",
+   "packId": "environment-60",
+   "lemma": "standpoint",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.立场，立足点",
+   "phonetic": {
+    "uk": "/ˈstændpɔɪnt/",
+    "us": "/ˈstændpɔɪnt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2244.webp",
+   "example": "From a medical standpoint a week is usually not a consequential delay.",
+   "exampleZh": "从医学观点看，一周通常不被视为是严重的拖延。",
+   "mnemonic": "词根词缀：stand立场 + point(-punct-)刺,点"
+  },
+  {
+   "id": "zj-2245",
+   "packId": "environment-60",
+   "lemma": "outlook",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. (对生活的)观点；展望，前景",
+   "phonetic": {
+    "uk": "/ˈaʊtlʊk/",
+    "us": "/ˈaʊtlʊk/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2245.webp",
+   "example": "The house has a pleasant outlook over the valley.",
+   "exampleZh": "房子俯瞰山谷，景色宜人。",
+   "mnemonic": "词根词缀：out-外 + look看"
+  },
+  {
+   "id": "zj-2246",
+   "packId": "environment-60",
+   "lemma": "guideline",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.指导方针",
+   "phonetic": {
+    "uk": "/ˈɡaɪdlaɪn/",
+    "us": "/ˈɡaɪdlaɪn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2246.webp",
+   "example": "A written IQ test is merely a guideline.",
+   "exampleZh": "书面的智商测试只是个参考。",
+   "mnemonic": "词根词缀：guide指南 + line线"
+  },
+  {
+   "id": "zj-2247",
+   "packId": "environment-60",
+   "lemma": "ethic",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 行为准则；［～ ］道德规范，伦理标准",
+   "phonetic": {
+    "uk": "/ˈeθɪk/",
+    "us": "/ˈeθɪk/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2247.webp",
+   "example": "Out of Puritanism came the intense work ethic.",
+   "exampleZh": "从清教徒主义思想中衍生出的极强职业伦理。",
+   "mnemonic": "词源记忆：来自ethos, 道德观…"
+  },
+  {
+   "id": "zj-2248",
+   "packId": "environment-60",
+   "lemma": "suggest",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.建议；暗示",
+   "phonetic": {
+    "uk": "/səˈdʒest/",
+    "us": "/səˈdʒest; səɡˈdʒest/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2248.webp",
+   "example": "Are you pressed for time? If not, I suggest we have lunch.",
+   "exampleZh": "你时间紧吗？如果不紧的话，我建议我们一起吃午饭。",
+   "mnemonic": "词源记忆：它由拉丁语suggestus演化而来，而suggestus则是suggerere（抚养，放下，提供，负担，导致）的过去分词形式…"
+  },
+  {
+   "id": "zj-2249",
+   "packId": "environment-60",
+   "lemma": "advise",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.劝告；建议；通知",
+   "phonetic": {
+    "uk": "/ədˈvaɪz/",
+    "us": "/ədˈvaɪz/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2249.webp",
+   "example": "I'd advise you not to tell him.",
+   "exampleZh": "我劝你别告诉他。",
+   "mnemonic": "拆词记忆：ad-（朝向）+ vis（看）"
+  },
+  {
+   "id": "zj-2250",
+   "packId": "environment-60",
+   "lemma": "proposal",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.提议，建议",
+   "phonetic": {
+    "uk": "/prəˈpəʊz(ə)l/",
+    "us": "/prəˈpoʊzl/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2250.webp",
+   "example": "Your proposal is being actively considered.",
+   "exampleZh": "你的提议正得到认真考虑。",
+   "mnemonic": "词根词缀：pro-前,公开 + -pos-放置 + -al"
+  },
+  {
+   "id": "zj-2251",
+   "packId": "environment-60",
+   "lemma": "hint",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v./n.暗示，提示",
+   "phonetic": {
+    "uk": "/hɪnt/",
+    "us": "/hɪnt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2251.webp",
+   "example": "Maria loved both the children. There was never a hint of favouritism.",
+   "exampleZh": "这两个孩子玛丽亚都爱，从未有过一丝偏袒。",
+   "mnemonic": "词源记忆：作为名词，该词最早见于17世纪的莎士比亚作品，原意为“一个想让他人接受的委婉建议”，很显然是源自一个如今已过时的词hent，并源自中古英语hinten（告诉，告知），在此之前为古英语hentan（抓住），最初则是源自原始日耳…"
+  },
+  {
+   "id": "zj-2252",
+   "packId": "environment-60",
+   "lemma": "declare",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 宣布，宣告；宣称，声称",
+   "phonetic": {
+    "uk": "/dɪˈkleə(r)/",
+    "us": "/dɪˈkler/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2252.webp",
+   "example": "The government is ready to declare a permanent ceasefire.",
+   "exampleZh": "政府已经准备好宣布永久停火。",
+   "mnemonic": "词根词缀：de-加强意义 + -clar- 清楚,明白 + -e 动词词尾 → 说清楚,讲明白"
+  },
+  {
+   "id": "zj-2253",
+   "packId": "environment-60",
+   "lemma": "affirm",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.断言，坚持声称；证实",
+   "phonetic": {
+    "uk": "/əˈfɜːm/",
+    "us": "/əˈfɜːrm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2253.webp",
+   "example": "I can affirm that no one will lose their job.",
+   "exampleZh": "我可以肯定，谁都不会丢掉工作。",
+   "mnemonic": "词根词缀：af-临近 + -firm-巩固,确定"
+  },
+  {
+   "id": "zj-2254",
+   "packId": "environment-60",
+   "lemma": "claim",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n. 声称：主张；索赔   v. 声称；要求(拥有)",
+   "phonetic": {
+    "uk": "/kleɪm/",
+    "us": "/kleɪm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2254.webp",
+   "example": "She can now legitimately claim to be the best in the world.",
+   "exampleZh": "现在她可以理所当然地声称自己是世界上最优秀的。",
+   "mnemonic": "词源记忆：作为名词时，该词出现在14世纪初期，原意为“对权利的要求”和“提出主张的权利”，源自古法语claime（索赔，投诉），在此之前的词源为clamer（喧闹，大声叫嚷）…"
+  },
+  {
+   "id": "zj-2255",
+   "packId": "environment-60",
+   "lemma": "proclaim",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.声明；清楚地表明",
+   "phonetic": {
+    "uk": "/prəˈkleɪm/",
+    "us": "/prəˈkleɪm/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2255.webp",
+   "example": "He seldom misses a chance to put on a hard hat and proclaim the virtues of more roads and railways.",
+   "exampleZh": "他很少错过任何一个能戴上安全帽、宣讲更多铁路和公路会带来的好处的机会。",
+   "mnemonic": "词根词缀：pro-前 + -claim-叫喊 → 站在前面叫喊 → 宣布"
+  },
+  {
+   "id": "zj-2256",
+   "packId": "environment-60",
+   "lemma": "state",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.陈述，说明   n.国家；州；状况",
+   "phonetic": {
+    "uk": "/steɪt/",
+    "us": "/steɪt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2256.webp",
+   "example": "The government has declared a state of emergency following the earthquake.",
+   "exampleZh": "地震发生后政府已宣布进入紧急状态。",
+   "mnemonic": "词源记忆：该词的另外一层名词含义为“政府”“国家的政治机构”，最早出现在大约14世纪，源自第一层名词含义的特殊用法…"
+  },
+  {
+   "id": "zj-2257",
+   "packId": "environment-60",
+   "lemma": "announce",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 宣布；通知",
+   "phonetic": {
+    "uk": "/əˈnaʊns/",
+    "us": "/əˈnaʊns/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2257.webp",
+   "example": "He used the occasion to announce further tax cuts.",
+   "exampleZh": "他利用这个机会宣布再次减税。",
+   "mnemonic": "词源记忆：这个单词出现在16世纪初期，意思是“宣布”“（正式）声明”，演变自12世纪的古法语单词anoncier（宣布，声明）…"
+  },
+  {
+   "id": "zj-2258",
+   "packId": "environment-60",
+   "lemma": "clarify",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 澄清，阐明",
+   "phonetic": {
+    "uk": "/ˈklærəfaɪ/",
+    "us": "/ˈklærəfaɪ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2258.webp",
+   "example": "I hope you could clarify a few things for me.",
+   "exampleZh": "我希望你能帮我澄清几件事。",
+   "mnemonic": "词根词缀：-clar- 清楚,明白 + -ify 动词词尾"
+  },
+  {
+   "id": "zj-2259",
+   "packId": "environment-60",
+   "lemma": "assist",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 帮助，协助",
+   "phonetic": {
+    "uk": "/əˈsɪst/",
+    "us": "/əˈsɪst/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2259.webp",
+   "example": "We are here to protect and assist the weak and infirm.",
+   "exampleZh": "我们来这里保护和帮助病弱者。",
+   "mnemonic": "词根词缀：as-临近 + -sist-站立 → 站在旁边自然就有\"协助\"之意"
+  },
+  {
+   "id": "zj-2260",
+   "packId": "environment-60",
+   "lemma": "aid",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.救援物资；辅助物；救助",
+   "phonetic": {
+    "uk": "/eɪd/",
+    "us": "/eɪd/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2260.webp",
+   "example": "He succeeded with the aid of a completely new method he discovered.",
+   "exampleZh": "借助于一个他所发现的全新方法，他取得了成功。",
+   "mnemonic": "场景联想：把「救援物资」记成例句里那一幕——借助于一个他所发现的全新方法，他取得了成功。"
+  },
+  {
+   "id": "zj-2261",
+   "packId": "environment-60",
+   "lemma": "encourage",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 鼓励，激励；怂恿",
+   "phonetic": {
+    "uk": "/ɪnˈkʌrɪdʒ/",
+    "us": "/ɪnˈkɜːrɪdʒ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2261.webp",
+   "example": "We encourage all members to strive for the highest standards.",
+   "exampleZh": "我们鼓励所有成员为达到最高标准而努力。",
+   "mnemonic": "词源记忆：这个单词是个动词，最早出现在15世纪早期，来源于古法语encoragier（变强大，振作起来），后者由en-（制作，放入）和corage（勇气，心脏）组成…"
+  },
+  {
+   "id": "zj-2262",
+   "packId": "environment-60",
+   "lemma": "implement",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.实施，执行  n.工具，器具",
+   "phonetic": {
+    "uk": "/ˈɪmplɪment/",
+    "us": "/ˈɪmplɪment/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2262.webp",
+   "example": "You pick a general direction and implement like hell.",
+   "exampleZh": "你选择一个总方向，然后拼命执行。",
+   "mnemonic": "词根词缀：im-加强意义 + -ple-充满 + -ment名词词尾"
+  },
+  {
+   "id": "zj-2263",
+   "packId": "environment-60",
+   "lemma": "monitor",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v. 监视；监听 n. 监控器；监视器；班长",
+   "phonetic": {
+    "uk": "/ˈmɒnɪtə(r)/",
+    "us": "/ˈmɑːnɪtər/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2263.webp",
+   "example": "I had a thirst to prove myself when I was elected monitor.",
+   "exampleZh": "当我被选为班长时，我有一股想要证明自己的欲望。",
+   "mnemonic": "词源记忆：后来monitor引申为“班长”，之后也用于指“监视器”“显示屏”…"
+  },
+  {
+   "id": "zj-2264",
+   "packId": "environment-60",
+   "lemma": "admit",
+   "variants": [],
+   "pos": "v.",
+   "meaningZh": "v.供认，承认",
+   "phonetic": {
+    "uk": "/ədˈmɪt/",
+    "us": "/ædˈmɪt/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2264.webp",
+   "example": "Boston, you have to admit, has style.",
+   "exampleZh": "你得承认波士顿很有格调。",
+   "mnemonic": "词源记忆：这个单词出现在14世纪后期，当时意为“让……进来”，源于拉丁语的admittere（允许进入，允许通行，允许），后者是由ad-（去）和mittere（放手，发送）结合而成的…"
+  },
+  {
+   "id": "zj-2265",
+   "packId": "environment-60",
+   "lemma": "African",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.非洲的n.非洲人",
+   "phonetic": {
+    "uk": "/ˈæfrɪkən/",
+    "us": "/ˈæfrɪkən/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2265.webp",
+   "example": "We are treating African leaders as equal partners.",
+   "exampleZh": "我们把非洲领导人看作我们的平等伙伴。",
+   "mnemonic": "场景联想：把「非洲的n.非洲人」记成例句里那一幕——我们把非洲领导人看作我们的平等伙伴。"
+  },
+  {
+   "id": "zj-2266",
+   "packId": "environment-60",
+   "lemma": "European",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.欧洲的n.欧洲人",
+   "phonetic": {
+    "uk": "/ˌjʊərəˈpiːən/",
+    "us": "/ˌjʊrəˈpiːən/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2266.webp",
+   "example": "I accompanied him on his European travel.",
+   "exampleZh": "我陪他周游了欧洲。",
+   "mnemonic": "场景联想：把「欧洲的n.欧洲人」记成例句里那一幕——我陪他周游了欧洲。"
+  },
+  {
+   "id": "zj-2267",
+   "packId": "environment-60",
+   "lemma": "Latin",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.拉丁语的；拉丁人的n.拉丁语；拉丁人",
+   "phonetic": {
+    "uk": "/ˈlætɪn/",
+    "us": "/ˈlætn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2267.webp",
+   "example": "I was very keen on Latin and French poetry.",
+   "exampleZh": "我酷爱拉丁文和法文的诗歌。",
+   "mnemonic": "场景联想：把「拉丁语的」记成例句里那一幕——我酷爱拉丁文和法文的诗歌。"
+  },
+  {
+   "id": "zj-2268",
+   "packId": "environment-60",
+   "lemma": "Jewish",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 犹太教的；犹太人的",
+   "phonetic": {
+    "uk": "/ˈdʒuːɪʃ/",
+    "us": "/ˈdʒuːɪʃ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2268.webp",
+   "example": "Who finds a faithful friend, finds a treasure. -jewish saying.",
+   "exampleZh": "谁找到朋友，谁就找到了财富。——犹太箴言。",
+   "mnemonic": "场景联想：把「犹太教的」记成例句里那一幕——谁找到朋友，谁就找到了财富。——犹太箴言。"
+  },
+  {
+   "id": "zj-2269",
+   "packId": "environment-60",
+   "lemma": "Arabian",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.阿拉伯的",
+   "phonetic": {
+    "uk": "/əˈreɪbiən/",
+    "us": "/əˈreɪbiən/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2269.webp",
+   "example": "You should feast on this Arabian barbecue buffet.",
+   "exampleZh": "你一定要好好享用这顿阿拉伯烤肉自助餐。",
+   "mnemonic": "场景联想：把「阿拉伯的」记成例句里那一幕——你一定要好好享用这顿阿拉伯烤肉自助餐。"
+  },
+  {
+   "id": "zj-2270",
+   "packId": "environment-60",
+   "lemma": "Portuguese",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.葡萄牙的n.葡萄牙语；葡萄牙人",
+   "phonetic": {
+    "uk": "/ˌpɔːtʃʊˈɡiːz/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2270.webp",
+   "example": "Cafune (Brazilian Portuguese).",
+   "exampleZh": "Cafune(巴西的葡萄牙语)。",
+   "mnemonic": "场景联想：把「葡萄牙的n.葡萄牙语」记成例句里那一幕——Cafune(巴西的葡萄牙语)。"
+  },
+  {
+   "id": "zj-2271",
+   "packId": "environment-60",
+   "lemma": "Roman",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 罗马的；古罗马帝国的 n. 古罗马人；(现代)罗马 市民",
+   "phonetic": {
+    "uk": "/ˈrəʊmən/",
+    "us": "/ˈroʊmən/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2271.webp",
+   "example": "Mars was the Roman god of war.",
+   "exampleZh": "马尔斯是古罗马战神。",
+   "mnemonic": "场景联想：把「罗马的」记成例句里那一幕——马尔斯是古罗马战神。"
+  },
+  {
+   "id": "zj-2272",
+   "packId": "environment-60",
+   "lemma": "Russian",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.俄罗斯的  n.俄罗斯人；俄语",
+   "phonetic": {
+    "uk": "/ˈrʌʃ(ə)n/",
+    "us": "/ˈrʌʃ(ə)n/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2272.webp",
+   "example": "He identified himself with the Russian people.",
+   "exampleZh": "他认为自己和俄国人民血肉相连。",
+   "mnemonic": "场景联想：把「俄罗斯的  n.俄罗斯人」记成例句里那一幕——他认为自己和俄国人民血肉相连。"
+  },
+  {
+   "id": "zj-2273",
+   "packId": "environment-60",
+   "lemma": "Spanish",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.西班牙的  n.西班牙人",
+   "phonetic": {
+    "uk": "/ˈspænɪʃ/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2273.webp",
+   "example": "I'd like to learn Spanish too.",
+   "exampleZh": "我还想学西班牙语。",
+   "mnemonic": "同根词联想：spaniel（西班牙猎犬；恭顺的人）"
+  },
+  {
+   "id": "zj-2274",
+   "packId": "environment-60",
+   "lemma": "Swiss",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.瑞士的  n.瑞士人",
+   "phonetic": {
+    "uk": "/swɪs/",
+    "us": "/swɪs/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2274.webp",
+   "example": "I was eating ham and Swiss cheese on rye.",
+   "exampleZh": "我当时正在吃夹火腿和瑞士乳酪的黑麦面包。",
+   "mnemonic": "场景联想：把「瑞士的  n.瑞士人」记成例句里那一幕——我当时正在吃夹火腿和瑞士乳酪的黑麦面包。"
+  },
+  {
+   "id": "zj-2275",
+   "packId": "environment-60",
+   "lemma": "Greek",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj. 希腊的 n. 希腊人；古希腊人；希腊语；古希腊语",
+   "phonetic": {
+    "uk": "/ɡriːk/",
+    "us": "/ɡriːk/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2275.webp",
+   "example": "A secluded Greek island with my lover.",
+   "exampleZh": "和爱人去一个与世隔绝的希腊小岛。",
+   "mnemonic": "场景联想：把「希腊的 n. 希腊人」记成例句里那一幕——和爱人去一个与世隔绝的希腊小岛。"
+  },
+  {
+   "id": "zj-2276",
+   "packId": "environment-60",
+   "lemma": "Italian",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.意大利的  n.意大利人；意大利语",
+   "phonetic": {
+    "uk": "/ɪˈtæliən/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2276.webp",
+   "example": "Shall we try something Italian?",
+   "exampleZh": "我们要不要尝尝意大利菜？",
+   "mnemonic": "场景联想：把「意大利的  n.意大利人」记成例句里那一幕——我们要不要尝尝意大利菜？"
+  },
+  {
+   "id": "zj-2277",
+   "packId": "environment-60",
+   "lemma": "Indian",
+   "variants": [],
+   "pos": "adj.",
+   "meaningZh": "adj.印度的  n.印度人",
+   "phonetic": {
+    "uk": "/ˈɪndiən/",
+    "us": "/ˈɪndiən/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2277.webp",
+   "example": "Indian startups: Don't make the mistakes we made!",
+   "exampleZh": "印度的企业家们：不要重蹈我们的覆辙！",
+   "mnemonic": "场景联想：把「印度的  n.印度人」记成例句里那一幕——印度的企业家们：不要重蹈我们的覆辙！"
+  },
+  {
+   "id": "zj-2278",
+   "packId": "environment-60",
+   "lemma": "Australia",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.澳大利亚",
+   "phonetic": {
+    "uk": "/ɒˈstreɪliə/",
+    "us": "/ɔːˈstreɪliə/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2278.webp",
+   "example": "The koala is unique to Australia.",
+   "exampleZh": "树袋熊是澳大利亚独有的。",
+   "mnemonic": "场景联想：把「澳大利亚」记成例句里那一幕——树袋熊是澳大利亚独有的。"
+  },
+  {
+   "id": "zj-2279",
+   "packId": "environment-60",
+   "lemma": "Canada",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.加拿大",
+   "phonetic": {
+    "uk": "/ˈkænədə/",
+    "us": "/ˈkænədə/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2279.webp",
+   "example": "Canada is a beautiful country!",
+   "exampleZh": "加拿大是一个美丽的国家。",
+   "mnemonic": "场景联想：把「加拿大」记成例句里那一幕——加拿大是一个美丽的国家。"
+  },
+  {
+   "id": "zj-2280",
+   "packId": "environment-60",
+   "lemma": "Britain",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.不列颠",
+   "phonetic": {
+    "uk": "/ˈbrɪt(ə)n/",
+    "us": "/ˈbrɪtn/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2280.webp",
+   "example": "Britain targeted that market well.",
+   "exampleZh": "英国很出色地瞄准了这个市场。",
+   "mnemonic": "场景联想：把「不列颠」记成例句里那一幕——英国很出色地瞄准了这个市场。"
+  },
+  {
+   "id": "zj-2281",
+   "packId": "environment-60",
+   "lemma": "France",
+   "variants": [],
+   "pos": "n.",
+   "meaningZh": "n.法国",
+   "phonetic": {
+    "uk": "/frɑːns/",
+    "us": "/fræns/"
+   },
+   "groupId": "g15",
+   "source": "curated",
+   "qualityStatus": "unreviewed",
+   "imageFile": "zj-2281.webp",
+   "example": "The band is on tour in France.",
+   "exampleZh": "这支乐队正在法国巡回演出。",
+   "mnemonic": "场景联想：把「法国」记成例句里那一幕——这支乐队正在法国巡回演出。"
+  }
+ ]
+}

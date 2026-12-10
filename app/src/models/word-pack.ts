@@ -28,6 +28,10 @@ export interface Entry {
   mnemonic?: string
   /** 静态资源文件名（第 2 周加入），缺省时卡片背面隐藏图片区。 */
   imageFile?: string
+  /** 话题标签（可选，数据管线逐词精标）；缺省时按词群→话题静态归纳（core/topics）。 */
+  topic?: string
+  /** 词频档位（可选，1=最高频 2=次高频 3=长尾，数据管线标注）；缺省表示未标注。 */
+  frequency?: 1 | 2 | 3
   source: EntrySource
   qualityStatus: QualityStatus
 }

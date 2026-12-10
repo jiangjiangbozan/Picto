@@ -24,13 +24,15 @@ import { formatClock, formatMonthDay } from '@/utils/datetime'
 const SOURCE_OPTIONS: Array<{ value: NotebookSource; label: string }> = [
   { value: 'manual', label: '手动添加' },
   { value: 'dictation', label: '听写错词' },
-  { value: 'reading', label: '阅读错题' },
+  { value: 'reading', label: '阅读取词' },
+  { value: 'exam', label: '机考错题' },
   { value: 'external', label: '外部导入' },
 ]
 const SOURCE_LABELS: Record<NotebookSource, string> = {
   manual: '手动',
   dictation: '听写',
   reading: '阅读',
+  exam: '机考',
   external: '外部',
 }
 

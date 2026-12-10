@@ -16,6 +16,7 @@ import (
 	"mime"
 	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"path"
 	"strings"
@@ -31,7 +32,14 @@ const (
 	listenPort = "17866"
 	// pingBody 是存活探测的应答内容，用于区分“本程序”和占用同端口的其他程序。
 	pingBody = "picto-launcher"
+	// versionPrefix 让新旧版本都能安全探测：旧版没有 /__version，SPA 回退会返回 HTML，
+	// 解析不到前缀即视为“无法读取版本的旧实例”，而不是把 HTML 当成版本号。
+	versionPrefix = "picto-version:"
 )
+
+// buildVersion 由 build.ps1 通过 -ldflags "-X main.buildVersion=..." 注入。
+// 手动 go build 时保持 dev，方便本地调试。
+var buildVersion = "dev"
 
 // appURL 是启动后交给浏览器的地址，末尾斜杠不可省略。
 var appURL = "http://" + listenHost + ":" + listenPort + "/"
@@ -47,6 +55,7 @@ var embedded embed.FS
 func main() {
 	stop := flag.Bool("stop", false, "关闭正在运行的 Picto 实例后退出")
 	noBrowser := flag.Bool("no-browser", false, "只启动本地服务，不自动打开浏览器")
+	yes := flag.Bool("yes", false, "检测到旧版时直接替换，不弹确认框（自动化升级用）")
 	flag.Parse()
 
 	if *stop {
@@ -57,11 +66,36 @@ func main() {
 	}
 
 	if alive() {
-		// 单实例：重复双击只把已打开的页面调到前台。
-		if !*noBrowser {
-			openBrowser(appURL)
+		running := runningVersion()
+		if running == buildVersion {
+			// 同一版本重复双击：只把已打开的页面调到前台。
+			if !*noBrowser {
+				openBrowser(appURL)
+			}
+			return
 		}
-		return
+
+		// 旧版仍在服务旧资源，新 exe 不能直接绑定端口。先让用户确认，
+		// 再请求旧实例退出，等端口真正释放后由当前进程接管。
+		message := "检测到 Picto 旧版本正在运行。\n\n" +
+			"已运行版本：" + displayVersion(running) + "\n" +
+			"当前版本：" + displayVersion(buildVersion) + "\n\n" +
+			"继续会关闭旧版页面；正在进行的模考、录音或未保存内容可能中断。\n" +
+			"是否关闭旧版并启动新版？"
+		if !*yes && !confirmBox(appName, message) {
+			if !*noBrowser {
+				openBrowser(appURL)
+			}
+			return
+		}
+		if err := requestShutdown(); err != nil {
+			messageBox(appName, "旧版未能正常退出：\n\n"+err.Error()+"\n\n请手动运行「退出Picto.bat」后重试。")
+			return
+		}
+		if !waitUntilStopped(5 * time.Second) {
+			messageBox(appName, "旧版没有在 5 秒内退出。\n\n请手动运行「退出Picto.bat」后重试。")
+			return
+		}
 	}
 
 	handler, err := newHandler()
@@ -82,8 +116,9 @@ func main() {
 	}
 
 	if !*noBrowser {
-		// 已监听成功，浏览器此刻连上来必定能打开。
-		openBrowser(appURL)
+		// 已监听成功，浏览器此刻连上来必定能打开。带版本查询参数强制导航到新页面，
+		// 避免默认浏览器复用旧标签页而不重新加载。
+		openBrowser(launchURL())
 	}
 
 	if err := server.Serve(listener); err != nil && err != http.ErrServerClosed {
@@ -104,6 +139,11 @@ func newHandler() (http.Handler, error) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
 		_, _ = io.WriteString(w, pingBody)
+	})
+	mux.HandleFunc("/__version", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store")
+		_, _ = io.WriteString(w, versionPrefix+buildVersion)
 	})
 	mux.HandleFunc("/__shutdown", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
@@ -221,6 +261,62 @@ func alive() bool {
 		return false
 	}
 	return resp.StatusCode == http.StatusOK && strings.TrimSpace(string(body)) == pingBody
+}
+
+// runningVersion 读取已运行实例的版本。旧版没有 /__version，SPA 回退会返回
+// 首页 HTML；拿不到约定前缀就返回空串，表示“旧版，无法读取版本号”。
+func runningVersion() string {
+	client := http.Client{Timeout: 1200 * time.Millisecond}
+	resp, err := client.Get(appURL + "__version")
+	if err != nil {
+		return ""
+	}
+	defer func() { _ = resp.Body.Close() }()
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 128))
+	if err != nil {
+		return ""
+	}
+	return parseVersionBody(resp.StatusCode, body)
+}
+
+// parseVersionBody 只认约定前缀：旧版的 SPA 回退会返回 HTML，不能当版本号。
+func parseVersionBody(statusCode int, body []byte) string {
+	if statusCode != http.StatusOK {
+		return ""
+	}
+	text := strings.TrimSpace(string(body))
+	if !strings.HasPrefix(text, versionPrefix) {
+		return ""
+	}
+	return strings.TrimPrefix(text, versionPrefix)
+}
+
+// displayVersion 把空版本号翻译成用户能理解的说法。
+func displayVersion(version string) string {
+	if version == "" {
+		return "旧版（无版本信息）"
+	}
+	return version
+}
+
+// launchURL 带版本参数打开浏览器，强制已有标签页重新导航，而不是被浏览器复用。
+func launchURL() string {
+	if buildVersion == "" || buildVersion == "dev" {
+		return appURL
+	}
+	return appURL + "?v=" + url.QueryEscape(buildVersion)
+}
+
+// waitUntilStopped 等待旧实例释放端口；shutdown 响应先返回，进程随后退出。
+func waitUntilStopped(timeout time.Duration) bool {
+	deadline := time.Now().Add(timeout)
+	for time.Now().Before(deadline) {
+		if !alive() {
+			return true
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
+	return !alive()
 }
 
 // requestShutdown 通知已运行实例退出。
