@@ -51,8 +51,21 @@ jobs:
           go test ./...
 
       - name: Package offline app
+        working-directory: launcher
         shell: pwsh
-        run: ./launcher/build.ps1 -SkipAppBuild
+        run: |
+          New-Item -ItemType Directory -Force -Path ../release | Out-Null
+          $env:CGO_ENABLED = '0'
+          $ldflags = "-s -w -H=windowsgui -X main.buildVersion=${{ github.ref_name }}-${{ github.run_number }}"
+          go build -trimpath -buildvcs=false -ldflags $ldflags -o ../release/Picto.exe .
+          if ($LASTEXITCODE -ne 0) { throw 'go build 失败' }
+          @'
+          Picto · 雅思词汇记忆工具（离线版）
+          双击 Picto.exe，浏览器会自动打开 http://127.0.0.1:17866/
+          数据只存在本机浏览器；换设备前请在「设置 → 数据备份」导出 JSON。
+          '@ | Set-Content -LiteralPath ../release/使用说明.txt -Encoding UTF8
+          "@echo off`r`n`"%~dp0Picto.exe`" -stop`r`n" | Set-Content -LiteralPath ../release/退出Picto.bat -Encoding ASCII
+          Compress-Archive -LiteralPath ../release/Picto.exe, ../release/使用说明.txt, ../release/退出Picto.bat -DestinationPath ../release/Picto-离线版.zip -Force
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
