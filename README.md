@@ -1,14 +1,3 @@
----
-AIGC:
-    Label: "1"
-    ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: ed76f61d5baffbcbc3d89a3c56a85f3c_ed692f8bf36f11f1b78a525400de85a5
-    ReservedCode1: l2wzzrELzw89dm1kkM72B3/KOaLMvlLO7b+olFhXZvHXbwh1EGrH+HUIQAM4kK4BUyM/L9j4oa6GJquvQWb5fN9Xjm7avfdUTdQBFZ6H8gIM+mzpSlDB+w5vjLoTMQnwmUWfah+oi0Ranwn/PbcS1u7pK8fJ81J0cyS8gqJ8px/F0xY9SsJaO26ahD4=
-    ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: ed76f61d5baffbcbc3d89a3c56a85f3c_ed692f8bf36f11f1b78a525400de85a5
-    ReservedCode2: l2wzzrELzw89dm1kkM72B3/KOaLMvlLO7b+olFhXZvHXbwh1EGrH+HUIQAM4kK4BUyM/L9j4oa6GJquvQWb5fN9Xjm7avfdUTdQBFZ6H8gIM+mzpSlDB+w5vjLoTMQnwmUWfah+oi0Ranwn/PbcS1u7pK8fJ81J0cyS8gqJ8px/F0xY9SsJaO26ahD4=
----
-
 <h1 align="center">Picto</h1>
 
 <p align="center">雅思词汇场景记忆与听说读写训练工具 · 数据只存在你自己的浏览器里</p>
