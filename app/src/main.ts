@@ -11,12 +11,14 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 import { initTheme } from './utils/theme'
+import { initThemePalette } from './utils/themePalette'
 import { warmupSpeechVoices } from './utils/speech'
 import { runWhenIdle } from './utils/idle'
 import { storageService } from './services/storageService'
 
-// 首屏挂载前先应用主题偏好，避免深色用户闪一下浅色背景。
+// 首屏挂载前先应用主题偏好与主题色，避免深色用户闪一下浅色背景。
 initTheme()
+initThemePalette()
 // 语音列表异步加载：应用启动时预热，避免首次点击发音时 voices 仍为空而无声。
 warmupSpeechVoices()
 

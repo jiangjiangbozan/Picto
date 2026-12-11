@@ -129,7 +129,7 @@ onBeforeUnmount(() => {
           :key="part.id"
           type="button"
           class="rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-200"
-          :class="index === partIndex ? 'bg-primary text-white' : 'bg-surface-muted text-muted hover:text-text'"
+          :class="index === partIndex ? 'bg-primary-fill text-on-primary' : 'bg-surface-muted text-muted hover:text-text'"
           @click="switchPart(index)"
         >
           {{ part.title }}

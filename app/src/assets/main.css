@@ -18,25 +18,34 @@ body {
 
 :root {
   color-scheme: light;
-  --c-bg: #f6f8f7;
+  --c-bg: #f5f8f6;
   --c-surface: #ffffff;
-  --c-surface-muted: #edf2ef;
-  --c-border: #dde5e1;
-  --c-text: #1a2924;
-  --c-text-muted: #5d6f67;
-  --c-primary: #0f9d6a;
-  --c-primary-hover: #0b855a;
-  --c-primary-soft: rgba(15, 157, 106, 0.12);
+  --c-surface-muted: #eaf1ed;
+  --c-border: #d9e5df;
+  --c-text: #14231d;
+  --c-text-muted: #52655c;
+  --c-primary: #047857;
+  --c-primary-hover: #036b4e;
+  --c-primary-soft: rgba(4, 120, 87, 0.12);
+  /* 主色有两种角色：--c-primary 用于文字/图标（浅色深、深色浅），
+     --c-primary-fill 用于实心按钮/选中态（始终深到能承载白字）。 */
+  --c-primary-fill: #047857;
+  --c-primary-fill-hover: #036b4e;
+  --c-on-primary: #ffffff;
   --c-danger: #d23b3b;
   --c-danger-soft: rgba(210, 59, 59, 0.12);
   --c-warn: #b7791f;
-  --c-success: #0f9d6a;
+  --c-success: #047857;
+  --c-success-soft: rgba(4, 120, 87, 0.12);
+  /* 成功态实心填充：与主色同理，固定深一档承载白字。 */
+  --c-success-fill: #047857;
+  --c-on-success: #ffffff;
   --c-info: #2f6fb8;
   --c-info-soft: rgba(47, 111, 184, 0.12);
-  /* 阴影层级：卡片悬浮 / 弹层 / 固定栏，浅色主题阴影略带绿灰。 */
-  --shadow-sm: 0 1px 2px rgba(26, 41, 36, 0.06);
-  --shadow-md: 0 4px 14px rgba(26, 41, 36, 0.08);
-  --shadow-lg: 0 12px 32px rgba(26, 41, 36, 0.14);
+  /* 阴影层级：卡片悬浮 / 弹层 / 固定栏；改用中性色，避免绿色阴影污染其他主题。 */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
   /* 雅思试题标准字体为 Arial（官方中文站「特殊安排」页：标准试卷 Arial 11 号）。 */
   --font-ielts: Arial, Helvetica, sans-serif;
   /* 统一设计令牌：圆角、间距、动效时长。全站组件只消费这些变量。 */
@@ -56,19 +65,24 @@ body {
 
 .dark {
   color-scheme: dark;
-  --c-bg: #101614;
-  --c-surface: #18211d;
-  --c-surface-muted: #202b26;
-  --c-border: #2b3a33;
-  --c-text: #e4efe9;
-  --c-text-muted: #91a49a;
+  --c-bg: #0c1512;
+  --c-surface: #14201b;
+  --c-surface-muted: #1c2a24;
+  --c-border: #2a3b33;
+  --c-text: #e6f1ec;
+  --c-text-muted: #9aafa4;
   --c-primary: #34c98e;
-  --c-primary-hover: #4fd69f;
+  --c-primary-hover: #6ee7b7;
   --c-primary-soft: rgba(52, 201, 142, 0.16);
+  /* 深色主色文字变亮，但实心填充仍保持深色，保证白字可读。 */
+  --c-primary-fill: #047857;
+  --c-primary-fill-hover: #036b4e;
+  --c-on-primary: #ffffff;
   --c-danger: #ef5f5f;
   --c-danger-soft: rgba(239, 95, 95, 0.16);
   --c-warn: #dca54a;
   --c-success: #34c98e;
+  --c-success-soft: rgba(52, 201, 142, 0.16);
   --c-info: #5c9be0;
   --c-info-soft: rgba(92, 155, 224, 0.16);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
@@ -78,20 +92,253 @@ body {
 }
 
 /*
+ * ---------- 主题色预设 ----------
+ * 每套主题只覆盖中性色与主色；语义状态色（成功/警告/危险/信息）保持固定，
+ * 避免“换主题把错误提示也换掉”造成误读。
+ * 浅色主题只命中 :not(.dark)，深色主题用 html.dark[data-palette] 双类选择器，
+ * 保证与 .dark 的默认变量不互相覆盖。
+ * 所有正文/辅助/主色/白字对比度均按 WCAG 2.2 AA 校验（详见 themePalette.ts）。
+ */
+html[data-palette='serene-blue']:not(.dark) {
+  --c-bg: #f4f7fb;
+  --c-surface: #ffffff;
+  --c-surface-muted: #e8eff7;
+  --c-border: #d9e4f0;
+  --c-text: #0f1b2b;
+  --c-text-muted: #51627a;
+  --c-primary: #1d4ed8;
+  --c-primary-hover: #1e40af;
+  --c-primary-soft: rgba(29, 78, 216, 0.12);
+  --c-primary-fill: #1d4ed8;
+  --c-primary-fill-hover: #1e40af;
+  --c-on-primary: #ffffff;
+}
+
+html.dark[data-palette='serene-blue'] {
+  --c-bg: #0a111c;
+  --c-surface: #111a28;
+  --c-surface-muted: #172334;
+  --c-border: #23324a;
+  --c-text: #e6eef9;
+  --c-text-muted: #9db0c8;
+  --c-primary: #93c5fd;
+  --c-primary-hover: #bfdbfe;
+  --c-primary-soft: rgba(147, 197, 253, 0.16);
+  --c-primary-fill: #1d4ed8;
+  --c-primary-fill-hover: #1e40af;
+  --c-on-primary: #ffffff;
+}
+
+html[data-palette='soft-violet']:not(.dark) {
+  --c-bg: #f7f5fc;
+  --c-surface: #ffffff;
+  --c-surface-muted: #eeeaf7;
+  --c-border: #e1daf0;
+  --c-text: #1c1430;
+  --c-text-muted: #63547d;
+  --c-primary: #6d28d9;
+  --c-primary-hover: #5b21b6;
+  --c-primary-soft: rgba(109, 40, 217, 0.12);
+  --c-primary-fill: #6d28d9;
+  --c-primary-fill-hover: #5b21b6;
+  --c-on-primary: #ffffff;
+}
+
+html.dark[data-palette='soft-violet'] {
+  --c-bg: #0f0c18;
+  --c-surface: #171223;
+  --c-surface-muted: #201930;
+  --c-border: #302647;
+  --c-text: #eee9f8;
+  --c-text-muted: #b3a6c9;
+  --c-primary: #c4b5fd;
+  --c-primary-hover: #ddd6fe;
+  --c-primary-soft: rgba(196, 181, 253, 0.16);
+  --c-primary-fill: #6d28d9;
+  --c-primary-fill-hover: #5b21b6;
+  --c-on-primary: #ffffff;
+}
+
+html[data-palette='mint-teal']:not(.dark) {
+  --c-bg: #f2f9f7;
+  --c-surface: #ffffff;
+  --c-surface-muted: #e3f2ee;
+  --c-border: #cfe7e1;
+  --c-text: #0f2723;
+  --c-text-muted: #4c6a64;
+  --c-primary: #0f766e;
+  --c-primary-hover: #115e59;
+  --c-primary-soft: rgba(15, 118, 110, 0.12);
+  --c-primary-fill: #0f766e;
+  --c-primary-fill-hover: #115e59;
+  --c-on-primary: #ffffff;
+}
+
+html.dark[data-palette='mint-teal'] {
+  --c-bg: #071513;
+  --c-surface: #0e211d;
+  --c-surface-muted: #142c27;
+  --c-border: #1f3d37;
+  --c-text: #e2f5f0;
+  --c-text-muted: #93b8b0;
+  --c-primary: #5eead4;
+  --c-primary-hover: #99f6e4;
+  --c-primary-soft: rgba(94, 234, 212, 0.16);
+  --c-primary-fill: #0f766e;
+  --c-primary-fill-hover: #115e59;
+  --c-on-primary: #ffffff;
+}
+
+html[data-palette='charcoal']:not(.dark) {
+  --c-bg: #fafafa;
+  --c-surface: #ffffff;
+  --c-surface-muted: #f1f1f2;
+  --c-border: #e4e4e7;
+  --c-text: #18181b;
+  --c-text-muted: #52525b;
+  --c-primary: #3f3f46;
+  --c-primary-hover: #27272a;
+  --c-primary-soft: rgba(63, 63, 70, 0.1);
+  --c-primary-fill: #3f3f46;
+  --c-primary-fill-hover: #27272a;
+  --c-on-primary: #ffffff;
+}
+
+html.dark[data-palette='charcoal'] {
+  --c-bg: #09090b;
+  --c-surface: #121214;
+  --c-surface-muted: #1b1b1f;
+  --c-border: #2a2a30;
+  --c-text: #f4f4f5;
+  --c-text-muted: #a1a1aa;
+  --c-primary: #e4e4e7;
+  --c-primary-hover: #fafafa;
+  --c-primary-soft: rgba(228, 228, 231, 0.12);
+  --c-primary-fill: #52525b;
+  --c-primary-fill-hover: #3f3f46;
+  --c-on-primary: #ffffff;
+}
+
+html[data-palette='orange']:not(.dark) {
+  --c-bg: #fdf7f2;
+  --c-surface: #ffffff;
+  --c-surface-muted: #fbeee4;
+  --c-border: #f3ddcb;
+  --c-text: #26160c;
+  --c-text-muted: #72584a;
+  --c-primary: #c2410c;
+  --c-primary-hover: #9a3412;
+  --c-primary-soft: rgba(194, 65, 12, 0.12);
+  --c-primary-fill: #c2410c;
+  --c-primary-fill-hover: #9a3412;
+  --c-on-primary: #ffffff;
+}
+
+html.dark[data-palette='orange'] {
+  --c-bg: #150d08;
+  --c-surface: #20130b;
+  --c-surface-muted: #2b1a10;
+  --c-border: #3d2617;
+  --c-text: #fbebdd;
+  --c-text-muted: #c2a18c;
+  --c-primary: #fdba74;
+  --c-primary-hover: #fed7aa;
+  --c-primary-soft: rgba(253, 186, 116, 0.16);
+  --c-primary-fill: #c2410c;
+  --c-primary-fill-hover: #9a3412;
+  --c-on-primary: #ffffff;
+}
+
+html[data-palette='rose']:not(.dark) {
+  --c-bg: #fdf5f7;
+  --c-surface: #ffffff;
+  --c-surface-muted: #fae9ee;
+  --c-border: #f2d3dc;
+  --c-text: #291016;
+  --c-text-muted: #75515a;
+  --c-primary: #be123c;
+  --c-primary-hover: #9f1239;
+  --c-primary-soft: rgba(190, 18, 60, 0.12);
+  --c-primary-fill: #be123c;
+  --c-primary-fill-hover: #9f1239;
+  --c-on-primary: #ffffff;
+}
+
+html.dark[data-palette='rose'] {
+  --c-bg: #160a0d;
+  --c-surface: #211015;
+  --c-surface-muted: #2c151b;
+  --c-border: #402029;
+  --c-text: #fbe7eb;
+  --c-text-muted: #c79aa4;
+  --c-primary: #fda4af;
+  --c-primary-hover: #fecdd3;
+  --c-primary-soft: rgba(253, 164, 175, 0.16);
+  --c-primary-fill: #be123c;
+  --c-primary-fill-hover: #9f1239;
+  --c-on-primary: #ffffff;
+}
+
+html[data-palette='amber']:not(.dark) {
+  --c-bg: #fdf9f1;
+  --c-surface: #ffffff;
+  --c-surface-muted: #fbf1de;
+  --c-border: #f0e1c4;
+  --c-text: #261b0a;
+  --c-text-muted: #6f5b3c;
+  --c-primary: #b45309;
+  --c-primary-hover: #92400e;
+  --c-primary-soft: rgba(180, 83, 9, 0.12);
+  --c-primary-fill: #b45309;
+  --c-primary-fill-hover: #92400e;
+  --c-on-primary: #ffffff;
+}
+
+html.dark[data-palette='amber'] {
+  --c-bg: #150f06;
+  --c-surface: #20170a;
+  --c-surface-muted: #2b2010;
+  --c-border: #3d2e15;
+  --c-text: #fbf1da;
+  --c-text-muted: #c3ad83;
+  --c-primary: #fcd34d;
+  --c-primary-hover: #fde68a;
+  --c-primary-soft: rgba(252, 211, 77, 0.16);
+  --c-primary-fill: #b45309;
+  --c-primary-fill-hover: #92400e;
+  --c-on-primary: #ffffff;
+}
+
+/*
  * Element Plus 主题对齐（官方「运行时覆盖 CSS 变量」方式）。
  * 主色覆盖为品牌绿，浅/深两套；light-* 用 color-mix 从主色推导，
  * 避免手写 9 档色值（浅色向 white 混、深色向 EP 深色背景混，与 EP 原生算法一致）。
  * html.dark 选择器与 element-plus 深色 css-vars 同权重，本文件后加载故覆盖生效。
  */
 :root {
-  --el-color-primary: #0f9d6a;
+  /* 主色交给 --c-primary，随主题预设切换；light-* 用 color-mix 推导。 */
+  --el-color-primary: var(--c-primary);
+  /* 让 Element Plus 的弹层/输入/文字跟随主题语义色，而不是固定的中性灰。 */
+  --el-bg-color: var(--c-surface);
+  --el-bg-color-page: var(--c-bg);
+  --el-bg-color-overlay: var(--c-surface);
+  --el-fill-color-blank: var(--c-surface);
+  --el-fill-color-light: var(--c-surface-muted);
+  --el-fill-color: var(--c-surface-muted);
+  --el-text-color-primary: var(--c-text);
+  --el-text-color-regular: var(--c-text);
+  --el-text-color-secondary: var(--c-text-muted);
+  --el-text-color-placeholder: var(--c-text-muted);
+  --el-border-color: var(--c-border);
+  --el-border-color-light: var(--c-border);
+  --el-border-color-lighter: var(--c-border);
   --el-color-primary-light-3: color-mix(in srgb, var(--el-color-primary) 70%, white);
   --el-color-primary-light-5: color-mix(in srgb, var(--el-color-primary) 50%, white);
   --el-color-primary-light-7: color-mix(in srgb, var(--el-color-primary) 30%, white);
   --el-color-primary-light-8: color-mix(in srgb, var(--el-color-primary) 20%, white);
   --el-color-primary-light-9: color-mix(in srgb, var(--el-color-primary) 10%, white);
   --el-color-primary-dark-2: color-mix(in srgb, var(--el-color-primary) 80%, white);
-  --el-color-success: #0f9d6a;
+  --el-color-success: #047857;
   --el-color-success-light-3: color-mix(in srgb, var(--el-color-success) 70%, white);
   --el-color-success-light-5: color-mix(in srgb, var(--el-color-success) 50%, white);
   --el-color-success-light-7: color-mix(in srgb, var(--el-color-success) 30%, white);
@@ -117,7 +364,7 @@ body {
 }
 
 html.dark {
-  --el-color-primary: #34c98e;
+  --el-color-primary: var(--c-primary);
   --el-color-primary-light-3: color-mix(in srgb, var(--el-color-primary) 70%, var(--el-bg-color));
   --el-color-primary-light-5: color-mix(in srgb, var(--el-color-primary) 50%, var(--el-bg-color));
   --el-color-primary-light-7: color-mix(in srgb, var(--el-color-primary) 30%, var(--el-bg-color));
@@ -145,6 +392,89 @@ html.dark {
   --el-color-warning-light-8: color-mix(in srgb, var(--el-color-warning) 20%, var(--el-bg-color));
   --el-color-warning-light-9: color-mix(in srgb, var(--el-color-warning) 10%, var(--el-bg-color));
   --el-color-warning-dark-2: color-mix(in srgb, var(--el-color-warning) 80%, white);
+}
+
+/* Element Plus 深色变量优先级高于 :root，这里按同样选择器再映射一次语义色。 */
+html.dark {
+  --el-bg-color: var(--c-surface);
+  --el-bg-color-page: var(--c-bg);
+  --el-bg-color-overlay: var(--c-surface);
+  --el-fill-color-blank: var(--c-surface);
+  --el-fill-color-light: var(--c-surface-muted);
+  --el-fill-color: var(--c-surface-muted);
+  --el-text-color-primary: var(--c-text);
+  --el-text-color-regular: var(--c-text);
+  --el-text-color-secondary: var(--c-text-muted);
+  --el-text-color-placeholder: var(--c-text-muted);
+  --el-border-color: var(--c-border);
+  --el-border-color-light: var(--c-border);
+  --el-border-color-lighter: var(--c-border);
+}
+
+/*
+ * Element Plus 的“主色实心 + 白字”控件统一改用 --c-primary-fill。
+ * 深色主题为了文字可读会把 --c-primary 调亮，若继续拿它当底色，白字会糊成一片；
+ * 填充色因此单独保持深一档，白字对比度稳定 ≥ 4.5:1。
+ */
+.el-button--primary {
+  --el-button-bg-color: var(--c-primary-fill);
+  --el-button-border-color: var(--c-primary-fill);
+  --el-button-text-color: var(--c-on-primary);
+  --el-button-hover-bg-color: var(--c-primary-fill-hover);
+  --el-button-hover-border-color: var(--c-primary-fill-hover);
+  --el-button-hover-text-color: var(--c-on-primary);
+  --el-button-active-bg-color: var(--c-primary-fill-hover);
+  --el-button-active-border-color: var(--c-primary-fill-hover);
+  --el-button-disabled-bg-color: var(--c-primary-fill);
+  --el-button-disabled-border-color: var(--c-primary-fill);
+}
+
+/* plain 主色按钮默认是浅底主色字，hover 时 EP 会翻转成主色底白字；
+   深色主题的主色偏亮，这里让 hover 改用可承载白字的填充色。 */
+.el-button--primary.is-plain {
+  --el-button-hover-bg-color: var(--c-primary-fill);
+  --el-button-hover-border-color: var(--c-primary-fill);
+  --el-button-hover-text-color: var(--c-on-primary);
+  --el-button-active-bg-color: var(--c-primary-fill-hover);
+  --el-button-active-border-color: var(--c-primary-fill-hover);
+  --el-button-active-text-color: var(--c-on-primary);
+}
+
+.el-checkbox {
+  --el-checkbox-checked-bg-color: var(--c-primary-fill);
+  --el-checkbox-checked-input-border-color: var(--c-primary-fill);
+  --el-checkbox-checked-icon-color: var(--c-on-primary);
+}
+
+.el-switch {
+  --el-switch-on-color: var(--c-primary-fill);
+}
+
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: var(--c-primary-fill);
+  border-color: var(--c-primary-fill);
+}
+.el-radio__input.is-checked .el-radio__inner::after {
+  background-color: var(--c-on-primary);
+}
+
+.el-pagination.is-background .el-pager li.is-active,
+.el-pagination.is-background .btn-prev.is-active,
+.el-pagination.is-background .btn-next.is-active {
+  background-color: var(--c-primary-fill);
+  color: var(--c-on-primary);
+}
+
+/*
+ * 日期/月份等选择器的“当前项”是 EP 写死的白字 + 主色底。
+ * 深色主题主色偏亮，直接沿用会出现白字糊在浅色块上，故改用填充色。
+ */
+.el-date-table td.current:not(.disabled) .el-date-table-cell__text,
+.el-date-table td.is-selected .el-date-table-cell__text,
+.el-month-table td.current:not(.disabled) .el-date-table-cell__text,
+.el-quarter-table td.current:not(.disabled) .el-date-table-cell__text {
+  background-color: var(--c-primary-fill);
+  color: var(--c-on-primary);
 }
 
 html,

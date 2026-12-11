@@ -27,7 +27,7 @@ describe('本地单词发音', () => {
   it('清单中词条的英美 URL 可直接查到', () => {
     expect(pronunciationUrl('abandon', 'uk')).toBe('/assets/audio/uk/abandon.mp3')
     expect(pronunciationUrl('ABANDON', 'us')).toBe('/assets/audio/us/abandon.mp3')
-    expect(hasLocalPronunciation('hydrosphere')).toBe(false)
+    expect(hasLocalPronunciation('pictograph')).toBe(false)
   })
 
   it('首选口音失败时自动尝试另一口音', async () => {
@@ -39,7 +39,14 @@ describe('本地单词发音', () => {
   it('两种口音都失败或词条缺失时返回 false 以触发 TTS 兜底', async () => {
     failFor = ['/assets/audio/uk/abandon.mp3', '/assets/audio/us/abandon.mp3']
     await expect(playWordPronunciation('abandon')).resolves.toBe(false)
-    await expect(playWordPronunciation('hydrosphere')).resolves.toBe(false)
+    await expect(playWordPronunciation('pictograph')).resolves.toBe(false)
     expect(played).toHaveLength(2)
+  })
+
+  it('只有通用英语录音的词，按 en 桶兜底播放', async () => {
+    expect(pronunciationUrl('abbreviation', 'en')).toBe('/assets/audio/en/abbreviation.mp3')
+    expect(hasLocalPronunciation('abbreviation')).toBe(true)
+    await expect(playWordPronunciation('abbreviation', 'uk')).resolves.toBe(true)
+    expect(played).toEqual(['/assets/audio/en/abbreviation.mp3'])
   })
 })

@@ -3,7 +3,7 @@
  * @description 打字练习入口（第七阶段）：目标速度设置 + 单词/文章两种模式 + 累计统计。
  * 练习记录独立于 SRS，进入练习页后实时显示速度与准确率。
  */
-import { ElAlert, ElButton, ElInputNumber, ElMessage, ElSwitch, ElTag } from 'element-plus'
+import { ElAlert, ElButton, ElInputNumber, ElMessage, ElStatistic, ElSwitch, ElTag } from 'element-plus'
 import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { errorSuggestion } from '@/core/typing'
@@ -11,7 +11,6 @@ import type { TypingLog, TypingMode } from '@/models/learning'
 import { settingsService } from '@/services/settingsService'
 import { typingService, type TypingTotals } from '@/services/typingService'
 import { formatClock, formatMonthDay } from '@/utils/datetime'
-import UiMetric from '@/components/ui/UiMetric.vue'
 import UiPanel from '@/components/ui/UiPanel.vue'
 import UiSectionTitle from '@/components/ui/UiSectionTitle.vue'
 import UiStatusPill from '@/components/ui/UiStatusPill.vue'
@@ -116,10 +115,10 @@ function errorCharText(char: string): string {
     <UiPanel v-if="totals" class="text-sm">
       <UiSectionTitle title="累计统计" description="最近练习与常错字符" />
       <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <UiMetric label="练习次数" :value="totals.total" />
-        <UiMetric label="最快 WPM" :value="totals.bestWpm" />
-        <UiMetric label="平均 WPM" :value="totals.avgWpm" />
-        <UiMetric label="平均准确率" :value="accuracyPercent(totals.avgAccuracy)" unit="%" />
+        <el-statistic title="练习次数" :value="totals.total" />
+        <el-statistic title="最快 WPM" :value="totals.bestWpm" />
+        <el-statistic title="平均 WPM" :value="totals.avgWpm" />
+        <el-statistic title="平均准确率" :value="accuracyPercent(totals.avgAccuracy)" suffix="%" />
       </div>
 
       <template v-if="totals.topErrors.length > 0">

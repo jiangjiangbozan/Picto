@@ -8,11 +8,12 @@
 // 图片加载失败显示文案并隐藏破图，不影响学习（PRD 10.2）。
 import { Headset } from '@element-plus/icons-vue'
 import { ElButton, ElTag } from 'element-plus'
-import { ref, watch } from 'vue'
 import type { Grade, ImageFeedbackRating } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
+import SceneImage from '@/components/common/SceneImage.vue'
+import ExpandableText from '@/components/common/ExpandableText.vue'
 
-const props = defineProps<{
+defineProps<{
   entry: Entry
   flipped: boolean
   feedback: ImageFeedbackRating | null
@@ -37,15 +38,6 @@ const emit = defineEmits<{
 function onGrade(grade: Grade): void {
   emit('grade', grade)
 }
-
-// 图片加载失败态：隐藏破图、显示文案；换词时重置。
-const imageFailed = ref(false)
-watch(
-  () => props.entry.id,
-  () => {
-    imageFailed.value = false
-  },
-)
 </script>
 
 <template>
@@ -90,17 +82,11 @@ watch(
 
         <!-- 场景图与帮助度反馈（PRD 7.1）：只有 A 组词条有图；用户可关图；反馈后显示已记录状态。 -->
         <div v-if="entry.imageFile && showImage" class="overflow-hidden rounded-2xl border border-border">
-          <img
-            v-if="!imageFailed"
-            :src="`/assets/images/${entry.imageFile}`"
-            :alt="`${entry.lemma} 的场景记忆图`"
-            class="h-48 w-full object-cover"
-            loading="lazy"
-            @error="imageFailed = true"
-          />
-          <p v-else class="flex h-48 items-center justify-center text-sm text-muted">
-            图片加载失败，不影响学习
-          </p>
+          <SceneImage :src="`/assets/images/${entry.imageFile}`" :alt="`${entry.lemma} 的场景记忆图`">
+            <template #fallback>
+              <p class="flex h-48 items-center justify-center text-sm text-muted">图片加载失败，不影响学习</p>
+            </template>
+          </SceneImage>
           <div class="flex items-center gap-2 p-2 text-xs">
             <span class="text-muted">这张图对你有帮助吗？</span>
             <el-button
@@ -126,7 +112,7 @@ watch(
         </div>
 
         <div v-if="entry.mnemonic" class="rounded-2xl bg-primary-soft px-4 py-3 text-sm leading-relaxed text-text">
-          {{ entry.mnemonic }}
+          <ExpandableText :text="entry.mnemonic" />
         </div>
 
         <div v-if="entry.example" class="space-y-1 rounded-2xl bg-surface-muted px-4 py-3">

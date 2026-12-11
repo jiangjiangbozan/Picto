@@ -37,25 +37,21 @@ Write-Host "构建版本：$version"
 
 if (-not $SkipAppBuild) {
     Write-Host '[1/5] 构建前端…'
-    Push-Location $appDir
+    # 不用 Push-Location/Pop-Location：mise 会为每次目录切换启动 mise.exe，
+    # PATH 超过 8191 时这个进程可能直接失败（「内存资源不足」）。改用 npm --prefix 指定工作目录。
+    # 另外把 npm 脚本 shell 换成 pwsh，避免 cmd.exe 丢弃超长 PATH 后找不到 node_modules/.bin。
     try {
-        # 不用 `npm run build`：npm 在 Windows 上默认用 cmd.exe 跑脚本，而 mise 激活后的 PATH
-        # 已超过 cmd.exe 的 8191 字符上限，cmd.exe 会整段丢弃继承的 PATH，run-p、vue-tsc 这些
-        # 从 node_modules/.bin 解析的命令会一律报「不是内部或外部命令」。因此这里做两件事：
-        # - 串行执行 type-check 与 build-only，不再经过 run-p 的并行调度；
-        # - 把 npm 的脚本 shell 换成当前 pwsh，绕开 cmd.exe 的长度限制（仅对本次构建生效）。
         $env:npm_config_script_shell = (Get-Process -Id $PID).Path
         if ($env:PATH.Length -gt 8191) {
             Write-Host "  提示：PATH 有 $($env:PATH.Length) 字符，超过 cmd.exe 的 8191 上限，已改用 pwsh 执行 npm 脚本。"
         }
-        npm run type-check
+        npm --prefix $appDir run type-check
         if ($LASTEXITCODE -ne 0) { throw '类型检查失败，见上方日志' }
-        npm run build-only
+        npm --prefix $appDir run build-only
         if ($LASTEXITCODE -ne 0) { throw '前端构建失败，见上方日志' }
     }
     finally {
         Remove-Item Env:\npm_config_script_shell -ErrorAction SilentlyContinue
-        Pop-Location
     }
 }
 else {
@@ -70,27 +66,28 @@ if (Test-Path -LiteralPath $webDir) {
 Copy-Item -Path (Join-Path $appDir 'dist\*') -Destination $webDir -Recurse -Force
 
 Write-Host '[3/5] 静态检查…'
-Push-Location $PSScriptRoot
-try {
-    $unformatted = gofmt -l .
-    if ($unformatted) { throw "以下文件未按 gofmt 格式化：`n$unformatted" }
-    go vet ./...
-    if ($LASTEXITCODE -ne 0) { throw 'go vet 未通过' }
-
-    Write-Host '[4/5] 编译 exe…'
-    [System.IO.Directory]::CreateDirectory($releaseDir) | Out-Null
-    $stageDir = Join-Path $releaseDir '.stage'
-    if (Test-Path -LiteralPath $stageDir) {
-        [System.IO.Directory]::Delete($stageDir, $true)
-    }
-    [System.IO.Directory]::CreateDirectory($stageDir) | Out-Null
-    $stageExe = Join-Path $stageDir 'Picto.exe'
-    $env:CGO_ENABLED = '0'
-    $ldflags = "-s -w -H=windowsgui -X main.buildVersion=$version"
-    go build -trimpath -buildvcs=false -ldflags $ldflags -o $stageExe .
-    if ($LASTEXITCODE -ne 0) { throw 'go build 失败' }
+# 同样不切换目录：go -C 指定模块根目录，gofmt 直接接收绝对路径。
+$goFiles = @(Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.go' -File -Recurse | ForEach-Object FullName)
+$unformatted = @()
+if ($goFiles.Count -gt 0) {
+    $unformatted = @(gofmt -l @goFiles)
 }
-finally { Pop-Location }
+if ($unformatted.Count -gt 0) { throw "以下文件未按 gofmt 格式化：`n$($unformatted -join "`n")" }
+go -C $PSScriptRoot vet ./...
+if ($LASTEXITCODE -ne 0) { throw 'go vet 未通过' }
+
+Write-Host '[4/5] 编译 exe…'
+[System.IO.Directory]::CreateDirectory($releaseDir) | Out-Null
+$stageDir = Join-Path $releaseDir '.stage'
+if (Test-Path -LiteralPath $stageDir) {
+    [System.IO.Directory]::Delete($stageDir, $true)
+}
+[System.IO.Directory]::CreateDirectory($stageDir) | Out-Null
+$stageExe = Join-Path $stageDir 'Picto.exe'
+$env:CGO_ENABLED = '0'
+$ldflags = "-s -w -H=windowsgui -X main.buildVersion=$version"
+go -C $PSScriptRoot build -trimpath -buildvcs=false -ldflags $ldflags -o $stageExe .
+if ($LASTEXITCODE -ne 0) { throw 'go build 失败' }
 
 Write-Host '[5/5] 生成说明与压缩包…'
 $readme = @'

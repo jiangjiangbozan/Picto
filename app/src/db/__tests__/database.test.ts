@@ -411,4 +411,72 @@ describe('数据库版本迁移（PRD 10.3）', () => {
     })
     expect(await database.typingLogs.count()).toBe(1)
   })
+
+  it('v12 升级到 v13：按词条目录回填卡片词书，旧的混合书会话被中断', async () => {
+    await database.delete()
+    // 只声明 v13 迁移真正会碰到的四张表；其余表由 v13 schema 补齐。
+    const legacy = new Dexie('picto')
+    legacy.version(12).stores({
+      cards: 'entryId, state, dueAt, [state+dueAt], updatedAt',
+      reviewLogs: 'id, entryId, reviewedAt, sessionId',
+      sessions: 'id, startedAt, endedAt',
+      vocabEntries: '&id, bookId, lemma, [bookId+order], [bookId+lemma]',
+    })
+    await legacy.open()
+    await legacy.table('vocabEntries').bulkPut([
+      {
+        id: 'book-a-word',
+        bookId: 'book-a',
+        order: 1,
+        lemma: 'alpha',
+        variants: [],
+        pos: 'n.',
+        meaningZh: '阿尔法',
+        source: 'user',
+        qualityStatus: 'accepted',
+      },
+      {
+        id: 'book-b-word',
+        bookId: 'book-b',
+        order: 1,
+        lemma: 'beta',
+        variants: [],
+        pos: 'n.',
+        meaningZh: '贝塔',
+        source: 'user',
+        qualityStatus: 'accepted',
+      },
+    ])
+    await legacy.table('cards').bulkPut([
+      { ...createNewCard('book-a-word', NOW), state: 'review', reps: 3 },
+      { ...createNewCard('book-b-word', NOW), state: 'review', reps: 2 },
+    ])
+    await legacy.table('sessions').bulkPut([
+      {
+        id: 'single-book-session',
+        startedAt: NOW,
+        mode: 'mixed',
+        queueEntryIds: ['book-a-word'],
+        cursor: 0,
+        gradeCounts: { again: 0, good: 0, easy: 0 },
+        interrupted: false,
+      },
+      {
+        id: 'mixed-book-session',
+        startedAt: NOW + 1,
+        mode: 'mixed',
+        queueEntryIds: ['book-a-word', 'book-b-word'],
+        cursor: 0,
+        gradeCounts: { again: 0, good: 0, easy: 0 },
+        interrupted: false,
+      },
+    ])
+    legacy.close()
+
+    await database.open()
+    expect(await database.cards.get('book-a-word')).toMatchObject({ bookId: 'book-a', reps: 3 })
+    expect(await database.cards.get('book-b-word')).toMatchObject({ bookId: 'book-b', reps: 2 })
+    expect(await database.sessions.get('single-book-session')).toMatchObject({ bookId: 'book-a' })
+    expect((await database.sessions.get('mixed-book-session'))?.interrupted).toBe(true)
+  })
 })

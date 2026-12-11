@@ -15,11 +15,12 @@ import { bandGap, buildTrend } from '@/core/examTrend'
 import type { SessionMode } from '@/models/learning'
 import { getPack } from '@/packs/environment-60'
 import { dailyStatsService } from '@/services/dailyStatsService'
-import { allEntries, ensureEntryCatalog, onEntryCatalogChange } from '@/services/entryCatalog'
+import { ensureEntryCatalog, onEntryCatalogChange } from '@/services/entryCatalog'
 import { examService } from '@/services/examService'
 import { bootstrapPack } from '@/services/packService'
 import { recallService } from '@/services/recallService'
 import { settingsService } from '@/services/settingsService'
+import { studyPlanService, type ActiveBookSummary } from '@/services/studyPlanService'
 import { studyService } from '@/services/studyService'
 
 const router = useRouter()
@@ -29,12 +30,14 @@ const dueLearning = ref(0)
 const dueReview = ref(0)
 const newAvailable = ref(0)
 const dailyNewGoal = ref(10)
+const newCardsPaused = ref(false)
 const streak = ref(0)
 const dueRecalls = ref(0)
 const calendarGrid = ref<(CalendarCell | null)[][]>([])
 const weekLoad = ref<LoadProjectionItem[]>([])
 const pack = getPack()
-/** 词书目录异步就绪后刷新总数；组件卸载时取消订阅。 */
+/** 当前学习词书：首页的到期、新词、计划和总词数都只按这一本统计，避免多书混学。 */
+const activeBook = ref<ActiveBookSummary | null>(null)
 let stopCatalogWatch: (() => void) | null = null
 
 /** 备考计划：考试日期未设置时不展示倒计时，只留一个入口，避免空状态喧宾夺主。 */
@@ -88,7 +91,9 @@ async function saveTargetBand(value: number): Promise<void> {
 }
 
 const dueTotal = computed(() => dueLearning.value + dueReview.value)
-const suggestedNewCount = computed(() => Math.min(newAvailable.value, dailyNewGoal.value))
+const suggestedNewCount = computed(() =>
+  newCardsPaused.value ? 0 : Math.min(newAvailable.value, dailyNewGoal.value),
+)
 
 /** 功能入口网格（区别于主学习路径的次级功能）。 */
 const QUICK_LINKS = [
@@ -115,24 +120,61 @@ function onStartStudy(mode: SessionMode): void {
   router.push({ path: '/study', query: { mode } })
 }
 
-function refreshTotalEntries(): void {
-  totalEntries.value = allEntries().length
+function refreshActiveBook(): void {
+  if (!activeBook.value) return
+  totalEntries.value = activeBook.value.wordCount
+}
+
+async function loadActiveBook(): Promise<void> {
+  activeBook.value = await studyPlanService.getActiveBookSummary()
+  refreshActiveBook()
+}
+
+const activeBookTitle = computed(() => activeBook.value?.title ?? pack.title)
+const upcomingCards = ref<Array<{ entryId: string; dueAt: number }>>([])
+const projectedNewCount = ref(0)
+
+/** 词书目录异步就绪后，刷新当前词书的新词池与负载；不阻塞首屏。 */
+async function refreshAfterCatalog(): Promise<void> {
+  await loadActiveBook()
+  const bookId = activeBook.value?.bookId
+  if (!bookId) return
+  const now = Date.now()
+  const [newIds, learned, upcoming] = await Promise.all([
+    studyService.getAvailableNewEntryIds(bookId),
+    studyService.getLearnedEntryCount(bookId),
+    studyService.getUpcomingDueCards(now, bookId),
+  ])
+  newAvailable.value = newIds.length
+  startedEntries.value = learned
+  upcomingCards.value = upcoming
+  projectedNewCount.value = newCardsPaused.value ? 0 : Math.min(newIds.length, dailyNewGoal.value)
+  weekLoad.value = projectNextWeekLoad(
+    todayInBusinessZone(now),
+    now,
+    upcoming,
+    projectedNewCount.value,
+  )
 }
 
 onMounted(async () => {
-  stopCatalogWatch = onEntryCatalogChange(refreshTotalEntries)
+  stopCatalogWatch = onEntryCatalogChange(() => {
+    void refreshAfterCatalog()
+  })
   await bootstrapPack()
   // 新手引导（P2）：只读设置，不阻塞首屏数据；未引导过的用户看到三步清单。
   void settingsService.getOnboarded().then((done) => {
     showOnboarding.value = !done
   })
+  const bookId = await studyPlanService.getActiveBookId()
+  activeBook.value = await studyPlanService.getActiveBookSummary()
   const now = Date.now()
   const [
     due,
     newIds,
     goal,
     paused,
-    upcomingCards,
+    upcoming,
     streakValue,
     grid,
     dueChecks,
@@ -143,25 +185,24 @@ onMounted(async () => {
     attempts,
     learnedToday,
   ] = await Promise.all([
-      studyService.getDueCounts(now),
-      studyService.getAvailableNewEntryIds(),
+      studyService.getDueCounts(now, bookId),
+      studyService.getAvailableNewEntryIds(bookId),
       settingsService.getDailyNewGoal(),
       settingsService.getNewCardsPaused(),
-      studyService.getUpcomingDueCards(now),
+      studyService.getUpcomingDueCards(now, bookId),
       dailyStatsService.getStreak(now),
       dailyStatsService.getCalendarGrid(now),
       recallService.getDueChecks(now),
       settingsService.getExamDate(),
       settingsService.getTargetBand(),
       settingsService.getRestDays(),
-      studyService.getLearnedEntryCount(),
+      studyService.getLearnedEntryCount(bookId),
       examService.listRecentAttempts(),
-      studyService.getNewLearnedToday(now),
+      studyService.getNewLearnedToday(now, bookId),
     ])
-  // 先按词包显示可用总数，词书目录在后台补齐后再刷新；不让 1.7 万条例词拖住首屏。
-  totalEntries.value = pack.entries.length
+  totalEntries.value = activeBook.value.wordCount
   void ensureEntryCatalog()
-    .then(refreshTotalEntries)
+    .then(refreshAfterCatalog)
     .catch((error: unknown) => {
       // 词书目录不可用时首页仍可用静态词包：显式记录，不假装目录已就绪。
       console.warn('词书目录加载失败，首页暂按静态词包统计：', error)
@@ -171,6 +212,7 @@ onMounted(async () => {
   dueReview.value = due.review
   newAvailable.value = newIds.length
   dailyNewGoal.value = goal
+  newCardsPaused.value = paused
   streak.value = streakValue
   dueRecalls.value = dueChecks.length
   calendarGrid.value = grid
@@ -179,9 +221,14 @@ onMounted(async () => {
   restDays.value = [...rest]
   startedEntries.value = learned
   latestBand.value = bandGap(buildTrend(attempts), target).latest
-  // 7 日负载：新词部分沿用“今日完成目标新词且均评 Good”的假设（PRD 6.4“预计”）。
-  const projectedNewCount = paused ? 0 : Math.min(newIds.length, goal)
-  weekLoad.value = projectNextWeekLoad(todayInBusinessZone(now), now, upcomingCards, projectedNewCount)
+  upcomingCards.value = upcoming
+  projectedNewCount.value = paused ? 0 : Math.min(newIds.length, goal)
+  weekLoad.value = projectNextWeekLoad(
+    todayInBusinessZone(now),
+    now,
+    upcomingCards.value,
+    projectedNewCount.value,
+  )
   loaded.value = true
 })
 
@@ -192,11 +239,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <el-skeleton :loading="!loaded" animated :rows="6">
+  <div>
+    <el-skeleton :loading="!loaded" animated :rows="6">
     <div class="space-y-6">
       <section class="space-y-1">
         <h1 class="text-2xl font-bold text-text">今日学习</h1>
-        <p class="text-sm text-muted">{{ pack.title }} · {{ pack.entries.length }} 词</p>
+        <p class="text-sm text-muted">{{ activeBookTitle }} · {{ totalEntries }} 词</p>
       </section>
 
       <UiPanel class="space-y-4">
@@ -221,6 +269,12 @@ onBeforeUnmount(() => {
             <el-button round @click="router.push('/recall')">回忆检查</el-button>
           </el-badge>
         </div>
+        <p v-if="newCardsPaused" class="rounded-xl bg-warn-soft px-3 py-2 text-xs text-warn">
+          新词已暂停：到设置页关闭「暂停新词」后，才会按每日新词目标加入新词。
+        </p>
+        <p v-else-if="newAvailable === 0" class="rounded-xl bg-surface-muted px-3 py-2 text-xs text-muted">
+          当前词书没有未学新词；可以在词书页切换或导入词书。
+        </p>
       </UiPanel>
 
       <!-- 备考计划：考试日 + 目标分 + 反推每日词量 -->
@@ -308,4 +362,5 @@ onBeforeUnmount(() => {
 
     <OnboardingDialog v-if="showOnboarding" @finish="finishOnboarding" />
   </el-skeleton>
+  </div>
 </template>

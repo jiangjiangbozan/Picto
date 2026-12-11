@@ -80,6 +80,26 @@ describe('speakEnglishSequence', () => {
     expect(cancelCalls).toBe(1)
     expect(spoken).toHaveLength(0)
   })
+
+  it('本地英文音色优先于在线音色（断网也能发声）', () => {
+    vi.stubGlobal('speechSynthesis', {
+      cancel: () => {
+        cancelCalls += 1
+        spoken = []
+      },
+      speak: (utterance: UtteranceStub) => {
+        spoken.push(utterance)
+      },
+      getVoices: () => [
+        { lang: 'en-GB', name: 'Google UK English Female', localService: false },
+        { lang: 'en-US', name: 'Microsoft Zira', localService: true },
+      ],
+      onvoiceschanged: null,
+    })
+    speakEnglishSequence(['hello'])
+    expect(spoken[0]!.voice).toMatchObject({ name: 'Microsoft Zira' })
+    expect(spoken[0]!.lang).toBe('en-US')
+  })
 })
 
 describe('speakEnglish', () => {

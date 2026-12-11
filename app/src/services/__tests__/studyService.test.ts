@@ -4,7 +4,8 @@ import { reactive } from 'vue'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { database } from '@/db/database'
 import type { ReviewLog, StudySession } from '@/models/learning'
-import { ensurePack } from '@/packs/environment-60'
+import { ensurePack, getPack } from '@/packs/environment-60'
+import { createNewCard } from '@/core/srs'
 import { studyService } from '@/services/studyService'
 
 function log(entryId: string, reviewedAt: number): ReviewLog {
@@ -58,6 +59,32 @@ describe('getReviewCountBetween', () => {
   it('按时间窗统计评分次数，包含端点', async () => {
     await database.reviewLogs.bulkAdd([log('A', 1000), log('B', 3000), log('C', 5000), log('D', 5001)])
     expect(await studyService.getReviewCountBetween(1000, 5000)).toBe(3)
+  })
+})
+
+describe('getDueCounts', () => {
+  it('按词书过滤到期卡，不把另一本文的卡混进当前计划', async () => {
+    const now = 10_000
+    await database.cards.clear()
+    const dueA = { ...createNewCard('a-1', now, 'book-a'), state: 'learning' as const, dueAt: now - 1 }
+    const dueB = { ...createNewCard('b-1', now, 'book-b'), state: 'learning' as const, dueAt: now - 1 }
+    const futureA = { ...createNewCard('a-2', now, 'book-a'), state: 'review' as const, dueAt: now + 1 }
+    await database.cards.bulkPut([dueA, dueB, futureA])
+
+    expect(await studyService.getDueCounts(now, 'book-a')).toEqual({ learning: 1, review: 0 })
+    expect(await studyService.getDueCounts(now, 'book-b')).toEqual({ learning: 1, review: 0 })
+    await database.cards.clear()
+  })
+})
+
+describe('getAvailableNewEntryIds', () => {
+  it('新词池只包含指定词书，不会把另一本文的词混进来', async () => {
+    await ensurePack()
+    await database.cards.clear()
+    const builtinId = getPack().entries[0]!.id
+    expect(await studyService.getAvailableNewEntryIds('ielts-zhenjing')).toContain(builtinId)
+    expect(await studyService.getAvailableNewEntryIds('book-not-exist')).toEqual([])
+    await database.cards.clear()
   })
 })
 

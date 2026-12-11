@@ -6,30 +6,57 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
-    <meta name="theme-color" content="#0f9d6a">
+    <meta name="theme-color" content="#f5f8f6">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Picto · 雅思词汇场景记忆</title>
     <script>
-      // 首屏主题：在样式表加载前先决定深浅色，避免启动屏闪白。
+      // 首屏主题与主题色：在样式表加载前先决定深浅色和启动屏配色，避免先闪默认绿色。
+      // 这里只保留启动屏需要的背景/主色，其余交给 main.css 的语义变量。
+      const BOOT_PALETTES = {
+        'fresh-green': { light: ['#f5f8f6', '#047857'], dark: ['#0c1512', '#34c98e'] },
+        'serene-blue': { light: ['#f4f7fb', '#1d4ed8'], dark: ['#0a111c', '#93c5fd'] },
+        'soft-violet': { light: ['#f7f5fc', '#6d28d9'], dark: ['#0f0c18', '#c4b5fd'] },
+        'mint-teal': { light: ['#f2f9f7', '#0f766e'], dark: ['#071513', '#5eead4'] },
+        'charcoal': { light: ['#fafafa', '#3f3f46'], dark: ['#09090b', '#e4e4e7'] },
+        'orange': { light: ['#fdf7f2', '#c2410c'], dark: ['#150d08', '#fdba74'] },
+        'rose': { light: ['#fdf5f7', '#be123c'], dark: ['#160a0d', '#fda4af'] },
+        'amber': { light: ['#fdf9f1', '#b45309'], dark: ['#150f06', '#fcd34d'] },
+      }
       try {
         const preference = localStorage.getItem('picto-theme')
         const dark = preference === 'dark'
           || ((preference === null || preference === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)
         if (dark) document.documentElement.classList.add('dark')
+        const storedPalette = localStorage.getItem('picto-palette')
+        const palette = storedPalette && Object.prototype.hasOwnProperty.call(BOOT_PALETTES, storedPalette)
+          ? storedPalette
+          : 'fresh-green'
+        document.documentElement.dataset.palette = palette
+        const [bg, primary] = BOOT_PALETTES[palette][dark ? 'dark' : 'light']
+        document.documentElement.style.setProperty('--boot-bg', bg)
+        document.documentElement.style.setProperty('--boot-primary', primary)
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg)
       } catch {
-        // 隐私模式禁用 localStorage 时保持浅色，不影响应用启动。
+        // 隐私模式禁用 localStorage 时保持默认清新绿，不影响应用启动。
       }
     </script>
     <style>
       /* 启动屏直接写在 HTML 里：Vite 预构建/大依赖解析期间也能立刻看到反馈。 */
-      #boot-splash {
+      :root {
         --boot-bg: #f6f8f7;
-        --boot-surface: #ffffff;
-        --boot-border: #dde5e1;
         --boot-text: #1a2924;
         --boot-muted: #5d6f67;
         --boot-primary: #0f9d6a;
         --boot-track: #edf2ef;
+      }
+      .dark {
+        --boot-bg: #101614;
+        --boot-text: #e4efe9;
+        --boot-muted: #91a49a;
+        --boot-primary: #34c98e;
+        --boot-track: #202b26;
+      }
+      #boot-splash {
         position: fixed;
         inset: 0;
         z-index: 200;
@@ -41,15 +68,6 @@
         color: var(--boot-text);
         font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
         transition: opacity 200ms ease;
-      }
-      .dark #boot-splash {
-        --boot-bg: #101614;
-        --boot-surface: #18211d;
-        --boot-border: #2b3a33;
-        --boot-text: #e4efe9;
-        --boot-muted: #91a49a;
-        --boot-primary: #34c98e;
-        --boot-track: #202b26;
       }
       #boot-splash.boot-splash-out {
         opacity: 0;
@@ -71,7 +89,7 @@
         height: 52px;
         border-radius: 14px;
         background: var(--boot-primary);
-        color: #fff;
+        color: var(--boot-bg);
         font-size: 26px;
         font-weight: 700;
         line-height: 1;

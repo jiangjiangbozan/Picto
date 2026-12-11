@@ -6,22 +6,25 @@
  * 3. 多段文本只 cancel 一次，由原生队列衔接，避免互相吞音；
  * 4. 不支持或没有英文语音时向上层暴露状态，由界面给出明确提示，不再静默无声。
  */
-const VOICE_LANG_PREFERENCE = ['en-GB', 'en-US']
 const VOICE_WAIT_MS = 400
 const VOICE_PROBE_MS = 1000
 
 /** 当前正在播放的 utterance 引用（防 GC 静音）。 */
 let activeUtterances: SpeechSynthesisUtterance[] = []
-/** 浏览器是否已完成语音列表枚举（不等于一定有英文语音）。 */
+/** 浏览器是否已真正枚举出语音（列表非空才算，空列表只代表"还没拿到"）。 */
 let voicesLoaded = false
+/** 是否已等待过一轮枚举（含超时）；用于区分"还没加载"和"确实没有语音"。 */
+let voicesProbed = false
 
 export interface SpeechStatus {
   /** 浏览器是否支持语音合成与 Utterance 构造器。 */
   supported: boolean
   /** 是否检测到英文语音包。 */
   englishVoice: boolean
-  /** 语音列表是否已枚举完成（未完成前不宜判定为无声）。 */
+  /** 语音列表是否已产出内容（未产出前不宜判定为无声）。 */
   voicesLoaded: boolean
+  /** 是否已等待过枚举窗口（超时也算）；用于给出"系统缺英文语音"的确定提示。 */
+  voicesProbed: boolean
 }
 
 function synthesisAvailable(): boolean {
@@ -34,11 +37,27 @@ function synthesisAvailable(): boolean {
 
 export function getSpeechStatus(): SpeechStatus {
   const supported = synthesisAvailable()
+  const voices = supported ? window.speechSynthesis.getVoices() : []
   return {
     supported,
     englishVoice: supported && pickEnglishVoice() !== undefined,
-    voicesLoaded: voicesLoaded || (supported && pickEnglishVoice() !== undefined),
+    voicesLoaded: voices.length > 0,
+    voicesProbed,
   }
+}
+
+/**
+ * 是否应当提示"系统缺英文语音"：已确认没有英文 voice，且枚举窗口已过（要么有语音、要么超时）。
+ * 界面用它决定是否弹出提示，避免在 voices 还没加载完时误报。
+ */
+export function shouldWarnMissingEnglishVoice(): boolean {
+  const status = getSpeechStatus()
+  return status.supported && !status.englishVoice && (status.voicesLoaded || status.voicesProbed)
+}
+
+/** Chrome 在 pause() 后即使 cancel() 也可能残留 paused 状态，导致后续朗读排队不响。 */
+function resumeIfPaused(): void {
+  if (synthesisAvailable() && window.speechSynthesis.paused) window.speechSynthesis.resume()
 }
 
 export function speakEnglish(text: string, rate = 0.9): void {
@@ -50,6 +69,7 @@ export function speakEnglishSequence(texts: string[], rate = 0.9): void {
   if (!synthesisAvailable()) return
   withVoicesReady(() => {
     const synthesis = window.speechSynthesis
+    resumeIfPaused()
     synthesis.cancel()
     const utterances: SpeechSynthesisUtterance[] = []
     for (const text of texts) {
@@ -85,6 +105,7 @@ export interface SpeechHandle {
 export function speakEnglishWithControls(text: string, rate: number, onEnd: () => void): SpeechHandle | null {
   if (!synthesisAvailable()) return null
   const synthesis = window.speechSynthesis
+  resumeIfPaused()
   synthesis.cancel()
   const utterance = buildUtterance(text, rate)
   if (!utterance) return null
@@ -117,8 +138,8 @@ export function warmupSpeechVoices(): void {
   if (!synthesisAvailable()) return
   const synthesis = window.speechSynthesis
   const markLoaded = () => {
-    voicesLoaded = true
-    synthesis.getVoices()
+    voicesProbed = true
+    if (synthesis.getVoices().length > 0) voicesLoaded = true
   }
   synthesis.getVoices()
   synthesis.addEventListener?.('voiceschanged', markLoaded)
@@ -141,7 +162,8 @@ function withVoicesReady(action: () => void): void {
   const run = () => {
     if (done) return
     done = true
-    voicesLoaded = true
+    voicesProbed = true
+    if (synthesis.getVoices().length > 0) voicesLoaded = true
     synthesis.removeEventListener?.('voiceschanged', run)
     action()
   }
@@ -153,9 +175,9 @@ function buildUtterance(text: string, rate: number): SpeechSynthesisUtterance | 
   if (!synthesisAvailable()) return null
   try {
     const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = 'en-GB'
-    utterance.rate = Math.max(0.1, Math.min(10, rate))
     const voice = pickEnglishVoice()
+    utterance.lang = voice?.lang ?? 'en-GB'
+    utterance.rate = Math.max(0.1, Math.min(10, rate))
     if (voice) utterance.voice = voice
     return utterance
   } catch {
@@ -163,13 +185,22 @@ function buildUtterance(text: string, rate: number): SpeechSynthesisUtterance | 
   }
 }
 
-/** 优先英音、其次美音；浏览器语音包可能异步加载，取不到时回退默认引擎。 */
+/**
+ * 英文音色优先级：本机离线 > 在线；同为离线时英音 > 美音 > 其他英语。
+ * 在线音色（localService=false，如 Google UK English）虽然口音更好，但断网或被墙时会静默失败，
+ * 所以只要装了本地英文包就优先用本地。
+ */
 function pickEnglishVoice(): SpeechSynthesisVoice | undefined {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined
-  const voices = window.speechSynthesis.getVoices()
-  for (const lang of VOICE_LANG_PREFERENCE) {
-    const matched = voices.find((voice) => voice.lang.startsWith(lang))
-    if (matched) return matched
+  const english = window.speechSynthesis.getVoices().filter((voice) => voice.lang.toLowerCase().startsWith('en'))
+  if (english.length === 0) return undefined
+  const score = (voice: SpeechSynthesisVoice): number => {
+    const lang = voice.lang.toLowerCase()
+    let value = voice.localService ? 10 : 0
+    if (lang.startsWith('en-gb')) value += 3
+    else if (lang.startsWith('en-us')) value += 2
+    else value += 1
+    return value
   }
-  return voices.find((voice) => voice.lang.startsWith('en'))
+  return [...english].sort((a, b) => score(b) - score(a))[0]
 }

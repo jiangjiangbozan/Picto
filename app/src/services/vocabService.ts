@@ -1,10 +1,10 @@
 // 词书管理：导入落库、内置词书注册、列表、删除、整本加入学习计划。
 // 词条行 id 前缀 vb<bookId 短码>-<序号>；entryCatalog 在导入/删除后全量重建。
-import { createNewCard } from '@/core/srs'
 import { database } from '@/db/database'
 import type { VocabBook, VocabBookEntry } from '@/models/vocab-book'
 import { KNOWN_BOOK_IDS, type ParsedVocabEntry } from '@/models/vocab-book'
 import { reloadEntryCatalog } from '@/services/entryCatalog'
+import { studyPlanService } from '@/services/studyPlanService'
 
 /** 现有静态词包「雅思词汇真经」的注册条目：词条不入库（走内存词包），仅登记元信息供词书中心展示。 */
 const ZHENJING_REGISTERED: VocabBook = {
@@ -26,6 +26,16 @@ function shortCodeOf(bookId: string): string {
   if (known[bookId]) return known[bookId]
   const cleaned = bookId.replace(/[^a-zA-Z0-9]/g, '')
   return cleaned.slice(0, 8) || 'book'
+}
+
+/** 两本自定义词书前缀相同（如 test-book-a / test-book-b）时，用短哈希避免词条 id 冲突。 */
+function shortCodeHash(bookId: string): string {
+  let hash = 2166136261
+  for (let index = 0; index < bookId.length; index += 1) {
+    hash ^= bookId.charCodeAt(index)
+    hash = Math.imul(hash, 16777619)
+  }
+  return (hash >>> 0).toString(36).slice(0, 5)
 }
 
 export const vocabService = {
@@ -59,8 +69,12 @@ export const vocabService = {
       throw new Error('「雅思词汇真经」为内置词书，不能再导入覆盖')
     }
     const short = shortCodeOf(bookId)
+    const otherBooks = (await database.vocabBooks.toArray()).filter((book) => book.bookId !== bookId)
+    const usedShortCodes = new Set(otherBooks.map((book) => shortCodeOf(book.bookId)))
+    // 保持已有书的首个短码不变；只给后来发生冲突的书加稳定的短哈希。
+    const entryShortCode = usedShortCodes.has(short) ? `${short}-${shortCodeHash(bookId)}` : short
     const rows: VocabBookEntry[] = entries.map((entry, index) => ({
-      id: `vb${short}-${String(index + 1).padStart(6, '0')}`,
+      id: `vb${entryShortCode}-${String(index + 1).padStart(6, '0')}`,
       bookId,
       order: index + 1,
       lemma: entry.lemma,
@@ -117,18 +131,13 @@ export const vocabService = {
     return { items: hasMore ? items.slice(0, limit) : items, hasMore }
   },
 
-  /** 批量加入学习计划：为词条建 new 卡片（已有卡片的词条跳过，幂等）。 */
-  async addEntriesToStudyPlan(entryIds: string[]): Promise<{ added: number; skipped: number }> {
-    const existing = await database.cards.bulkGet(entryIds)
-    const now = Date.now()
-    const toAdd = entryIds.filter((entryId, index) => existing[index] === undefined)
-    if (toAdd.length > 0) {
-      const BATCH = 500
-      for (let start = 0; start < toAdd.length; start += BATCH) {
-        await database.cards.bulkPut(toAdd.slice(start, start + BATCH).map((entryId) => createNewCard(entryId, now)))
-      }
-    }
-    return { added: toAdd.length, skipped: entryIds.length - toAdd.length }
+  /**
+   * 批量加入学习计划：只接受同一本词书的词条，并把当前学习词书切到该本。
+   * 已有卡片的词条跳过，幂等；切换后另一本文的卡片与进度仍留在库中。
+   */
+  async addEntriesToStudyPlan(bookId: string, entryIds: string[]): Promise<{ added: number; skipped: number }> {
+    const result = await studyPlanService.addEntriesToPlan(bookId, entryIds)
+    return { added: result.added, skipped: result.skipped }
   },
 
   /** bookId 是否为内置真经（导入 UI 禁止覆盖目标）。 */

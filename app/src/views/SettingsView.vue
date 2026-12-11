@@ -23,6 +23,8 @@ import FolderBackupSection from '@/components/settings/FolderBackupSection.vue'
 import MediaBackupSection from '@/components/settings/MediaBackupSection.vue'
 import SuspendedCardsSection from '@/components/settings/SuspendedCardsSection.vue'
 import BackupHealthCard from '@/components/settings/BackupHealthCard.vue'
+import LearningAlgorithmSection from '@/components/settings/LearningAlgorithmSection.vue'
+import ThemePaletteSection from '@/components/settings/ThemePaletteSection.vue'
 import { todayInBusinessZone } from '@/core/dayStats'
 import { getPack } from '@/packs/environment-60'
 import { backupService, type BackupTableName, type RestoreResult } from '@/services/backupService'
@@ -241,9 +243,10 @@ async function clearData(): Promise<void> {
       </RouterLink>
     </div>
 
+    <ThemePaletteSection />
+
     <section class="rounded-2xl border border-border bg-surface p-5">
-      <h2 class="mb-1 text-base font-semibold">学习计划</h2>
-      <p class="mb-4 text-sm text-muted">每日目标影响新词量；到期复习不受影响。</p>
+      <h2 class="mb-1 text-base font-semibold">学习计划</h2>      <p class="mb-4 text-sm text-muted">每日目标影响新词量；到期复习不受影响。</p>
       <div class="mb-4 flex items-center gap-3">
         <span class="text-sm text-text">每日新词目标（1–200）</span>
         <el-input-number v-model="dailyNewGoal" :min="1" :max="200" />
@@ -271,6 +274,8 @@ async function clearData(): Promise<void> {
       </div>
       <el-button type="primary" :loading="saving" @click="savePlan">保存计划</el-button>
     </section>
+
+    <LearningAlgorithmSection />
 
     <section class="rounded-2xl border border-border bg-surface p-5">
       <h2 class="mb-1 text-base font-semibold">计划休息日</h2>

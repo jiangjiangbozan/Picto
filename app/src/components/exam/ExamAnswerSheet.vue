@@ -69,7 +69,7 @@ function cellClass(id: string): string[] {
     'relative flex items-center justify-center rounded-md border font-medium tabular-nums transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
     props.variant === 'inline' ? 'h-7 w-7 text-[11px]' : 'h-9 w-full text-xs',
     answered
-      ? 'border-primary bg-primary text-white hover:bg-primary-hover'
+      ? 'border-primary-fill bg-primary-fill text-on-primary hover:bg-primary-fill-hover'
       : 'border-border bg-surface-muted text-muted hover:-translate-y-0.5 hover:border-primary hover:text-primary',
     isFlagged(id) && !answered ? 'border-warn' : '',
     props.currentId === id ? 'ring-2 ring-primary ring-offset-1 ring-offset-surface' : '',

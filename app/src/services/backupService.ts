@@ -24,6 +24,7 @@ import { getPack } from '@/packs/environment-60'
 import { reloadEntryCatalog } from '@/services/entryCatalog'
 import { syncPackData } from '@/services/packService'
 import { settingsService } from '@/services/settingsService'
+import { studyPlanService } from '@/services/studyPlanService'
 import { todayInBusinessZone } from '@/core/dayStats'
 import { downloadBlob } from '@/utils/download'
 
@@ -38,8 +39,9 @@ export const BACKUP_FORMAT = 'picto-backup'
  * v10：新增 synonymLogs（同义替换练习记录，只追加），随 JSON 备份导出/合并。
  * v11：新增 weeklySnapshots（历史周报，同周覆盖、按 weekStart 合并）与 synonymCustomGroups（用户自制替换组，按 createdAt 合并）。
  * v12：synonymLogs 补 prompt/answer/meaningZh 快照；synonymCustomGroups 补 updatedAt，冲突改用 updatedAt 取舍。
+ * v13：cards 增加 bookId（学习计划按单本词书隔离），reviewLogs/sessions 同步补可选 bookId。
  */
-export const CURRENT_SCHEMA_VERSION = 12
+export const CURRENT_SCHEMA_VERSION = 13
 
 /** JSON 备份包含的非媒体表；单一来源，设置页数量与测试都从这里取，避免 schema 增表后文案漂移。 */
 export const BACKUP_TABLE_NAMES = [
@@ -393,6 +395,8 @@ export const backupService = {
     // 词书词条可能被备份恢复，词条目录全量重建后再校验卡片引用。
     await reloadEntryCatalog()
     const suspendedEntryIds = await syncPackData()
+    // 旧备份的 cards 可能没有 bookId；按恢复后的词条目录补齐，避免新计划漏掉历史卡片。
+    await studyPlanService.reconcileCardBookIds()
     await settingsService.setPackVersion(getPack().version)
     return { tables, suspendedEntryIds }
   },

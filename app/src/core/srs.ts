@@ -22,6 +22,54 @@ const SECOND_INTERVAL_DAYS = 3
 const EASY_MULTIPLIER = 1.3
 const AGAIN_EASE_PENALTY = 0.2
 
+/** 学习算法可调参数；默认值保持旧版 SimpleSrsV1 的行为。 */
+export interface SrsPolicy {
+  /** 评“忘记”后多少分钟重试。 */
+  againDelayMinutes: number
+  /** 新词评“认识”后的首次间隔天数。 */
+  goodFirstIntervalDays: number
+  /** 新词评“秒懂”后的首次间隔天数。 */
+  easyFirstIntervalDays: number
+}
+
+export const MIN_AGAIN_DELAY_MINUTES = 1
+export const MAX_AGAIN_DELAY_MINUTES = 60
+export const MIN_FIRST_INTERVAL_DAYS = 1
+export const MAX_FIRST_INTERVAL_DAYS = 60
+
+export const DEFAULT_SRS_POLICY: SrsPolicy = {
+  againDelayMinutes: 10,
+  goodFirstIntervalDays: NEW_CARD_GOOD_INTERVAL_DAYS,
+  easyFirstIntervalDays: NEW_CARD_EASY_INTERVAL_DAYS,
+}
+
+export function normalizeSrsPolicy(input: Partial<Record<keyof SrsPolicy, unknown>> = {}): SrsPolicy {
+  const bounded = (value: unknown, fallback: number, min: number, max: number): number =>
+    typeof value === 'number' && Number.isFinite(value)
+      ? Math.min(max, Math.max(min, Math.round(value)))
+      : fallback
+  return {
+    againDelayMinutes: bounded(
+      input.againDelayMinutes,
+      DEFAULT_SRS_POLICY.againDelayMinutes,
+      MIN_AGAIN_DELAY_MINUTES,
+      MAX_AGAIN_DELAY_MINUTES,
+    ),
+    goodFirstIntervalDays: bounded(
+      input.goodFirstIntervalDays,
+      DEFAULT_SRS_POLICY.goodFirstIntervalDays,
+      MIN_FIRST_INTERVAL_DAYS,
+      MAX_FIRST_INTERVAL_DAYS,
+    ),
+    easyFirstIntervalDays: bounded(
+      input.easyFirstIntervalDays,
+      DEFAULT_SRS_POLICY.easyFirstIntervalDays,
+      MIN_FIRST_INTERVAL_DAYS,
+      MAX_FIRST_INTERVAL_DAYS,
+    ),
+  }
+}
+
 export interface ScheduledResult {
   card: Card
   nextDueAt: number
@@ -29,7 +77,7 @@ export interface ScheduledResult {
 }
 
 /** 计算一张卡评分后的新状态与下次到期时间；now 为评分时刻的 UTC 毫秒。 */
-export function schedule(card: Card, grade: Grade, now: number): ScheduledResult {
+export function schedule(card: Card, grade: Grade, now: number, policy: SrsPolicy = DEFAULT_SRS_POLICY): ScheduledResult {
   const base: Card = {
     ...card,
     reps: card.reps + 1,
@@ -40,7 +88,7 @@ export function schedule(card: Card, grade: Grade, now: number): ScheduledResult
 
   if (grade === 1) {
     const intervalDays = 0
-    const dueAt = now + TEN_MINUTES_MS
+    const dueAt = now + policy.againDelayMinutes * 60 * 1000
     return {
       card: {
         ...base,
@@ -55,7 +103,7 @@ export function schedule(card: Card, grade: Grade, now: number): ScheduledResult
     }
   }
 
-  const intervalDays = computeReviewIntervalDays(card, grade)
+  const intervalDays = computeReviewIntervalDays(card, grade, policy)
   const dueAt = now + intervalDays * DAY_MS
   return {
     card: {
@@ -70,10 +118,11 @@ export function schedule(card: Card, grade: Grade, now: number): ScheduledResult
   }
 }
 
-/** 新卡未入过队时的初始 Card（state=new，dueAt=0）。 */
-export function createNewCard(entryId: string, now: number): Card {
+/** 新卡未入过队时的初始 Card（state=new，dueAt=0）；bookId 供计划按书隔离。 */
+export function createNewCard(entryId: string, now: number, bookId = ''): Card {
   return {
     entryId,
+    bookId,
     state: 'new',
     dueAt: 0,
     intervalDays: 0,
@@ -85,15 +134,15 @@ export function createNewCard(entryId: string, now: number): Card {
   }
 }
 
-function computeReviewIntervalDays(card: Card, grade: Grade): number {
+function computeReviewIntervalDays(card: Card, grade: Grade, policy: SrsPolicy): number {
   const isNewish = card.state !== 'review'
   if (grade === 2) {
-    if (isNewish) return NEW_CARD_GOOD_INTERVAL_DAYS
+    if (isNewish) return policy.goodFirstIntervalDays
     if (card.intervalDays === 1) return SECOND_INTERVAL_DAYS
     return clampIntervalDays(Math.round(card.intervalDays * card.easeFactor))
   }
   // grade === 3（Easy）
-  if (isNewish) return NEW_CARD_EASY_INTERVAL_DAYS
+  if (isNewish) return policy.easyFirstIntervalDays
   return clampIntervalDays(Math.round(card.intervalDays * card.easeFactor * EASY_MULTIPLIER))
 }
 

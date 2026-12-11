@@ -2,6 +2,8 @@
 // 换图后旧反馈按 imageFile 区分，统计口径以当前图片文件名为准。
 import { database } from '@/db/database'
 import type { ImageFeedback, ImageFeedbackRating } from '@/models/learning'
+import { findEntry } from '@/services/entryCatalog'
+import { bookIdOfEntry } from '@/services/studyPlanService'
 
 export const feedbackService = {
   async submit(entryId: string, imageFile: string, rating: ImageFeedbackRating): Promise<void> {
@@ -26,9 +28,13 @@ export const feedbackService = {
     return forCurrentImage.sort((a, b) => b.createdAt - a.createdAt)[0]
   },
 
-  /** 全库帮助度统计：每张图片的 helpful / mismatched 计数（供导出与验证分析）。 */
-  async statsByImage(): Promise<Record<string, { helpful: number; mismatched: number }>> {
-    const all = await database.imageFeedback.toArray()
+  /** 帮助度统计：每张图片的 helpful / mismatched 计数；传 bookId 时只统计当前词书。 */
+  async statsByImage(bookId?: string): Promise<Record<string, { helpful: number; mismatched: number }>> {
+    const all = (await database.imageFeedback.toArray()).filter((item) => {
+      if (bookId === undefined) return true
+      const entry = findEntry(item.entryId)
+      return entry ? bookIdOfEntry(entry) === bookId : false
+    })
     const stats: Record<string, { helpful: number; mismatched: number }> = {}
     for (const item of all) {
       const entry = (stats[item.imageFile] ??= { helpful: 0, mismatched: 0 })

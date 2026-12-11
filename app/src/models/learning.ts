@@ -2,6 +2,7 @@
 // 词包内容（Entry/Group/Pack）是只读静态数据，不入库，见 models/word-pack.ts。
 import type { DictationMode, DictationPolicy } from '@/core/dictation'
 import type { RecallStage } from '@/core/recall'
+import type { ReinforcementStage } from '@/core/studyCycle'
 
 export type CardState = 'new' | 'learning' | 'review' | 'suspended'
 
@@ -12,6 +13,8 @@ export type SchedulerVersion = 'simple-srs-v1'
 /** 某个词条的 SRS 状态与到期时间，一期一条 Entry 对应一张 Card。 */
 export interface Card {
   entryId: string
+  /** 卡片所属词书；学习计划按它隔离，切换词书不会混入另一本文的到期卡。 */
+  bookId: string
   state: CardState
   /** UTC 毫秒；new 状态下为 0。 */
   dueAt: number
@@ -34,6 +37,8 @@ export interface ReviewLog {
   previousDueAt: number
   nextDueAt: number
   sessionId: string
+  /** 评分时所属词书；旧记录可能缺失，统计时按词条目录回查。 */
+  bookId?: string
 }
 
 /** 生词来源：手动 / 阅读取词 / 听写错词 / 机考错题 / 外部导入。 */
@@ -52,15 +57,43 @@ export interface NotebookEntry {
 
 export type SessionMode = 'new' | 'review' | 'mixed' | 'light'
 
+/**
+ * 一个单词在本会话中的周期状态：记忆评分、后续复现计划与已完成的复现进度。
+ * 复现不在一个词上连续做完，而是由 stageQueue 跨词轮转；刷新后靠这些字段恢复。
+ */
+export interface StudyCycleState {
+  entryId: string
+  memoryGrade?: Grade
+  /** 第一遍记忆之后要做的复现，按 form → meaning → spelling 的固定顺序。 */
+  plan: ReinforcementStage[]
+  /** 已完成的复现数量；等于 plan.length 时本周期结束。 */
+  stageIndex: number
+  /** 周期已结束（成功或失败）；SRS 只会在结束时写一条记录。 */
+  completed: boolean
+  /** 复现答错导致周期终止；与 completed 一起用于失败纠正面板。 */
+  failed: boolean
+}
+
 /** 一次连续学习过程：队列快照 + 进度游标，用于轮次小结与中断恢复。 */
 export interface StudySession {
   id: string
   startedAt: number
   endedAt?: number
   mode: SessionMode
+  /** 本次会话所属词书；旧会话可能缺失，新会话必填。 */
+  bookId?: string
   queueEntryIds: string[]
+  /** 已完成周期数；与 queueEntryIds.length 一起构成学习页进度。 */
   cursor: number
   gradeCounts: { again: number; good: number; easy: number }
+  /** 本次会话计划加入的新词数量；用于用户中途提高每日新词目标后补入差额。 */
+  newEntryCount?: number
+  /** 每个队列词的周期状态；旧会话缺失时由 resumeSession 兼容生成。 */
+  cycleStates?: StudyCycleState[]
+  /** 复现阶段轮转队列，只包含已结束记忆、尚未完成复现的词。 */
+  stageQueue?: string[]
+  /** 已结束周期的词条；用于防止刷新后对同一词重复写 SRS 记录。 */
+  completedEntryIds?: string[]
   /** 非正常结束（被放弃、关闭页面后未恢复）；正常结束写入 endedAt。 */
   interrupted: boolean
 }

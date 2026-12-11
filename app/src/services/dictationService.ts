@@ -3,6 +3,8 @@
 import { database } from '@/db/database'
 import type { DictationLog } from '@/models/learning'
 import type { DictationMode, DictationPolicy } from '@/core/dictation'
+import { findEntry } from '@/services/entryCatalog'
+import { bookIdOfEntry } from '@/services/studyPlanService'
 
 export interface DictationStats {
   total: number
@@ -30,17 +32,21 @@ export const dictationService = {
     await database.dictationLogs.add(log)
   },
 
-  /** 累计统计：总题数、正确数、正确率。 */
-  async getOverallStats(): Promise<DictationStats> {
-    const logs = await database.dictationLogs.toArray()
+  /** 累计统计：总题数、正确数、正确率；传 bookId 时只统计当前学习词书。 */
+  async getOverallStats(bookId?: string): Promise<DictationStats> {
+    const logs = (await database.dictationLogs.toArray()).filter(
+      (log) => bookId === undefined || entryBookId(log.entryId) === bookId,
+    )
     const total = logs.length
     const correct = logs.filter((log) => log.correct).length
     return { total, correct, accuracy: total === 0 ? 0 : correct / total }
   },
 
   /** 按词条统计：用于“哪些词总是拼错”的复盘（独立于 SRS 状态）。 */
-  async getEntryStats(): Promise<Map<string, DictationStats>> {
-    const logs = await database.dictationLogs.toArray()
+  async getEntryStats(bookId?: string): Promise<Map<string, DictationStats>> {
+    const logs = (await database.dictationLogs.toArray()).filter(
+      (log) => bookId === undefined || entryBookId(log.entryId) === bookId,
+    )
     const stats = new Map<string, DictationStats>()
     for (const log of logs) {
       const entry = stats.get(log.entryId) ?? { total: 0, correct: 0, accuracy: 0 }
@@ -51,4 +57,9 @@ export const dictationService = {
     }
     return stats
   },
+}
+
+function entryBookId(entryId: string): string | undefined {
+  const entry = findEntry(entryId)
+  return entry ? bookIdOfEntry(entry) : undefined
 }

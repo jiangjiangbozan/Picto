@@ -21,7 +21,7 @@ Picto 把雅思备考拆成四件事：**背词、精听、机考、输出练习
 - 内置《雅思词汇真经》3,592 词 / 22 章，另支持导入 xls / xlsx / pdf 词书；可按六大雅思话题筛选（教育与语言、科技与创造等）
 - 释义 → 场景配图 → 主动回忆的学习卡片，配图可关，加载失败不阻断学习
 - SimpleSrsV1 间隔复习、每日新词目标、休息日、中断恢复、复习历史与统计
-- 2,837 词内置英音 / 美音 MP3（[Word Atlas](https://github.com/designfuchen/word-atlas)，CC BY 4.0），其余词与听写仍回退浏览器语音合成；24h / 7d 回忆检查、生词本与错词回流；精听页支持逐句影子跟读录音回放
+- 3,579 词内置本地发音 MP3（Word Atlas CC BY 4.0 + Wiktionary CC BY-SA / 公共领域，见署名文件），缺词与听写仍回退浏览器语音合成；24h / 7d 回忆检查、生词本与错词回流；精听页支持逐句影子跟读录音回放
 - 同义替换训练：内置 120 组原创替换对，可自制替换组（表单或 Excel 模板批量导入，重复项会提示/跳过，也可保留变体）混入出题；练习历史、薄弱组重练、自制组编辑与 JSON 分享导出，错题词一键进生词本
 - 打字练习：单词 / 文章 / 竞速，逐字符着色、实时 WPM、常错字符分析与建议
 
@@ -98,4 +98,4 @@ pwsh -File build.ps1
 
 ## License
 
-个人学习项目，未授权分发。词包与配图为原创整理；仓库不包含任何受版权保护的真题或解析。内置单词发音来自 [Word Atlas](https://github.com/designfuchen/word-atlas)（CC BY 4.0，详见 `app/public/assets/audio/AUDIO_CREDITS.md`），为 AI 合成音频、非官方真题录音。用户自行导入的资料仅保存在本机。
+个人学习项目，未授权分发。词包与配图为原创整理；仓库不包含任何受版权保护的真题或解析。内置单词发音来自 [Word Atlas](https://github.com/designfuchen/word-atlas)（CC BY 4.0）与 [Wiktionary / Wikimedia Commons](https://commons.wikimedia.org/)（CC BY-SA / 公共领域，逐条署名见 `app/public/assets/audio/WIKTIONARY_CREDITS.json`），许可与说明见 `app/public/assets/audio/AUDIO_CREDITS.md`；音频非官方真题录音。用户自行导入的资料仅保存在本机。

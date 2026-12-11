@@ -23,11 +23,13 @@ import type { Grade, ReviewLog } from '@/models/learning'
 import { getEntry, getPack } from '@/packs/environment-60'
 import { dailyStatsService } from '@/services/dailyStatsService'
 import { dictationService } from '@/services/dictationService'
+import { ensureEntryCatalog, findEntry } from '@/services/entryCatalog'
 import { examService } from '@/services/examService'
 import { experimentService } from '@/services/experimentService'
 import { feedbackService } from '@/services/feedbackService'
 import { notebookService } from '@/services/notebookService'
 import { recallService, type RecallStageStats } from '@/services/recallService'
+import { bookIdOfEntry, studyPlanService, type ActiveBookSummary } from '@/services/studyPlanService'
 import { studyService } from '@/services/studyService'
 import { settingsService } from '@/services/settingsService'
 import { typingService } from '@/services/typingService'
@@ -35,6 +37,7 @@ import { buildWeeklyReview, type WeeklyReview } from '@/core/weeklyReview'
 import { buildWeeklyTrend } from '@/core/weeklyTrend'
 import { weeklySnapshotService } from '@/services/weeklySnapshotService'
 import TrendSparkline from '@/components/ui/TrendSparkline.vue'
+import SceneImage from '@/components/common/SceneImage.vue'
 import { addDays, formatClock, formatMonthDay, startOfToday } from '@/utils/datetime'
 
 const pack = getPack()
@@ -60,6 +63,8 @@ interface ImageStatRow {
   lemmas: string[]
 }
 
+/** 统计范围：词汇类指标只算当前学习词书；打卡天数、模考、打字仍是全局。 */
+const activeBook = ref<ActiveBookSummary | null>(null)
 const totalReviews = ref(0)
 const learnedEntries = ref(0)
 const notebookCount = ref(0)
@@ -102,6 +107,9 @@ const experimentRows = computed(() =>
 onMounted(async () => {
   const now = Date.now()
   const weekStart = addDays(startOfToday(now), -6)
+  await ensureEntryCatalog()
+  activeBook.value = await studyPlanService.getActiveBookSummary()
+  const bookId = activeBook.value.bookId
   const [
     reviews,
     learned,
@@ -119,31 +127,31 @@ onMounted(async () => {
     attempts,
     typingTotals,
   ] = await Promise.all([
-      studyService.getTotalReviewCount(),
-      studyService.getLearnedEntryCount(),
+      studyService.getTotalReviewCount(bookId),
+      studyService.getLearnedEntryCount(bookId),
       notebookService.list(),
-      studyService.getDueCounts(now),
+      studyService.getDueCounts(now, bookId),
       dailyStatsService.getStreak(now),
       dailyStatsService.getTotalStudyDays(),
-      dictationService.getOverallStats(),
-      recallService.getStats(),
-      feedbackService.statsByImage(),
-      studyService.listRecentReviewLogs(10),
+      dictationService.getOverallStats(bookId),
+      recallService.getStats(bookId),
+      feedbackService.statsByImage(bookId),
+      studyService.listRecentReviewLogs(10, bookId),
       experimentService.getReport(),
-      studyService.getNewLearnedSince(weekStart, now),
-      studyService.getReviewCountBetween(weekStart, now),
+      studyService.getNewLearnedSince(weekStart, now, bookId),
+      studyService.getReviewCountBetween(weekStart, now, bookId),
       examService.listAllAttempts(),
       typingService.getTotals(),
     ])
   totalReviews.value = reviews
   learnedEntries.value = learned
-  notebookCount.value = notebook.length
+  notebookCount.value = notebook.filter((item) => entryBelongsToBook(item.entryId, bookId)).length
   dueToday.value = due.learning + due.review
   streak.value = streakValue
   totalStudyDays.value = totalDays
   dictation.value = dictationStats
   recall.value = recallStats
-  imageStats.value = buildImageRows(imageByFile)
+  imageStats.value = buildImageRows(imageByFile, bookId)
   recentLogs.value = recent
   experiment.value = experimentReport
   weekNew.value = newThisWeek
@@ -187,15 +195,19 @@ async function removeWeeklySnapshot(snapshot: WeeklySnapshot): Promise<void> {
 }
 
 /** 把「图片 → 反馈计数」转成带词条名与有帮助率的展示行，无反馈图片不展示。 */
-function buildImageRows(byFile: Record<string, { helpful: number; mismatched: number }>): ImageStatRow[] {
+function buildImageRows(
+  byFile: Record<string, { helpful: number; mismatched: number }>,
+  bookId: string,
+): ImageStatRow[] {
   const entriesByImage = new Map<string, string[]>()
   for (const entry of pack.entries) {
-    if (!entry.imageFile) continue
+    if (!entry.imageFile || !entryBelongsToBook(entry.id, bookId)) continue
     const lemmas = entriesByImage.get(entry.imageFile) ?? []
     lemmas.push(entry.lemma)
     entriesByImage.set(entry.imageFile, lemmas)
   }
   return Object.entries(byFile)
+    .filter(([imageFile]) => entriesByImage.has(imageFile))
     .map(([imageFile, counts]) => ({
       imageFile,
       ...counts,
@@ -203,6 +215,13 @@ function buildImageRows(byFile: Record<string, { helpful: number; mismatched: nu
       lemmas: entriesByImage.get(imageFile) ?? [],
     }))
     .sort((left, right) => right.helpful + right.mismatched - (left.helpful + left.mismatched))
+}
+
+/** 统计页按当前词书过滤；导入词书词条走目录回查，未知词条不强行归到当前书。 */
+function entryBelongsToBook(entryId: string | undefined, bookId: string): boolean {
+  if (!entryId) return false
+  const entry = findEntry(entryId) ?? getEntry(entryId)
+  return entry ? bookIdOfEntry(entry) === bookId : false
 }
 
 function lemmaOf(entryId: string): string {
@@ -217,18 +236,18 @@ function accuracyPercent(value: number): number {
   return Math.round(value * 100)
 }
 
-/** 列表里的缩略图缺失时（如未经瘦身脚本处理的旧图）回退到原图路径。 */
-function onThumbError(event: Event): void {
-  const image = event.target as HTMLImageElement
-  const fallback = image.src.replace('/images/thumbs/', '/images/')
-  if (image.src !== fallback) image.src = fallback
-}
+/** 缩略图缺失时由 SceneImage 的 fallback-src 回退到原图路径。 */
 </script>
 
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">学习统计</h1>
+      <div>
+        <h1 class="text-xl font-bold">学习统计</h1>
+        <p class="mt-1 text-xs text-muted">
+          当前词书：{{ activeBook?.title ?? '加载中' }} · 词汇类指标只统计这一本；连续天数、模考与打字为全局数据
+        </p>
+      </div>
       <RouterLink to="/" class="no-underline">
         <el-button link type="primary">返回首页</el-button>
       </RouterLink>
@@ -283,7 +302,7 @@ function onThumbError(event: Event): void {
         <el-button size="small" class="mt-2" @click="copyReview">复制复盘文案</el-button>
       </div>
       <div v-if="weeklyHistory.length > 0" class="mt-4 border-t border-border pt-3">
-        <h3 class="mb-2 text-sm font-semibold text-text">历史周报（最近 8 周）</h3>
+        <h3 class="mb-2 text-sm font-semibold text-text">历史周报（最近 8 周，全部词书）</h3>
         <!-- 跨周趋势：四条迷你折线，null 断线（如某周无模考） -->
         <div class="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div v-for="series in trendSeries" :key="series.label" class="rounded-xl bg-surface-muted p-2">
@@ -340,13 +359,14 @@ function onThumbError(event: Event): void {
       <ul v-else class="divide-y divide-border">
         <li v-for="row in imageStats" :key="row.imageFile" class="flex flex-wrap items-center gap-3 py-2">
           <!-- 列表只加载 160px 缩略图（D44），原图留给详情与学习卡片 -->
-          <img
-            :src="`/assets/images/thumbs/${row.imageFile}`"
-            :alt="`${row.lemmas.join('、')} 的场景图`"
-            class="h-10 w-16 rounded object-cover"
-            loading="lazy"
-            @error="onThumbError"
-          />
+          <div class="w-16 shrink-0 overflow-hidden rounded">
+            <SceneImage
+              :src="`/assets/images/thumbs/${row.imageFile}`"
+              :fallback-src="`/assets/images/${row.imageFile}`"
+              :zoom-src="`/assets/images/${row.imageFile}`"
+              :alt="`${row.lemmas.join('、')} 的场景图`"
+            />
+          </div>
           <span class="w-32 truncate text-text">{{ row.lemmas.join('、') }}</span>
           <span class="text-muted">有帮助 {{ row.helpful }} · 不贴切 {{ row.mismatched }}</span>
           <span class="ml-auto flex w-40 items-center gap-2">

@@ -23,6 +23,9 @@ import { studyService } from '@/services/studyService'
 import { formatClock, formatMonthDay } from '@/utils/datetime'
 import { playWordPronunciation } from '@/utils/pronunciation'
 import { speakEnglish } from '@/utils/speech'
+import { warnSpeechFallback } from '@/utils/speechNotice'
+import SceneImage from '@/components/common/SceneImage.vue'
+import ExpandableText from '@/components/common/ExpandableText.vue'
 
 const route = useRoute()
 
@@ -35,7 +38,6 @@ const card = ref<Card | undefined>(undefined)
 const imagesEnabled = ref(true)
 const inNotebook = ref(false)
 const inStudyPlan = ref(false)
-const imageFailed = ref(false)
 const reviewHistory = ref<ReviewLog[]>([])
 
 onMounted(async () => {
@@ -44,7 +46,6 @@ onMounted(async () => {
 })
 
 watch(entryId, async () => {
-  imageFailed.value = false
   await loadStates()
 })
 
@@ -79,6 +80,7 @@ async function onAddToPlan(): Promise<void> {
 async function onReplay(): Promise<void> {
   if (!entry.value) return
   if (await playWordPronunciation(entry.value.lemma)) return
+  warnSpeechFallback()
   speakEnglish(entry.value.lemma)
 }
 
@@ -130,19 +132,15 @@ function displayDueAt(): string {
 
       <!-- 场景图：随全局开关；加载失败显示文案（PRD 4.6 / 10.2）。 -->
       <div v-if="entry.imageFile && imagesEnabled" class="mb-4 overflow-hidden rounded-lg border border-border">
-        <img
-          v-if="!imageFailed"
-          :src="`/assets/images/${entry.imageFile}`"
-          :alt="`${entry.lemma} 的场景记忆图`"
-          class="h-56 w-full object-cover"
-          loading="lazy"
-          @error="imageFailed = true"
-        />
-        <p v-else class="flex h-56 items-center justify-center text-sm text-muted">图片加载失败，不影响学习</p>
+        <SceneImage :src="`/assets/images/${entry.imageFile}`" :alt="`${entry.lemma} 的场景记忆图`">
+          <template #fallback>
+            <p class="flex h-56 items-center justify-center text-sm text-muted">图片加载失败，不影响学习</p>
+          </template>
+        </SceneImage>
       </div>
 
       <div v-if="entry.mnemonic" class="mb-4 rounded-lg bg-primary-soft px-4 py-3 text-sm">
-        {{ entry.mnemonic }}
+        <ExpandableText :text="entry.mnemonic" />
       </div>
 
       <div v-if="entry.example" class="mb-4 space-y-1">

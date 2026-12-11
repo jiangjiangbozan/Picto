@@ -71,7 +71,7 @@ const blankPlaceholder = computed(() =>
       >
         <span
           class="mt-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full border text-[11px] font-bold"
-          :class="response === item.key ? 'border-primary bg-primary text-white' : 'border-border text-muted'"
+          :class="response === item.key ? 'border-primary-fill bg-primary-fill text-on-primary' : 'border-border text-muted'"
         >
           {{ item.key }}
         </span>

@@ -9,6 +9,7 @@ import type { SpeakingPracticeLog } from '@/models/speaking-practice'
 import type { SynonymCustomGroup, SynonymLog } from '@/models/synonym'
 import type { WeeklySnapshot } from '@/models/weekly-snapshot'
 import type { VocabBook, VocabBookEntry } from '@/models/vocab-book'
+import { KNOWN_BOOK_IDS } from '@/models/vocab-book'
 import type {
   Card,
   DictationLog,
@@ -275,4 +276,65 @@ database.version(12).stores({
     .modify((row: SynonymCustomGroup) => {
       if (typeof row.updatedAt !== 'number') row.updatedAt = row.createdAt
     })
+})
+
+// v13：单词学习计划按词书隔离。
+// - cards 增加 bookId 与 [bookId+state+dueAt]，已有卡片按词条目录回填所属词书；
+// - reviewLogs 增加可选 bookId（旧记录尽量回填，统计可按书过滤）；
+// - sessions 增加可选 bookId；旧的“多书混排”未结束会话标记中断，避免恢复后再次混学。
+// 历史进度不删除：旧卡片只是归到各自词书，切换词书即可继续。
+database.version(13).stores({
+  cards: 'entryId, bookId, state, dueAt, [state+dueAt], [bookId+state+dueAt], updatedAt',
+  reviewLogs: 'id, entryId, bookId, reviewedAt, sessionId',
+  notebook: 'id, entryId, createdAt',
+  sessions: 'id, bookId, startedAt, endedAt',
+  settings: 'key',
+  imageFeedback: 'id, entryId, createdAt',
+  dictationLogs: 'id, entryId, createdAt',
+  recallLogs: '&id, entryId, stage, &[entryId+stage], checkedAt',
+  wordReviews: '&entryId, status, reviewedAt',
+  typingLogs: '&id, mode, createdAt',
+  examAttempts: '&id, paperId, status, startedAt, updatedAt, [paperId+status]',
+  examPapers: '&paperId, importedAt',
+  vocabBooks: '&bookId, importedAt',
+  vocabEntries: '&id, bookId, lemma, [bookId+order], [bookId+lemma]',
+  resourceFiles: '&id, kind, bookNo, importedAt, [kind+bookNo]',
+  speakingRecordings: '&id, attemptId, questionId, &[attemptId+questionId], createdAt',
+  examAssets: '&id, paperId, questionId, &[paperId+questionId], importedAt',
+  synonymLogs: '&id, groupId, createdAt',
+  speakingPracticeLogs: '&id, deckId, part, questionId, createdAt',
+  weeklySnapshots: '&weekStart, createdAt',
+  synonymCustomGroups: '&id, createdAt, updatedAt',
+}).upgrade(async (transaction) => {
+  const builtinBookId = KNOWN_BOOK_IDS.zhenjing
+  const vocabRows = (await transaction.table('vocabEntries').toArray()) as VocabBookEntry[]
+  const bookByEntryId = new Map(vocabRows.map((row) => [row.id, row.bookId]))
+  const resolveBookId = (entryId: string): string => bookByEntryId.get(entryId) ?? builtinBookId
+
+  const cards = (await transaction.table('cards').toArray()) as Card[]
+  const normalizedCards = cards.map((card) => {
+    const bookId = card.bookId && card.bookId !== '' ? card.bookId : resolveBookId(card.entryId)
+    return { ...card, bookId }
+  })
+  await transaction.table('cards').bulkPut(normalizedCards)
+
+  const cardBook = new Map(normalizedCards.map((card) => [card.entryId, card.bookId]))
+  const logs = (await transaction.table('reviewLogs').toArray()) as ReviewLog[]
+  const normalizedLogs = logs
+    .filter((log) => !log.bookId)
+    .map((log) => ({ ...log, bookId: cardBook.get(log.entryId) ?? resolveBookId(log.entryId) }))
+  if (normalizedLogs.length > 0) await transaction.table('reviewLogs').bulkPut(normalizedLogs)
+
+  const sessions = (await transaction.table('sessions').toArray()) as StudySession[]
+  const normalizedSessions = sessions.map((session) => {
+    const bookIds = new Set(
+      session.queueEntryIds.map((entryId) => cardBook.get(entryId) ?? resolveBookId(entryId)),
+    )
+    if (bookIds.size === 1) {
+      return { ...session, bookId: [...bookIds][0] }
+    }
+    // 旧的多书队列无法在不丢失游标语义的前提下拆分：保留历史，但不再作为可恢复会话。
+    return { ...session, interrupted: true }
+  })
+  await transaction.table('sessions').bulkPut(normalizedSessions)
 })

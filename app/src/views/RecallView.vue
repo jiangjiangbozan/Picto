@@ -11,6 +11,7 @@ import { RouterLink } from 'vue-router'
 import { recallService, type RecallCheck, type RecallStageStats } from '@/services/recallService'
 import { playWordPronunciation } from '@/utils/pronunciation'
 import { speakEnglish } from '@/utils/speech'
+import { warnSpeechFallback } from '@/utils/speechNotice'
 
 const checks = ref<RecallCheck[]>([])
 const cursor = ref(0)
@@ -43,6 +44,7 @@ async function submit(recalled: boolean): Promise<void> {
 async function onReplay(): Promise<void> {
   if (!current.value) return
   if (await playWordPronunciation(current.value.entry.lemma)) return
+  warnSpeechFallback()
   speakEnglish(current.value.entry.lemma)
 }
 

@@ -6,14 +6,14 @@
 import { Collection, Headset, HomeFilled, Memo, Moon, Reading, Setting, Sunny, Switch, TrendCharts } from '@element-plus/icons-vue'
 import { ElButton, ElConfigProvider, ElIcon } from 'element-plus'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import BootOverlay from '@/components/BootOverlay.vue'
 import { ensureEntryCatalog } from '@/services/entryCatalog'
 import { folderSyncService } from '@/services/folderSyncService'
 import { reminderService } from '@/services/reminderService'
 import { runWhenIdle } from '@/utils/idle'
-import { currentTheme, setThemePreference } from '@/utils/theme'
+import { currentTheme, setThemePreference, THEME_CHANGE_EVENT } from '@/utils/theme'
 
 const theme = ref<'light' | 'dark'>(currentTheme())
 
@@ -44,7 +44,14 @@ function onToggleTheme(): void {
   theme.value = next
 }
 
+/** 设置页的浅/深色预览按钮也会改全局主题，顶栏图标要跟着变。 */
+function onThemeChange(event: Event): void {
+  const detail = (event as CustomEvent<{ theme: 'light' | 'dark' }>).detail
+  theme.value = detail.theme
+}
+
 onMounted(() => {
+  window.addEventListener(THEME_CHANGE_EVENT, onThemeChange)
   folderSyncService.startAutoSave()
   // 到期提醒：开关开启且权限有效时恢复本地通知检查循环（15 分钟一次）。
   runWhenIdle(() => {
@@ -70,6 +77,10 @@ onMounted(() => {
         console.warn('资料库自动同步失败：', error)
       })
   }, 4000)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener(THEME_CHANGE_EVENT, onThemeChange)
 })
 </script>
 

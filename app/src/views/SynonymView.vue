@@ -51,6 +51,8 @@ type Stage = 'loading' | 'config' | 'quiz' | 'result'
 
 const stage = ref<Stage>('loading')
 const loadError = ref('')
+/** 静态替换组是否已加载完成：未完成时不能同步调用 getSynonymGroups()（会抛错导致整页 render 崩溃）。 */
+const packReady = ref(false)
 const questions = ref<SynonymQuestion[]>([])
 const current = ref(0)
 const chosen = ref<string | null>(null)
@@ -68,6 +70,7 @@ const lastResult = computed(() => answered.value[answered.value.length - 1] ?? n
 onMounted(async () => {
   try {
     await ensureSynonymPack()
+    packReady.value = true
     await refreshCustomGroups()
     stats.value = await synonymService.getStats()
     stage.value = 'config'
@@ -92,6 +95,7 @@ const keepImportDuplicates = ref(false)
 
 /** 预览阶段就标出重复行：与已有静态/自制组或本批次前面的行同 prompt 即算重复。 */
 const importDuplicates = computed<Array<{ row: number; match: SynonymDuplicateMatch }>>(() => {
+  if (!importPreview.value || importPreview.value.length === 0) return []
   const index = buildSynonymIndex(allQuestionGroups())
   const duplicates: Array<{ row: number; match: SynonymDuplicateMatch }> = []
   for (const row of importPreview.value ?? []) {
@@ -223,8 +227,9 @@ function downloadCustomShare(): void {
   downloadBlob(blob, `Picto-自制替换组-${new Date().toISOString().slice(0, 10)}.json`)
 }
 
-/** 出题词库 = 静态 120 组 + 自制组（统一转成 SynonymGroup 形状）。 */
+/** 出题词库 = 静态 120 组 + 自制组（统一转成 SynonymGroup 形状）。未加载完返回空数组。 */
 function allQuestionGroups(): SynonymGroup[] {
+  if (!packReady.value) return []
   return [...getSynonymGroups(), ...customGroups.value.map((group) => synonymService.toSynonymGroup(group))]
 }
 
@@ -444,7 +449,7 @@ function revealSentence(sentence: string, option: string): string {
           :class="chosen === null
             ? 'border-border bg-surface hover:border-primary'
             : option === question.options[question.answerIndex]
-              ? 'border-success bg-success text-white'
+              ? 'border-success-fill bg-success-fill text-on-success'
               : option === chosen
                 ? 'border-danger bg-danger-soft text-danger'
                 : 'border-border bg-surface opacity-60'"

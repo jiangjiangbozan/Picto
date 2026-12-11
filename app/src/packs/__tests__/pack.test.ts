@@ -96,6 +96,20 @@ describe('词包数据完整性', () => {
     }
   })
 
+  it('助记内容完整有效：无截断、无重复、括号平衡且有句末标点', () => {
+    const seen = new Map<string, string>()
+    for (const entry of pack.entries) {
+      const value = entry.mnemonic?.trim() ?? ''
+      expect(value.length).toBeGreaterThanOrEqual(20)
+      expect(value).not.toMatch(/[….]+\s*$/)
+      expect(value).toMatch(/[。！？.!?]$/)
+      expect((value.match(/（/g)?.length ?? 0)).toBe((value.match(/）/g)?.length ?? 0))
+      expect((value.match(/\(/g)?.length ?? 0)).toBe((value.match(/\)/g)?.length ?? 0))
+      expect(seen.has(value)).toBe(false)
+      seen.set(value, entry.id)
+    }
+  })
+
   // 配图文件存在性：此前 3592 个词条逐个 existsSync（同步 stat），全量并行跑单测时
   // 磁盘竞争导致超时 flaky；改为 readdirSync 一次枚举目录后纯内存比对，只碰一次磁盘。
   it('全部词条的配图文件真实存在（目录集合比对）', () => {

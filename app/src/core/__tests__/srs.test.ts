@@ -63,6 +63,13 @@ describe('SimpleSrsV1 调度规则', () => {
     expect(result.nextIntervalDays).toBe(3)
   })
 
+  it('设置里的遗忘曲线参数会改变 Again/Good/Easy 的首次间隔', () => {
+    const policy = { againDelayMinutes: 25, goodFirstIntervalDays: 2, easyFirstIntervalDays: 5 }
+    expect(schedule(makeCard(), 1, NOW, policy).nextDueAt).toBe(NOW + 25 * 60 * 1000)
+    expect(schedule(makeCard(), 2, NOW, policy).nextIntervalDays).toBe(2)
+    expect(schedule(makeCard(), 3, NOW, policy).nextIntervalDays).toBe(5)
+  })
+
   it('复习卡上次间隔 1 天评 Good：3 天', () => {
     const result = schedule(makeCard({ state: 'review', intervalDays: 1, reps: 1 }), 2, NOW)
     expect(result.nextIntervalDays).toBe(3)

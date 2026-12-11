@@ -14,12 +14,19 @@ const warnMock = vi.fn<(...args: unknown[]) => void>()
 
 vi.mock('@/utils/speech', () => ({
   getSpeechStatus: () => ({ supported: true, englishVoice: true, voicesLoaded: true }),
+  shouldWarnMissingEnglishVoice: () => false,
   speakEnglishWithControls: () => speakMock(),
 }))
 vi.mock('element-plus', () => ({ ElMessage: { warning: (...args: unknown[]) => warnMock(...args) } }))
 vi.mock('@/services/libraryService', () => ({
   libraryService: { getResource: vi.fn<() => Promise<undefined>>(async () => undefined) },
 }))
+
+// composable 在测试中通过 effectScope 调用，没有组件实例；生命周期钩子在此仅做空注册。
+vi.mock('vue', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('vue')>()
+  return { ...actual, onBeforeUnmount: vi.fn<() => void>() }
+})
 
 import { useExamAudio } from '@/composables/useExamAudio'
 

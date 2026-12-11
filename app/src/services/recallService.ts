@@ -6,6 +6,7 @@ import type { RecallLog } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
 import { dueStages, type RecallStage } from '@/core/recall'
 import { findEntry } from '@/services/entryCatalog'
+import { bookIdOfEntry } from '@/services/studyPlanService'
 
 export interface RecallCheck {
   entry: Entry
@@ -71,9 +72,13 @@ export const recallService = {
     }
   },
 
-  /** 分阶段累计正确率（无记录阶段为 0）。 */
-  async getStats(): Promise<Record<RecallStage, RecallStageStats>> {
-    const logs = await database.recallLogs.toArray()
+  /** 分阶段累计正确率（无记录阶段为 0）；传 bookId 时只统计当前学习词书。 */
+  async getStats(bookId?: string): Promise<Record<RecallStage, RecallStageStats>> {
+    const logs = (await database.recallLogs.toArray()).filter((log) => {
+      if (bookId === undefined) return true
+      const entry = findEntry(log.entryId)
+      return entry ? bookIdOfEntry(entry) === bookId : false
+    })
     const stats: Record<RecallStage, RecallStageStats> = {
       '24h': { total: 0, recalled: 0, accuracy: 0 },
       '7d': { total: 0, recalled: 0, accuracy: 0 },

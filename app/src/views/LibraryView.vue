@@ -8,7 +8,6 @@ import { Delete, Document, Folder, Headset, Reading, Upload } from '@element-plu
 import {
   ElAlert,
   ElButton,
-  ElCheckbox,
   ElDialog,
   ElEmpty,
   ElIcon,
@@ -16,8 +15,11 @@ import {
   ElMessageBox,
   ElProgress,
   ElResult,
+  ElTable,
+  ElTableColumn,
+  type TableInstance,
 } from 'element-plus'
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { RESOURCE_KIND_LABELS, RESOURCE_MODULE_LABELS, duplicateKey, scanResources } from '@/core/libraryScan'
 import type { ResourceFileMeta, ResourceKind, ScannedResource } from '@/models/library'
@@ -34,6 +36,8 @@ const quotaText = ref('—')
 const importVisible = ref(false)
 const scanned = ref<ScannedResource[]>([])
 const checked = ref<Set<File>>(new Set())
+const importTableRef = ref<TableInstance>()
+const selectionReady = ref(false)
 const quotaWarning = ref('')
 const importing = ref(false)
 const progress = ref<ImportProgress | null>(null)
@@ -107,10 +111,30 @@ async function openPreview(files: File[]): Promise<void> {
   // 已导入过的同键文件默认取消勾选。
   const existing = await libraryService.existingDuplicateKeys()
   checked.value = new Set(scanned.value.filter((item) => !existing.has(duplicateKey(item))).map((item) => item.file))
+  selectionReady.value = false
   quotaWarning.value = ''
   importDone.value = null
   progress.value = null
   importVisible.value = true
+}
+
+/** 对话框打开后把默认勾选同步到 el-table 的 selection 列。 */
+async function restoreSelection(): Promise<void> {
+  await nextTick()
+  const table = importTableRef.value
+  if (!table) return
+  table.clearSelection()
+  for (const item of scanned.value) {
+    if (checked.value.has(item.file)) table.toggleRowSelection(item, true)
+  }
+  selectionReady.value = true
+}
+
+function onSelectionChange(rows: ScannedResource[]): void {
+  if (!selectionReady.value) return
+  checked.value = new Set(rows.map((row) => row.file))
+}function kindLabel(kind: ResourceKind): string {
+  return RESOURCE_KIND_LABELS[kind]
 }
 
 async function confirmImport(): Promise<void> {
@@ -140,13 +164,6 @@ async function confirmImport(): Promise<void> {
   } finally {
     importing.value = false
   }
-}
-
-function toggleChecked(item: ScannedResource, value: boolean): void {
-  const next = new Set(checked.value)
-  if (value) next.add(item.file)
-  else next.delete(item.file)
-  checked.value = next
 }
 
 // ---------- 播放与删除 ----------
@@ -290,7 +307,7 @@ async function removeResource(item: ResourceFileMeta): Promise<void> {
         </div>
       </div>
       <div class="flex flex-col justify-center gap-3 rounded-2xl border border-border bg-surface p-4 shadow-card">
-        <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90">
+        <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary-fill px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90">
           <input type="file" webkitdirectory multiple class="hidden" aria-label="选择资料文件夹" @change="onPickFolder" />
           <el-icon><Upload /></el-icon>
           选择文件夹导入（真题 / 解析 / 音频）
@@ -372,7 +389,7 @@ async function removeResource(item: ResourceFileMeta): Promise<void> {
     </div>
 
     <!-- 导入预览对话框 -->
-    <el-dialog v-model="importVisible" title="导入资料" width="680px" :close-on-click-modal="!importing">
+    <el-dialog v-model="importVisible" title="导入资料" width="680px" :close-on-click-modal="!importing" @opened="restoreSelection">
       <div class="flex flex-col gap-3 text-sm">
         <p class="text-muted">
           扫描到 {{ scanned.length }} 个文件，已自动归类为真题 / 解析 / 音频并识别册号；
@@ -380,34 +397,39 @@ async function removeResource(item: ResourceFileMeta): Promise<void> {
         </p>
 
         <template v-if="!importDone">
-          <div class="max-h-80 overflow-y-auto rounded-xl border border-border">
-            <table class="w-full text-left text-xs">
-              <thead class="sticky top-0 bg-surface-muted text-muted">
-                <tr>
-                  <th class="w-10 px-2 py-2">导入</th>
-                  <th class="px-2 py-2">文件</th>
-                  <th class="w-20 px-2 py-2">类型</th>
-                  <th class="w-16 px-2 py-2">册号</th>
-                  <th class="w-20 px-2 py-2">大小</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-border">
-                <tr v-for="item in scanned" :key="item.relativePath" :class="item.recognized ? '' : 'opacity-60'">
-                  <td class="px-2 py-1.5">
-                    <el-checkbox
-                      :model-value="checked.has(item.file)"
-                      :aria-label="`导入 ${item.file.name}`"
-                      @update:model-value="(value) => toggleChecked(item, Boolean(value))"
-                    />
-                  </td>
-                  <td class="px-2 py-1.5 text-text" :title="item.relativePath">{{ item.file.name }}</td>
-                  <td class="px-2 py-1.5 text-muted">{{ RESOURCE_KIND_LABELS[item.kind] }}</td>
-                  <td class="px-2 py-1.5 text-muted">{{ item.bookNo ?? '—' }}</td>
-                  <td class="px-2 py-1.5 text-muted">{{ formatBytes(item.file.size) }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <el-table
+            ref="importTableRef"
+            :data="scanned"
+            row-key="relativePath"
+            max-height="320"
+            size="small"
+            border
+            class="import-table w-full"
+            :row-class-name="({ row }) => (row.recognized ? '' : 'import-row-muted')"
+            @selection-change="onSelectionChange"
+          >
+            <el-table-column type="selection" width="46" />
+            <el-table-column label="文件" min-width="220">
+              <template #default="{ row }">
+                <span class="block truncate text-text" :title="row.relativePath">{{ row.file.name }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="类型" width="90">
+              <template #default="{ row }">
+                <span class="text-muted">{{ kindLabel(row.kind) }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="册号" width="70">
+              <template #default="{ row }">
+                <span class="text-muted">{{ row.bookNo ?? '—' }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="大小" width="90">
+              <template #default="{ row }">
+                <span class="text-muted">{{ formatBytes(row.file.size) }}</span>
+              </template>
+            </el-table-column>
+          </el-table>
 
           <p v-if="scannedRecognized.length < scanned.length" class="text-xs text-warn">
             有 {{ scanned.length - scannedRecognized.length }} 个文件未能识别册号或类型（默认不勾选），可忽略或稍后重命名再导
@@ -445,3 +467,9 @@ async function removeResource(item: ResourceFileMeta): Promise<void> {
     </el-dialog>
   </div>
 </template>
+
+<style scoped>
+.import-table :deep(.import-row-muted) {
+  opacity: 0.6;
+}
+</style>

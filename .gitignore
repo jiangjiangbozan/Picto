@@ -17,6 +17,7 @@ release/
 .env
 .env.*
 !.env.example
+/docs/secret.md
 
 # AI 生成任务进度与本地工具配置（不入库）
 **/scripts/ai-tasks/*.progress.json

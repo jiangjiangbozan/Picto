@@ -5,7 +5,10 @@
 import { ElButton, ElEmpty, ElMessage, ElProgress, ElResult, ElSkeleton } from 'element-plus'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
+import StudyChoiceStep from '@/components/study/StudyChoiceStep.vue'
+import StudySpellingStep from '@/components/study/StudySpellingStep.vue'
 import StudyCard from '@/components/study/StudyCard.vue'
+import { stageLabel, type ReinforcementStage } from '@/core/studyCycle'
 import type { SessionMode } from '@/models/learning'
 import { notebookService } from '@/services/notebookService'
 import { settingsService } from '@/services/settingsService'
@@ -13,7 +16,7 @@ import { studyService } from '@/services/studyService'
 import { useStudyStore } from '@/stores/study'
 import { formatClock, formatMonthDay } from '@/utils/datetime'
 import { playWordPronunciation } from '@/utils/pronunciation'
-import { getSpeechStatus, speakEnglish } from '@/utils/speech'
+import { getSpeechStatus, shouldWarnMissingEnglishVoice, speakEnglish } from '@/utils/speech'
 
 const route = useRoute()
 const router = useRouter()
@@ -29,6 +32,18 @@ const modeLabels: Record<SessionMode, string> = {
 }
 
 const modeLabel = computed(() => (store.session ? modeLabels[store.session.mode] : '学习'))
+/** 当前阶段文案：第一遍是记忆，后续是词形/词义/拼写；进度按单词而非内部步骤计数。 */
+const stageTitle = computed(() => {
+  // 第一遍尚未评分，复现次数由“忘记/认识/秒懂”决定，不能事先显示 1 / 1 误导为只学一遍。
+  if (store.isMemoryStage) return '记忆 · 第 1 遍'
+  const stage = store.currentStage as ReinforcementStage
+  return `${stageLabel(stage)} · 第 ${store.stageNumber} / ${store.totalStages} 遍`
+})
+const skippedStageText = computed(() =>
+  store.skippedStages.length > 0
+    ? `本地题库不足，已跳过：${store.skippedStages.map((stage) => stageLabel(stage)).join('、')}`
+    : '',
+)
 
 function requestedMode(): SessionMode {
   const raw = route.query.mode
@@ -51,7 +66,7 @@ function warnSpeechIfNeeded(): void {
     ElMessage.warning('当前浏览器不支持语音合成，发音不可用。')
     return
   }
-  if (status.voicesLoaded && !status.englishVoice) {
+  if (shouldWarnMissingEnglishVoice()) {
     lastSpeechWarningAt = now
     ElMessage.warning('未检测到英文语音包，发音可能无声；请在系统或浏览器中添加英文语音。')
   }
@@ -88,16 +103,26 @@ async function onAddToNotebook(): Promise<void> {
 function onKeydown(event: KeyboardEvent): void {
   const target = event.target
   if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) return
-  if (event.code === 'Space') {
+  if (event.key === 'r' || event.key === 'R') {
+    if (store.isMemoryStage) onReplay()
+    return
+  }
+  if (store.phase !== 'active') return
+  // 复现四选一：1–4 直接选题，避免每道题都要摸鼠标。
+  if (store.canChooseStage && store.stageQuestion) {
+    const index = Number(event.key) - 1
+    if (Number.isInteger(index) && index >= 0 && index < store.stageQuestion.options.length) {
+      event.preventDefault()
+      store.submitChoice(index)
+      return
+    }
+  }
+  if (store.isMemoryStage && event.code === 'Space') {
     event.preventDefault()
     store.flip()
     return
   }
-  if (event.key === 'r' || event.key === 'R') {
-    onReplay()
-    return
-  }
-  if (store.phase === 'active' && store.flipped && !store.busy) {
+  if (store.isMemoryStage && store.flipped && !store.busy) {
     if (event.key === '1') store.grade(1)
     else if (event.key === '2') store.grade(2)
     else if (event.key === '3') store.grade(3)
@@ -109,11 +134,11 @@ const showImage = ref(true)
 /** 自动播放发音（默认开，设置页可关）：新卡出现在正面时自动朗读词形。 */
 const autoPlayAudio = ref(true)
 
-// 自动播放：当前卡变化且未翻面时朗读词形（回顾模式与手动重播不重复触发）。
+// 自动播放：只在记忆卡正面朗读，复现阶段不播——否则词形题会直接把答案读出来。
 watch(
-  () => [store.currentEntry?.id, store.phase] as const,
-  ([entryId, phase]) => {
-    if (!autoPlayAudio.value || !entryId || phase !== 'active') return
+  () => [store.currentEntry?.id, store.phase, store.isMemoryStage] as const,
+  ([entryId, phase, memoryStage]) => {
+    if (!autoPlayAudio.value || !entryId || phase !== 'active' || !memoryStage) return
     if (store.isReviewing || store.flipped) return
     const entry = store.currentEntry
     if (!entry) return
@@ -132,7 +157,11 @@ watch(
   async (phase) => {
     if (phase !== 'finished') return
     const now = Date.now()
-    const [upcoming, due] = await Promise.all([studyService.getUpcomingDueCards(now), studyService.getDueCounts(now)])
+    const bookId = store.session?.bookId
+    const [upcoming, due] = await Promise.all([
+      studyService.getUpcomingDueCards(now, bookId),
+      studyService.getDueCounts(now, bookId),
+    ])
     overdueCount.value = due.learning + due.review
     if (upcoming.length === 0) {
       nextDue.value = null
@@ -182,6 +211,7 @@ onBeforeUnmount(() => {
   <div v-else-if="store.phase === 'active'" class="mx-auto max-w-3xl space-y-4">
     <header class="flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-card">
       <span class="shrink-0 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">{{ modeLabel }}</span>
+      <span class="hidden shrink-0 text-xs font-medium text-muted sm:inline">{{ stageTitle }}</span>
       <el-progress
         class="flex-1"
         :percentage="store.progress.total === 0 ? 0 : Math.round((store.progress.done / store.progress.total) * 100)"
@@ -192,25 +222,61 @@ onBeforeUnmount(() => {
       <el-button link @click="onExit">退出</el-button>
     </header>
 
-    <StudyCard
-      v-if="store.currentEntry"
-      :entry="store.currentEntry"
-      :flipped="store.isReviewing || store.flipped"
-      :feedback="store.imageFeedback"
-      :in-notebook="notebookEntryIds.has(store.currentEntry.id)"
-      :show-image="showImage"
-      :reviewing="store.isReviewing"
-      :can-go-back="store.canGoPrevious"
-      :can-postpone="store.canPostpone"
-      @flip="store.flip()"
-      @grade="store.grade($event)"
-      @replay="onReplay"
-      @feedback="store.submitImageFeedback($event)"
-      @add-to-notebook="onAddToNotebook"
-      @previous="store.goPrevious()"
-      @postpone="store.postpone()"
-      @back-to-current="store.backToCurrent()"
-    />
+    <p v-if="skippedStageText" class="rounded-xl bg-surface-muted px-3 py-2 text-xs text-muted">
+      {{ skippedStageText }}
+    </p>
+
+    <!-- 某一遍答错：先纠正再继续；SRS 已按 Again 写入，不能假装这一遍通过。 -->
+    <section
+      v-if="store.stageFailure"
+      class="space-y-4 rounded-3xl border border-danger/40 bg-danger-soft p-6 text-center shadow-pop"
+      role="alert"
+    >
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-danger">
+        {{ stageLabel(store.stageFailure.stage) }} · 本遍未通过
+      </p>
+      <p class="text-lg font-semibold text-text">{{ store.stageFailure.message }}</p>
+      <p class="text-sm text-muted">
+        正确答案：<strong class="text-text">{{ store.stageFailure.correctAnswer }}</strong>
+      </p>
+      <el-button type="primary" size="large" round @click="store.continueAfterFailure">继续下一个单词</el-button>
+    </section>
+
+    <template v-else>
+      <StudyCard
+        v-if="store.isMemoryStage && store.currentEntry"
+        :entry="store.currentEntry"
+        :flipped="store.isReviewing || store.flipped"
+        :feedback="store.imageFeedback"
+        :in-notebook="notebookEntryIds.has(store.currentEntry.id)"
+        :show-image="showImage"
+        :reviewing="store.isReviewing"
+        :can-go-back="store.canGoPrevious"
+        :can-postpone="store.canPostpone"
+        @flip="store.flip()"
+        @grade="store.grade($event)"
+        @replay="onReplay"
+        @feedback="store.submitImageFeedback($event)"
+        @add-to-notebook="onAddToNotebook"
+        @previous="store.goPrevious()"
+        @postpone="store.postpone()"
+        @back-to-current="store.backToCurrent()"
+      />
+
+      <StudyChoiceStep
+        v-else-if="store.stageQuestion"
+        :question="store.stageQuestion"
+        :disabled="store.busy"
+        @choose="store.submitChoice"
+      />
+
+      <StudySpellingStep
+        v-else-if="store.currentStage === 'spelling' && store.currentEntry"
+        :entry="store.currentEntry"
+        :disabled="store.busy"
+        @submit="store.submitSpelling"
+      />
+    </template>
 
     <p v-if="store.errorMessage" class="text-sm text-danger">{{ store.errorMessage }}</p>
   </div>
@@ -228,8 +294,8 @@ onBeforeUnmount(() => {
     <el-result icon="success" title="本轮完成 🎉">
       <template #sub-title>
         <span class="text-sm text-muted">
-          本轮共评分
-          {{ store.summary.counts.again + store.summary.counts.good + store.summary.counts.easy }} 张卡片
+          本轮共完成
+          {{ store.summary.counts.again + store.summary.counts.good + store.summary.counts.easy }} 个单词
         </span>
       </template>
       <template #extra>
@@ -251,7 +317,7 @@ onBeforeUnmount(() => {
     </el-result>
 
     <section v-if="store.summary.againEntries.length > 0" class="space-y-2">
-      <h2 class="text-sm font-semibold text-muted">忘记的词（10 分钟后重试）</h2>
+      <h2 class="text-sm font-semibold text-muted">忘记的词（会优先重试）</h2>
       <ul class="space-y-1">
         <li v-for="entry in store.summary.againEntries" :key="entry.id" class="flex gap-2 text-sm">
           <span class="font-semibold">{{ entry.lemma }}</span>

@@ -514,7 +514,7 @@ onBeforeUnmount(() => {
           class="flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200"
           :class="
             section.module === activeModule
-              ? 'border-primary bg-primary text-white shadow-card'
+              ? 'border-primary-fill bg-primary-fill text-on-primary shadow-card'
               : isModuleLocked(section.module)
                 ? 'cursor-not-allowed border-border bg-surface-muted text-muted opacity-60'
                 : 'border-border bg-surface text-muted hover:border-primary hover:text-text'
@@ -546,7 +546,7 @@ onBeforeUnmount(() => {
           :key="part.id"
           type="button"
           class="rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-200"
-          :class="index === activePartIndex ? 'bg-primary text-white' : 'bg-surface-muted text-muted hover:text-text'"
+          :class="index === activePartIndex ? 'bg-primary-fill text-on-primary' : 'bg-surface-muted text-muted hover:text-text'"
           @click="selectPart(index)"
         >
           {{ part.title }}

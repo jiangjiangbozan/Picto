@@ -5,8 +5,8 @@ import { database } from '@/db/database'
 import type { NotebookEntry, NotebookSource } from '@/models/learning'
 import type { Entry } from '@/models/word-pack'
 import { matchEntryByLemma, normalizeLemmaText } from '@/core/notebook'
-import { createNewCard } from '@/core/srs'
-import { allEntries } from '@/services/entryCatalog'
+import { allEntries, findEntry } from '@/services/entryCatalog'
+import { bookIdOfEntry, studyPlanService } from '@/services/studyPlanService'
 
 export type { NotebookSource }
 
@@ -81,9 +81,11 @@ export const notebookService = {
 
   /** 加入复习计划：为词条建立 new 卡片（已有卡片时幂等，不覆盖学习状态）。 */
   async addToStudyPlan(entryId: string): Promise<void> {
+    const entry = findEntry(entryId)
+    if (!entry) throw new Error(`词条不存在：${entryId}`)
     const existing = await database.cards.get(entryId)
     if (existing) return
-    await database.cards.put(createNewCard(entryId, Date.now()))
+    await studyPlanService.addEntriesToPlan(bookIdOfEntry(entry), [entryId])
   },
 }
 

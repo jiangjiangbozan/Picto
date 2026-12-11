@@ -1,6 +1,12 @@
 // 设置读写：只保存用户偏好；默认值集中在此声明，不散落在调用方。
 // 设置放 IndexedDB；仅首屏必须同步读取的极少量偏好（如主题）才用 localStorage（PRD 9.2）。
 import { database } from '@/db/database'
+import {
+  normalizeStudyCycleSettings,
+  type StudyCycleSettings,
+  type StudyCycleSettingsInput,
+} from '@/core/studyCycle'
+import { normalizeSrsPolicy, type SrsPolicy } from '@/core/srs'
 
 export const DEFAULT_DAILY_NEW_GOAL = 10
 /** 打字练习默认目标速度（WPM）；用户可在打字入口页自行调整。 */
@@ -38,6 +44,9 @@ const KEYS = {
   reminderEnabled: 'reminderEnabled',
   examDate: 'examDate',
   targetBand: 'targetBand',
+  activeStudyBookId: 'activeStudyBookId',
+  studyCycleSettings: 'studyCycleSettings',
+  srsPolicy: 'srsPolicy',
 } as const
 
 /** 目标 band 默认 7：六级 441 的底子按 6.5–7 设目标更现实，用户可改。 */
@@ -294,5 +303,61 @@ export const settingsService = {
 
   async setTargetBand(value: number): Promise<void> {
     await database.settings.put({ key: KEYS.targetBand, value: Math.round(value * 2) / 2 })
+  },
+
+  /** 当前学习计划绑定的词书；未设置时返回 undefined，由计划服务按既有卡片推断。 */
+  async getActiveStudyBookId(): Promise<string | undefined> {
+    const row = await database.settings.get(KEYS.activeStudyBookId)
+    return isString(row?.value) && row.value.trim() !== '' ? row.value : undefined
+  },
+
+  async setActiveStudyBookId(bookId: string): Promise<void> {
+    await database.settings.put({ key: KEYS.activeStudyBookId, value: bookId })
+  },
+
+  async clearActiveStudyBookId(): Promise<void> {
+    await database.settings.delete(KEYS.activeStudyBookId)
+  },
+
+  /** 多阶段学习设置；坏值在边界收敛，设置页与学习流程拿到的都是可信结构。 */
+  async getStudyCycleSettings(): Promise<StudyCycleSettings> {
+    const row = await database.settings.get(KEYS.studyCycleSettings)
+    const value = typeof row?.value === 'object' && row.value !== null ? (row.value as StudyCycleSettingsInput) : {}
+    return normalizeStudyCycleSettings(value)
+  },
+
+  async setStudyCycleSettings(settings: StudyCycleSettings): Promise<void> {
+    const normalized = normalizeStudyCycleSettings({
+      formEnabled: settings.formEnabled,
+      meaningEnabled: settings.meaningEnabled,
+      spellingEnabled: settings.spellingEnabled,
+      againRepeats: settings.repeatByGrade[1],
+      goodRepeats: settings.repeatByGrade[2],
+      easyRepeats: settings.repeatByGrade[3],
+      choiceCount: settings.choiceCount,
+    })
+    await database.settings.put({
+      key: KEYS.studyCycleSettings,
+      value: {
+        formEnabled: normalized.formEnabled,
+        meaningEnabled: normalized.meaningEnabled,
+        spellingEnabled: normalized.spellingEnabled,
+        againRepeats: normalized.repeatByGrade[1],
+        goodRepeats: normalized.repeatByGrade[2],
+        easyRepeats: normalized.repeatByGrade[3],
+        choiceCount: normalized.choiceCount,
+      },
+    })
+  },
+
+  /** 遗忘曲线参数；当前只暴露“忘记重试”和“认识/秒懂首次间隔”，其余沿用 SimpleSrsV1。 */
+  async getSrsPolicy(): Promise<SrsPolicy> {
+    const row = await database.settings.get(KEYS.srsPolicy)
+    const value = typeof row?.value === 'object' && row.value !== null ? (row.value as Partial<SrsPolicy>) : {}
+    return normalizeSrsPolicy(value)
+  },
+
+  async setSrsPolicy(policy: SrsPolicy): Promise<void> {
+    await database.settings.put({ key: KEYS.srsPolicy, value: normalizeSrsPolicy(policy) })
   },
 }

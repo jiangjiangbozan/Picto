@@ -4,7 +4,7 @@ import { computed, onBeforeUnmount, ref, watch, type ComputedRef } from 'vue'
 import { ElMessage } from 'element-plus'
 import type { ExamPart } from '@/models/exam'
 import { libraryService } from '@/services/libraryService'
-import { getSpeechStatus, speakEnglishWithControls, type SpeechHandle } from '@/utils/speech'
+import { getSpeechStatus, shouldWarnMissingEnglishVoice, speakEnglishWithControls, type SpeechHandle } from '@/utils/speech'
 
 export function useExamAudio(currentPart: ComputedRef<ExamPart | undefined>) {
   const audioState = ref<'idle' | 'playing' | 'paused'>('idle')
@@ -69,7 +69,7 @@ export function useExamAudio(currentPart: ComputedRef<ExamPart | undefined>) {
       showTranscript.value = true
       return
     }
-    if (status.voicesLoaded && !status.englishVoice) {
+    if (shouldWarnMissingEnglishVoice()) {
       lastSpeechWarningAt = now
       ElMessage.warning('未检测到英文语音包，听力朗读可能无声；请查看听力原文或绑定本地音频')
       showTranscript.value = true

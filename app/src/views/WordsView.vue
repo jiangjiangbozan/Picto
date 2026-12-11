@@ -31,6 +31,7 @@ import { highlightSegments, searchEntries, type SearchableEntry } from '@/core/w
 import type { Card, CardState } from '@/models/learning'
 import type { VocabBook } from '@/models/vocab-book'
 import { allEntries, ensureEntryCatalog } from '@/services/entryCatalog'
+import { studyPlanService } from '@/services/studyPlanService'
 import { studyService } from '@/services/studyService'
 import { parseAndValidateVocabFile, type VocabFileParseOutcome } from '@/services/vocabImportService'
 import { vocabService } from '@/services/vocabService'
@@ -73,6 +74,8 @@ const books = ref<VocabBook[]>([])
 const loading = ref(true)
 const loadError = ref('')
 const activeBookId = ref<string>('')
+/** 学习计划当前绑定的词书；浏览别的书不等于切换学习计划。 */
+const activeStudyBookId = ref<string>('')
 const query = ref('')
 const cardsByEntry = shallowRef(new Map<string, Card>())
 /** 已查询过学习状态的词条（含「无卡片」）：滚动回来时不重复查库。 */
@@ -91,6 +94,7 @@ const importTitle = ref('')
 
 const activeBook = computed(() => books.value.find((book) => book.bookId === activeBookId.value))
 const isBuiltin = computed(() => activeBook.value?.bookId === 'ielts-zhenjing')
+const isActiveStudyBook = computed(() => activeBook.value?.bookId === activeStudyBookId.value)
 
 /** 当前词书的搜索池（真经 = 内存词包；导入书 = 目录缓存中该书词条）。 */
 const searchPool = computed<SearchableEntry[]>(() => {
@@ -275,7 +279,11 @@ async function loadBooks(): Promise<void> {
   try {
     await ensureEntryCatalog()
     books.value = await vocabService.listBooks()
-    if (books.value.length > 0) activeBookId.value = books.value[0]!.bookId
+    activeStudyBookId.value = await studyPlanService.getActiveBookId()
+    // 默认浏览当前学习词书；用户切到别的书只是浏览，不会改学习计划。
+    const preferred = books.value.find((book) => book.bookId === activeStudyBookId.value)
+    if (preferred) activeBookId.value = preferred.bookId
+    else if (books.value.length > 0) activeBookId.value = books.value[0]!.bookId
   } catch (error) {
     loadError.value = error instanceof Error ? error.message : '请重试'
   } finally {
@@ -287,34 +295,79 @@ onMounted(() => {
   void loadBooks()
 })
 
+/** 浏览中的词书设为当前学习计划；另一本文的卡片与进度不删除、不重置。 */
+async function activateCurrentBook(): Promise<void> {
+  const book = activeBook.value
+  if (!book || isActiveStudyBook.value) return
+  try {
+    await studyPlanService.setActiveBook(book.bookId)
+    activeStudyBookId.value = book.bookId
+    ElMessage.success(`已切换到《${book.title}》；另一本文的学习进度已保留`)
+  } catch (error) {
+    ElMessage.error(error instanceof Error ? error.message : '切换失败，请重试')
+  }
+}
+
+/** 从非当前词书加入计划前先确认切换，避免“加了一个词却不知道计划换书了”。 */
+async function confirmSwitchForPlan(book: VocabBook): Promise<boolean> {
+  if (book.bookId === activeStudyBookId.value) return true
+  try {
+    await ElMessageBox.confirm(
+      `当前学习计划属于另一本词书。加入《${book.title}》会把当前学习词书切换为它；原来那本文的卡片和进度都会保留，切回去可继续。`,
+      '切换当前学习词书',
+      { confirmButtonText: '切换并继续', cancelButtonText: '取消', type: 'info' },
+    )
+    return true
+  } catch {
+    return false
+  }
+}
+
 async function addToPlan(entryId: string): Promise<void> {
-  await vocabService.addEntriesToStudyPlan([entryId])
-  cardsByEntry.value = new Map([...cardsByEntry.value, ...(await studyService.getCardsByEntryIds([entryId]))])
-  ElMessage.success('已加入学习计划，将从「开始今日学习」的新词进入')
+  const book = activeBook.value
+  if (!book || !(await confirmSwitchForPlan(book))) return
+  try {
+    await studyPlanService.setActiveBook(book.bookId)
+    activeStudyBookId.value = book.bookId
+    await vocabService.addEntriesToStudyPlan(book.bookId, [entryId])
+    cardsByEntry.value = new Map([...cardsByEntry.value, ...(await studyService.getCardsByEntryIds([entryId]))])
+    ElMessage.success('已加入当前学习计划，将从「开始今日学习」的新词进入')
+  } catch (error) {
+    ElMessage.error(error instanceof Error ? error.message : '加入学习计划失败，请重试')
+  }
 }
 
 async function addWholeBook(): Promise<void> {
   const book = activeBook.value
   if (!book) return
   const count = isBuiltin.value ? pack.entries.length : book.wordCount
+  const switching = book.bookId !== activeStudyBookId.value
   try {
     await ElMessageBox.confirm(
-      `将把《${book.title}》的 ${count} 个词条全部加入学习计划（已有卡片的自动跳过）。新词会按「每日新词目标」分批进入学习队列，不会一次全部出现。`,
-      '整本加入学习计划',
-      { confirmButtonText: '加入', cancelButtonText: '取消', type: 'info' },
+      `将把《${book.title}》的 ${count} 个词条全部加入学习计划（已有卡片的自动跳过）。新词会按「每日新词目标」分批进入学习队列，不会一次全部出现。${
+        switching
+          ? ' 加入后会把当前学习词书切换为这本；原来那本文的卡片和进度都会保留，切回去可继续。'
+          : ''
+      }`,
+      switching ? '切换并加入学习计划' : '整本加入学习计划',
+      { confirmButtonText: switching ? '切换并加入' : '加入', cancelButtonText: '取消', type: 'info' },
     )
   } catch {
     return
   }
   groupAdding.value = true
   try {
+    await studyPlanService.setActiveBook(book.bookId)
+    activeStudyBookId.value = book.bookId
     const ids = searchPool.value.map((item) => item.entry.id)
-    const { added } = await vocabService.addEntriesToStudyPlan(ids)
+    const { added } = await vocabService.addEntriesToStudyPlan(book.bookId, ids)
     ElMessage.success(`已加入 ${added} 个新词，其余已在计划中`)
     // 学习状态已整体变化：清空缓存，按当前可视区间重新读取。
     stateChecked.clear()
     cardsByEntry.value = new Map()
     await loadCardStates(visibleEntryIds.value)
+  } catch (error) {
+    ElMessage.error(error instanceof Error ? error.message : '整本加入失败，请重试')
   } finally {
     groupAdding.value = false
   }
@@ -403,6 +456,7 @@ async function removeBook(book: VocabBook): Promise<void> {
   if (activeBookId.value === book.bookId && books.value.length > 0) {
     activeBookId.value = books.value[0]!.bookId
   }
+  activeStudyBookId.value = await studyPlanService.getActiveBookId()
   ElMessage.success('词书已删除')
 }
 </script>
@@ -429,6 +483,10 @@ async function removeBook(book: VocabBook): Promise<void> {
       <el-tag v-if="activeBook" effect="plain" size="large" round>
         {{ isBuiltin ? pack.entries.length : activeBook.wordCount }} 词
       </el-tag>
+      <el-tag v-if="isActiveStudyBook" type="success" effect="light" size="large" round>当前学习</el-tag>
+      <el-button v-else-if="activeBook" size="small" type="primary" plain @click="activateCurrentBook">
+        设为当前学习
+      </el-button>
       <!-- 话题筛选（内置书专属）：按六大雅思话题归纳章节，贴近写作/口语取词场景 -->
       <el-select
         v-if="isBuiltin"
