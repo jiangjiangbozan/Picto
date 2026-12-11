@@ -7,6 +7,13 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: 'jsdom',
+      // jsdom 29 在 opaque origin（about:blank）下不提供 localStorage；
+      // 固定回环 origin，确保 Node 22/26 下存储相关测试行为一致。
+      environmentOptions: {
+        jsdom: {
+          url: 'http://localhost/',
+        },
+      },
       exclude: [...configDefaults.exclude, 'e2e/**'],
       root: fileURLToPath(new URL('./', import.meta.url)),
       // 全量词包校验（3592 词逐条断言）在慢盘高负载下会偶发超过默认 5 秒，
