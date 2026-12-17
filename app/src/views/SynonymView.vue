@@ -400,7 +400,7 @@ function revealSentence(sentence: string, option: string): string {
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
       <div>
-        <h1 class="text-xl font-bold">同义替换训练</h1>
+        <h1 class="type-h1">同义替换训练</h1>
         <p class="mt-1 text-sm text-muted">雅思听读命题几乎不照抄原文：练「换个说法还认识它」。</p>
       </div>
       <RouterLink to="/" class="no-underline">
@@ -409,10 +409,10 @@ function revealSentence(sentence: string, option: string): string {
     </div>
 
     <p v-if="stage === 'loading'" class="text-sm text-muted">正在加载替换词包…</p>
-    <p v-else-if="loadError" class="rounded-2xl border border-border bg-surface p-4 text-sm text-danger">{{ loadError }}</p>
+    <p v-else-if="loadError" class="rounded-card border border-border bg-surface p-4 text-sm text-danger">{{ loadError }}</p>
 
     <!-- 配置 -->
-    <section v-else-if="stage === 'config'" class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
+    <section v-else-if="stage === 'config'" class="flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
       <div class="flex flex-wrap items-center gap-3">
         <span class="text-sm text-text">本轮题量</span>
         <el-radio-group v-model="roundSize">
@@ -432,12 +432,12 @@ function revealSentence(sentence: string, option: string): string {
     </section>
 
     <!-- 逐题 -->
-    <section v-else-if="stage === 'quiz' && question" class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
+    <section v-else-if="stage === 'quiz' && question" class="flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
       <div class="flex items-center justify-between text-xs text-muted">
         <span>第 {{ current + 1 }} / {{ questions.length }} 题</span>
         <span>本轮答对 {{ roundCorrect }}</span>
       </div>
-      <div class="rounded-xl bg-surface-muted p-4 text-sm leading-6 text-text">
+      <div class="rounded-control bg-surface-muted p-4 text-sm leading-6 text-text">
         <span class="mr-2 rounded bg-primary-soft px-2 py-0.5 text-primary">{{ question.prompt }}</span>
         {{ question.sentence.replace('___', '＿＿＿') }}
       </div>
@@ -445,7 +445,7 @@ function revealSentence(sentence: string, option: string): string {
         <button
           v-for="(option, index) in question.options"
           :key="option"
-          class="rounded-xl border px-4 py-3 text-left text-sm transition-colors"
+          class="rounded-control border px-4 py-3 text-left text-sm transition-colors"
           :class="chosen === null
             ? 'border-border bg-surface hover:border-primary'
             : option === question.options[question.answerIndex]
@@ -472,7 +472,7 @@ function revealSentence(sentence: string, option: string): string {
     </section>
 
     <!-- 结果 -->
-    <section v-else-if="stage === 'result'" class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
+    <section v-else-if="stage === 'result'" class="flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
       <p class="text-lg font-semibold text-text">
         本轮 {{ answered.length }} 题答对 {{ roundCorrect }} 题
         <span class="text-sm font-normal text-muted">
@@ -484,7 +484,7 @@ function revealSentence(sentence: string, option: string): string {
       </p>
       <div v-if="wrongItems.length > 0" class="space-y-2">
         <h2 class="text-sm font-semibold text-text">错题回顾</h2>
-        <div v-for="item in wrongItems" :key="item.question.groupId" class="rounded-xl bg-surface-muted p-3 text-sm">
+        <div v-for="item in wrongItems" :key="item.question.groupId" class="rounded-control bg-surface-muted p-3 text-sm">
           <p class="text-text">
             {{ item.question.prompt }} → 正确替换：
             <strong class="text-success">{{ item.question.options[item.question.answerIndex] }}</strong>
@@ -504,7 +504,7 @@ function revealSentence(sentence: string, option: string): string {
     <!-- 自制替换组对话框：列表 + 新建表单；校验口径与静态词包完全一致 -->
     <ElDialog v-model="customDialogVisible" :title="editingCustomId ? '编辑替换组' : '自制替换组'" width="min(560px, 94vw)">
       <div v-if="customGroups.length > 0" class="mb-4 space-y-2">
-        <div v-for="group in customGroups" :key="group.id" class="flex items-center justify-between gap-2 rounded-xl bg-surface-muted p-3 text-sm">
+        <div v-for="group in customGroups" :key="group.id" class="flex items-center justify-between gap-2 rounded-control bg-surface-muted p-3 text-sm">
           <span class="min-w-0 truncate text-text">
             {{ group.prompt }} → <strong class="text-success">{{ group.answer }}</strong>
             <span class="text-muted">（{{ group.meaningZh }}）</span>
@@ -544,7 +544,7 @@ function revealSentence(sentence: string, option: string): string {
             <el-button size="small" :loading="importBusy">选择表格文件</el-button>
           </el-upload>
         </div>
-        <div v-if="importPreview" class="mt-3 rounded-xl bg-surface-muted p-3 text-sm">
+        <div v-if="importPreview" class="mt-3 rounded-control bg-surface-muted p-3 text-sm">
           <p class="text-text">
             待导入 {{ importPreview.length }} 组（第 {{ importPreview[0]?.row ?? '—' }} 行起），确认后落库：
           </p>
@@ -573,7 +573,7 @@ function revealSentence(sentence: string, option: string): string {
       </div>
       <p v-if="customError" class="mt-1 text-xs text-danger">{{ customError }}</p>
       <template #footer>
-        <el-tag v-if="customGroups.length > 0" type="info" size="small" round>已有 {{ customGroups.length }} 组</el-tag>
+        <el-tag v-if="customGroups.length > 0" type="info" size="small">已有 {{ customGroups.length }} 组</el-tag>
         <el-button @click="customDialogVisible = false">取消</el-button>
         <el-button type="primary" @click="saveCustom">保存自制组</el-button>
       </template>

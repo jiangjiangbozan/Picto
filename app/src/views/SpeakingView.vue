@@ -261,7 +261,7 @@ function trendLabel(key: keyof SpeakingRatings): string {
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
       <div>
-        <h1 class="text-xl font-bold">口语独立练习</h1>
+        <h1 class="type-h1">口语独立练习</h1>
         <p class="mt-1 text-sm text-muted">话题卡随时练；录音只存本机，不会自动评分——练完按四项自评。</p>
       </div>
       <RouterLink v-if="stage === 'list'" to="/" class="no-underline">
@@ -270,7 +270,7 @@ function trendLabel(key: keyof SpeakingRatings): string {
     </div>
 
     <p v-if="stage === 'loading'" class="text-sm text-muted">正在加载话题卡…</p>
-    <p v-else-if="loadError" class="rounded-2xl border border-border bg-surface p-4 text-sm text-danger">{{ loadError }}</p>
+    <p v-else-if="loadError" class="rounded-card border border-border bg-surface p-4 text-sm text-danger">{{ loadError }}</p>
 
     <!-- 话题卡列表 -->
     <template v-else-if="stage === 'list'">
@@ -278,7 +278,7 @@ function trendLabel(key: keyof SpeakingRatings): string {
         <button
           v-for="deck in decks"
           :key="deck.id"
-          class="rounded-2xl border border-border bg-surface p-4 text-left shadow-card transition-shadow hover:shadow-pop"
+          class="rounded-card border border-border bg-surface p-4 text-left shadow-card transition-shadow hover:shadow-pop"
           @click="openDeck(deck)"
         >
           <p class="text-sm font-semibold text-text">{{ deck.title }}</p>
@@ -286,7 +286,7 @@ function trendLabel(key: keyof SpeakingRatings): string {
           <p v-if="(deckCounts[deck.id] ?? 0) > 0" class="mt-1 text-xs text-primary">已练 {{ deckCounts[deck.id] }} 条录音</p>
         </button>
       </section>
-      <section v-if="recentLogs.length" class="rounded-2xl border border-border bg-surface p-5 text-sm">
+      <section v-if="recentLogs.length" class="rounded-card border border-border bg-surface p-5 text-sm">
         <h2 class="mb-2 text-base font-semibold text-text">最近练习</h2>
         <p v-for="log in recentLogs" :key="log.id" class="text-xs text-muted">
           {{ decks.find((deck) => deck.id === log.deckId)?.title ?? log.deckId }} ·
@@ -297,7 +297,7 @@ function trendLabel(key: keyof SpeakingRatings): string {
       </section>
 
       <!-- 自评趋势：最近 10 条 vs 全部均值；只呈现考生自己的打分变化，不推导 band -->
-      <section v-if="ratingsTrend?.overall" class="rounded-2xl border border-border bg-surface p-5 text-sm">
+      <section v-if="ratingsTrend?.overall" class="rounded-card border border-border bg-surface p-5 text-sm">
         <h2 class="mb-1 text-base font-semibold text-text">自评趋势</h2>
         <p class="mb-3 text-xs text-muted">
           最近 {{ ratingsTrend.recentSample }} 条 vs 全部 {{ ratingsTrend.totalSample }} 条有自评的练习；样本少时差距仅供参考。
@@ -335,10 +335,10 @@ function trendLabel(key: keyof SpeakingRatings): string {
           </el-button>
         </div>
       </div>
-      <p v-if="micError" class="rounded-xl bg-danger-soft p-3 text-sm text-danger">{{ micError }}</p>
+      <p v-if="micError" class="rounded-control bg-danger-soft p-3 text-sm text-danger">{{ micError }}</p>
 
       <!-- Part 1 -->
-      <section class="rounded-2xl border border-border bg-surface p-5">
+      <section class="rounded-card border border-border bg-surface p-5">
         <h2 class="mb-3 text-base font-semibold text-text">Part 1 · 简答</h2>
         <div v-for="(question, index) in activeDeck.part1" :key="`p1-${index}`" class="mb-4 border-b border-border pb-4 last:border-0 last:pb-0">
           <p class="text-sm text-text">{{ index + 1 }}. {{ question }}</p>
@@ -363,7 +363,7 @@ function trendLabel(key: keyof SpeakingRatings): string {
       </section>
 
       <!-- Part 2 -->
-      <section class="rounded-2xl border border-border bg-surface p-5">
+      <section class="rounded-card border border-border bg-surface p-5">
         <h2 class="mb-3 text-base font-semibold text-text">Part 2 · 独白（1 分钟准备 + 2 分钟作答）</h2>
         <p class="text-sm font-medium text-text">{{ activeDeck.part2.topic }}</p>
         <p class="mt-1 text-xs text-muted">应涵盖：{{ activeDeck.part2.prompts.join('；') }}</p>
@@ -393,7 +393,7 @@ function trendLabel(key: keyof SpeakingRatings): string {
       </section>
 
       <!-- Part 3 -->
-      <section class="rounded-2xl border border-border bg-surface p-5">
+      <section class="rounded-card border border-border bg-surface p-5">
         <h2 class="mb-3 text-base font-semibold text-text">Part 3 · 讨论</h2>
         <div v-for="(question, index) in activeDeck.part3" :key="`p3-${index}`" class="mb-4 border-b border-border pb-4 last:border-0 last:pb-0">
           <p class="text-sm text-text">{{ index + 1 }}. {{ question }}</p>

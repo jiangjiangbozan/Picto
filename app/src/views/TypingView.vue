@@ -63,7 +63,7 @@ function errorCharText(char: string): string {
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">打字练习</h1>
+      <h1 class="type-h1">打字练习</h1>
       <RouterLink to="/" class="no-underline">
         <el-button link type="primary">返回首页</el-button>
       </RouterLink>
@@ -132,7 +132,7 @@ function errorCharText(char: string): string {
       </template>
 
       <h3 v-if="recentLogs.length > 0" class="mt-5 mb-2 text-sm font-semibold">最近练习</h3>
-      <ul class="divide-y divide-border">
+      <ul class="divide-y divide-divider">
         <li v-for="log in recentLogs" :key="log.id" class="flex flex-wrap items-center gap-3 py-2">
           <el-tag size="small" effect="plain">{{ MODE_LABELS[log.mode] }}</el-tag>
           <span class="text-muted">

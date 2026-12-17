@@ -237,7 +237,7 @@ async function clearData(): Promise<void> {
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">设置</h1>
+      <h1 class="type-h1">设置</h1>
       <RouterLink to="/" class="no-underline">
         <el-button link type="primary">返回首页</el-button>
       </RouterLink>
@@ -245,7 +245,7 @@ async function clearData(): Promise<void> {
 
     <ThemePaletteSection />
 
-    <section class="rounded-2xl border border-border bg-surface p-5">
+    <section class="rounded-card border border-border bg-surface p-5">
       <h2 class="mb-1 text-base font-semibold">学习计划</h2>      <p class="mb-4 text-sm text-muted">每日目标影响新词量；到期复习不受影响。</p>
       <div class="mb-4 flex items-center gap-3">
         <span class="text-sm text-text">每日新词目标（1–200）</span>
@@ -277,7 +277,7 @@ async function clearData(): Promise<void> {
 
     <LearningAlgorithmSection />
 
-    <section class="rounded-2xl border border-border bg-surface p-5">
+    <section class="rounded-card border border-border bg-surface p-5">
       <h2 class="mb-1 text-base font-semibold">计划休息日</h2>
       <p class="mb-4 text-sm text-muted">休息日不打断连续学习统计，也无需打卡。</p>
       <div class="mb-3 flex items-center gap-2">
@@ -302,7 +302,7 @@ async function clearData(): Promise<void> {
 
     <BackupHealthCard ref="backupHealthCard" />
 
-    <section class="rounded-2xl border border-border bg-surface p-5">
+    <section class="rounded-card border border-border bg-surface p-5">
       <h2 class="mb-1 text-base font-semibold">数据管理</h2>
       <p class="mb-4 text-sm text-muted">
         全部数据仅存储在本机浏览器中。建议每周导出一次 JSON 备份。
@@ -345,7 +345,7 @@ async function clearData(): Promise<void> {
 
     <SuspendedCardsSection ref="suspendedSection" />
 
-    <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
+    <section class="rounded-card border border-border bg-surface p-5 text-sm">
       <h2 class="mb-1 text-base font-semibold">存储与缓存</h2>
       <p v-if="!storageSupported" class="mb-3 text-muted">
         当前浏览器不支持存储用量估算。全部学习数据仍保存在本机 IndexedDB 中。
@@ -379,7 +379,7 @@ async function clearData(): Promise<void> {
       </template>
     </section>
 
-    <section class="rounded-2xl border border-border bg-surface p-5 text-sm text-muted">
+    <section class="rounded-card border border-border bg-surface p-5 text-sm text-muted">
       <h2 class="mb-2 text-base font-semibold text-text">词包信息</h2>
       <p>当前词包：{{ pack.title }}（v{{ pack.version }}，共 {{ pack.entries.length }} 词）</p>
       <p class="mt-1">

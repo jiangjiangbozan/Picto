@@ -28,13 +28,13 @@ function ratingSummary(ratings: NonNullable<SpeakingPracticeLog['ratings']>): st
 </script>
 
 <template>
-  <div class="mt-3 rounded-xl bg-surface-muted p-3">
-    <p v-if="log.notes" class="mb-2 rounded-lg bg-surface p-2 text-xs leading-5 text-muted">
+  <div class="mt-3 rounded-control bg-surface-muted p-3">
+    <p v-if="log.notes" class="mb-2 rounded-control bg-surface p-2 text-xs leading-5 text-muted">
       要点草稿：{{ log.notes }}
     </p>
     <audio v-if="audioUrl" class="w-full" controls :src="audioUrl" />
     <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
-      <el-tag size="small" type="info" round>{{ formatDuration(log.durationMs) }}</el-tag>
+      <el-tag size="small" type="info">{{ formatDuration(log.durationMs) }}</el-tag>
       <span v-if="log.ratings">{{ ratingSummary(log.ratings) }}</span>
       <el-button size="small" link type="primary" @click="emit('rate', log.id)">
         {{ log.ratings ? '修改自评' : '四项自评' }}

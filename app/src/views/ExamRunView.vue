@@ -498,7 +498,7 @@ onBeforeUnmount(() => {
     />
 
     <p v-if="loading" class="text-sm text-muted">正在加载套题…</p>
-    <div v-else-if="error" class="rounded-2xl border border-border bg-surface p-4 text-sm text-danger shadow-card">
+    <div v-else-if="error" class="rounded-card border border-border bg-surface p-4 text-sm text-danger shadow-card">
       {{ error }}
       <ElButton text size="small" @click="router.push('/exam')">返回列表</ElButton>
     </div>
@@ -563,7 +563,7 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="space-y-4">
-          <div v-if="currentPart?.audio" class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+          <div v-if="currentPart?.audio" class="rounded-card border border-border bg-surface p-4 shadow-card">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p class="text-sm font-semibold text-text">{{ currentPart.title }} 音轨</p>
@@ -599,13 +599,13 @@ onBeforeUnmount(() => {
             </div>
             <div
               v-if="showTranscript && !hasRealAudio"
-              class="exam-text-sm mt-3 max-h-48 overflow-y-auto whitespace-pre-line rounded-xl bg-surface-muted p-3 text-muted"
+              class="exam-text-sm mt-3 max-h-48 overflow-y-auto whitespace-pre-line rounded-control bg-surface-muted p-3 text-muted"
             >
               {{ currentPart.audio.transcript }}
             </div>
           </div>
 
-          <div v-if="currentPart" class="rounded-2xl border border-border bg-surface px-4 py-3 shadow-card">
+          <div v-if="currentPart" class="rounded-card border border-border bg-surface px-4 py-3 shadow-card">
             <p class="exam-text font-medium text-text">{{ currentPart.instruction }}</p>
             <p v-if="activeSection.module === 'writing'" class="mt-1 text-xs text-muted">
               当前写作总词数：<span class="font-mono font-semibold text-primary">{{ writingWords }}</span> 词 · 写作不自动评分，仅记录作答

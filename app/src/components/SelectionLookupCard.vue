@@ -10,7 +10,7 @@ const emit = defineEmits<{ add: []; close: [] }>()
 
 <template>
   <div
-    class="fixed bottom-24 left-4 z-30 w-72 rounded-2xl border border-border bg-surface p-3 shadow-float"
+    class="fixed bottom-24 left-4 z-30 w-72 rounded-card border border-border bg-surface p-3 shadow-float"
     role="dialog"
     aria-label="划线取词"
   >

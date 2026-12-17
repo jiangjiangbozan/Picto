@@ -52,7 +52,7 @@ onBeforeUnmount(release)
 </script>
 
 <template>
-  <div v-if="assetId" class="rounded-2xl border border-border bg-surface p-3 shadow-card">
+  <div v-if="assetId" class="rounded-card border border-border bg-surface p-3 shadow-card">
     <p class="mb-2 text-xs text-muted">Task 1 配图</p>
     <ElImage
       v-if="url"
@@ -67,12 +67,12 @@ onBeforeUnmount(release)
       tabindex="0"
       role="button"
       aria-label="写作 Task 1 配图，点击查看大图"
-      class="task-image rounded-xl border border-border"
+      class="task-image rounded-control border border-border"
       @keydown.enter.prevent="openPreview"
       @keydown.space.prevent="openPreview"
     />
     <p v-else-if="missing" class="text-xs text-warn">配图已不在本机：可能被删除或来自另一台设备，重新绑定后可见。</p>
-    <div v-else-if="loading" class="h-40 animate-pulse rounded-xl bg-surface-muted" />
+    <div v-else-if="loading" class="h-40 animate-pulse rounded-control bg-surface-muted" />
   </div>
 </template>
 

@@ -464,7 +464,10 @@ async function removeBook(book: VocabBook): Promise<void> {
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">词书</h1>
+      <div>
+        <p class="type-eyebrow mb-1">词书中心</p>
+        <h1 class="type-h1">词书</h1>
+      </div>
       <div class="flex items-center gap-2">
         <el-button :icon="Upload" type="primary" plain @click="openImport">导入 Excel / PDF</el-button>
         <RouterLink to="/" class="no-underline">
@@ -480,10 +483,10 @@ async function removeBook(book: VocabBook): Promise<void> {
           {{ book.title }}
         </el-radio-button>
       </el-radio-group>
-      <el-tag v-if="activeBook" effect="plain" size="large" round>
+      <el-tag v-if="activeBook" effect="plain" size="large">
         {{ isBuiltin ? pack.entries.length : activeBook.wordCount }} 词
       </el-tag>
-      <el-tag v-if="isActiveStudyBook" type="success" effect="light" size="large" round>当前学习</el-tag>
+      <el-tag v-if="isActiveStudyBook" type="success" effect="light" size="large">当前学习</el-tag>
       <el-button v-else-if="activeBook" size="small" type="primary" plain @click="activateCurrentBook">
         设为当前学习
       </el-button>
@@ -533,7 +536,7 @@ async function removeBook(book: VocabBook): Promise<void> {
 
       <ul
         v-if="hits.length > 0"
-        class="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface"
+        class="divide-y divide-divider overflow-hidden rounded-card border border-border bg-surface anim-fade-up"
       >
         <li v-for="hit in hits" :key="hit.entry.id">
           <RouterLink
@@ -542,9 +545,9 @@ async function removeBook(book: VocabBook): Promise<void> {
           >
             <span class="flex min-w-0 flex-col gap-0.5">
               <span class="flex items-baseline gap-2">
-                <strong class="text-text">
+                <strong class="type-word text-base text-text">
                   <template v-for="(segment, index) in highlight(hit.entry.lemma, query)" :key="`lemma-${index}`">
-                    <span v-if="segment.hit" class="rounded bg-primary-soft px-0.5 text-primary">{{ segment.text }}</span>
+                    <span v-if="segment.hit" class="rounded-xs bg-primary-soft px-0.5 text-primary">{{ segment.text }}</span>
                     <template v-else>{{ segment.text }}</template>
                   </template>
                 </strong>
@@ -552,7 +555,7 @@ async function removeBook(book: VocabBook): Promise<void> {
               </span>
               <span class="truncate text-xs text-muted">
                 <template v-for="(segment, index) in highlight(hit.entry.meaningZh, query)" :key="`meaning-${index}`">
-                  <span v-if="segment.hit" class="rounded bg-primary-soft px-0.5 text-primary">{{ segment.text }}</span>
+                  <span v-if="segment.hit" class="rounded-xs bg-primary-soft px-0.5 text-primary">{{ segment.text }}</span>
                   <template v-else>{{ segment.text }}</template>
                 </template>
               </span>
@@ -570,7 +573,7 @@ async function removeBook(book: VocabBook): Promise<void> {
 
     <!-- 浏览模式 -->
     <template v-else>
-      <el-skeleton v-if="loading" :rows="10" animated class="rounded-2xl border border-border bg-surface p-4" />
+      <el-skeleton v-if="loading" :rows="10" animated class="rounded-card border border-border bg-surface p-4" />
 
       <div v-else-if="loadError" class="py-8">
         <el-empty :description="`词书列表加载失败：${loadError}`">
@@ -609,7 +612,7 @@ async function removeBook(book: VocabBook): Promise<void> {
         <div
           v-else
           ref="listEl"
-          class="h-[calc(100vh-22rem)] min-h-80 overflow-y-auto overscroll-contain rounded-2xl border border-border bg-surface"
+          class="h-[calc(100vh-22rem)] min-h-80 overflow-y-auto overscroll-contain rounded-card border border-border bg-surface"
           tabindex="0"
           aria-label="词条列表，可上下滚动浏览"
           @scroll="onListScroll"
@@ -619,20 +622,20 @@ async function removeBook(book: VocabBook): Promise<void> {
               <template v-for="row in visibleRows" :key="row.key">
                 <div
                   v-if="row.kind === 'header'"
-                  class="flex items-center gap-2 border-b border-border bg-surface-muted px-4"
+                  class="flex items-center gap-2 border-b border-divider bg-surface-muted px-4"
                   :style="{ height: `${row.height}px` }"
                 >
-                  <h2 class="text-base font-semibold text-text">{{ row.title }}</h2>
+                  <h2 class="text-sm font-semibold text-text">{{ row.title }}</h2>
                   <span class="truncate text-xs text-muted">{{ row.note }}</span>
                 </div>
                 <div
                   v-else
-                  class="flex items-center justify-between gap-3 border-b border-border px-4 text-sm transition-colors duration-200 hover:bg-surface-muted"
+                  class="flex items-center justify-between gap-3 border-b border-divider px-4 text-sm transition-colors duration-200 hover:bg-surface-muted"
                   :style="{ height: `${row.height}px` }"
                 >
                   <RouterLink :to="`/word/${row.item.entry.id}`" class="min-w-0 flex-1 no-underline">
                     <span class="flex items-baseline gap-2">
-                      <strong class="shrink-0 text-text">{{ row.item.entry.lemma }}</strong>
+                      <strong class="type-word shrink-0 text-base text-text">{{ row.item.entry.lemma }}</strong>
                       <span class="shrink-0 text-xs text-muted">{{ row.item.entry.pos }}</span>
                       <span class="truncate text-muted">{{ row.item.entry.meaningZh }}</span>
                     </span>
@@ -665,7 +668,7 @@ async function removeBook(book: VocabBook): Promise<void> {
           扫描版 PDF 无文本层无法解析，请优先用 Excel 版。
         </p>
 
-        <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-border px-4 py-3 transition-colors hover:border-primary">
+        <label class="inline-flex cursor-pointer items-center gap-2 rounded-control border border-dashed border-border px-4 py-3 transition-colors hover:border-primary">
           <input
             type="file"
             accept=".xls,.xlsx,.pdf"
@@ -680,7 +683,7 @@ async function removeBook(book: VocabBook): Promise<void> {
         <p v-if="importFile" class="text-text">已选择：{{ importFile.name }}</p>
 
         <template v-if="importOutcome">
-          <div class="rounded-xl bg-surface-muted p-3">
+          <div class="rounded-card bg-surface-muted p-3">
             <p class="font-semibold text-text">
               解析出 {{ importOutcome.result.entries.length }} 个词条
               <span v-if="importOutcome.sheetNames">（工作表：{{ importOutcome.sheetNames.join('、') }}）</span>
@@ -688,9 +691,9 @@ async function removeBook(book: VocabBook): Promise<void> {
             <p v-if="importOutcome.result.skipped.length > 0" class="mt-1 text-xs text-warn">
               有 {{ importOutcome.result.skipped.length }} 行未能解析（{{ importOutcome.result.skipped[0]?.reason }}等），将被忽略
             </p>
-            <ul class="mt-2 max-h-48 divide-y divide-border overflow-y-auto rounded-lg border border-border bg-surface">
+            <ul class="mt-2 max-h-48 divide-y divide-divider overflow-y-auto rounded-control border border-border bg-surface">
               <li v-for="entry in importOutcome.result.entries.slice(0, 10)" :key="`${entry.line}-${entry.lemma}`" class="px-3 py-1.5 text-xs">
-                <strong>{{ entry.lemma }}</strong>
+                <strong class="type-word text-sm">{{ entry.lemma }}</strong>
                 <span class="ml-1 text-muted">{{ entry.pos }} {{ entry.meaningZh }}</span>
               </li>
             </ul>

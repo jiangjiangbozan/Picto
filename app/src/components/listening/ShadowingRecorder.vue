@@ -120,7 +120,7 @@ function formatDuration(ms: number): string {
 </script>
 
 <template>
-  <div class="mt-2 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-border px-2 py-1.5 text-xs">
+  <div class="mt-2 flex flex-wrap items-center gap-2 rounded-control border border-dashed border-border px-2 py-1.5 text-xs">
     <span class="text-muted">影子跟读</span>
     <ElTag v-if="state === 'recording'" size="small" type="danger" effect="light">录音中</ElTag>
     <ElTag v-else-if="state === 'recorded'" size="small" type="success" effect="light">{{ formatDuration(durationMs) }}</ElTag>

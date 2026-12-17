@@ -129,7 +129,7 @@ function close(): void {
       历史按作答时间倒序；旧记录没有题面快照时按当前组回查，自制组被删除后会显示「已删除的替换组」。
     </p>
     <p v-if="loading" class="text-sm text-muted">正在读取历史…</p>
-    <p v-else-if="error" class="rounded-xl bg-danger-soft p-3 text-sm text-danger">{{ error }}</p>
+    <p v-else-if="error" class="rounded-control bg-danger-soft p-3 text-sm text-danger">{{ error }}</p>
     <template v-else>
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
         <ElRadioGroup v-model="filter" size="small">
@@ -141,7 +141,7 @@ function close(): void {
         </ElButton>
       </div>
 
-      <section v-if="weakGroups.length > 0" class="mb-4 rounded-xl bg-surface-muted p-3">
+      <section v-if="weakGroups.length > 0" class="mb-4 rounded-control bg-surface-muted p-3">
         <h3 class="mb-2 text-sm font-semibold text-text">薄弱组</h3>
         <div class="space-y-1">
           <div v-for="item in weakGroups" :key="item.id" class="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -160,7 +160,7 @@ function close(): void {
 
       <p v-if="visibleRows.length === 0" class="text-sm text-muted">还没有练习记录；完成一轮同义替换后会出现在这里。</p>
       <div v-else class="max-h-[52vh] space-y-2 overflow-y-auto pr-1">
-        <article v-for="row in visibleRows" :key="row.log.id" class="rounded-xl border border-border p-3 text-sm">
+        <article v-for="row in visibleRows" :key="row.log.id" class="rounded-control border border-border p-3 text-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="min-w-0 truncate text-text">
               {{ row.prompt }} → <strong class="text-success">{{ row.answer }}</strong>

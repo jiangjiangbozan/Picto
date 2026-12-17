@@ -136,14 +136,14 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+      <div class="rounded-card border border-border bg-surface p-4 shadow-card">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
           <span>{{ activePart?.title }} · 共 {{ sentences.length }} 句</span>
           <span>已检查 {{ checkedCount }} · 正确 {{ correctCount }}</span>
         </div>
 
         <ul class="mt-3 space-y-3">
-          <li v-for="(sentence, index) in sentences" :key="sentence.key" class="rounded-xl bg-surface-muted p-3">
+          <li v-for="(sentence, index) in sentences" :key="sentence.key" class="rounded-control bg-surface-muted p-3">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-xs text-muted">{{ index + 1 }}</span>
               <ElTag v-if="sentence.speaker" size="small" type="info">{{ sentence.speaker }}</ElTag>

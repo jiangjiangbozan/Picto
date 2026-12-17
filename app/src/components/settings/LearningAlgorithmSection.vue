@@ -102,7 +102,7 @@ async function save(): Promise<void> {
 </script>
 
 <template>
-  <section class="rounded-2xl border border-border bg-surface p-5">
+  <section class="rounded-card border border-border bg-surface p-5">
     <h2 class="mb-1 text-base font-semibold">学习算法与复现</h2>
     <p class="mb-4 text-sm text-muted">
       一个单词不再只翻一次卡：先记忆，再按设置做词形、词义和拼写复现；任一遍答错，本词按“忘记”重新排期。
@@ -112,15 +112,15 @@ async function save(): Promise<void> {
       <div>
         <h3 class="mb-2 text-sm font-semibold text-text">每档评分的总出现次数</h3>
         <div class="grid gap-3 sm:grid-cols-3">
-          <label class="flex items-center justify-between gap-3 rounded-xl bg-surface-muted px-3 py-2 text-sm">
+          <label class="flex items-center justify-between gap-3 rounded-control bg-surface-muted px-3 py-2 text-sm">
             <span>忘记</span>
             <el-input-number v-model="againRepeats" :min="MIN_REPEATS" :max="MAX_REPEATS" size="small" />
           </label>
-          <label class="flex items-center justify-between gap-3 rounded-xl bg-surface-muted px-3 py-2 text-sm">
+          <label class="flex items-center justify-between gap-3 rounded-control bg-surface-muted px-3 py-2 text-sm">
             <span>认识</span>
             <el-input-number v-model="goodRepeats" :min="MIN_REPEATS" :max="MAX_REPEATS" size="small" />
           </label>
-          <label class="flex items-center justify-between gap-3 rounded-xl bg-surface-muted px-3 py-2 text-sm">
+          <label class="flex items-center justify-between gap-3 rounded-control bg-surface-muted px-3 py-2 text-sm">
             <span>秒懂</span>
             <el-input-number v-model="easyRepeats" :min="MIN_REPEATS" :max="MAX_REPEATS" size="small" />
           </label>
@@ -158,7 +158,7 @@ async function save(): Promise<void> {
       <div>
         <h3 class="mb-2 text-sm font-semibold text-text">遗忘曲线参数</h3>
         <div class="grid gap-3 sm:grid-cols-3">
-          <label class="space-y-1 rounded-xl bg-surface-muted px-3 py-2 text-sm">
+          <label class="space-y-1 rounded-control bg-surface-muted px-3 py-2 text-sm">
             <span class="block">忘记后重试（分钟）</span>
             <el-input-number
               v-model="againDelayMinutes"
@@ -168,7 +168,7 @@ async function save(): Promise<void> {
               class="w-full"
             />
           </label>
-          <label class="space-y-1 rounded-xl bg-surface-muted px-3 py-2 text-sm">
+          <label class="space-y-1 rounded-control bg-surface-muted px-3 py-2 text-sm">
             <span class="block">认识后首次间隔（天）</span>
             <el-input-number
               v-model="goodFirstIntervalDays"
@@ -178,7 +178,7 @@ async function save(): Promise<void> {
               class="w-full"
             />
           </label>
-          <label class="space-y-1 rounded-xl bg-surface-muted px-3 py-2 text-sm">
+          <label class="space-y-1 rounded-control bg-surface-muted px-3 py-2 text-sm">
             <span class="block">秒懂后首次间隔（天）</span>
             <el-input-number
               v-model="easyFirstIntervalDays"

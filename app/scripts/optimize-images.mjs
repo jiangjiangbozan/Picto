@@ -14,11 +14,13 @@ const IMAGE_DIR = resolve(import.meta.dirname, '../public/assets/images')
 const BACKUP_DIR = resolve(import.meta.dirname, '.tmp/images-backup')
 const THUMB_DIR = join(IMAGE_DIR, 'thumbs')
 const IMAGE_PATTERN = /^zj-\d{4}\.webp$/
-/** 资源规范（D44）：长边 800px、质量 65；缩略图 160px、质量 55。 */
+/** 资源规范（D44）：长边 800px、质量 65；缩略图 160px、质量 78。
+ *  缩略图质量从 55 上调：160px@q55 平均仅 1.8KB，出现明显色带与糊边，
+ *  「有图≈没图」；q78 约 6–9KB，画质清晰且体积仍远小于原图。 */
 const TARGET_WIDTH = 800
 const QUALITY = 65
 const THUMB_WIDTH = 160
-const THUMB_QUALITY = 55
+const THUMB_QUALITY = 78
 /** 同时处理的图片数：限制内存与 CPU 占用，避免瘦身时拖垮机器。 */
 const CONCURRENCY = 4
 

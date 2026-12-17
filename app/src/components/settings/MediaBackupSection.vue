@@ -114,7 +114,7 @@ async function restoreMediaFromFolder(): Promise<void> {
 </script>
 
 <template>
-  <section class="rounded-2xl border border-border bg-surface p-5">
+  <section class="rounded-card border border-border bg-surface p-5">
     <h2 class="mb-1 text-base font-semibold">媒体备份（资料 / 录音 / 配图）</h2>
     <p class="mb-3 text-sm text-muted">
       JSON 备份不含大文件。这里把资料库的 PDF 与音频、口语录音、写作 Task 1 配图打成一个 .picto-media 包，

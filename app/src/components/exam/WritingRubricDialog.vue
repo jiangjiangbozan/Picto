@@ -76,7 +76,7 @@ function save(): void {
       <div v-for="dimension in dimensions" :key="dimension">
         <p class="mb-2 flex items-center gap-2 text-sm font-semibold text-text">
           {{ WRITING_DIMENSION_LABELS[dimension] }}
-          <el-tag size="small" type="info" round>
+          <el-tag size="small" type="info">
             {{ itemsOf(dimension).filter((item) => checks[item.id]).length }}/{{ itemsOf(dimension).length }}
           </el-tag>
         </p>

@@ -46,7 +46,7 @@ const blankPlaceholder = computed(() =>
 </script>
 
 <template>
-  <div class="rounded-2xl border border-border bg-surface p-4 shadow-card transition-shadow duration-200 hover:shadow-pop">
+  <div class="rounded-card border border-border bg-surface p-4 shadow-card transition-shadow duration-200 hover:shadow-pop">
     <div class="flex items-start gap-3">
       <span
         class="mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-primary-soft px-1.5 text-xs font-bold tabular-nums text-primary"
@@ -61,7 +61,7 @@ const blankPlaceholder = computed(() =>
         v-for="item in choices"
         :key="item.key"
         type="button"
-        class="flex items-start gap-2 rounded-xl border px-3 py-2 text-left exam-text-sm transition-all duration-150"
+        class="flex items-start gap-2 rounded-control border px-3 py-2 text-left exam-text-sm transition-all duration-150"
         :class="
           response === item.key
             ? 'border-primary bg-primary-soft font-medium text-text shadow-card'

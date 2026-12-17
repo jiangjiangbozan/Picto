@@ -218,13 +218,13 @@ onMounted(() => {
     </div>
 
     <!-- 重练卷队列：错题卷与慢题卷并存（保留最近 3 份），可继续作答或手动删除 -->
-    <section v-if="drills.length > 0" class="rounded-2xl border border-border bg-surface p-4">
+    <section v-if="drills.length > 0" class="rounded-card border border-border bg-surface p-4">
       <h2 class="mb-2 text-sm font-semibold text-text">重练卷（保留最近 3 份）</h2>
       <div class="space-y-2">
         <div
           v-for="drill in drills"
           :key="drill.paperId"
-          class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-surface-muted px-3 py-2 text-sm"
+          class="flex flex-wrap items-center justify-between gap-2 rounded-control bg-surface-muted px-3 py-2 text-sm"
         >
           <div class="min-w-0">
             <p class="truncate text-text">{{ drill.paper.title }}</p>
@@ -268,7 +268,7 @@ onMounted(() => {
         </ElTag>
       </div>
 
-      <div v-if="kindAccuracy.length" class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+      <div v-if="kindAccuracy.length" class="rounded-card border border-border bg-surface p-4 shadow-card">
         <h2 class="text-sm font-semibold text-text">正确率低于 80% 的题型</h2>
         <ul class="mt-2 space-y-1 text-xs">
           <li v-for="row in kindAccuracy" :key="`${row.module}-${row.kind}`" class="flex items-center justify-between gap-2">
@@ -282,7 +282,7 @@ onMounted(() => {
         <li
           v-for="item in filtered"
           :key="`${item.attemptId}-${item.questionId}`"
-          class="rounded-2xl border border-border bg-surface p-4 shadow-card"
+          class="rounded-card border border-border bg-surface p-4 shadow-card"
         >
           <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
             <ElTag size="small">{{ EXAM_MODULE_LABELS[item.module] }}</ElTag>
@@ -303,7 +303,7 @@ onMounted(() => {
               参考答案：<span class="font-medium">{{ item.accepted.join(' / ') || '—' }}</span>
             </p>
           </div>
-          <p v-if="item.explanation" class="mt-2 rounded-xl bg-surface-muted px-3 py-2 text-xs leading-5 text-muted">
+          <p v-if="item.explanation" class="mt-2 rounded-control bg-surface-muted px-3 py-2 text-xs leading-5 text-muted">
             {{ item.explanation }}
           </p>
           <div v-if="item.kind === 'fill-blank'" class="mt-2 flex flex-wrap items-center gap-2">

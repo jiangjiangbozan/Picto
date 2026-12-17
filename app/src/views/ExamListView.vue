@@ -251,7 +251,7 @@ onMounted(refresh)
       </div>
     </div>
 
-    <p class="rounded-2xl border border-warn/40 bg-warn/10 p-3 text-xs leading-5 text-muted">
+    <p class="rounded-card border border-warn/40 bg-warn/10 p-3 text-xs leading-5 text-muted">
       题库说明：内置套题为 Picto 自编示例，题型参照雅思公开样题格式，题目与文章均为原创虚构内容，不含且不爬取《剑桥雅思真题》等受版权保护素材。导入功能只接受你自行准备、且拥有使用权的题库。
     </p>
 
@@ -262,17 +262,17 @@ onMounted(refresh)
       <article
         v-for="paper in papers"
         :key="paper.paperId"
-        class="tilt-3d rounded-2xl border border-border bg-surface p-4 shadow-card hover:shadow-pop"
+        class="tilt-3d rounded-card border border-border bg-surface p-4 shadow-card hover:shadow-pop"
       >
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <h2 class="text-base font-semibold text-text">{{ paper.title }}</h2>
-              <ElTag size="small" :type="paper.source === 'builtin' ? 'info' : 'success'" effect="light" round>
+              <ElTag size="small" :type="paper.source === 'builtin' ? 'info' : 'success'" effect="light">
                 {{ paper.source === 'builtin' ? '内置示例' : '本地导入' }}
               </ElTag>
-              <ElTag v-if="resumableOf(paper.paperId)" size="small" type="warning" effect="light" round>有未完成作答</ElTag>
-              <ElTag v-if="resumableOf(paper.paperId, 'full')" size="small" type="danger" effect="light" round>整场未交卷</ElTag>
+              <ElTag v-if="resumableOf(paper.paperId)" size="small" type="warning" effect="light">有未完成作答</ElTag>
+              <ElTag v-if="resumableOf(paper.paperId, 'full')" size="small" type="danger" effect="light">整场未交卷</ElTag>
             </div>
             <p class="mt-1 text-sm text-muted">{{ paper.subtitle }}</p>
             <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
@@ -285,17 +285,17 @@ onMounted(refresh)
             <p class="mt-1 text-xs text-muted">{{ paper.copyright }}</p>
           </div>
           <div class="flex shrink-0 flex-wrap gap-2">
-            <ElButton size="small" type="primary" round @click="start(paper.paperId)">
+            <ElButton size="small" type="primary" @click="start(paper.paperId)">
               {{ resumableOf(paper.paperId) ? '继续作答' : '开始机考' }}
             </ElButton>
-            <ElButton size="small" round @click="startFull(paper.paperId)">
+            <ElButton size="small" @click="startFull(paper.paperId)">
               {{ resumableOf(paper.paperId, 'full') ? '继续整场' : '整场模考' }}
             </ElButton>
-            <ElButton size="small" round @click="router.push(`/exam/listen/${paper.paperId}`)">句级精听</ElButton>
+            <ElButton size="small" @click="router.push(`/exam/listen/${paper.paperId}`)">句级精听</ElButton>
             <ElButton
               v-if="paper.source === 'imported'"
               size="small"
-              round
+              
               @click="openAudioDialog(paper)"
             >
               绑定音频
@@ -303,7 +303,7 @@ onMounted(refresh)
             <ElButton
               v-if="paper.source === 'imported'"
               size="small"
-              round
+              
               @click="openImageDialog(paper)"
             >
               绑定配图
@@ -311,7 +311,7 @@ onMounted(refresh)
             <ElButton
               v-if="paper.source === 'imported'"
               size="small"
-              round
+              
               @click="removeImported(paper.paperId, paper.title)"
             >
               删除
@@ -356,7 +356,7 @@ onMounted(refresh)
           合计 {{ previewData.stats.questions }} 题，{{ previewData.stats.parts }} 个题组。
         </p>
 
-        <div v-if="previewData.warnings.length > 0" class="rounded-xl border border-warn/40 bg-warn/10 p-3">
+        <div v-if="previewData.warnings.length > 0" class="rounded-control border border-warn/40 bg-warn/10 p-3">
           <p class="text-xs font-medium text-text">导入前请注意</p>
           <ul class="mt-1 space-y-1 text-xs leading-5 text-muted">
             <li v-for="(warning, index) in previewData.warnings" :key="index">· {{ warning }}</li>

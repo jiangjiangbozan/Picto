@@ -267,14 +267,14 @@ async function removeResource(item: ResourceFileMeta): Promise<void> {
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">资料库</h1>
+      <h1 class="type-h1">资料库</h1>
       <RouterLink to="/" class="no-underline">
         <el-button link type="primary">返回首页</el-button>
       </RouterLink>
     </div>
 
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <div class="flex flex-col justify-between gap-3 rounded-2xl border border-border bg-surface p-4 shadow-card">
+      <div class="flex flex-col justify-between gap-3 rounded-card border border-border bg-surface p-4 shadow-card">
         <div class="flex items-center gap-2 text-sm text-muted">
           <el-icon><Folder /></el-icon>
           存储用量 {{ usageText }} / 配额 {{ quotaText }}
@@ -283,7 +283,7 @@ async function removeResource(item: ResourceFileMeta): Promise<void> {
           共 {{ resources.length }} 个文件 · 资料只存本机浏览器，不参与 JSON 备份，删除后可重新导入
         </p>
         <!-- 自动同步：绑定一次资料文件夹，之后每次打开应用自动增量导入新文件 -->
-        <div class="rounded-xl bg-surface-muted p-3">
+        <div class="rounded-control bg-surface-muted p-3">
           <p class="text-xs font-semibold text-text">自动同步</p>
           <p class="mt-1 text-xs text-muted">
             {{
@@ -306,13 +306,13 @@ async function removeResource(item: ResourceFileMeta): Promise<void> {
           </p>
         </div>
       </div>
-      <div class="flex flex-col justify-center gap-3 rounded-2xl border border-border bg-surface p-4 shadow-card">
-        <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary-fill px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90">
+      <div class="flex flex-col justify-center gap-3 rounded-card border border-border bg-surface p-4 shadow-card">
+        <label class="flex cursor-pointer items-center justify-center gap-2 rounded-control bg-primary-fill px-4 py-2.5 text-sm font-semibold text-on-primary transition-opacity hover:opacity-90">
           <input type="file" webkitdirectory multiple class="hidden" aria-label="选择资料文件夹" @change="onPickFolder" />
           <el-icon><Upload /></el-icon>
           选择文件夹导入（真题 / 解析 / 音频）
         </label>
-        <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-border px-4 py-2 text-xs text-muted transition-colors hover:border-primary hover:text-primary">
+        <label class="flex cursor-pointer items-center justify-center gap-2 rounded-control border border-border px-4 py-2 text-xs text-muted transition-colors hover:border-primary hover:text-primary">
           <input type="file" multiple accept=".pdf,.mp3,.m4a,.wav" class="hidden" aria-label="选择资料文件" @change="onPickFiles" />
           或选择多个文件
         </label>
@@ -331,7 +331,7 @@ async function removeResource(item: ResourceFileMeta): Promise<void> {
     <section
       v-for="[bookNo, items] in groupedByBook"
       :key="`${bookNo}`"
-      class="overflow-hidden rounded-2xl border border-border bg-surface"
+      class="overflow-hidden rounded-card border border-border bg-surface"
     >
       <header class="flex items-center justify-between border-b border-border bg-surface-muted px-4 py-3">
         <h2 class="text-base font-semibold text-text">
@@ -380,7 +380,7 @@ async function removeResource(item: ResourceFileMeta): Promise<void> {
     </section>
 
     <!-- 内嵌音频播放条 -->
-    <div v-if="playingUrl" class="sticky bottom-4 rounded-2xl border border-border bg-surface p-3 shadow-lg">
+    <div v-if="playingUrl" class="sticky bottom-4 rounded-card border border-border bg-surface p-3 shadow-lg">
       <div class="flex items-center gap-3">
         <el-icon class="text-primary"><Headset /></el-icon>
         <audio :src="playingUrl" controls autoplay class="flex-1" @ended="stopAudio" />

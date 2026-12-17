@@ -138,7 +138,7 @@ defineExpose({ reload: loadSuspendedCards })
 </script>
 
 <template>
-  <section v-if="suspendedCards.length" class="rounded-2xl border border-border bg-surface p-5">
+  <section v-if="suspendedCards.length" class="rounded-card border border-border bg-surface p-5">
     <h2 class="mb-1 text-base font-semibold">孤立卡片（{{ suspendedCards.length }}）</h2>
     <p class="mb-4 text-sm text-muted">
       这些卡片引用的词条已不在当前词包中。删除或重新关联由你决定，复习日志不会被静默丢弃。
@@ -147,7 +147,7 @@ defineExpose({ reload: loadSuspendedCards })
       <li
         v-for="item in suspendedPageItems"
         :key="item.card.entryId"
-        class="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-surface-muted p-3 text-sm"
+        class="flex flex-wrap items-center gap-3 rounded-control border border-border bg-surface-muted p-3 text-sm"
       >
         <span class="font-semibold text-text">
           {{ item.entry ? item.entry.lemma : item.card.entryId }}
@@ -192,7 +192,7 @@ defineExpose({ reload: loadSuspendedCards })
         </p>
         <ul
           v-if="reassignResults.length > 0"
-          class="max-h-64 divide-y divide-border overflow-y-auto rounded-lg border border-border"
+          class="max-h-64 divide-y divide-divider overflow-y-auto rounded-control border border-border"
         >
           <li v-for="item in reassignResults" :key="item.id">
             <button

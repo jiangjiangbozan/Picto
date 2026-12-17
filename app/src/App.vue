@@ -88,14 +88,15 @@ onBeforeUnmount(() => {
   <el-config-provider :locale="zhCn">
     <BootOverlay />
     <div class="min-h-full flex flex-col">
+      <!-- 顶栏：毛玻璃纸面（Liquid Glass 内高光 + 1px 内描边），sticky 悬浮 -->
       <header
-        class="sticky top-0 z-30 border-b border-border bg-surface/85 backdrop-blur-md"
-        style="-webkit-backdrop-filter: blur(12px)"
+        class="sticky top-0 z-30 border-b border-border bg-surface/80 backdrop-blur-md"
+        style="box-shadow: var(--shadow-inset), var(--shadow-xs); -webkit-backdrop-filter: blur(12px)"
       >
-        <div class="mx-auto flex h-14 w-full max-w-6xl items-center gap-4 px-4">
+        <div class="mx-auto flex h-14 w-full max-w-[1240px] items-center gap-4 px-6">
           <RouterLink to="/" class="flex items-baseline gap-2 no-underline text-text">
-            <span class="text-lg font-bold tracking-wide">Picto</span>
-            <span class="hidden text-xs text-muted sm:inline">一词一景</span>
+            <span class="type-word text-lg tracking-wide">Picto</span>
+            <span class="type-eyebrow hidden sm:inline">一词一景</span>
           </RouterLink>
 
           <nav class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto" aria-label="全局导航">
@@ -103,8 +104,8 @@ onBeforeUnmount(() => {
               v-for="item in NAV_ITEMS"
               :key="item.path"
               :to="item.path"
-              class="flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm no-underline transition-colors duration-200"
-              :class="isActive(item.path) ? 'bg-primary-soft font-semibold text-primary' : 'text-muted hover:bg-surface-muted hover:text-text'"
+              class="app-nav-link flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-1.5 text-sm no-underline transition-colors"
+              :class="isActive(item.path) ? 'border-primary font-semibold text-primary' : 'border-transparent text-muted hover:border-divider hover:text-text'"
             >
               <el-icon :size="15"><component :is="item.icon" /></el-icon>
               {{ item.label }}
@@ -126,10 +127,10 @@ onBeforeUnmount(() => {
       </header>
 
       <main
-        class="mx-auto w-full flex-1 px-6 py-6"
-        :class="isExamRoute ? 'max-w-7xl' : 'max-w-6xl'"
+        class="mx-auto w-full flex-1 px-6 py-8"
+        :class="isExamRoute ? 'max-w-[1400px]' : 'max-w-[1240px]'"
       >
-        <!-- 路由切换动效：淡入 + 上移（3D 动效系统，reduced-motion 自动降级） -->
+        <!-- 路由切换动效：展卷淡入 + 上移（reduced-motion 自动降级） -->
         <RouterView v-slot="{ Component }">
           <Transition name="page" mode="out-in" appear>
             <component :is="Component" />

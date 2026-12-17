@@ -150,14 +150,14 @@ function querySearch(query: string, callback: (results: Array<{ value: string }>
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">生词本</h1>
+      <h1 class="type-h1">生词本</h1>
       <RouterLink to="/" class="no-underline">
         <el-button link type="primary">返回首页</el-button>
       </RouterLink>
     </div>
 
     <!-- 添加表单 -->
-    <section class="rounded-2xl border border-border bg-surface p-5">
+    <section class="rounded-card border border-border bg-surface p-5">
       <h2 class="mb-1 text-base font-semibold">添加词或短语</h2>
       <p class="mb-4 text-sm text-muted">与词包词形精确匹配时会自动关联；短语保留原文，可稍后手动关联。</p>
       <form class="space-y-3" @submit.prevent="onAdd">
@@ -190,7 +190,7 @@ function querySearch(query: string, callback: (results: Array<{ value: string }>
       <article
         v-for="entry in entries"
         :key="entry.id"
-        class="rounded-2xl border border-border bg-surface p-4 text-sm"
+        class="rounded-card border border-border bg-surface p-4 text-sm"
       >
         <div class="mb-1 flex flex-wrap items-baseline gap-2">
           <strong class="text-base text-text">{{ entry.originalText }}</strong>

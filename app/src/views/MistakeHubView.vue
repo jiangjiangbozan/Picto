@@ -112,14 +112,14 @@ onMounted(async () => {
     </div>
 
     <p v-if="loading" class="text-sm text-muted">正在汇总…</p>
-    <p v-else-if="error" class="rounded-2xl border border-border bg-surface p-4 text-sm text-danger">{{ error }}</p>
+    <p v-else-if="error" class="rounded-card border border-border bg-surface p-4 text-sm text-danger">{{ error }}</p>
     <template v-else>
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <RouterLink
           v-for="card in cards"
           :key="card.to"
           :to="card.to"
-          class="group rounded-2xl border border-border bg-surface p-4 no-underline shadow-card transition-colors hover:border-primary"
+          class="group rounded-card border border-border bg-surface p-4 no-underline shadow-card transition-colors hover:border-primary"
         >
           <div class="flex items-start justify-between gap-2">
             <p class="text-sm font-semibold text-text">{{ card.title }}</p>
@@ -131,7 +131,7 @@ onMounted(async () => {
         </RouterLink>
       </div>
 
-      <p class="rounded-2xl bg-surface-muted p-3 text-xs leading-5 text-muted">
+      <p class="rounded-card bg-surface-muted p-3 text-xs leading-5 text-muted">
         说明：机考只汇总最近 200 次作答的逐题快照；同义替换只有最近 200 条记录。更早的数据仍在各模块自己的历史里。
       </p>
     </template>

@@ -160,14 +160,14 @@ onMounted(async () => {
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">词汇听写</h1>
+      <h1 class="type-h1">词汇听写</h1>
       <RouterLink to="/" class="no-underline">
         <el-button link type="primary">返回首页</el-button>
       </RouterLink>
     </div>
 
     <!-- 配置 -->
-    <section v-if="phase === 'config'" class="rounded-2xl border border-border bg-surface p-5">
+    <section v-if="phase === 'config'" class="rounded-card border border-border bg-surface p-5">
       <h2 class="mb-1 text-base font-semibold">本轮设置</h2>
       <p class="mb-4 text-sm text-muted">
         听写是独立的拼写训练，不计入 SRS 复习进度，也不作为听力模考成绩。
@@ -228,7 +228,7 @@ onMounted(async () => {
     </section>
 
     <!-- 听写中 -->
-    <section v-else-if="phase === 'playing'" class="rounded-2xl border border-border bg-surface p-5 shadow-card">
+    <section v-else-if="phase === 'playing'" class="rounded-card border border-border bg-surface p-5 shadow-card">
       <div class="mb-4 flex items-center gap-3">
         <span class="rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
           第 {{ roundIndex + 1 }} / {{ roundEntries.length }} 题
@@ -241,8 +241,8 @@ onMounted(async () => {
         />
       </div>
 
-      <div class="mb-4 flex flex-wrap items-center gap-3 rounded-2xl bg-surface-muted px-4 py-3">
-        <el-button :icon="Headset" round :disabled="!canPlay" @click="play">播放音频</el-button>
+      <div class="mb-4 flex flex-wrap items-center gap-3 rounded-card bg-surface-muted px-4 py-3">
+        <el-button :icon="Headset" :disabled="!canPlay" @click="play">播放音频</el-button>
         <span v-if="isStrict" class="text-xs" :class="played ? 'text-warn' : 'text-muted'">
           严格模式{{ played ? '：本段已播放，不可重播' : '：每段音频仅一次' }}
         </span>
@@ -287,7 +287,7 @@ onMounted(async () => {
     </section>
 
     <!-- 结果页 -->
-    <section v-else class="rounded-2xl border border-border bg-surface p-5">
+    <section v-else class="rounded-card border border-border bg-surface p-5">
       <div class="mb-4 flex items-center gap-5">
         <el-progress
           type="circle"
@@ -305,7 +305,7 @@ onMounted(async () => {
         <li
           v-for="item in wrongItems"
           :key="item.entry.id"
-          class="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-surface-muted px-3 py-2 text-sm"
+          class="flex flex-wrap items-center gap-2 rounded-card border border-border bg-surface-muted px-3 py-2 text-sm"
         >
           <span class="font-semibold text-text">{{ item.entry.lemma }}</span>
           <span class="text-muted">{{ item.entry.meaningZh }}</span>

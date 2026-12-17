@@ -218,7 +218,7 @@ function mergeTotals(result: RestoreResult): { added: number; updated: number; s
 </script>
 
 <template>
-  <section class="rounded-2xl border border-border bg-surface p-5 text-sm">
+  <section class="rounded-card border border-border bg-surface p-5 text-sm">
     <h2 class="mb-1 text-base font-semibold">本地文件夹自动备份</h2>
     <p v-if="!folderSupported" class="mb-3 text-warn">
       当前浏览器不支持绑定本地文件夹（需要 Chromium 系浏览器）。你仍可用下方「数据管理」手动导出/导入 JSON。
@@ -253,7 +253,7 @@ function mergeTotals(result: RestoreResult): { added: number; updated: number; s
           <span class="text-muted">分钟（0 = 关闭）</span>
         </div>
 
-        <div class="rounded-xl bg-surface-muted p-3">
+        <div class="rounded-control bg-surface-muted p-3">
           <p class="text-text">媒体自动备份（录音 / PDF / 配图）</p>
           <p class="mt-1 text-xs leading-5 text-muted">
             默认关闭：媒体包可能有几百 MB，不能套用学习记录的 5 分钟间隔。开启后会按独立间隔写入同一文件夹，

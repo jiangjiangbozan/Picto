@@ -207,7 +207,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="rounded-2xl border border-border bg-surface p-4 shadow-card transition-shadow duration-200 hover:shadow-pop">
+  <div class="rounded-card border border-border bg-surface p-4 shadow-card transition-shadow duration-200 hover:shadow-pop">
     <div class="flex items-start gap-3">
       <span
         class="mt-0.5 inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-primary-soft px-1.5 text-xs font-bold tabular-nums text-primary"
@@ -221,7 +221,7 @@ onBeforeUnmount(() => {
       <li v-for="bullet in question.bullets" :key="bullet">{{ bullet }}</li>
     </ul>
 
-    <div class="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-surface-muted px-3 py-2">
+    <div class="mt-3 flex flex-wrap items-center gap-2 rounded-control bg-surface-muted px-3 py-2">
       <ElButton
         :type="recording ? 'danger' : 'primary'"
         size="small"

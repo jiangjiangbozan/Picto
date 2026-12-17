@@ -49,7 +49,7 @@ function submit(): void {
 </script>
 
 <template>
-  <section class="rounded-3xl border border-border bg-surface p-6 shadow-pop">
+  <section class="rounded-panel border border-border bg-surface p-6 shadow-pop">
     <div class="mb-6 space-y-2 text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">拼写输出</p>
       <p class="text-2xl font-semibold text-text">{{ displayMeaning }}</p>
@@ -69,7 +69,7 @@ function submit(): void {
         :disabled="disabled"
         @keydown.enter.prevent="submit"
       />
-      <el-button type="primary" size="large" round :disabled="disabled || !answer.trim()" @click="submit">
+      <el-button type="primary" size="large" :disabled="disabled || !answer.trim()" @click="submit">
         提交拼写
       </el-button>
       <p class="text-center text-xs text-muted">按 Enter 提交；答错会立即结束本词周期并按“忘记”排期</p>

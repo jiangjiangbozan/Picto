@@ -86,13 +86,13 @@ onMounted(refresh)
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">词包内容审核</h1>
+      <h1 class="type-h1">词包内容审核</h1>
       <RouterLink to="/" class="no-underline">
         <el-button link type="primary">返回首页</el-button>
       </RouterLink>
     </div>
 
-    <section v-if="stats" class="rounded-2xl border border-border bg-surface p-5 text-sm">
+    <section v-if="stats" class="rounded-card border border-border bg-surface p-5 text-sm">
       <div class="flex flex-wrap items-center gap-4">
         <p class="text-text">
           共 {{ stats.total }} 词 · 待审核 <strong>{{ stats.pending }}</strong> · 已通过
@@ -115,7 +115,7 @@ onMounted(refresh)
     <p v-if="errorMessage" class="text-sm text-danger">{{ errorMessage }}</p>
 
     <ul class="space-y-3">
-      <li v-for="entry in listedEntries" :key="entry.id" class="rounded-2xl border border-border bg-surface p-4 text-sm">
+      <li v-for="entry in listedEntries" :key="entry.id" class="rounded-card border border-border bg-surface p-4 text-sm">
         <div class="mb-1 flex items-baseline gap-2">
           <span class="text-base font-bold text-text">{{ entry.lemma }}</span>
           <span class="text-muted">{{ entry.phonetic?.uk ?? entry.phonetic?.us }}</span>

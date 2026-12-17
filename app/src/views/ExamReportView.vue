@@ -179,37 +179,37 @@ onBeforeUnmount(() => {
           {{ attempt.paperTitle }} · 交卷时间 {{ submittedText(attempt.submittedAt) }}
         </p>
       </div>
-      <ElButton v-if="attempt" size="small" type="primary" round @click="router.push(`/exam/run/${attempt.paperId}`)">
+      <ElButton v-if="attempt" size="small" type="primary" @click="router.push(`/exam/run/${attempt.paperId}`)">
         再考一次
       </ElButton>
     </div>
 
     <p v-if="loading" class="text-sm text-muted">正在加载成绩单…</p>
-    <p v-else-if="error" class="rounded-2xl border border-border bg-surface p-4 text-sm text-danger shadow-card">{{ error }}</p>
+    <p v-else-if="error" class="rounded-card border border-border bg-surface p-4 text-sm text-danger shadow-card">{{ error }}</p>
 
     <template v-else-if="attempt && result">
       <section class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+        <div class="rounded-card border border-border bg-surface p-4 shadow-card">
           <p class="text-xs text-muted">客观题正确</p>
           <p class="mt-1 text-2xl font-bold tabular-nums text-text">
             {{ result.objectiveCorrect }}<span class="text-sm font-medium text-muted"> / {{ result.objectiveTotal }}</span>
           </p>
         </div>
-        <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+        <div class="rounded-card border border-border bg-surface p-4 shadow-card">
           <p class="text-xs text-muted">听力 band（参考）</p>
           <p class="mt-1 text-2xl font-bold tabular-nums text-primary">{{ bandText(result.listeningBand) }}</p>
         </div>
-        <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+        <div class="rounded-card border border-border bg-surface p-4 shadow-card">
           <p class="text-xs text-muted">阅读 band（参考）</p>
           <p class="mt-1 text-2xl font-bold tabular-nums text-primary">{{ bandText(result.readingBand) }}</p>
         </div>
-        <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+        <div class="rounded-card border border-border bg-surface p-4 shadow-card">
           <p class="text-xs text-muted">参考总分（已评分分项）</p>
           <p class="mt-1 text-2xl font-bold tabular-nums text-primary">{{ bandText(result.estimatedOverallBand) }}</p>
         </div>
       </section>
 
-      <p class="rounded-2xl border border-border bg-surface-muted p-3 text-xs leading-5 text-muted">
+      <p class="rounded-card border border-border bg-surface-muted p-3 text-xs leading-5 text-muted">
         用时合计：{{ formatSpentTime(totalSpent) }}。band 为按官方题数对照表做的参考换算，非正式成绩。
         <template v-if="result.pendingModules.length > 0">
           写作与口语不自动评分，本成绩单不计入总分，需自行或请他人按评分标准评估。
@@ -222,11 +222,11 @@ onBeforeUnmount(() => {
           <div
             v-for="score in result.sections"
             :key="score.module"
-            class="rounded-2xl border border-border bg-surface p-4 shadow-card"
+            class="rounded-card border border-border bg-surface p-4 shadow-card"
           >
             <div class="flex items-center justify-between">
               <p class="text-sm font-semibold text-text">{{ EXAM_MODULE_LABELS[score.module] }}</p>
-              <ElTag size="small" round effect="light" :type="score.status === 'scored' ? 'success' : 'info'">
+              <ElTag size="small" effect="light" :type="score.status === 'scored' ? 'success' : 'info'">
                 {{ score.status === 'scored' ? '自动批改' : '仅记录' }}
               </ElTag>
             </div>
@@ -241,14 +241,14 @@ onBeforeUnmount(() => {
 
       <section class="space-y-2">
         <h2 class="text-base font-semibold text-text">时间分配</h2>
-        <p v-if="!timingReport?.available" class="rounded-2xl border border-border bg-surface-muted p-3 text-xs leading-5 text-muted">
+        <p v-if="!timingReport?.available" class="rounded-card border border-border bg-surface-muted p-3 text-xs leading-5 text-muted">
           此记录未采集逐题时间数据（更新前完成的作答）。之后新做的卷子会记录每题作答时刻，交卷后这里给出时间诊断。
         </p>
         <div v-else class="grid gap-3 sm:grid-cols-2">
           <div
             v-for="timing in timingReport.modules"
             :key="timing.module"
-            class="rounded-2xl border border-border bg-surface p-4 shadow-card"
+            class="rounded-card border border-border bg-surface p-4 shadow-card"
           >
             <div class="flex items-center justify-between">
               <p class="text-sm font-semibold text-text">{{ EXAM_MODULE_LABELS[timing.module] }}</p>
@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
             </template>
             <p v-else class="mt-2 text-xs text-muted">写作/口语按整段作答记录，不做逐题耗时估算</p>
           </div>
-          <div v-if="slowTotal > 0" class="rounded-2xl border border-border bg-surface p-4 shadow-card sm:col-span-2">
+          <div v-if="slowTotal > 0" class="rounded-card border border-border bg-surface p-4 shadow-card sm:col-span-2">
             <p class="text-sm text-text">
               共 {{ slowTotal }} 道超时题——不管做对与否，超时都值得单独练一次节奏。
             </p>
@@ -302,7 +302,7 @@ onBeforeUnmount(() => {
           <article
             v-for="item in reviewItems"
             :key="item.questionId"
-            class="rounded-2xl border border-border bg-surface p-3 shadow-card"
+            class="rounded-card border border-border bg-surface p-3 shadow-card"
           >
             <div class="flex flex-wrap items-center gap-2">
               <span
@@ -310,8 +310,8 @@ onBeforeUnmount(() => {
               >
                 {{ item.number }}
               </span>
-              <ElTag size="small" round effect="plain" type="info">{{ EXAM_KIND_LABELS[item.kind] }}</ElTag>
-              <ElTag size="small" round effect="light" :type="reviewTag(item).type">{{ reviewTag(item).text }}</ElTag>
+              <ElTag size="small" effect="plain" type="info">{{ EXAM_KIND_LABELS[item.kind] }}</ElTag>
+              <ElTag size="small" effect="light" :type="reviewTag(item).type">{{ reviewTag(item).text }}</ElTag>
               <span class="text-xs text-muted">{{ item.partTitle }}</span>
             </div>
             <p class="mt-2 whitespace-pre-line text-sm text-text">{{ item.prompt }}</p>
@@ -332,19 +332,19 @@ onBeforeUnmount(() => {
               :text="item.response"
               :task-index="essayTaskIndex(item.questionId)"
             />
-            <p v-if="rubricSummaryText(item.questionId)" class="mt-2 rounded-xl bg-surface-muted p-2 text-xs leading-5 text-muted">
+            <p v-if="rubricSummaryText(item.questionId)" class="mt-2 rounded-control bg-surface-muted p-2 text-xs leading-5 text-muted">
               自评（四项维度，未评分）：{{ rubricSummaryText(item.questionId) }}
               <template v-for="dim in rubricDimensionText(item.questionId)" :key="dim.label">
                 · {{ dim.label }} {{ dim.text }}
               </template>
             </p>
-            <p v-if="draftComparisonText(item.questionId)" class="mt-2 rounded-xl bg-surface-muted p-2 text-xs leading-5 text-muted">
+            <p v-if="draftComparisonText(item.questionId)" class="mt-2 rounded-control bg-surface-muted p-2 text-xs leading-5 text-muted">
               多稿记录：{{ draftComparisonText(item.questionId) }}
               <el-button size="small" link type="primary" class="ml-1" @click="openDiff(item.questionId)">
                 查看稿间对比
               </el-button>
             </p>
-            <p v-if="item.explanation" class="mt-2 rounded-xl bg-surface-muted p-2 text-xs leading-5 text-muted">
+            <p v-if="item.explanation" class="mt-2 rounded-control bg-surface-muted p-2 text-xs leading-5 text-muted">
               {{ item.explanation }}
             </p>
           </article>
@@ -365,7 +365,7 @@ onBeforeUnmount(() => {
             <el-radio-button value="sentence">句级</el-radio-button>
           </el-radio-group>
         </div>
-        <p class="rounded-xl bg-surface-muted p-3 text-sm leading-7">
+        <p class="rounded-control bg-surface-muted p-3 text-sm leading-7">
           <template v-for="(segment, index) in diffSegments" :key="index">
             <del v-if="segment.type === 'removed'" class="rounded bg-danger-soft px-0.5 text-danger line-through">{{ segment.text }} </del>
             <mark v-else-if="segment.type === 'added'" class="rounded bg-primary-soft px-0.5 text-text">{{ segment.text }}</mark>

@@ -1,7 +1,7 @@
 /*
  * 网站主题色：8 套配色，每套同时提供浅色与深色两套映射。
- * 色值全部按角色定义（背景 / 表面 / 正文 / 辅助文字 / 主色 / 主色填充），
- * 组件只消费 main.css 的 --c-* 语义变量；本文件只负责选择、持久化与首屏应用。
+ * 「现代东方书院」体系：纸墨基底全站统一（main.css 的 --c-bg/surface/text 族），
+ * palette 只切换主色「颜料」；本文件只负责选择、持久化与首屏应用。
  * 选色依据 WCAG 2.2 AA：正文与背景 ≥ 7:1，辅助文字与主色 ≥ 4.5:1，
  * 主色填充上的文字 ≥ 4.5:1；浅色用深一档主色，深色用浅一档主色。
  */
@@ -37,59 +37,59 @@ export const DEFAULT_THEME_PALETTE: ThemePaletteId = 'fresh-green'
 export const THEME_PALETTES: readonly ThemePaletteOption[] = [
   {
     id: 'fresh-green',
-    label: '清新绿',
-    description: '默认配色，自然、专注，适合长时间学习',
-    light: { bg: '#F5F8F6', primary: '#047857' },
-    dark: { bg: '#0C1512', primary: '#34C98E' },
+    label: '黛青',
+    description: '默认配色，宋画青绿，沉静专注，适合长时间学习',
+    light: { bg: '#F4F1E8', primary: '#31594C' },
+    dark: { bg: '#151E1B', primary: '#91B5A0' },
   },
   {
     id: 'serene-blue',
-    label: '静谧蓝',
-    description: '冷静克制，阅读时干扰最少',
-    light: { bg: '#F4F7FB', primary: '#1D4ED8' },
-    dark: { bg: '#0A111C', primary: '#93C5FD' },
+    label: '湖蓝',
+    description: '烟波浩渺的湖水蓝，冷静克制，阅读时干扰最少',
+    light: { bg: '#F4F1E8', primary: '#3A6478' },
+    dark: { bg: '#151E1B', primary: '#93B7C9' },
   },
   {
     id: 'soft-violet',
-    label: '柔紫',
-    description: '低饱和紫调，柔和但不失层次',
-    light: { bg: '#F7F5FC', primary: '#6D28D9' },
-    dark: { bg: '#0F0C18', primary: '#C4B5FD' },
+    label: '紫藤',
+    description: '低饱和紫藤调，柔和但不失层次',
+    light: { bg: '#F4F1E8', primary: '#6A5B85' },
+    dark: { bg: '#151E1B', primary: '#B3A6CE' },
   },
   {
     id: 'mint-teal',
-    label: '薄荷青',
-    description: '清爽通透的冷调青绿',
-    light: { bg: '#F2F9F7', primary: '#0F766E' },
-    dark: { bg: '#071513', primary: '#5EEAD4' },
+    label: '青瓷',
+    description: '青瓷釉色，清爽通透的冷调',
+    light: { bg: '#F4F1E8', primary: '#4E7D74' },
+    dark: { bg: '#151E1B', primary: '#8FC0B5' },
   },
   {
     id: 'charcoal',
-    label: '炭灰极简',
-    description: '近乎无彩色，让内容成为主角',
-    light: { bg: '#FAFAFA', primary: '#3F3F46' },
-    dark: { bg: '#09090B', primary: '#E4E4E7' },
+    label: '玄墨',
+    description: '近乎无彩的墨色，让内容成为主角',
+    light: { bg: '#F4F1E8', primary: '#3F4640' },
+    dark: { bg: '#151E1B', primary: '#D8D5C8' },
   },
   {
     id: 'orange',
-    label: '橙',
-    description: '温暖、有行动感，适合强调推进',
-    light: { bg: '#FDF7F2', primary: '#C2410C' },
-    dark: { bg: '#150D08', primary: '#FDBA74' },
+    label: '赭石',
+    description: '赭石暖调，有行动感，适合强调推进',
+    light: { bg: '#F4F1E8', primary: '#A85B32' },
+    dark: { bg: '#151E1B', primary: '#D9A273' },
   },
   {
     id: 'rose',
-    label: '玫瑰红',
-    description: '优雅鲜明，晚间使用也不刺眼',
-    light: { bg: '#FDF5F7', primary: '#BE123C' },
-    dark: { bg: '#160A0D', primary: '#FDA4AF' },
+    label: '胭脂',
+    description: '胭脂红调，优雅鲜明，晚间使用也不刺眼',
+    light: { bg: '#F4F1E8', primary: '#A8445A' },
+    dark: { bg: '#151E1B', primary: '#D695A5' },
   },
   {
     id: 'amber',
-    label: '琥珀金',
+    label: '金棕',
     description: '温暖复古的金棕调，低饱和更耐看',
-    light: { bg: '#FDF9F1', primary: '#B45309' },
-    dark: { bg: '#150F06', primary: '#FCD34D' },
+    light: { bg: '#F4F1E8', primary: '#AD8953' },
+    dark: { bg: '#151E1B', primary: '#C4A573' },
   },
 ] as const
 

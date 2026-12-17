@@ -1,10 +1,22 @@
 /*
- * 全局基础样式与语义色变量。
- * 颜色一律通过 --c-* 变量消费，组件内禁止写死色值；
- * 浅色 / 深色两套主题都必须可用：.dark 类由 src/utils/theme.ts 维护，
- * 跟随系统时监听 prefers-color-scheme 变化。
+ * Picto 设计系统 —— 现代东方书院 · 山水词笺
+ * Contemporary Oriental Editorial Design
+ *
+ * 设计概念：纸为底，墨为文，青为骨，砂为印。
+ *   - 宋画留白 → 页面空间秩序与视觉重心；
+ *   - 宣纸 → 温润纸色基底与静态点阵肌理（零运行时成本，触屏自动关闭）；
+ *   - 墨色 → 多级文字灰阶（ink / ink-2 / ink-3）；
+ *   - 传统色彩 → 黛青主色 + 朱砂 / 金棕 / 玉 / 湖低饱和辅助色；
+ *   - 题签与印章 → 标签形态与完成态反馈；
+ *   - 书册 → 卡片与详情的编排层次。
+ * 传统文化提供设计思想，不做贴皮装饰。
+ *
+ * 工程约束（general-agents 10.1 / 10.2 / 10.10）：
+ *   - 颜色一律通过 --c-* 语义变量消费，组件内禁止写死色值；
+ *   - 浅色 / 深色两套主题独立设计并同时可用（.dark 由 src/utils/theme.ts 维护）；
+ *   - 动效 120–240ms，只服务状态变化与层级切换，prefers-reduced-motion 全站守门。
  */
-/* UnoCSS 只生成工具类，不带 preflight；缺了这条，w-full + px-* 会比父容器宽出 padding。 */
+
 *,
 *::before,
 *::after {
@@ -16,309 +28,403 @@ body {
   margin: 0;
 }
 
+/* --------------------------------------------------------------------------
+ * 1. 浅色主题 · 纸墨基底（所有 palette 共享）
+ * --------------------------------------------------------------------------
+ * 变量名保持 --c-bg / --c-surface / --c-text 等既有契约（全站组件已消费），
+ * 值迁移到纸墨体系；新增东方色与三级文字灰。
+ * 对比度按 WCAG 2.2 AA 校验：正文 ≥ 7:1，辅助文字与主色 ≥ 4.5:1。
+ */
 :root {
   color-scheme: light;
-  --c-bg: #f5f8f6;
-  --c-surface: #ffffff;
-  --c-surface-muted: #eaf1ed;
-  --c-border: #d9e5df;
-  --c-text: #14231d;
-  --c-text-muted: #52655c;
-  --c-primary: #047857;
-  --c-primary-hover: #036b4e;
-  --c-primary-soft: rgba(4, 120, 87, 0.12);
-  /* 主色有两种角色：--c-primary 用于文字/图标（浅色深、深色浅），
-     --c-primary-fill 用于实心按钮/选中态（始终深到能承载白字）。 */
-  --c-primary-fill: #047857;
-  --c-primary-fill-hover: #036b4e;
-  --c-on-primary: #ffffff;
-  --c-danger: #d23b3b;
-  --c-danger-soft: rgba(210, 59, 59, 0.12);
-  --c-warn: #b7791f;
-  --c-success: #047857;
-  --c-success-soft: rgba(4, 120, 87, 0.12);
-  /* 成功态实心填充：与主色同理，固定深一档承载白字。 */
-  --c-success-fill: #047857;
-  --c-on-success: #ffffff;
-  --c-info: #2f6fb8;
-  --c-info-soft: rgba(47, 111, 184, 0.12);
-  /* 阴影层级：卡片悬浮 / 弹层 / 固定栏；改用中性色，避免绿色阴影污染其他主题。 */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
-  /* 雅思试题标准字体为 Arial（官方中文站「特殊安排」页：标准试卷 Arial 11 号）。 */
-  --font-ielts: Arial, Helvetica, sans-serif;
-  /* 统一设计令牌：圆角、间距、动效时长。全站组件只消费这些变量。 */
-  --radius-control: 10px;
-  --radius-card: 14px;
+
+  /* 绢：北宋青绿绢本的底色——经纬丝缕，年代久而色不晦 */
+  --c-bg: #e7dbbe;
+  --c-surface: #f3ead3;
+  --c-surface-muted: #dccda9;
+
+  /* 墨：三级文字灰阶（暖墨，不用冷灰） */
+  --c-text: #2b2820;
+  --c-text-muted: #5c5544;
+  /* 三级淡墨：小字号（眉标/页脚）也要达 WCAG AA 4.5:1，故较原值加深一档 */
+  --c-text-faint: #665d4a;
+
+  /* 边界与分隔 */
+  --c-border: rgba(43, 40, 32, 0.16);
+  --c-divider: rgba(43, 40, 32, 0.1);
+
+  /* 石青：品牌主色（矿物 azurite，千里江山的主色） */
+  --c-primary: #2f6b91;
+  --c-primary-hover: #255779;
+  --c-primary-soft: rgba(47, 107, 145, 0.12);
+  /* 主色两种角色：--c-primary 用于文字/图标，--c-primary-fill 用于实心底（始终深到承载蛤白字）。 */
+  --c-primary-fill: #2f6b91;
+  --c-primary-fill-hover: #255779;
+  --c-on-primary: #f4ecd8;
+
+  /* 传统辅助色：朱砂（印章）、赭石（远山/暖调）、石绿（近景）、汁绿青（远水） */
+  --c-cinnabar: #b23a2e;
+  --c-cinnabar-soft: rgba(178, 58, 46, 0.12);
+  /* 赭石兼作小号强调字（副题/预计值），压深一档以满足 AA 4.5:1 */
+  --c-ochre: #8f5a28;
+  --c-ochre-soft: rgba(163, 102, 47, 0.14);
+  --c-jade: #5f8d68;
+  --c-jade-soft: rgba(95, 141, 104, 0.14);
+  --c-lake: #4a7f96;
+  --c-lake-soft: rgba(74, 127, 150, 0.14);
+
+  /* 语义状态色：与辅助色同族（成功=黛青、危险=朱砂、警告=金棕、信息=湖） */
+  --c-danger: #b44d3b;
+  --c-danger-soft: rgba(180, 77, 59, 0.1);
+  --c-danger-fill: #b44d3b;
+  --c-on-danger: #fbf9f3;
+  --c-warn: #8a6a3b;
+  --c-warn-soft: rgba(173, 137, 83, 0.14);
+  --c-success: #31594c;
+  --c-success-soft: rgba(49, 89, 76, 0.1);
+  --c-success-fill: #31594c;
+  --c-on-success: #fbf9f3;
+  --c-info: #52707a;
+  --c-info-soft: rgba(82, 112, 122, 0.12);
+
+  /* 千里江山图颜料：石青 / 石绿 / 赭石 / 泥金 / 蛤白 / 汁绿青 / 黛。
+     与主色族解耦——不随 palette 切换，保证「换画意不换绢素」。 */
+  --c-paint-sky-a: #e9dfc2;          /* 天光（上深下浅的赭墨底） */
+  --c-paint-sky-b: #d8c8a2;          /* 远雾 */
+  --c-paint-stone-blue: #2f6b91;     /* 石青 */
+  --c-paint-bamboo: #6f9257;         /* 汁绿（柳叶与近坡） */
+  --c-paint-indigo: #2a4f6e;         /* 螺青（最深山体） */
+  --c-paint-dai: #3a3730;            /* 墨（勾勒与皴） */
+  --c-paint-rice: #f4ecd8;           /* 蛤白（留白与月） */
+  --c-paint-gold: #c2a15c;           /* 泥金 */
+  --c-paint-lake: #4a7f96;            /* 远水青 */
+  --c-paint-water-a: rgba(111, 146, 87, 0.26);
+  --c-paint-water-b: rgba(47, 107, 145, 0.14);
+  --c-paint-moon: #f4ecd8;
+  --c-paint-moon-glow: rgba(244, 236, 216, 0.42);
+  --c-paint-far: #b3905c;            /* 远山施赭（不施青绿，以示其远） */
+  --c-paint-mid: #6f9257;            /* 中景石绿 */
+  --c-paint-near: #356b4f;           /* 近景深石绿 */
+  --c-paint-mist: rgba(243, 234, 211, 0.62);
+  --c-paint-ripple: rgba(243, 234, 211, 0.62);
+
+  /* 墨地：封面页（首页卷首）的深色版面，与纸面构成明暗对照，是品牌记忆点的主要载体。 */
+  --c-ink-ground: #1e302b;
+  --c-ink-ground-2: #142220;
+  --c-on-ink: #f4efe2;
+  --c-on-ink-muted: rgba(244, 239, 226, 0.74);
+  --c-on-ink-faint: rgba(244, 239, 226, 0.5);
+  --c-on-ink-rule: rgba(244, 239, 226, 0.22);
+  /* 墨地上的次要色与朱砂：墨地在浅深两套主题下都是深色，故用独立亮色，不随主题翻转 */
+  --c-on-ink-accent: #b7d2c2;
+  --c-on-ink-seal: #c2593f;
+  /* 四周双边（传统书籍界栏）：外栏 + 内栏 */
+  --c-rule-double: rgba(38, 49, 44, 0.3);
+
+  /* 朱印上的反白字（跨主题恒为纸色） */
+  --c-on-accent: #fbf9f3;
+  /* PDF 生词命中高亮：叠加在 canvas 自带页色之上，固定暖黄以保持跨主题一致的可识别性。 */
+  --c-highlight: #facc15;
+  /* 环境光：纸面顶部一束暖光（宋画「留白处有光」） */
+  --c-glow: rgba(214, 190, 140, 0.16);
+  /* 纸纹点阵颜色（双层径向渐变，静态无动画） */
+  --paper-grain-a: rgba(38, 49, 44, 0.05);
+  --paper-grain-b: rgba(38, 49, 44, 0.035);
+
+  /* 阴影：墨色投影 + 纸面内高光（inset 模拟纸卡厚度） */
+  --shadow-xs: 0 1px 2px rgba(38, 49, 44, 0.05);
+  --shadow-sm: 0 1px 3px rgba(38, 49, 44, 0.06), 0 1px 2px rgba(38, 49, 44, 0.04);
+  --shadow-md: 0 6px 16px -4px rgba(38, 49, 44, 0.1), 0 2px 6px rgba(38, 49, 44, 0.05);
+  --shadow-lg: 0 16px 40px -8px rgba(38, 49, 44, 0.16), 0 4px 12px rgba(38, 49, 44, 0.06);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+
+  /* 圆角：4/8/12/16/20 五档 + 胶囊；不同层级不同圆角，不全局胶囊化 */
+  --radius-xs: 4px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --radius-display: 20px;
   --radius-pill: 999px;
+
+  /* 间距：4 的倍数阶梯 */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
-  --duration-fast: 180ms;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* 动效：三档时长 + 标准/强调/轻弹簧曲线（150–250ms 纪律内） */
+  --duration-fast: 120ms;
+  --duration-normal: 180ms;
+  --duration-slow: 240ms;
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --c-warn-soft: rgba(183, 121, 31, 0.12);
+  --ease-emphasized: cubic-bezier(0.2, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.5, 1);
+
+  /* 字体：展示衬线（单词本体/大标题）、正文无衬线、机考 Arial（官方试卷标准，仅考试正文）、等宽 */
+  /* 展示衬线分中西两栈：中文走 Noto / 思源宋体（真宋体，有真粗细），西文走 Georgia / Palatino，
+     避免中文大字落回系统宋体的伪粗体。 */
+  --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', STSong, SimSun, serif;
+  --font-display-latin: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
+  /* 题跋 / 引文：同族衬线，以斜体与淡墨区分层级 */
+  --font-note: Georgia, 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', STSong, serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  /* 雅思试题标准字体为 Arial（官方中文站「特殊安排」页：标准试卷 Arial 11 号）。 */
+  --font-ielts: Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
 }
 
+/* --------------------------------------------------------------------------
+ * 2. 深色主题 · 夜读墨色（独立设计，非浅色反转）
+ * --------------------------------------------------------------------------
+ * 深墨绿底 + 米墨文字，纸纹反向变亮，环境光转为月色；安静、沉稳、适合夜间长时间学习。
+ */
 .dark {
   color-scheme: dark;
-  --c-bg: #0c1512;
-  --c-surface: #14201b;
-  --c-surface-muted: #1c2a24;
-  --c-border: #2a3b33;
-  --c-text: #e6f1ec;
-  --c-text-muted: #9aafa4;
-  --c-primary: #34c98e;
-  --c-primary-hover: #6ee7b7;
-  --c-primary-soft: rgba(52, 201, 142, 0.16);
-  /* 深色主色文字变亮，但实心填充仍保持深色，保证白字可读。 */
-  --c-primary-fill: #047857;
-  --c-primary-fill-hover: #036b4e;
-  --c-on-primary: #ffffff;
-  --c-danger: #ef5f5f;
-  --c-danger-soft: rgba(239, 95, 95, 0.16);
-  --c-warn: #dca54a;
-  --c-success: #34c98e;
-  --c-success-soft: rgba(52, 201, 142, 0.16);
-  --c-info: #5c9be0;
-  --c-info-soft: rgba(92, 155, 224, 0.16);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.36);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.48);
-  --c-warn-soft: rgba(220, 165, 74, 0.16);
+
+  --c-bg: #141a1d;
+  --c-surface: #1e2529;
+  --c-surface-muted: #272f33;
+
+  --c-text: #ece3cd;
+  --c-text-muted: #b3aa92;
+  /* 夜读淡墨：提亮一档，保证深色下小字号仍清晰可读（AA 4.5:1） */
+  --c-text-faint: #9a917c;
+
+  --c-border: rgba(236, 227, 205, 0.15);
+  --c-divider: rgba(236, 227, 205, 0.09);
+
+  --c-primary: #7fb0cc;
+  --c-primary-hover: #9cc6de;
+  --c-primary-soft: rgba(127, 176, 204, 0.15);
+  /* 深色下主色文字变亮，实心填充保持深色承载浅字。 */
+  --c-primary-fill: #24485f;
+  --c-primary-fill-hover: #2d5874;
+  --c-on-primary: #f0e8d4;
+
+  /* 夜读朱砂：略提亮，小号印记字也达 AA 4.5:1 */
+  --c-cinnabar: #da7e70;
+  --c-cinnabar-soft: rgba(210, 104, 90, 0.15);
+  --c-ochre: #cf9a5c;
+  --c-ochre-soft: rgba(207, 154, 92, 0.16);
+  --c-jade: #85ae88;
+  --c-jade-soft: rgba(133, 174, 136, 0.15);
+  --c-lake: #7aa8bb;
+  --c-lake-soft: rgba(122, 168, 187, 0.15);
+
+  --c-danger: #d17b67;
+  --c-danger-soft: rgba(209, 123, 103, 0.14);
+  --c-danger-fill: #7c3a2c;
+  --c-on-danger: #ede8db;
+  --c-warn: #c4a573;
+  --c-warn-soft: rgba(196, 165, 115, 0.14);
+  --c-success: #91b5a0;
+  --c-success-soft: rgba(145, 181, 160, 0.14);
+  --c-success-fill: #2c4a3f;
+  --c-on-success: #ede8db;
+  --c-info: #8fa8b0;
+  --c-info-soft: rgba(143, 168, 176, 0.14);
+
+  /* 夜读山色：绢底转夜墨，石青转靛蓝，赭石转深褐，层次靠明度而非饱和度维持。 */
+  --c-paint-sky-a: #1d2b33;
+  --c-paint-sky-b: #16222a;
+  --c-paint-water-a: rgba(111, 146, 87, 0.16);
+  --c-paint-water-b: rgba(10, 16, 20, 0.34);
+  --c-paint-moon: #e9e2cf;
+  --c-paint-moon-glow: rgba(233, 226, 207, 0.16);
+  --c-paint-far: #6a5537;
+  --c-paint-mid: #3d5c45;
+  --c-paint-near: #1f3f2e;
+  --c-paint-mist: rgba(22, 32, 38, 0.5);
+  --c-paint-ripple: rgba(233, 226, 207, 0.28);
+
+  /* 夜读矿物色 */
+  --c-paint-stone-blue: #6f9fb4;
+  --c-paint-bamboo: #7d9e63;
+  --c-paint-indigo: #3f5f7d;
+  --c-paint-dai: #3a3730;
+  --c-paint-rice: #e9e2cf;
+  --c-paint-gold: #b08f52;
+  --c-paint-lake: #6f9fb4;
+
+  /* 墨地在深色主题下更深，纸色字随之降亮，保证对比不刺眼 */
+  --c-ink-ground: #101b18;
+  --c-ink-ground-2: #0a1211;
+  --c-on-ink: #efe9db;
+  --c-on-ink-muted: rgba(239, 233, 219, 0.72);
+  --c-on-ink-faint: rgba(239, 233, 219, 0.48);
+  --c-on-ink-rule: rgba(239, 233, 219, 0.2);
+  --c-on-ink-accent: #9cc3ae;
+  --c-on-ink-seal: #c56b53;
+  --c-rule-double: rgba(237, 232, 219, 0.26);
+
+  --c-on-accent: #f3efe5;
+
+  --c-glow: rgba(120, 150, 132, 0.08);
+  --paper-grain-a: rgba(237, 232, 219, 0.045);
+  --paper-grain-b: rgba(237, 232, 219, 0.03);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-inset: inset 0 1px 0 rgba(237, 232, 219, 0.05);
 }
 
-/*
- * ---------- 主题色预设 ----------
- * 每套主题只覆盖中性色与主色；语义状态色（成功/警告/危险/信息）保持固定，
- * 避免“换主题把错误提示也换掉”造成误读。
- * 浅色主题只命中 :not(.dark)，深色主题用 html.dark[data-palette] 双类选择器，
- * 保证与 .dark 的默认变量不互相覆盖。
- * 所有正文/辅助/主色/白字对比度均按 WCAG 2.2 AA 校验（详见 themePalette.ts）。
+/* --------------------------------------------------------------------------
+ * 3. 主题色预设（8 套 · 纸墨基底共享，只换「颜料」）
+ * --------------------------------------------------------------------------
+ * 每套 palette 只覆盖主色族；纸、墨、辅助色（朱砂/金棕/玉/湖）与语义色保持统一，
+ * 保证「换主题只换颜料，不换纸墨」。id 是 localStorage 契约，不可改名。
+ * 浅色用 :not(.dark)，深色用 html.dark[data-palette] 双类选择器。
  */
-html[data-palette='serene-blue']:not(.dark) {
-  --c-bg: #f4f7fb;
-  --c-surface: #ffffff;
-  --c-surface-muted: #e8eff7;
-  --c-border: #d9e4f0;
-  --c-text: #0f1b2b;
-  --c-text-muted: #51627a;
-  --c-primary: #1d4ed8;
-  --c-primary-hover: #1e40af;
-  --c-primary-soft: rgba(29, 78, 216, 0.12);
-  --c-primary-fill: #1d4ed8;
-  --c-primary-fill-hover: #1e40af;
-  --c-on-primary: #ffffff;
+html[data-palette='fresh-green']:not(.dark) {
+  --c-primary: #2f6b91;
+  --c-primary-hover: #255779;
+  --c-primary-soft: rgba(47, 107, 145, 0.12);
+  --c-primary-fill: #2f6b91;
+  --c-primary-fill-hover: #255779;
+  --c-on-primary: #f4ecd8;
+}
+html.dark[data-palette='fresh-green'] {
+  --c-primary: #7fb0cc;
+  --c-primary-hover: #9cc6de;
+  --c-primary-soft: rgba(127, 176, 204, 0.15);
+  --c-primary-fill: #24485f;
+  --c-primary-fill-hover: #2d5874;
+  --c-on-primary: #f0e8d4;
 }
 
+html[data-palette='serene-blue']:not(.dark) {
+  --c-primary: #2b5c85;
+  --c-primary-hover: #214a6b;
+  --c-primary-soft: rgba(43, 92, 133, 0.12);
+  --c-primary-fill: #2b5c85;
+  --c-primary-fill-hover: #214a6b;
+  --c-on-primary: #f4ecd8;
+}
 html.dark[data-palette='serene-blue'] {
-  --c-bg: #0a111c;
-  --c-surface: #111a28;
-  --c-surface-muted: #172334;
-  --c-border: #23324a;
-  --c-text: #e6eef9;
-  --c-text-muted: #9db0c8;
-  --c-primary: #93c5fd;
-  --c-primary-hover: #bfdbfe;
-  --c-primary-soft: rgba(147, 197, 253, 0.16);
-  --c-primary-fill: #1d4ed8;
-  --c-primary-fill-hover: #1e40af;
-  --c-on-primary: #ffffff;
+  --c-primary: #8fb4d2;
+  --c-primary-hover: #aac8e0;
+  --c-primary-soft: rgba(143, 180, 210, 0.15);
+  --c-primary-fill: #1f4460;
+  --c-primary-fill-hover: #27516f;
+  --c-on-primary: #f0e8d4;
 }
 
 html[data-palette='soft-violet']:not(.dark) {
-  --c-bg: #f7f5fc;
-  --c-surface: #ffffff;
-  --c-surface-muted: #eeeaf7;
-  --c-border: #e1daf0;
-  --c-text: #1c1430;
-  --c-text-muted: #63547d;
-  --c-primary: #6d28d9;
-  --c-primary-hover: #5b21b6;
-  --c-primary-soft: rgba(109, 40, 217, 0.12);
-  --c-primary-fill: #6d28d9;
-  --c-primary-fill-hover: #5b21b6;
-  --c-on-primary: #ffffff;
+  --c-primary: #6a4a63;
+  --c-primary-hover: #573b51;
+  --c-primary-soft: rgba(106, 74, 99, 0.12);
+  --c-primary-fill: #6a4a63;
+  --c-primary-fill-hover: #573b51;
+  --c-on-primary: #f4ecd8;
 }
-
 html.dark[data-palette='soft-violet'] {
-  --c-bg: #0f0c18;
-  --c-surface: #171223;
-  --c-surface-muted: #201930;
-  --c-border: #302647;
-  --c-text: #eee9f8;
-  --c-text-muted: #b3a6c9;
-  --c-primary: #c4b5fd;
-  --c-primary-hover: #ddd6fe;
-  --c-primary-soft: rgba(196, 181, 253, 0.16);
-  --c-primary-fill: #6d28d9;
-  --c-primary-fill-hover: #5b21b6;
-  --c-on-primary: #ffffff;
+  --c-primary: #c0a0bb;
+  --c-primary-hover: #cfb6cd;
+  --c-primary-soft: rgba(192, 160, 187, 0.15);
+  --c-primary-fill: #4d3450;
+  --c-primary-fill-hover: #5c4060;
+  --c-on-primary: #f0e8d4;
 }
 
 html[data-palette='mint-teal']:not(.dark) {
-  --c-bg: #f2f9f7;
-  --c-surface: #ffffff;
-  --c-surface-muted: #e3f2ee;
-  --c-border: #cfe7e1;
-  --c-text: #0f2723;
-  --c-text-muted: #4c6a64;
-  --c-primary: #0f766e;
-  --c-primary-hover: #115e59;
-  --c-primary-soft: rgba(15, 118, 110, 0.12);
-  --c-primary-fill: #0f766e;
-  --c-primary-fill-hover: #115e59;
-  --c-on-primary: #ffffff;
+  --c-primary: #4f8067;
+  --c-primary-hover: #3e6b55;
+  --c-primary-soft: rgba(79, 128, 103, 0.12);
+  --c-primary-fill: #4f8067;
+  --c-primary-fill-hover: #3e6b55;
+  --c-on-primary: #f4ecd8;
 }
-
 html.dark[data-palette='mint-teal'] {
-  --c-bg: #071513;
-  --c-surface: #0e211d;
-  --c-surface-muted: #142c27;
-  --c-border: #1f3d37;
-  --c-text: #e2f5f0;
-  --c-text-muted: #93b8b0;
-  --c-primary: #5eead4;
-  --c-primary-hover: #99f6e4;
-  --c-primary-soft: rgba(94, 234, 212, 0.16);
-  --c-primary-fill: #0f766e;
-  --c-primary-fill-hover: #115e59;
-  --c-on-primary: #ffffff;
+  --c-primary: #8fc0a6;
+  --c-primary-hover: #a6d2b9;
+  --c-primary-soft: rgba(143, 192, 166, 0.15);
+  --c-primary-fill: #2c5647;
+  --c-primary-fill-hover: #356653;
+  --c-on-primary: #f0e8d4;
 }
 
 html[data-palette='charcoal']:not(.dark) {
-  --c-bg: #fafafa;
-  --c-surface: #ffffff;
-  --c-surface-muted: #f1f1f2;
-  --c-border: #e4e4e7;
-  --c-text: #18181b;
-  --c-text-muted: #52525b;
-  --c-primary: #3f3f46;
-  --c-primary-hover: #27272a;
-  --c-primary-soft: rgba(63, 63, 70, 0.1);
-  --c-primary-fill: #3f3f46;
-  --c-primary-fill-hover: #27272a;
-  --c-on-primary: #ffffff;
+  --c-primary: #3a362d;
+  --c-primary-hover: #2b2820;
+  --c-primary-soft: rgba(58, 54, 45, 0.12);
+  --c-primary-fill: #3a362d;
+  --c-primary-fill-hover: #2b2820;
+  --c-on-primary: #f4ecd8;
 }
-
 html.dark[data-palette='charcoal'] {
-  --c-bg: #09090b;
-  --c-surface: #121214;
-  --c-surface-muted: #1b1b1f;
-  --c-border: #2a2a30;
-  --c-text: #f4f4f5;
-  --c-text-muted: #a1a1aa;
-  --c-primary: #e4e4e7;
-  --c-primary-hover: #fafafa;
-  --c-primary-soft: rgba(228, 228, 231, 0.12);
-  --c-primary-fill: #52525b;
-  --c-primary-fill-hover: #3f3f46;
-  --c-on-primary: #ffffff;
+  --c-primary: #d6cdb6;
+  --c-primary-hover: #e3dbc7;
+  --c-primary-soft: rgba(214, 205, 182, 0.14);
+  --c-primary-fill: #33302a;
+  --c-primary-fill-hover: #3c382f;
+  --c-on-primary: #f0e8d4;
 }
 
 html[data-palette='orange']:not(.dark) {
-  --c-bg: #fdf7f2;
-  --c-surface: #ffffff;
-  --c-surface-muted: #fbeee4;
-  --c-border: #f3ddcb;
-  --c-text: #26160c;
-  --c-text-muted: #72584a;
-  --c-primary: #c2410c;
-  --c-primary-hover: #9a3412;
-  --c-primary-soft: rgba(194, 65, 12, 0.12);
-  --c-primary-fill: #c2410c;
-  --c-primary-fill-hover: #9a3412;
-  --c-on-primary: #ffffff;
+  --c-primary: #9c5a2c;
+  --c-primary-hover: #834a23;
+  --c-primary-soft: rgba(156, 90, 44, 0.12);
+  --c-primary-fill: #9c5a2c;
+  --c-primary-fill-hover: #834a23;
+  --c-on-primary: #f4ecd8;
 }
-
 html.dark[data-palette='orange'] {
-  --c-bg: #150d08;
-  --c-surface: #20130b;
-  --c-surface-muted: #2b1a10;
-  --c-border: #3d2617;
-  --c-text: #fbebdd;
-  --c-text-muted: #c2a18c;
-  --c-primary: #fdba74;
-  --c-primary-hover: #fed7aa;
-  --c-primary-soft: rgba(253, 186, 116, 0.16);
-  --c-primary-fill: #c2410c;
-  --c-primary-fill-hover: #9a3412;
-  --c-on-primary: #ffffff;
+  --c-primary: #d79c6a;
+  --c-primary-hover: #e4b287;
+  --c-primary-soft: rgba(215, 156, 106, 0.15);
+  --c-primary-fill: #6b3c1c;
+  --c-primary-fill-hover: #7c4922;
+  --c-on-primary: #f0e8d4;
 }
 
 html[data-palette='rose']:not(.dark) {
-  --c-bg: #fdf5f7;
-  --c-surface: #ffffff;
-  --c-surface-muted: #fae9ee;
-  --c-border: #f2d3dc;
-  --c-text: #291016;
-  --c-text-muted: #75515a;
-  --c-primary: #be123c;
-  --c-primary-hover: #9f1239;
-  --c-primary-soft: rgba(190, 18, 60, 0.12);
-  --c-primary-fill: #be123c;
-  --c-primary-fill-hover: #9f1239;
-  --c-on-primary: #ffffff;
+  --c-primary: #a8392f;
+  --c-primary-hover: #8c2d25;
+  --c-primary-soft: rgba(168, 57, 47, 0.12);
+  --c-primary-fill: #a8392f;
+  --c-primary-fill-hover: #8c2d25;
+  --c-on-primary: #f4ecd8;
 }
-
 html.dark[data-palette='rose'] {
-  --c-bg: #160a0d;
-  --c-surface: #211015;
-  --c-surface-muted: #2c151b;
-  --c-border: #402029;
-  --c-text: #fbe7eb;
-  --c-text-muted: #c79aa4;
-  --c-primary: #fda4af;
-  --c-primary-hover: #fecdd3;
-  --c-primary-soft: rgba(253, 164, 175, 0.16);
-  --c-primary-fill: #be123c;
-  --c-primary-fill-hover: #9f1239;
-  --c-on-primary: #ffffff;
+  --c-primary: #d98a80;
+  --c-primary-hover: #e5a49b;
+  --c-primary-soft: rgba(217, 138, 128, 0.15);
+  --c-primary-fill: #6f231d;
+  --c-primary-fill-hover: #7e2b24;
+  --c-on-primary: #f0e8d4;
 }
 
 html[data-palette='amber']:not(.dark) {
-  --c-bg: #fdf9f1;
-  --c-surface: #ffffff;
-  --c-surface-muted: #fbf1de;
-  --c-border: #f0e1c4;
-  --c-text: #261b0a;
-  --c-text-muted: #6f5b3c;
-  --c-primary: #b45309;
-  --c-primary-hover: #92400e;
-  --c-primary-soft: rgba(180, 83, 9, 0.12);
-  --c-primary-fill: #b45309;
-  --c-primary-fill-hover: #92400e;
-  --c-on-primary: #ffffff;
+  --c-primary: #9a7632;
+  --c-primary-hover: #80601f;
+  --c-primary-soft: rgba(154, 118, 50, 0.14);
+  --c-primary-fill: #9a7632;
+  --c-primary-fill-hover: #80601f;
+  --c-on-primary: #f4ecd8;
 }
-
 html.dark[data-palette='amber'] {
-  --c-bg: #150f06;
-  --c-surface: #20170a;
-  --c-surface-muted: #2b2010;
-  --c-border: #3d2e15;
-  --c-text: #fbf1da;
-  --c-text-muted: #c3ad83;
-  --c-primary: #fcd34d;
-  --c-primary-hover: #fde68a;
-  --c-primary-soft: rgba(252, 211, 77, 0.16);
-  --c-primary-fill: #b45309;
-  --c-primary-fill-hover: #92400e;
-  --c-on-primary: #ffffff;
+  --c-primary: #d1b070;
+  --c-primary-hover: #dcc28f;
+  --c-primary-soft: rgba(209, 176, 112, 0.16);
+  --c-primary-fill: #5f4a1c;
+  --c-primary-fill-hover: #6e5623;
+  --c-on-primary: #f0e8d4;
 }
 
-/*
- * Element Plus 主题对齐（官方「运行时覆盖 CSS 变量」方式）。
- * 主色覆盖为品牌绿，浅/深两套；light-* 用 color-mix 从主色推导，
- * 避免手写 9 档色值（浅色向 white 混、深色向 EP 深色背景混，与 EP 原生算法一致）。
+/* --------------------------------------------------------------------------
+ * 4. Element Plus 主题对齐（官方「运行时覆盖 CSS 变量」方式）
+ * --------------------------------------------------------------------------
+ * 主色交给 --c-primary 随 palette 切换；light-* 用 color-mix 从主色推导。
  * html.dark 选择器与 element-plus 深色 css-vars 同权重，本文件后加载故覆盖生效。
  */
 :root {
-  /* 主色交给 --c-primary，随主题预设切换；light-* 用 color-mix 推导。 */
   --el-color-primary: var(--c-primary);
-  /* 让 Element Plus 的弹层/输入/文字跟随主题语义色，而不是固定的中性灰。 */
   --el-bg-color: var(--c-surface);
   --el-bg-color-page: var(--c-bg);
   --el-bg-color-overlay: var(--c-surface);
@@ -328,31 +434,31 @@ html.dark[data-palette='amber'] {
   --el-text-color-primary: var(--c-text);
   --el-text-color-regular: var(--c-text);
   --el-text-color-secondary: var(--c-text-muted);
-  --el-text-color-placeholder: var(--c-text-muted);
+  --el-text-color-placeholder: var(--c-text-faint);
   --el-border-color: var(--c-border);
   --el-border-color-light: var(--c-border);
-  --el-border-color-lighter: var(--c-border);
+  --el-border-color-lighter: var(--c-divider);
   --el-color-primary-light-3: color-mix(in srgb, var(--el-color-primary) 70%, white);
   --el-color-primary-light-5: color-mix(in srgb, var(--el-color-primary) 50%, white);
   --el-color-primary-light-7: color-mix(in srgb, var(--el-color-primary) 30%, white);
   --el-color-primary-light-8: color-mix(in srgb, var(--el-color-primary) 20%, white);
   --el-color-primary-light-9: color-mix(in srgb, var(--el-color-primary) 10%, white);
   --el-color-primary-dark-2: color-mix(in srgb, var(--el-color-primary) 80%, white);
-  --el-color-success: #047857;
+  --el-color-success: var(--c-success);
   --el-color-success-light-3: color-mix(in srgb, var(--el-color-success) 70%, white);
   --el-color-success-light-5: color-mix(in srgb, var(--el-color-success) 50%, white);
   --el-color-success-light-7: color-mix(in srgb, var(--el-color-success) 30%, white);
   --el-color-success-light-8: color-mix(in srgb, var(--el-color-success) 20%, white);
   --el-color-success-light-9: color-mix(in srgb, var(--el-color-success) 10%, white);
   --el-color-success-dark-2: color-mix(in srgb, var(--el-color-success) 80%, white);
-  --el-color-danger: #d23b3b;
+  --el-color-danger: var(--c-danger);
   --el-color-danger-light-3: color-mix(in srgb, var(--el-color-danger) 70%, white);
   --el-color-danger-light-5: color-mix(in srgb, var(--el-color-danger) 50%, white);
   --el-color-danger-light-7: color-mix(in srgb, var(--el-color-danger) 30%, white);
   --el-color-danger-light-8: color-mix(in srgb, var(--el-color-danger) 20%, white);
   --el-color-danger-light-9: color-mix(in srgb, var(--el-color-danger) 10%, white);
   --el-color-danger-dark-2: color-mix(in srgb, var(--el-color-danger) 80%, white);
-  --el-color-warning: #b7791f;
+  --el-color-warning: var(--c-warn);
   --el-color-warning-light-3: color-mix(in srgb, var(--el-color-warning) 70%, white);
   --el-color-warning-light-5: color-mix(in srgb, var(--el-color-warning) 50%, white);
   --el-color-warning-light-7: color-mix(in srgb, var(--el-color-warning) 30%, white);
@@ -360,7 +466,7 @@ html.dark[data-palette='amber'] {
   --el-color-warning-light-9: color-mix(in srgb, var(--el-color-warning) 10%, white);
   --el-color-warning-dark-2: color-mix(in srgb, var(--el-color-warning) 80%, white);
   --el-border-radius-base: var(--radius-control);
-  --el-border-radius-small: var(--space-2);
+  --el-border-radius-small: var(--radius-xs);
 }
 
 html.dark {
@@ -371,21 +477,21 @@ html.dark {
   --el-color-primary-light-8: color-mix(in srgb, var(--el-color-primary) 20%, var(--el-bg-color));
   --el-color-primary-light-9: color-mix(in srgb, var(--el-color-primary) 10%, var(--el-bg-color));
   --el-color-primary-dark-2: color-mix(in srgb, var(--el-color-primary) 80%, white);
-  --el-color-success: #34c98e;
+  --el-color-success: var(--c-success);
   --el-color-success-light-3: color-mix(in srgb, var(--el-color-success) 70%, var(--el-bg-color));
   --el-color-success-light-5: color-mix(in srgb, var(--el-color-success) 50%, var(--el-bg-color));
   --el-color-success-light-7: color-mix(in srgb, var(--el-color-success) 30%, var(--el-bg-color));
   --el-color-success-light-8: color-mix(in srgb, var(--el-color-success) 20%, var(--el-bg-color));
   --el-color-success-light-9: color-mix(in srgb, var(--el-color-success) 10%, var(--el-bg-color));
   --el-color-success-dark-2: color-mix(in srgb, var(--el-color-success) 80%, white);
-  --el-color-danger: #ef5f5f;
+  --el-color-danger: var(--c-danger);
   --el-color-danger-light-3: color-mix(in srgb, var(--el-color-danger) 70%, var(--el-bg-color));
   --el-color-danger-light-5: color-mix(in srgb, var(--el-color-danger) 50%, var(--el-bg-color));
   --el-color-danger-light-7: color-mix(in srgb, var(--el-color-danger) 30%, var(--el-bg-color));
   --el-color-danger-light-8: color-mix(in srgb, var(--el-color-danger) 20%, var(--el-bg-color));
   --el-color-danger-light-9: color-mix(in srgb, var(--el-color-danger) 10%, var(--el-bg-color));
   --el-color-danger-dark-2: color-mix(in srgb, var(--el-color-danger) 80%, white);
-  --el-color-warning: #dca54a;
+  --el-color-warning: var(--c-warn);
   --el-color-warning-light-3: color-mix(in srgb, var(--el-color-warning) 70%, var(--el-bg-color));
   --el-color-warning-light-5: color-mix(in srgb, var(--el-color-warning) 50%, var(--el-bg-color));
   --el-color-warning-light-7: color-mix(in srgb, var(--el-color-warning) 30%, var(--el-bg-color));
@@ -394,7 +500,7 @@ html.dark {
   --el-color-warning-dark-2: color-mix(in srgb, var(--el-color-warning) 80%, white);
 }
 
-/* Element Plus 深色变量优先级高于 :root，这里按同样选择器再映射一次语义色。 */
+/* Element Plus 深色变量优先级高于 :root，按同样选择器再映射一次语义色。 */
 html.dark {
   --el-bg-color: var(--c-surface);
   --el-bg-color-page: var(--c-bg);
@@ -405,17 +511,14 @@ html.dark {
   --el-text-color-primary: var(--c-text);
   --el-text-color-regular: var(--c-text);
   --el-text-color-secondary: var(--c-text-muted);
-  --el-text-color-placeholder: var(--c-text-muted);
+  --el-text-color-placeholder: var(--c-text-faint);
   --el-border-color: var(--c-border);
   --el-border-color-light: var(--c-border);
-  --el-border-color-lighter: var(--c-border);
+  --el-border-color-lighter: var(--c-divider);
 }
 
-/*
- * Element Plus 的“主色实心 + 白字”控件统一改用 --c-primary-fill。
- * 深色主题为了文字可读会把 --c-primary 调亮，若继续拿它当底色，白字会糊成一片；
- * 填充色因此单独保持深一档，白字对比度稳定 ≥ 4.5:1。
- */
+/* 「主色实心 + 浅字」控件统一改用 --c-primary-fill：深色主题主色偏亮，
+   直接当底色会让浅字糊成一片；填充色单独保持深一档。 */
 .el-button--primary {
   --el-button-bg-color: var(--c-primary-fill);
   --el-button-border-color: var(--c-primary-fill);
@@ -429,8 +532,7 @@ html.dark {
   --el-button-disabled-border-color: var(--c-primary-fill);
 }
 
-/* plain 主色按钮默认是浅底主色字，hover 时 EP 会翻转成主色底白字；
-   深色主题的主色偏亮，这里让 hover 改用可承载白字的填充色。 */
+/* plain 主色按钮 hover 翻转成主色底时，深色主题改用可承载浅字的填充色。 */
 .el-button--primary.is-plain {
   --el-button-hover-bg-color: var(--c-primary-fill);
   --el-button-hover-border-color: var(--c-primary-fill);
@@ -465,10 +567,7 @@ html.dark {
   color: var(--c-on-primary);
 }
 
-/*
- * 日期/月份等选择器的“当前项”是 EP 写死的白字 + 主色底。
- * 深色主题主色偏亮，直接沿用会出现白字糊在浅色块上，故改用填充色。
- */
+/* 日期/月份选择器的「当前项」是 EP 写死的白字 + 主色底，改用填充色保证可读。 */
 .el-date-table td.current:not(.disabled) .el-date-table-cell__text,
 .el-date-table td.is-selected .el-date-table-cell__text,
 .el-month-table td.current:not(.disabled) .el-date-table-cell__text,
@@ -477,6 +576,9 @@ html.dark {
   color: var(--c-on-primary);
 }
 
+/* --------------------------------------------------------------------------
+ * 5. 基础排版与纸张质感
+ * -------------------------------------------------------------------------- */
 html,
 body,
 #app {
@@ -485,16 +587,103 @@ body,
 
 body {
   margin: 0;
-  background: var(--c-bg);
   color: var(--c-text);
-  font-family:
-    var(--font-ielts),
-    'PingFang SC',
-    'Microsoft YaHei',
-    sans-serif;
+  /* 正文用现代无衬线；机考正文单独走 --font-ielts（.exam-text）。 */
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /*
+   * 绢本质感：北宋青绿绢本不是「纸」，而是经纬交织的丝织物。
+   * 六层叠加，全部静态绘制（零动画、零 SVG filter），滚动不重绘：
+   *   1 泥金尘点——绢面氧化后残留的金粉微粒；
+   *   2 经纬——横竖两组细线，构成丝织物的织纹；
+   *   3 丝缕——两组近乎水平的斜线，是手织绢的不规则走向；
+   *   4 岁月斑——绢地经年后的水渍与霉斑，疏密不匀；
+   *   5 天光——自上而下的暖光，让绢面有「受光」的体积；
+   *   6 底色——绢素本身。
+   * 触屏设备（pointer: coarse）降为三层，避免移动端绘制开销。
+   */
+  background:
+    radial-gradient(circle at 50% 50%, rgba(194, 161, 92, 0.17) 0 0.6px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(194, 161, 92, 0.1) 0 0.5px, transparent 0.9px),
+    repeating-linear-gradient(90deg, rgba(120, 96, 54, 0.055) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, rgba(120, 96, 54, 0.05) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(92deg, rgba(255, 248, 226, 0.05) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(87deg, rgba(92, 72, 42, 0.035) 0 1px, transparent 1px 13px),
+    radial-gradient(58% 42% at 16% 10%, rgba(166, 116, 48, 0.1), transparent 70%),
+    radial-gradient(46% 38% at 84% 26%, rgba(150, 126, 72, 0.09), transparent 72%),
+    radial-gradient(64% 50% at 52% 92%, rgba(126, 104, 62, 0.08), transparent 74%),
+    radial-gradient(1300px 560px at 28% -12%, rgba(255, 246, 222, 0.55), transparent 66%),
+    var(--c-bg);
+  background-size: 19px 15px, 29px 23px, auto, auto, auto, auto, auto, auto, auto, auto;
+  background-attachment: fixed;
+}
+
+@media (pointer: coarse) {
+  body {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(194, 161, 92, 0.14) 0 0.6px, transparent 1px),
+      repeating-linear-gradient(90deg, rgba(120, 96, 54, 0.05) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(0deg, rgba(120, 96, 54, 0.045) 0 1px, transparent 1px 5px),
+      radial-gradient(1300px 560px at 28% -12%, rgba(255, 246, 222, 0.4), transparent 66%),
+      var(--c-bg);
+    background-size: 21px 17px, auto, auto, auto, auto;
+    background-attachment: fixed;
+  }
+}
+
+/*
+ * 深色主题的绢地：深底会把经纬线放大成灯芯绒条纹，故织纹压到近乎不可见，
+ * 只留尘点、月光与斑驳，保证正文始终清楚。
+ */
+.dark body {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(194, 161, 92, 0.09) 0 0.5px, transparent 0.9px),
+    repeating-linear-gradient(90deg, rgba(236, 227, 205, 0.016) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, rgba(236, 227, 205, 0.012) 0 1px, transparent 1px 7px),
+    radial-gradient(58% 42% at 16% 10%, rgba(120, 150, 130, 0.09), transparent 70%),
+    radial-gradient(1300px 560px at 28% -12%, rgba(126, 166, 158, 0.14), transparent 66%),
+    var(--c-bg);
+  background-size: 23px 19px, auto, auto, auto, auto, auto;
+  background-attachment: fixed;
+}
+
+@media (pointer: coarse) {
+  .dark body {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(194, 161, 92, 0.08) 0 0.5px, transparent 0.9px),
+      radial-gradient(1300px 560px at 28% -12%, rgba(126, 166, 158, 0.12), transparent 66%),
+      var(--c-bg);
+    background-size: 23px 19px, auto, auto;
+    background-attachment: fixed;
+  }
+}
+
+/* 深色下的绢面卡片：比纸面再亮一档，与背景拉开，避免糊成一片 */
+.dark .silk-surface {
+  background-color: var(--c-surface);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(194, 161, 92, 0.07) 0 0.5px, transparent 0.9px),
+    radial-gradient(120% 80% at 20% 0%, rgba(150, 190, 178, 0.08), transparent 62%);
+  background-size: 23px 19px, auto;
+}
+
+/* 绢面高光：卡片与面板的绢地比页面更亮一档，形成「裱在绢上」的层次。 */
+.silk-surface {
+  background-color: var(--c-surface);
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(194, 161, 92, 0.12) 0 0.5px, transparent 0.9px),
+    repeating-linear-gradient(90deg, rgba(120, 96, 54, 0.04) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, rgba(120, 96, 54, 0.035) 0 1px, transparent 1px 4px),
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 248, 226, 0.5), transparent 62%);
+  background-size: 23px 19px, auto, auto, auto;
+}
+
+/* 文字选区：墨底纸字，呼应「墨块」意象。 */
+::selection {
+  background: var(--c-primary-fill);
+  color: var(--c-on-primary);
 }
 
 /* 无障碍：键盘焦点指示器在最终可聚焦元素上可见（general-agents 10.16）。 */
@@ -507,20 +696,165 @@ button {
   font: inherit;
 }
 
-/* 机考正文号：由作答页根节点的 --exam-font-size 驱动，字号可调且保持行距稳定。 */
+/* 机考正文号：由作答页根节点的 --exam-font-size 驱动，字号可调且行距稳定。 */
 .exam-text-sm {
+  font-family: var(--font-ielts);
   font-size: calc(var(--exam-font-size, 16px) - 2px);
   line-height: 1.75;
 }
 .exam-text {
+  font-family: var(--font-ielts);
   font-size: var(--exam-font-size, 16px);
   line-height: 1.75;
 }
 
-/*
- * ---------- 统一组件语言 ----------
- * 覆盖 Element Plus 的默认观感，使按钮/卡片/输入/弹层与 UnoCSS 原语共享同一套
- * 圆角、间距、状态色和 180ms 过渡。只改观感，不改组件行为与可访问性。
+/* --------------------------------------------------------------------------
+ * 6. 排版谱系（Display / H1 / H2 / Eyebrow / Lede / Numeric / 单词本体）
+ * --------------------------------------------------------------------------
+ * 展示字体（衬线）只用于品牌级标题与英文单词本体；正文与控件保持无衬线可读性。
+ * 全局类供各页面直接消费，替代散落的 text-5xl font-bold 组合。
+ */
+.type-display {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.2vw, 46px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--c-text);
+}
+
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--c-text);
+}
+
+.type-h2 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--c-text);
+}
+
+/* 题签式章节标签：小号、宽字距，用于区块眉标。 */
+.type-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-text-faint);
+}
+
+.type-lede {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--c-text-muted);
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+/* 单词本体：衬线展示字 + 负字距，是学习卡与详情页的视觉中心。 */
+.type-word {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--c-text);
+}
+
+/* 统计数字：等宽 + 表格数字，避免跳动。 */
+.type-numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+ * 6b. 编辑排版谱系（第二轮）
+ * 把「标题 / 眉标 / 正文 / 数字 / 题跋」拆成可复用的排版角色，
+ * 让首页与后续页面共用同一套编辑秩序，而不是各写各的字号。
+ * ------------------------------------------------------------------------ */
+
+/* 中文展示标题：首页卷首与章节题名使用，字距略放以显宋体骨架。 */
+.type-display-cn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(40px, 5vw, 68px);
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  text-wrap: balance;
+  color: var(--c-text);
+}
+
+/* 英文展示：西文衬线宽字距，用于副题与栏目英文名。 */
+.type-display-en {
+  font-family: var(--font-display-latin);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* 卷次 / 眉标：小型大写 + 宽字距，充当题签与栏目号。 */
+.type-folio {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--c-text-faint);
+}
+
+/* 题跋：引文与注解，衬线斜体 + 淡墨。 */
+.type-note {
+  font-family: var(--font-note);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--c-text-muted);
+}
+
+/* 展示数字：衬线 + 表格数字，用于首页焦点数字与章末统计。 */
+.type-figure {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--c-text);
+}
+
+/* 正文：与 --font-body 同族，保证阅读速度；行高放宽到 1.75。 */
+.type-body {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--c-text-muted);
+  text-wrap: pretty;
+}
+
+/* 标签 / 状态：小号大写，与数字同族但用无衬线以免与正文混淆。 */
+.type-tag {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+ * 7. 统一组件语言（Element Plus 观感定制）
+ * --------------------------------------------------------------------------
+ * 覆盖 EP 默认观感，使按钮/卡片/输入/弹层与 UnoCSS 原语共享同一套
+ * 圆角、间距、状态色与动效。只改观感，不改组件行为与可访问性。
  */
 .el-button {
   border-radius: var(--radius-control);
@@ -529,10 +863,15 @@ button {
     background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
     transform var(--duration-fast) var(--ease-standard);
 }
 .el-button:not(.is-disabled):active {
   transform: translateY(1px);
+}
+.el-button.is-link,
+.el-button.is-text {
+  border-radius: var(--radius-xs);
 }
 .el-button.is-disabled {
   opacity: 0.55;
@@ -542,11 +881,15 @@ button {
 .el-dialog,
 .el-message-box {
   border: 1px solid var(--c-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-md);
 }
 .el-card__body {
   padding: var(--space-5);
+}
+.el-dialog,
+.el-message-box {
+  box-shadow: var(--shadow-lg);
 }
 .el-dialog__header,
 .el-message-box__header {
@@ -560,6 +903,22 @@ button {
 .el-message-box__btns {
   padding: var(--space-3) var(--space-5) var(--space-5);
 }
+/* 弹窗遮罩：墨色半透，不用 EP 默认纯灰。 */
+.el-overlay {
+  background-color: rgba(21, 26, 23, 0.5);
+}
+.dark .el-overlay {
+  background-color: rgba(6, 9, 8, 0.62);
+}
+/* 弹窗进入动效：淡入 + 轻微上移（EP 默认 zoom 改为更克制的 fade-up）。 */
+.el-dialog {
+  transition:
+    opacity var(--duration-slow) var(--ease-emphasized),
+    transform var(--duration-slow) var(--ease-emphasized);
+}
+.el-overlay-dialog .el-dialog {
+  will-change: auto;
+}
 
 .el-input__wrapper,
 .el-select__wrapper,
@@ -570,11 +929,15 @@ button {
 }
 .el-input__wrapper.is-focus,
 .el-select__wrapper.is-focused {
-  box-shadow: 0 0 0 1px var(--c-primary) inset;
+  box-shadow:
+    0 0 0 1px var(--c-primary) inset,
+    0 0 0 3px var(--c-primary-soft);
 }
 
+/* 标签：题签形态——小圆角、轻字重，不用 EP 默认大圆角。 */
 .el-tag {
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-xs);
+  font-weight: 500;
 }
 .el-alert {
   border-radius: var(--radius-control);
@@ -585,52 +948,48 @@ button {
 }
 .el-progress-bar__inner {
   border-radius: var(--radius-pill);
-  transition: width var(--duration-fast) linear;
+  transition: width var(--duration-slow) var(--ease-standard);
 }
 .el-statistic__number {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
+/* 表格：纸面化——表头用次级纸色，行分隔用 divider。 */
+.el-table {
+  --el-table-border-color: var(--c-divider);
+  --el-table-header-bg-color: var(--c-surface-muted);
+  --el-table-header-text-color: var(--c-text-muted);
+  --el-table-row-hover-bg-color: var(--c-surface-muted);
+}
+/* 空状态：图标与文字用 faint 灰，不喧宾夺主。 */
+.el-empty__description p {
+  color: var(--c-text-muted);
+}
+.el-empty__image {
+  opacity: 0.7;
+}
+/* 折叠面板：分隔线用 divider。 */
+.el-collapse {
+  --el-collapse-border-color: var(--c-divider);
+  --el-collapse-header-bg-color: transparent;
+}
+/* 骨架屏：纸色微光。 */
+.el-skeleton__item {
+  background: linear-gradient(90deg, var(--c-surface-muted) 25%, var(--c-surface) 37%, var(--c-surface-muted) 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.4s ease infinite;
+}
+@keyframes skeleton-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
 
-/*
- * ---------- 3D 变换与动效系统 ----------
- * 真 3D 变换（perspective / preserve-3d / backface）与少量 keyframes 的集中定义。
- * 组件只用工具类，不各自写 keyframes；prefers-reduced-motion 用户自动降级为无动画。
+/* --------------------------------------------------------------------------
+ * 8. 动效系统（keyframes 集中定义，组件只消费工具类）
+ * --------------------------------------------------------------------------
+ * 全部动效服务状态变化与层级切换（general-agents 10.10）；
+ * prefers-reduced-motion 用户自动降级为无动画。
  */
-.scene-3d {
-  perspective: 1000px;
-}
-
-.card-3d {
-  transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.5, 1);
-  will-change: transform;
-}
-
-.card-3d.is-flipped {
-  transform: rotateY(180deg);
-}
-
-.flip-face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.flip-face-back {
-  transform: rotateY(180deg);
-}
-
-/* 卡片 3D 悬浮：hover 时轻微抬升 + 倾斜，配合阴影产生立体感。 */
-.tilt-3d {
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.tilt-3d:hover {
-  transform: translateY(-3px) rotateX(2deg);
-}
-
 @keyframes anim-pop-in {
   0% {
     opacity: 0;
@@ -642,9 +1001,95 @@ button {
   }
 }
 
-/* 动画工具类（短命名，UnoCSS 不感知自定义 keyframes，集中在此消费）。 */
+/* 展卷：内容轻柔展开（页面区块进场）。 */
+@keyframes anim-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 落印：完成态印章显现——轻缩放 + 微旋转，克制不夸张。 */
+@keyframes anim-seal-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(-4deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.97) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* 点墨：关键状态逐渐显现（图片加载完成淡入）。 */
+@keyframes anim-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 墨迹显现：图版落纸——先淡入，再由 1.03 收回原位，像墨在纸上洇开后定形。 */
+@keyframes anim-ink-wash {
+  from { opacity: 0; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 山水层次：山脊自下而上浮出一次，不循环。 */
+@keyframes anim-ridge-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 落印：印章自上方轻落并微旋回正，240ms 内完成。 */
+@keyframes anim-seal-drop {
+  0% { opacity: 0; transform: rotate(-8deg) scale(1.24); }
+  60% { opacity: 1; transform: rotate(1deg) scale(0.97); }
+  100% { opacity: 1; transform: rotate(-3deg) scale(1); }
+}
+
+/* 展卷：版心自横向揭开，用于卷首标题进场。 */
+@keyframes anim-unfurl {
+  from { opacity: 0; transform: translateX(-10px) scaleX(0.985); }
+  to { opacity: 1; transform: translateX(0) scaleX(1); }
+}
+
+/* 动画工具类（UnoCSS 不感知自定义 keyframes，集中在此消费）。 */
 .anim-pop-in {
-  animation: anim-pop-in 0.45s cubic-bezier(0.34, 1.4, 0.5, 1) both;
+  animation: anim-pop-in 0.45s var(--ease-spring) both;
+}
+.anim-fade-up {
+  animation: anim-fade-up var(--duration-slow) var(--ease-emphasized) both;
+}
+.anim-seal-in {
+  animation: anim-seal-in 0.4s var(--ease-spring) both;
+}
+.anim-fade-in {
+  animation: anim-fade-in var(--duration-slow) var(--ease-standard) both;
+}
+.anim-ink-wash {
+  animation: anim-ink-wash 0.7s var(--ease-emphasized) both;
+}
+.anim-ridge-rise {
+  animation: anim-ridge-rise var(--duration-slow) var(--ease-emphasized) both;
+}
+.anim-seal-drop {
+  animation: anim-seal-drop var(--duration-slow) var(--ease-spring) both;
+}
+.anim-unfurl {
+  animation: anim-unfurl 0.42s var(--ease-emphasized) both;
+}
+
+/* 列表 stagger：配合 --stagger-index（组件内联 style 设置序号）逐项进场。 */
+.anim-stagger {
+  animation: anim-fade-up var(--duration-slow) var(--ease-emphasized) both;
+  animation-delay: calc(var(--stagger-index, 0) * 40ms);
 }
 
 /* 竞速轨道位移：跟随 300ms 一次的配速 tick 线性推进，不做弹跳或缓动夸张。 */
@@ -654,36 +1099,99 @@ button {
     width 300ms linear;
 }
 
-/* 无障碍：用户偏好减少动效时关闭全部装饰动画，保留状态变化本身。 */
+/* 卡片 3D 悬浮：hover 时轻微抬升 + 倾斜，配合阴影产生立体感。 */
+.tilt-3d {
+  transition:
+    transform var(--duration-normal) var(--ease-standard),
+    box-shadow var(--duration-normal) var(--ease-standard);
+}
+.tilt-3d:hover {
+  transform: translateY(-3px) rotateX(2deg);
+}
+
+/* 保留 3D 变换基建（个别场景使用）；StudyCard 翻面仍为内容直切（防眩晕决策）。 */
+.scene-3d {
+  perspective: 1000px;
+}
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.34, 1.3, 0.5, 1);
+  will-change: transform;
+}
+.card-3d.is-flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* --------------------------------------------------------------------------
+ * 9. 印章元素（完成态 / 收藏态 / 重要标记）
+ * --------------------------------------------------------------------------
+ * 朱砂方章：细描边 + 微透底，用于「今日达标」「已收藏」等确认态。
+ */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--c-cinnabar);
+  border-radius: var(--radius-xs);
+  color: var(--c-cinnabar);
+  background: var(--c-cinnabar-soft);
+  font-weight: 600;
+  line-height: 1;
+  padding: 4px 8px;
+  transform: rotate(-2deg);
+}
+
+/* --------------------------------------------------------------------------
+ * 10. 无障碍：reduced-motion 全站守门
+ * --------------------------------------------------------------------------
+ * 用户偏好减少动效时关闭全部装饰动画，保留状态变化本身（颜色/可见性）。
+ */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
   .anim-pop-in,
+  .anim-fade-up,
+  .anim-seal-in,
+  .anim-fade-in,
+  .anim-stagger,
   .card-3d,
   .tilt-3d,
   .race-track-move,
-  .el-button {
+  .el-skeleton__item {
     animation: none !important;
     transition: none !important;
   }
 }
 
-/* 路由切换过渡（App.vue 的 <Transition name="page">）。 */
+/* --------------------------------------------------------------------------
+ * 11. 路由切换过渡（App.vue 的 <Transition name="page">）
+ * -------------------------------------------------------------------------- */
 .page-enter-active,
 .page-leave-active {
   transition:
-    opacity 0.22s ease,
-    transform 0.22s ease;
+    opacity var(--duration-slow) var(--ease-emphasized),
+    transform var(--duration-slow) var(--ease-emphasized);
 }
-
 .page-enter-from {
   opacity: 0;
   transform: translateY(10px);
 }
-
 .page-leave-to {
   opacity: 0;
   transform: translateY(-6px);
 }
-
 @media (prefers-reduced-motion: reduce) {
   .page-enter-active,
   .page-leave-active {

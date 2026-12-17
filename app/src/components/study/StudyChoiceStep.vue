@@ -25,7 +25,7 @@ function onChoose(index: number): void {
 </script>
 
 <template>
-  <section class="rounded-3xl border border-border bg-surface p-6 shadow-pop">
+  <section class="rounded-panel border border-border bg-surface p-6 shadow-pop">
     <div class="mb-6 space-y-2 text-center">
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
         {{ question.stage === 'form' ? '词形辨析' : '词义辨析' }}
@@ -42,7 +42,7 @@ function onChoose(index: number): void {
         v-for="(option, index) in question.options"
         :key="`${index}-${option}`"
         type="button"
-        class="flex min-h-16 items-center gap-3 rounded-2xl border border-border bg-surface-muted px-4 py-3 text-left text-base font-semibold text-text transition-all duration-150 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-card disabled:cursor-not-allowed disabled:opacity-60"
+        class="flex min-h-16 items-center gap-3 rounded-card border border-border bg-surface-muted px-4 py-3 text-left text-base font-semibold text-text transition-all duration-150 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-card disabled:cursor-not-allowed disabled:opacity-60"
         :disabled="disabled"
         @click="onChoose(index)"
       >

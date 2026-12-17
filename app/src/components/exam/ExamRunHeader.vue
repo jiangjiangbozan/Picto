@@ -16,7 +16,7 @@ defineEmits<{ back: [] }>()
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4 shadow-card">
+  <div class="flex flex-wrap items-center justify-between gap-3 rounded-card border border-border bg-surface p-4 shadow-card">
     <div class="min-w-0">
       <ElButton text size="small" @click="$emit('back')">返回套题列表</ElButton>
       <h1 class="truncate text-lg font-semibold text-text">{{ title }}</h1>
@@ -26,7 +26,7 @@ defineEmits<{ back: [] }>()
       </p>
     </div>
     <div
-      class="flex flex-col items-end rounded-xl px-4 py-2"
+      class="flex flex-col items-end rounded-control px-4 py-2"
       :class="timeUrgent ? 'bg-danger-soft' : 'bg-surface-muted'"
     >
       <p class="text-xs" :class="timeUrgent ? 'text-danger' : 'text-muted'">

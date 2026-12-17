@@ -23,7 +23,7 @@ const report = computed(() => analyzeWriting(props.text, props.taskIndex, props.
 </script>
 
 <template>
-  <div class="mt-3 rounded-xl border border-border bg-surface-muted px-3 py-3">
+  <div class="mt-3 rounded-control border border-border bg-surface-muted px-3 py-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <p class="text-xs font-semibold text-text">写作体检（客观统计，不是分数）</p>
       <ElTag size="small" type="info">{{ report.words }} 词 · {{ report.paragraphs }} 段 · {{ report.sentences }} 句</ElTag>

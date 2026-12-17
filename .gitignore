@@ -31,6 +31,12 @@ release/
 /past-paper-bank/
 /past-paper-bank.zip
 
+# 视觉研究参考项目：独立 Git 仓库，仅作设计方法研究，不入库
+/word-atlas/
+
+# 视觉验收过程稿：最终前后对比截图保留，迭代中间稿仅存本机
+/app/docs/visual-review/v*.png
+
 # 日志与临时文件
 *.log
 *.tmp

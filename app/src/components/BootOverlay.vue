@@ -86,8 +86,8 @@ onBeforeUnmount(() => {
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: var(--c-primary);
-  color: #fff;
+  background: var(--c-primary-fill);
+  color: var(--c-on-primary);
   font-size: 26px;
   font-weight: 700;
   line-height: 1;

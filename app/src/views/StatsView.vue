@@ -9,7 +9,6 @@ import {
   ElCollapseItem,
   ElMessage,
   ElProgress,
-  ElStatistic,
   ElTable,
   ElTableColumn,
   ElTag,
@@ -37,6 +36,7 @@ import { buildWeeklyReview, type WeeklyReview } from '@/core/weeklyReview'
 import { buildWeeklyTrend } from '@/core/weeklyTrend'
 import { weeklySnapshotService } from '@/services/weeklySnapshotService'
 import TrendSparkline from '@/components/ui/TrendSparkline.vue'
+import UiProgressRing from '@/components/ui/UiProgressRing.vue'
 import SceneImage from '@/components/common/SceneImage.vue'
 import { addDays, formatClock, formatMonthDay, startOfToday } from '@/utils/datetime'
 
@@ -103,6 +103,16 @@ const experimentRows = computed(() =>
       ]
     : [],
 )
+
+/** 概览数字墙：题签眉标 + 等宽数字，替代 el-statistic 卡片堆叠。 */
+const overviewStats = computed(() => [
+  { label: '累计评分', value: totalReviews.value },
+  { label: '已学词', value: learnedEntries.value },
+  { label: '生词本', value: notebookCount.value },
+  { label: '今日到期', value: dueToday.value },
+  { label: '连续天数', value: streak.value },
+  { label: '累计学习天', value: totalStudyDays.value },
+])
 
 onMounted(async () => {
   const now = Date.now()
@@ -243,7 +253,8 @@ function accuracyPercent(value: number): number {
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
       <div>
-        <h1 class="text-xl font-bold">学习统计</h1>
+        <p class="type-eyebrow mb-1">学习统计</p>
+        <h1 class="type-h1">学习统计</h1>
         <p class="mt-1 text-xs text-muted">
           当前词书：{{ activeBook?.title ?? '加载中' }} · 词汇类指标只统计这一本；连续天数、模考与打字为全局数据
         </p>
@@ -253,59 +264,66 @@ function accuracyPercent(value: number): number {
       </RouterLink>
     </div>
 
-    <!-- 概览 -->
-    <section class="ui-panel-pad">
-      <h2 class="mb-3 text-base font-semibold">概览</h2>
-      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        <el-statistic title="累计评分次数" :value="totalReviews" />
-        <el-statistic title="已学词" :value="learnedEntries" />
-        <el-statistic title="生词本条目" :value="notebookCount" />
-        <el-statistic title="今日到期" :value="dueToday" />
-        <el-statistic title="连续学习天数" :value="streak" />
-        <el-statistic title="累计学习天数" :value="totalStudyDays" />
+    <!-- 概览：墨线分组数字墙（非卡片堆叠），进度环呈现学习完成度 -->
+    <section class="ui-panel-pad anim-fade-up">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+        <!-- 词书进度环：已学词 / 总词数 -->
+        <UiProgressRing
+          class="shrink-0 text-primary"
+          :value="activeBook && activeBook.wordCount > 0 ? learnedEntries / activeBook.wordCount : 0"
+          :label="`${Math.round(activeBook && activeBook.wordCount > 0 ? (learnedEntries / activeBook.wordCount) * 100 : 0)}%`"
+          caption="已学比例"
+          :size="104"
+        />
+        <div class="grid flex-1 grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3">
+          <div v-for="stat in overviewStats" :key="stat.label">
+            <p class="type-eyebrow">{{ stat.label }}</p>
+            <p class="type-numeric mt-1 text-2xl text-text">{{ stat.value }}</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- 近 7 天跨域概览：词汇、模考、打字同一屏 -->
-    <section class="ui-panel-pad">
+    <section class="ui-panel-pad anim-fade-up" style="animation-delay: 60ms">
       <div class="mb-3 flex items-baseline justify-between">
         <h2 class="text-base font-semibold">近 7 天</h2>
         <RouterLink to="/exam/trend" class="text-xs text-primary no-underline">成绩趋势 →</RouterLink>
       </div>
       <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div>
-          <p class="text-xs text-muted">新学词</p>
-          <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-text">{{ weekNew }}</p>
+          <p class="type-eyebrow">新学词</p>
+          <p class="type-numeric mt-1 text-2xl text-text">{{ weekNew }}</p>
         </div>
         <div>
-          <p class="text-xs text-muted">评分次数</p>
-          <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-text">{{ weekReviews }}</p>
+          <p class="type-eyebrow">评分次数</p>
+          <p class="type-numeric mt-1 text-2xl text-text">{{ weekReviews }}</p>
         </div>
         <div>
-          <p class="text-xs text-muted">最近模考均分</p>
-          <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-text">
+          <p class="type-eyebrow">最近模考均分</p>
+          <p class="type-numeric mt-1 text-2xl text-text">
             {{ weekBand === null ? '—' : weekBand }}
           </p>
           <p class="mt-1 text-xs text-muted">{{ weekBand === null ? '还没有机考成绩' : '听力 + 阅读' }}</p>
         </div>
         <div>
-          <p class="text-xs text-muted">打字平均 WPM</p>
-          <p class="mt-1 font-mono text-2xl font-bold tabular-nums text-text">
+          <p class="type-eyebrow">打字平均 WPM</p>
+          <p class="type-numeric mt-1 text-2xl text-text">
             {{ typingAvgWpm === null ? '—' : typingAvgWpm }}
           </p>
           <p class="mt-1 text-xs text-muted">{{ typingAvgWpm === null ? '还没有打字记录' : '全历史平均' }}</p>
         </div>
       </div>
-      <div v-if="weeklyReview" class="mt-4 rounded-xl bg-surface-muted p-3 text-sm leading-6">
+      <div v-if="weeklyReview" class="mt-4 rounded-card bg-surface-muted p-3 text-sm leading-6">
         <p class="text-text">{{ weeklyReview.lines[0] }}</p>
         <p v-for="line in weeklyReview.lines.slice(1)" :key="line" class="mt-1 text-muted">{{ line }}</p>
         <el-button size="small" class="mt-2" @click="copyReview">复制复盘文案</el-button>
       </div>
-      <div v-if="weeklyHistory.length > 0" class="mt-4 border-t border-border pt-3">
+      <div v-if="weeklyHistory.length > 0" class="mt-4 border-t border-divider pt-3">
         <h3 class="mb-2 text-sm font-semibold text-text">历史周报（最近 8 周，全部词书）</h3>
         <!-- 跨周趋势：四条迷你折线，null 断线（如某周无模考） -->
         <div class="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div v-for="series in trendSeries" :key="series.label" class="rounded-xl bg-surface-muted p-2">
+          <div v-for="series in trendSeries" :key="series.label" class="rounded-card bg-surface-muted p-2">
             <p class="text-xs text-muted">{{ series.label }}</p>
             <TrendSparkline :points="series.values" :width="180" :height="40" class="mt-1" />
           </div>
@@ -323,7 +341,7 @@ function accuracyPercent(value: number): number {
     </section>
 
     <!-- 听写与回忆检查 -->
-    <section class="grid gap-6 sm:grid-cols-2">
+    <section class="grid gap-6 anim-fade-up sm:grid-cols-2" style="animation-delay: 120ms">
       <div class="ui-panel-pad text-sm">
         <h2 class="mb-3 text-base font-semibold">词汇听写</h2>
         <p v-if="dictation.total === 0" class="text-muted">还没有听写记录。</p>
@@ -352,33 +370,34 @@ function accuracyPercent(value: number): number {
     </section>
 
     <!-- 图像帮助度（PRD 3.2 指标展示） -->
-    <section class="ui-panel-pad text-sm">
+    <section class="ui-panel-pad text-sm anim-fade-up" style="animation-delay: 180ms">
       <h2 class="mb-1 text-base font-semibold">场景图帮助度</h2>
       <p class="mb-4 text-muted">按你反馈的「有帮助 / 不贴切」统计，用于验证图片记忆价值。</p>
       <p v-if="imageStats.length === 0" class="text-muted">暂无图片反馈。学习中遇到图片时可以提交反馈。</p>
-      <ul v-else class="divide-y divide-border">
+      <ul v-else class="divide-y divide-divider">
         <li v-for="row in imageStats" :key="row.imageFile" class="flex flex-wrap items-center gap-3 py-2">
           <!-- 列表只加载 160px 缩略图（D44），原图留给详情与学习卡片 -->
-          <div class="w-16 shrink-0 overflow-hidden rounded">
+          <div class="w-16 shrink-0 overflow-hidden rounded-sm">
             <SceneImage
               :src="`/assets/images/thumbs/${row.imageFile}`"
               :fallback-src="`/assets/images/${row.imageFile}`"
               :zoom-src="`/assets/images/${row.imageFile}`"
               :alt="`${row.lemmas.join('、')} 的场景图`"
+              :lemma="row.lemmas[0]"
             />
           </div>
           <span class="w-32 truncate text-text">{{ row.lemmas.join('、') }}</span>
           <span class="text-muted">有帮助 {{ row.helpful }} · 不贴切 {{ row.mismatched }}</span>
           <span class="ml-auto flex w-40 items-center gap-2">
             <el-progress :percentage="accuracyPercent(row.rate)" :stroke-width="6" class="flex-1" />
-            <span class="font-semibold text-text">{{ percent(row.rate) }}</span>
+            <span class="type-numeric text-sm text-text">{{ percent(row.rate) }}</span>
           </span>
         </li>
       </ul>
     </section>
 
     <!-- 图像价值对照实验（PRD 1.3 验证） -->
-    <section class="ui-panel-pad text-sm">
+    <section class="ui-panel-pad text-sm anim-fade-up" style="animation-delay: 240ms">
       <h2 class="mb-1 text-base font-semibold">图像价值对照实验</h2>
       <p class="mb-4 text-muted">
         A 组（有图）/ B 组（无图）各 30 词，对比 24 小时与 7 日回忆留存；仅首批 60 词参与，扩展词不参与。
@@ -424,7 +443,7 @@ function accuracyPercent(value: number): number {
     </section>
 
     <!-- 最近复习记录 -->
-    <section class="ui-panel-pad text-sm">
+    <section class="ui-panel-pad text-sm anim-fade-up" style="animation-delay: 300ms">
       <div class="mb-3 flex items-center justify-between">
         <h2 class="text-base font-semibold">最近复习</h2>
         <RouterLink to="/history" class="no-underline">
@@ -432,10 +451,10 @@ function accuracyPercent(value: number): number {
         </RouterLink>
       </div>
       <p v-if="recentLogs.length === 0" class="text-muted">还没有复习记录。</p>
-      <ul v-else class="divide-y divide-border">
+      <ul v-else class="divide-y divide-divider">
         <li v-for="log in recentLogs" :key="log.id" class="flex flex-wrap items-center gap-3 py-2">
           <el-tag size="small" effect="plain">{{ GRADE_LABELS[log.grade] }}</el-tag>
-          <RouterLink :to="`/word/${log.entryId}`" class="font-semibold text-text underline-offset-4 hover:underline">
+          <RouterLink :to="`/word/${log.entryId}`" class="type-word text-base text-text underline-offset-4 hover:underline">
             {{ lemmaOf(log.entryId) }}
           </RouterLink>
           <span class="ml-auto text-muted">

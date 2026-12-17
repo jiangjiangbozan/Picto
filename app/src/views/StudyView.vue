@@ -192,7 +192,7 @@ onBeforeUnmount(() => {
 
   <!-- 中断恢复提示 -->
   <section v-else-if="store.phase === 'pending-resume'" class="space-y-4">
-    <h1 class="text-xl font-bold">上次学习还没有结束</h1>
+    <h1 class="type-h1">上次学习还没有结束</h1>
     <p class="text-sm text-muted">可以从中断的位置继续，或者重新开始一轮。</p>
     <div class="flex gap-2">
       <el-button type="primary" size="large" class="flex-1" @click="store.chooseResume(true)">
@@ -209,7 +209,7 @@ onBeforeUnmount(() => {
 
   <!-- 学习进行中 -->
   <div v-else-if="store.phase === 'active'" class="mx-auto max-w-3xl space-y-4">
-    <header class="flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-card">
+    <header class="flex items-center gap-3 rounded-card border border-border bg-surface px-4 py-3 shadow-card">
       <span class="shrink-0 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">{{ modeLabel }}</span>
       <span class="hidden shrink-0 text-xs font-medium text-muted sm:inline">{{ stageTitle }}</span>
       <el-progress
@@ -222,14 +222,14 @@ onBeforeUnmount(() => {
       <el-button link @click="onExit">退出</el-button>
     </header>
 
-    <p v-if="skippedStageText" class="rounded-xl bg-surface-muted px-3 py-2 text-xs text-muted">
+    <p v-if="skippedStageText" class="rounded-control bg-surface-muted px-3 py-2 text-xs text-muted">
       {{ skippedStageText }}
     </p>
 
     <!-- 某一遍答错：先纠正再继续；SRS 已按 Again 写入，不能假装这一遍通过。 -->
     <section
       v-if="store.stageFailure"
-      class="space-y-4 rounded-3xl border border-danger/40 bg-danger-soft p-6 text-center shadow-pop"
+      class="space-y-4 rounded-panel border border-danger/40 bg-danger-soft p-6 text-center shadow-pop"
       role="alert"
     >
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-danger">
@@ -239,7 +239,7 @@ onBeforeUnmount(() => {
       <p class="text-sm text-muted">
         正确答案：<strong class="text-text">{{ store.stageFailure.correctAnswer }}</strong>
       </p>
-      <el-button type="primary" size="large" round @click="store.continueAfterFailure">继续下一个单词</el-button>
+      <el-button type="primary" size="large" @click="store.continueAfterFailure">继续下一个单词</el-button>
     </section>
 
     <template v-else>
@@ -289,32 +289,35 @@ onBeforeUnmount(() => {
     </RouterLink>
   </section>
 
-  <!-- 一轮完成小结 -->
-  <section v-else-if="store.phase === 'finished' && store.summary" class="anim-pop-in space-y-5">
-    <el-result icon="success" title="本轮完成 🎉">
-      <template #sub-title>
-        <span class="text-sm text-muted">
-          本轮共完成
-          {{ store.summary.counts.again + store.summary.counts.good + store.summary.counts.easy }} 个单词
-        </span>
-      </template>
-      <template #extra>
-        <div class="grid w-full grid-cols-3 gap-3 text-center">
-          <div class="rounded-2xl border border-danger/40 bg-danger-soft py-3">
-            <p class="text-2xl font-bold tabular-nums text-danger">{{ store.summary.counts.again }}</p>
-            <p class="text-xs text-muted">忘记</p>
+  <!-- 一轮完成小结：落印确认（anim-seal-in 印章意象，reduced-motion 自动降级） -->
+  <section v-else-if="store.phase === 'finished' && store.summary" class="anim-fade-up space-y-5">
+    <div class="flex items-center justify-center gap-4 py-2">
+      <el-result icon="success" title="本轮完成">
+        <template #sub-title>
+          <span class="text-sm text-muted">
+            本轮共完成
+            {{ store.summary.counts.again + store.summary.counts.good + store.summary.counts.easy }} 个单词
+          </span>
+        </template>
+        <template #extra>
+          <div class="grid w-full grid-cols-3 gap-3 text-center">
+            <div class="rounded-card border border-danger/40 bg-danger-soft py-3">
+              <p class="type-numeric text-2xl text-danger">{{ store.summary.counts.again }}</p>
+              <p class="text-xs text-muted">忘记</p>
+            </div>
+            <div class="rounded-card border border-border bg-surface-muted py-3">
+              <p class="type-numeric text-2xl text-text">{{ store.summary.counts.good }}</p>
+              <p class="text-xs text-muted">认识</p>
+            </div>
+            <div class="rounded-card border border-primary/40 bg-primary-soft py-3">
+              <p class="type-numeric text-2xl text-primary">{{ store.summary.counts.easy }}</p>
+              <p class="text-xs text-muted">秒懂</p>
+            </div>
           </div>
-          <div class="rounded-2xl border border-border bg-surface-muted py-3">
-            <p class="text-2xl font-bold tabular-nums">{{ store.summary.counts.good }}</p>
-            <p class="text-xs text-muted">认识</p>
-          </div>
-          <div class="rounded-2xl border border-primary/40 bg-primary-soft py-3">
-            <p class="text-2xl font-bold tabular-nums text-primary">{{ store.summary.counts.easy }}</p>
-            <p class="text-xs text-muted">秒懂</p>
-          </div>
-        </div>
-      </template>
-    </el-result>
+        </template>
+      </el-result>
+      <span class="seal anim-seal-in hidden shrink-0 text-sm md:inline-flex" aria-label="本轮学习完成印章">完成</span>
+    </div>
 
     <section v-if="store.summary.againEntries.length > 0" class="space-y-2">
       <h2 class="text-sm font-semibold text-muted">忘记的词（会优先重试）</h2>
@@ -326,7 +329,7 @@ onBeforeUnmount(() => {
       </ul>
     </section>
 
-    <section class="rounded-lg bg-surface-muted px-4 py-3 text-sm">
+    <section class="rounded-control bg-surface-muted px-4 py-3 text-sm">
       <p v-if="overdueCount > 0" class="text-text">
         还有 <strong>{{ overdueCount }}</strong> 张到期卡待复习，现在就可以开始。
       </p>

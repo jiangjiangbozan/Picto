@@ -265,7 +265,7 @@ onBeforeUnmount(stopTicker)
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">单词打字</h1>
+      <h1 class="type-h1">单词打字</h1>
       <RouterLink to="/typing" class="no-underline">
         <el-button link type="primary">返回打字练习</el-button>
       </RouterLink>

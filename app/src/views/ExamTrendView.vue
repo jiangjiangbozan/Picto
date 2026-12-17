@@ -79,17 +79,17 @@ onMounted(() => {
 
     <template v-else>
       <div class="grid gap-3 sm:grid-cols-3">
-        <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+        <div class="rounded-card border border-border bg-surface p-4 shadow-card">
           <p class="text-xs text-muted">最近一次（听力+阅读均分）</p>
           <p class="mt-1 font-mono text-2xl font-bold text-text">{{ gap.latest ?? '—' }}</p>
           <ElTag class="mt-2" size="small" :type="gap.reached ? 'success' : 'warning'">{{ gapText() }}</ElTag>
         </div>
-        <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+        <div class="rounded-card border border-border bg-surface p-4 shadow-card">
           <p class="text-xs text-muted">历次均分</p>
           <p class="mt-1 font-mono text-2xl font-bold text-text">{{ gap.average ?? '—' }}</p>
           <p class="mt-2 text-xs text-muted">共 {{ trend.length }} 次整套作答</p>
         </div>
-        <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+        <div class="rounded-card border border-border bg-surface p-4 shadow-card">
           <p class="text-xs text-muted">分项变化（首次 → 最近）</p>
           <p v-for="row in progress" :key="row.module" class="mt-1 text-sm text-text">
             {{ row.label }}：{{ row.latestBand ?? '—' }}
@@ -100,12 +100,12 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+      <div class="rounded-card border border-border bg-surface p-4 shadow-card">
         <h2 class="mb-2 text-sm font-semibold text-text">band 走势</h2>
         <TrendChart :points="trend" />
       </div>
 
-      <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+      <div class="rounded-card border border-border bg-surface p-4 shadow-card">
         <h2 class="mb-2 text-sm font-semibold text-text">题型正确率（越低越该先补）</h2>
         <p v-if="kindRows.length === 0" class="text-xs text-muted">还没有客观题记录。</p>
         <ul v-else class="space-y-2">
@@ -131,9 +131,9 @@ onMounted(() => {
         </ul>
       </div>
 
-      <div class="rounded-2xl border border-border bg-surface p-4 shadow-card">
+      <div class="rounded-card border border-border bg-surface p-4 shadow-card">
         <h2 class="mb-2 text-sm font-semibold text-text">作答记录</h2>
-        <ul class="divide-y divide-border">
+        <ul class="divide-y divide-divider">
           <li v-for="point in [...trend].reverse()" :key="point.attemptId" class="flex flex-wrap items-center gap-2 py-2 text-xs">
             <span class="w-16 shrink-0 text-muted">{{ formatMonthDay(point.submittedAt) }}</span>
             <span class="min-w-0 flex-1 truncate text-text">{{ point.paperTitle }}</span>

@@ -64,14 +64,14 @@ function accuracyPercent(stageStats: RecallStageStats): number {
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">回忆检查</h1>
+      <h1 class="type-h1">回忆检查</h1>
       <RouterLink to="/" class="no-underline">
         <el-button link type="primary">返回首页</el-button>
       </RouterLink>
     </div>
 
     <!-- 全部完成 -->
-    <section v-if="checks.length > 0 && cursor >= checks.length" class="rounded-2xl border border-border bg-surface p-8">
+    <section v-if="checks.length > 0 && cursor >= checks.length" class="rounded-card border border-border bg-surface p-8">
       <el-result icon="success" title="本轮检查完成">
         <template #sub-title>
           <p class="text-sm text-muted">本批 {{ batchTotal }} 个，记得 {{ batchRecalled }} 个（{{ percent(batchAccuracy) }}）</p>
@@ -80,12 +80,12 @@ function accuracyPercent(stageStats: RecallStageStats): number {
     </section>
 
     <!-- 无到期项 -->
-    <section v-else-if="checks.length === 0" class="rounded-2xl border border-border bg-surface p-8">
+    <section v-else-if="checks.length === 0" class="rounded-card border border-border bg-surface p-8">
       <el-empty description="暂无到期检查。学习满 24 小时或 7 天后会出现在这里，回忆结果不影响复习排期。" />
     </section>
 
     <!-- 检查中 -->
-    <section v-else-if="current" class="rounded-2xl border border-border bg-surface p-6">
+    <section v-else-if="current" class="rounded-card border border-border bg-surface p-6">
       <div class="mb-4 flex items-center justify-between text-xs text-muted">
         <span>
           第 {{ cursor + 1 }} / {{ checks.length }} 项 ·
@@ -102,11 +102,11 @@ function accuracyPercent(stageStats: RecallStageStats): number {
         <p v-if="current.entry.phonetic" class="text-sm text-muted">{{ current.entry.phonetic.uk ?? current.entry.phonetic.us }}</p>
       </div>
 
-      <div v-if="revealed" class="mb-6 rounded-lg bg-surface-muted p-4 text-center">
+      <div v-if="revealed" class="mb-6 rounded-control bg-surface-muted p-4 text-center">
         <p class="text-lg font-semibold">{{ current.entry.meaningZh }}</p>
         <p v-if="current.entry.example" class="mt-2 text-sm italic text-muted">{{ current.entry.example }}</p>
       </div>
-      <div v-else class="mb-6 rounded-lg bg-surface-muted p-4 text-center text-sm text-muted">
+      <div v-else class="mb-6 rounded-control bg-surface-muted p-4 text-center text-sm text-muted">
         回忆起来了吗？点击下方“揭示释义”核对
       </div>
 
@@ -120,7 +120,7 @@ function accuracyPercent(stageStats: RecallStageStats): number {
     </section>
 
     <!-- 累计统计 -->
-    <section v-if="stats" class="rounded-2xl border border-border bg-surface p-5 text-sm">
+    <section v-if="stats" class="rounded-card border border-border bg-surface p-5 text-sm">
       <h2 class="mb-3 text-base font-semibold">累计统计</h2>
       <div class="space-y-3">
         <div>

@@ -37,7 +37,7 @@ onBeforeUnmount(() => window.removeEventListener(THEME_CHANGE_EVENT, onThemeChan
 </script>
 
 <template>
-  <section class="rounded-2xl border border-border bg-surface p-5">
+  <section class="rounded-card border border-border bg-surface p-5">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h2 class="mb-1 text-base font-semibold">主题色</h2>
@@ -52,13 +52,13 @@ onBeforeUnmount(() => window.removeEventListener(THEME_CHANGE_EVENT, onThemeChan
         :key="palette.id"
         type="button"
         :aria-pressed="selected === palette.id"
-        class="rounded-xl border p-3 text-left transition-colors"
+        class="rounded-control border p-3 text-left transition-colors"
         :class="selected === palette.id
           ? 'border-primary bg-primary-soft'
           : 'border-border bg-surface hover:border-primary/40 hover:bg-surface-muted'"
         @click="onSelect(palette.id)"
       >
-        <span class="flex h-12 overflow-hidden rounded-lg border border-border" aria-hidden="true">
+        <span class="flex h-12 overflow-hidden rounded-control border border-border" aria-hidden="true">
           <span class="relative flex-1" :style="{ backgroundColor: palette.light.bg }">
             <span class="absolute left-2 top-2 h-4 w-4 rounded-full" :style="{ backgroundColor: palette.light.primary }" />
             <span class="absolute bottom-2 right-2 rounded-full bg-white/80 px-1 text-[9px] font-medium text-black/70">浅</span>
@@ -76,7 +76,7 @@ onBeforeUnmount(() => window.removeEventListener(THEME_CHANGE_EVENT, onThemeChan
       </button>
     </div>
 
-    <div class="mt-5 rounded-xl border border-border bg-bg p-4">
+    <div class="mt-5 rounded-control border border-border bg-bg p-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-sm font-semibold text-text">实时预览</span>
         <div class="flex items-center gap-2">

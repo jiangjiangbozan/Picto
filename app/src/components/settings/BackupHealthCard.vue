@@ -94,7 +94,7 @@ defineExpose({ reload })
 
 <template>
   <section
-    class="rounded-2xl border p-5"
+    class="rounded-card border p-5"
     :class="{
       'border-border bg-surface': health?.level !== 'danger' && health?.level !== 'warn',
       'border-warn bg-surface': health?.level === 'warn',

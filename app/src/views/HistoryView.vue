@@ -53,7 +53,7 @@ onMounted(load)
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">复习历史</h1>
+      <h1 class="type-h1">复习历史</h1>
       <RouterLink to="/stats" class="no-underline">
         <el-button link type="primary">返回统计</el-button>
       </RouterLink>
@@ -68,7 +68,7 @@ onMounted(load)
     <el-skeleton v-if="loading" :rows="5" animated />
     <el-empty v-else-if="logs.length === 0" description="还没有复习记录" />
 
-    <ul v-else class="divide-y divide-border rounded-2xl border border-border bg-surface px-5 text-sm">
+    <ul v-else class="divide-y divide-divider rounded-card border border-border bg-surface px-5 text-sm">
       <li v-for="log in logs" :key="log.id" class="flex flex-wrap items-center gap-3 py-2">
         <el-tag size="small" effect="plain">{{ GRADE_LABELS[log.grade] }}</el-tag>
         <RouterLink

@@ -153,7 +153,7 @@ watch(
   </div>
 
   <div v-else ref="root" class="flex flex-col gap-3">
-    <div class="rounded-lg border border-border bg-surface-muted px-3 py-2.5">
+    <div class="rounded-control border border-border bg-surface-muted px-3 py-2.5">
       <div class="flex items-baseline justify-between">
         <span class="text-xs text-muted">已作答</span>
         <span class="text-sm font-semibold tabular-nums text-text">

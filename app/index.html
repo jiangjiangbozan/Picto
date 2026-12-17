@@ -6,21 +6,21 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
-    <meta name="theme-color" content="#f5f8f6">
+    <meta name="theme-color" content="#f4f1e8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Picto · 雅思词汇场景记忆</title>
     <script>
       // 首屏主题与主题色：在样式表加载前先决定深浅色和启动屏配色，避免先闪默认绿色。
       // 这里只保留启动屏需要的背景/主色，其余交给 main.css 的语义变量。
       const BOOT_PALETTES = {
-        'fresh-green': { light: ['#f5f8f6', '#047857'], dark: ['#0c1512', '#34c98e'] },
-        'serene-blue': { light: ['#f4f7fb', '#1d4ed8'], dark: ['#0a111c', '#93c5fd'] },
-        'soft-violet': { light: ['#f7f5fc', '#6d28d9'], dark: ['#0f0c18', '#c4b5fd'] },
-        'mint-teal': { light: ['#f2f9f7', '#0f766e'], dark: ['#071513', '#5eead4'] },
-        'charcoal': { light: ['#fafafa', '#3f3f46'], dark: ['#09090b', '#e4e4e7'] },
-        'orange': { light: ['#fdf7f2', '#c2410c'], dark: ['#150d08', '#fdba74'] },
-        'rose': { light: ['#fdf5f7', '#be123c'], dark: ['#160a0d', '#fda4af'] },
-        'amber': { light: ['#fdf9f1', '#b45309'], dark: ['#150f06', '#fcd34d'] },
+        'fresh-green': { light: ['#f4f1e8', '#31594c'], dark: ['#151e1b', '#91b5a0'] },
+        'serene-blue': { light: ['#f4f1e8', '#3a6478'], dark: ['#151e1b', '#93b7c9'] },
+        'soft-violet': { light: ['#f4f1e8', '#6a5b85'], dark: ['#151e1b', '#b3a6ce'] },
+        'mint-teal': { light: ['#f4f1e8', '#4e7d74'], dark: ['#151e1b', '#8fc0b5'] },
+        'charcoal': { light: ['#f4f1e8', '#3f4640'], dark: ['#151e1b', '#d8d5c8'] },
+        'orange': { light: ['#f4f1e8', '#a85b32'], dark: ['#151e1b', '#d9a273'] },
+        'rose': { light: ['#f4f1e8', '#a8445a'], dark: ['#151e1b', '#d695a5'] },
+        'amber': { light: ['#f4f1e8', '#ad8953'], dark: ['#151e1b', '#c4a573'] },
       }
       try {
         const preference = localStorage.getItem('picto-theme')
@@ -43,18 +43,18 @@
     <style>
       /* 启动屏直接写在 HTML 里：Vite 预构建/大依赖解析期间也能立刻看到反馈。 */
       :root {
-        --boot-bg: #f6f8f7;
-        --boot-text: #1a2924;
-        --boot-muted: #5d6f67;
-        --boot-primary: #0f9d6a;
-        --boot-track: #edf2ef;
+        --boot-bg: #f4f1e8;
+        --boot-text: #26312c;
+        --boot-muted: #657068;
+        --boot-primary: #31594c;
+        --boot-track: #eeeae0;
       }
       .dark {
-        --boot-bg: #101614;
-        --boot-text: #e4efe9;
-        --boot-muted: #91a49a;
-        --boot-primary: #34c98e;
-        --boot-track: #202b26;
+        --boot-bg: #151e1b;
+        --boot-text: #ede8db;
+        --boot-muted: #b5b8ac;
+        --boot-primary: #91b5a0;
+        --boot-track: #25322d;
       }
       #boot-splash {
         position: fixed;
@@ -87,17 +87,19 @@
         place-items: center;
         width: 52px;
         height: 52px;
-        border-radius: 14px;
+        border-radius: 12px;
         background: var(--boot-primary);
         color: var(--boot-bg);
+        font-family: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
         font-size: 26px;
-        font-weight: 700;
+        font-weight: 600;
         line-height: 1;
       }
       #boot-splash .splash-name {
         margin: 0;
+        font-family: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
         font-size: 22px;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: 0.04em;
       }
       #boot-splash .splash-tagline {

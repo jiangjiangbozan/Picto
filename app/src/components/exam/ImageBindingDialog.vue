@@ -100,7 +100,7 @@ watch(
     </p>
     <p v-if="loading" class="mt-3 text-sm text-muted">正在读取…</p>
     <p v-else-if="essayQuestions.length === 0" class="mt-3 text-sm text-muted">这套题没有写作任务。</p>
-    <ul v-else class="mt-3 divide-y divide-border">
+    <ul v-else class="mt-3 divide-y divide-divider">
       <li v-for="(question, index) in essayQuestions" :key="question.id" class="flex flex-wrap items-center gap-2 py-2">
         <div class="min-w-0 flex-1">
           <p class="truncate text-sm text-text">Task {{ index + 1 }} · {{ question.prompt }}</p>

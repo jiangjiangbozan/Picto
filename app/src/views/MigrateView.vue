@@ -88,7 +88,7 @@ function formatAt(at: number | null): string {
 <template>
   <div class="flex flex-col gap-6">
     <div class="flex items-center justify-between">
-      <h1 class="text-xl font-bold">换设备迁移</h1>
+      <h1 class="type-h1">换设备迁移</h1>
       <RouterLink to="/settings" class="no-underline">
         <el-button link type="primary">返回设置</el-button>
       </RouterLink>
@@ -101,7 +101,7 @@ function formatAt(at: number | null): string {
     </el-steps>
 
     <!-- 第 1 步：旧设备导出 -->
-    <section v-if="step === 0" class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
+    <section v-if="step === 0" class="flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
       <p class="text-sm text-muted">
         全部数据只存在浏览器里，迁移 = 把两类文件带走：<strong>JSON 备份</strong>（学习记录与设置）和
         <strong>媒体包</strong>（录音、资料 PDF/音频、写作配图——这些不进 JSON）。先记下下方数字，迁移后校验用。
@@ -132,7 +132,7 @@ function formatAt(at: number | null): string {
     </section>
 
     <!-- 第 2 步：新设备导入 -->
-    <section v-else-if="step === 1" class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
+    <section v-else-if="step === 1" class="flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
       <ol class="list-decimal space-y-3 pl-5 text-sm">
         <li>
           新设备安装 <strong>Chromium 系浏览器</strong>（Chrome / Edge）。若此前用 Picto.exe 离线版，
@@ -156,7 +156,7 @@ function formatAt(at: number | null): string {
     </section>
 
     <!-- 第 3 步：迁移后校验 -->
-    <section v-else class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
+    <section v-else class="flex flex-col gap-4 rounded-card border border-border bg-surface p-5">
       <p class="text-sm text-muted">在新设备的「设置 → 数据管理」查看导入结果，并与下方旧设备数字逐项核对：</p>
       <ul class="space-y-2 text-sm">
         <li v-if="inventory" class="flex items-center gap-2">

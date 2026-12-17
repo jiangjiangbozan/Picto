@@ -19,7 +19,7 @@ const paragraphSegments = computed(() => {
 </script>
 
 <template>
-  <article class="overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
+  <article class="overflow-hidden rounded-card border border-border bg-surface shadow-card">
     <header class="border-b border-border bg-surface-muted px-4 py-3">
       <h3 class="text-sm font-semibold text-text">{{ passage.title }}</h3>
     </header>

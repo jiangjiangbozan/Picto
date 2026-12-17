@@ -263,7 +263,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
     <div
       v-if="!loading && !errorMessage && textLayerState === 'empty'"
-      class="rounded-xl border border-warn/30 bg-warn-soft px-4 py-2 text-xs leading-5 text-warn"
+      class="rounded-control border border-warn/30 bg-warn-soft px-4 py-2 text-xs leading-5 text-warn"
     >
       这份 PDF 没有可提取的文字层（扫描件），可以正常阅读，但划线取词不可用。需要取词请导入带文本层的 PDF，或在词书里手动搜索。
     </div>
@@ -271,7 +271,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     <div v-if="loading" class="py-16 text-center text-sm text-muted">加载中…</div>
     <div v-else-if="errorMessage" class="py-16 text-center text-sm text-danger">{{ errorMessage }}</div>
 
-    <div v-else ref="containerRef" class="flex justify-center overflow-auto rounded-2xl border border-border bg-surface-muted p-4">
+    <div v-else ref="containerRef" class="flex justify-center overflow-auto rounded-card border border-border bg-surface-muted p-4">
       <div
         class="relative shrink-0"
         :style="{ width: `${pageWidth}px`, height: `${pageHeight}px` }"
@@ -337,7 +337,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 /* 生词命中：透明文字层只承担定位，背景色让 canvas 上的原文位置出现高亮。 */
 .pdf-text-layer :deep(span.notebook-hit) {
-  background: color-mix(in oklab, #facc15 45%, transparent);
+  background: color-mix(in oklab, var(--c-highlight) 45%, transparent);
   border-radius: 2px;
 }
 </style>
